@@ -181,6 +181,7 @@ public class BotWeaponGenerator(
             {
                 Weapon = weaponWithModsArray, // Will become hydrated array of weapon + mods
                 ModPool = modPool,
+                ModWeights = botTemplateInventory.ModWeights,
                 WeaponId = weaponWithModsArray[0].Id, // Weapon root id
                 ParentTemplate = weaponItemTemplate,
                 ModSpawnChances = modChances,

@@ -607,14 +607,18 @@ public class BotEquipmentModGenerator(
                 continue;
             }
 
-            // Check spawn chance of mod
-            var modSpawnResult = ShouldModBeSpawned(modsParentSlot, modSlot, request.ModSpawnChances, botEquipConfig);
+            // A slot with live weights fills at its own rate from its own items, so the slot spawn chance and the
+            // randomised pool only apply to slots without
+            var slotWeights = GetSlotWeights(request, modSlot);
+            var modSpawnResult = slotWeights is null
+                ? ShouldModBeSpawned(modsParentSlot, modSlot, request.ModSpawnChances, botEquipConfig)
+                : ShouldWeightedModBeSpawned(modsParentSlot, modSlot, slotWeights, botEquipConfig);
             if (modSpawnResult == ModSpawn.SKIP)
             {
                 continue;
             }
 
-            var isRandomisableSlot = randomisationSettings?.RandomisedWeaponModSlots?.Contains(modSlot) ?? false;
+            var isRandomisableSlot = slotWeights is null && (randomisationSettings?.RandomisedWeaponModSlots?.Contains(modSlot) ?? false);
             ModToSpawnRequest modToSpawnRequest = new()
             {
                 ModSlot = modSlot,
@@ -623,6 +627,7 @@ public class BotEquipmentModGenerator(
                 BotWeaponSightWhitelist = botWeaponSightWhitelist,
                 BotEquipBlacklist = botEquipBlacklist,
                 ItemModPool = compatibleModsPool,
+                SlotWeights = slotWeights,
                 Weapon = request.Weapon,
                 AmmoTpl = request.AmmoTpl,
                 ParentTemplate = request.ParentTemplate,
@@ -788,6 +793,7 @@ public class BotEquipmentModGenerator(
                     {
                         Weapon = request.Weapon,
                         ModPool = request.ModPool,
+                        ModWeights = request.ModWeights,
                         WeaponId = modId,
                         ParentTemplate = modToAddTemplate,
                         ModSpawnChances = request.ModSpawnChances,
@@ -1056,6 +1062,47 @@ public class BotEquipmentModGenerator(
     }
 
     /// <summary>
+    ///     Get the live fill rate and item weights of a slot on the item mods are being generated for
+    /// </summary>
+    /// <param name="request">Weapon mod generation request</param>
+    /// <param name="modSlot">Slot on the request's parent item</param>
+    /// <returns>Slot weights, or null when the role has none for the slot</returns>
+    protected static BotModSlotWeights? GetSlotWeights(GenerateWeaponRequest request, string modSlot)
+    {
+        if (request.ModWeights is null || request.ParentTemplate is null || !request.ModWeights.TryGetValue(request.ParentTemplate.Id, out var partWeights))
+        {
+            return null;
+        }
+
+        return partWeights.GetValueOrDefault(modSlot);
+    }
+
+    /// <summary>
+    ///     Decide whether a slot with live weights gets an item, at the rate the slot is filled on live
+    /// </summary>
+    /// <param name="itemSlot">Slot on the parent item</param>
+    /// <param name="modSlotName">Name of the slot</param>
+    /// <param name="slotWeights">Live fill rate and item weights of the slot</param>
+    /// <param name="botEquipConfig">Bot's equipment config</param>
+    /// <returns>Whether to spawn a mod, skip the slot or use the default mod</returns>
+    public ModSpawn ShouldWeightedModBeSpawned(Slot itemSlot, string modSlotName, BotModSlotWeights slotWeights, EquipmentFilters botEquipConfig)
+    {
+        if (GetAmmoContainers().Contains(modSlotName))
+        {
+            return ModSpawn.SPAWN;
+        }
+
+        var filled = slotWeights.Items.Values.Sum();
+        var spawnMod = filled > 0 && randomUtil.GetDouble(0, filled + slotWeights.Empty) < filled;
+        if (!spawnMod && (itemSlot.Required || (botEquipConfig.WeaponSlotIdsToMakeRequired?.Contains(modSlotName) ?? false)))
+        {
+            return ModSpawn.DEFAULT_MOD;
+        }
+
+        return spawnMod ? ModSpawn.SPAWN : ModSpawn.SKIP;
+    }
+
+    /// <summary>
     ///     Choose a mod to fit into the desired slot
     /// </summary>
     /// <param name="request">Data used to choose an appropriate mod with</param>
@@ -1254,7 +1301,7 @@ public class BotEquipmentModGenerator(
             };
         }
 
-        return GetCompatibleModFromPool(preFilteredModPool, choiceTypeEnum, weapon);
+        return GetCompatibleModFromPool(preFilteredModPool, choiceTypeEnum, weapon, request.SlotWeights?.Items);
     }
 
     /// <summary>
@@ -1262,15 +1309,19 @@ public class BotEquipmentModGenerator(
     /// <param name="modPool">Pool of item Tpls to choose from</param>
     /// <param name="modSpawnType">How should the slot choice be handled - forced/normal etc</param>
     /// <param name="weapon">Weapon mods at current time</param>
+    /// <param name="weights">Live weights of the pool's items, picked by weight before any item the weights never saw</param>
     /// <returns>IChooseRandomCompatibleModResult</returns>
     public ChooseRandomCompatibleModResult GetCompatibleModFromPool(
         HashSet<MongoId> modPool,
         ModSpawn? modSpawnType,
-        IEnumerable<Item> weapon
+        IEnumerable<Item> weapon,
+        Dictionary<MongoId, double>? weights = null
     )
     {
-        // Create exhaustable pool to pick mod item from
-        var exhaustableModPool = CreateExhaustableArray(modPool);
+        var weightedPool = weights is null ? [] : modPool.Where(tpl => weights.GetValueOrDefault(tpl) > 0).ToDictionary(tpl => tpl, tpl => weights[tpl]);
+        var exhaustableModPool = CreateExhaustableArray<MongoId>(
+            weightedPool.Count > 0 ? modPool.Where(tpl => !weightedPool.ContainsKey(tpl)).ToList() : modPool
+        );
 
         // Create default response if no compatible item is found below
         ChooseRandomCompatibleModResult chosenModResult = new()
@@ -1283,9 +1334,19 @@ public class BotEquipmentModGenerator(
         // Limit how many attempts to find a compatible mod can occur before giving up
         var maxBlockedAttempts = Math.Round(modPool.Count * 0.75); // 75% of pool size
         var blockedAttemptCount = 0;
-        while (exhaustableModPool.HasValues())
+        while (weightedPool.Count > 0 || exhaustableModPool.HasValues())
         {
-            var chosenTpl = exhaustableModPool.GetRandomValue();
+            MongoId chosenTpl;
+            if (weightedPool.Count > 0)
+            {
+                chosenTpl = weightedRandomHelper.GetWeightedValue(weightedPool);
+                weightedPool.Remove(chosenTpl);
+            }
+            else
+            {
+                chosenTpl = exhaustableModPool.GetRandomValue();
+            }
+
             var pickedItemDetails = itemHelper.GetItem(chosenTpl);
             if (!pickedItemDetails.Key)
             // Not valid item, try again

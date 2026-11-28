@@ -42,6 +42,12 @@ public record ModToSpawnRequest
     public Dictionary<string, HashSet<MongoId>>? ItemModPool { get; set; }
 
     /// <summary>
+    ///     Fill rate and item weights of the slot, when the role has them for the parent item
+    /// </summary>
+    [JsonPropertyName("slotWeights")]
+    public BotModSlotWeights? SlotWeights { get; set; }
+
+    /// <summary>
     ///     List with only weapon tpl in it, ready for mods to be added
     /// </summary>
     [JsonPropertyName("weapon")]

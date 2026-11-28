@@ -59,6 +59,56 @@ namespace Generator.Helpers.Gear
         {
             bot.Data.BotInventory.WeaponBuilds = Select(bot.WeaponBuildSamples);
             bot.Data.BotInventory.EquipmentBuilds = Select(bot.EquipmentBuildSamples);
+            bot.Data.BotInventory.ModWeights = SelectModWeights(bot.WeaponBuildSamples);
+        }
+
+        // Counts how often each slot of each weapon part is empty or holds each item, so weapons assembled slot by
+        // slot fill their slots like the live builds do
+        private static Dictionary<MongoId, Dictionary<string, BotModSlotWeights>>? SelectModWeights(
+            Dictionary<MongoId, Dictionary<string, ItemBuildSample>> samplesByItem
+        )
+        {
+            Dictionary<MongoId, Dictionary<string, BotModSlotWeights>> weights = [];
+            foreach (var sample in samplesByItem.Values.SelectMany(samples => samples.Values))
+            {
+                var children = sample.Items.Where(item => item.ParentId != null).ToLookup(item => item.ParentId);
+                foreach (var part in sample.Items)
+                {
+                    foreach (var slot in SlotNames(part.Template.ToString()).Where(slot => !IsAmmoSlot(slot)))
+                    {
+                        if (!weights.TryGetValue(part.Template, out var partWeights))
+                        {
+                            partWeights = [];
+                            weights[part.Template] = partWeights;
+                        }
+
+                        if (!partWeights.TryGetValue(slot, out var slotWeights))
+                        {
+                            slotWeights = new BotModSlotWeights();
+                            partWeights[slot] = slotWeights;
+                        }
+
+                        var child = children[part.Id.ToString()].FirstOrDefault(item => item.SlotId == slot);
+                        if (child is null)
+                        {
+                            slotWeights.Empty += sample.Count;
+                        }
+                        else
+                        {
+                            slotWeights.Items[child.Template] = slotWeights.Items.GetValueOrDefault(child.Template) + sample.Count;
+                        }
+                    }
+                }
+            }
+
+            return weights.Count > 0 ? weights : null;
+        }
+
+        private static bool IsAmmoSlot(string slot)
+        {
+            return slot == "cartridges"
+                || slot.StartsWith("patron_in_weapon", StringComparison.OrdinalIgnoreCase)
+                || slot.StartsWith("camora", StringComparison.OrdinalIgnoreCase);
         }
 
         private static Dictionary<MongoId, List<BotItemBuild>> Select(Dictionary<MongoId, Dictionary<string, ItemBuildSample>> samplesByItem)

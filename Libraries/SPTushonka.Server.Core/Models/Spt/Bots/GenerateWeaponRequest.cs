@@ -19,6 +19,12 @@ public record GenerateWeaponRequest
     public GlobalMods? ModPool { get; set; }
 
     /// <summary>
+    ///     Fill rates and item weights of the role's weapon part slots
+    /// </summary>
+    [JsonPropertyName("modWeights")]
+    public Dictionary<MongoId, Dictionary<string, BotModSlotWeights>>? ModWeights { get; set; }
+
+    /// <summary>
     ///     ParentId of weapon
     /// </summary>
     [JsonPropertyName("weaponId")]

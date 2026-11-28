@@ -303,6 +303,28 @@ public record BotTypeInventory
     /// </summary>
     [JsonPropertyName("equipmentBuilds")]
     public Dictionary<MongoId, List<BotItemBuild>>? EquipmentBuilds { get; set; }
+
+    /// <summary>
+    ///     How often each attachment slot of a weapon part is filled and with which items, keyed by part template then
+    ///     slot. A slot listed here is filled by these weights instead of the slot's spawn chance and a uniform pick
+    /// </summary>
+    [JsonPropertyName("modWeights")]
+    public Dictionary<MongoId, Dictionary<string, BotModSlotWeights>>? ModWeights { get; set; }
+}
+
+/// <summary>
+///     How often one attachment slot was seen empty and with each item
+/// </summary>
+public record BotModSlotWeights
+{
+    [JsonPropertyName("empty")]
+    public double Empty { get; set; }
+
+    /// <summary>
+    ///     Times each item was seen in the slot, keyed by item template
+    /// </summary>
+    [JsonPropertyName("items")]
+    public Dictionary<MongoId, double> Items { get; set; } = [];
 }
 
 /// <summary>
