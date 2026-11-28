@@ -6,4 +6,9 @@ namespace SPTarkov.Server.Core.Models.Spt.Launcher;
 public class LauncherV2ProfilesResponse : IRequestData
 {
     public required List<MiniProfile> Response { get; set; }
+
+    /// <summary>
+    ///     The server hides its profiles, so the launcher asks for a username instead of showing a list
+    /// </summary>
+    public bool HideProfiles { get; set; }
 }
