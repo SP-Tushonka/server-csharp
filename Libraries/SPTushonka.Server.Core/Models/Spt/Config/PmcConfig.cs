@@ -131,6 +131,13 @@ public record PmcConfig : BaseConfig
     public required Dictionary<string, MinMax<int>> LocationSpecificPmcLevelOverride { get; set; }
 
     /// <summary>
+    ///     Level range a PMC is generated within, keyed by its difficulty. A difficulty missing here falls back to
+    ///     the range relative to the player's level
+    /// </summary>
+    [JsonPropertyName("levelRangeByDifficulty")]
+    public Dictionary<string, MinMax<int>> LevelRangeByDifficulty { get; set; } = [];
+
+    /// <summary>
     ///     Should secure container loot from usec.json/bear.json be added to pmc bots secure
     /// </summary>
     [JsonPropertyName("addSecureContainerLootFromBotConfig")]

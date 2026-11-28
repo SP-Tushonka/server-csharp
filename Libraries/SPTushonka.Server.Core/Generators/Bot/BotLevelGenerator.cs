@@ -3,13 +3,14 @@ using SPTarkov.Server.Core.Models.Common;
 using SPTarkov.Server.Core.Models.Eft.Bot;
 using SPTarkov.Server.Core.Models.Eft.Common.Tables;
 using SPTarkov.Server.Core.Models.Spt.Bots;
+using SPTarkov.Server.Core.Models.Spt.Config;
 using SPTarkov.Server.Core.Models.Spt.Tables;
 using SPTarkov.Server.Core.Utils;
 
 namespace SPTarkov.Server.Core.Generators.Bot;
 
 [Injectable]
-public class BotLevelGenerator(GlobalTable globalTable, RandomUtil randomUtil)
+public class BotLevelGenerator(GlobalTable globalTable, RandomUtil randomUtil, PmcConfig pmcConfig)
 {
     /// <summary>
     ///     Return a randomised bot level and exp value
@@ -25,11 +26,9 @@ public class BotLevelGenerator(GlobalTable globalTable, RandomUtil randomUtil)
         }
 
         var expTable = globalTable.Configuration.Exp.Level.ExperienceTable;
-        // Live's pmcUSEC and pmcBEAR templates carry a placeholder 0 to 1 level range
-        var botLevelRange = GetRelativePmcBotLevelRange(botGenerationDetails, new MinMax<int>(1, expTable.Length), expTable.Length);
 
-        // ChooseBotLevel now returns int directly
-        var level = ChooseBotLevel(botLevelRange.Min, botLevelRange.Max, 1, 1.15);
+        // A PMC's level follows its difficulty, and bot.json gates plates and weapon mods on that level
+        var level = ChooseLevelForDifficulty(botGenerationDetails, expTable.Length) ?? ChooseRelativeLevel(botGenerationDetails, expTable.Length);
         var maxLevelIndex = expTable.Length - 1;
 
         // Clamp chosen level to max
@@ -42,6 +41,43 @@ public class BotLevelGenerator(GlobalTable globalTable, RandomUtil randomUtil)
         var fractionalExp = level < maxLevelIndex ? randomUtil.GetInt(0, expTable[level].Experience - 1) : 0;
 
         return new RandomisedBotLevelResult { Exp = baseExp + fractionalExp, Level = level };
+    }
+
+    /// <summary>
+    ///     Choose a PMC level from the range its difficulty is generated within, narrowed to the map's level override
+    /// </summary>
+    /// <param name="botGenerationDetails">Details of the PMC being generated</param>
+    /// <param name="maxAvailableLevel">Highest level the experience table allows</param>
+    /// <returns>Bot level, or null when the difficulty has no range or the range misses the map's override</returns>
+    protected int? ChooseLevelForDifficulty(BotGenerationDetails botGenerationDetails, int maxAvailableLevel)
+    {
+        if (
+            botGenerationDetails.BotDifficulty is null
+            || !pmcConfig.LevelRangeByDifficulty.TryGetValue(botGenerationDetails.BotDifficulty.ToLowerInvariant(), out var range)
+        )
+        {
+            return null;
+        }
+
+        var levelOverride = botGenerationDetails.LocationSpecificPmcLevelOverride;
+        var min = Math.Max(range.Min, levelOverride?.Min ?? 1);
+        var max = Math.Min(Math.Min(range.Max, levelOverride?.Max ?? maxAvailableLevel), maxAvailableLevel);
+
+        return min > max ? null : randomUtil.GetInt(min, max);
+    }
+
+    /// <summary>
+    ///     Choose a PMC level relative to the level of the player generating it
+    /// </summary>
+    /// <param name="botGenerationDetails">Details of the PMC being generated</param>
+    /// <param name="maxAvailableLevel">Highest level the experience table allows</param>
+    /// <returns>Bot level</returns>
+    protected int ChooseRelativeLevel(BotGenerationDetails botGenerationDetails, int maxAvailableLevel)
+    {
+        // Live's pmcUSEC and pmcBEAR templates carry a placeholder 0 to 1 level range
+        var botLevelRange = GetRelativePmcBotLevelRange(botGenerationDetails, new MinMax<int>(1, maxAvailableLevel), maxAvailableLevel);
+
+        return ChooseBotLevel(botLevelRange.Min, botLevelRange.Max, 1, 1.15);
     }
 
     /// <summary>
