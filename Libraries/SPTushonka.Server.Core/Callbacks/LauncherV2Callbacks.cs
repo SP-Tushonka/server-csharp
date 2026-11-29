@@ -61,6 +61,13 @@ public class LauncherV2Callbacks(
         );
     }
 
+    public ValueTask<string> EftVersion()
+    {
+        return new ValueTask<string>(
+            httpResponseUtil.NoBody(new LauncherV2VersionResponse { Response = launcherV2Controller.EftVersion() })
+        );
+    }
+
     public ValueTask<string> Mods()
     {
         return new ValueTask<string>(httpResponseUtil.NoBody(new LauncherV2ModsResponse { Response = launcherV2Controller.LoadedMods() }));
