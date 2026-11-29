@@ -29,6 +29,8 @@ public class RagfairAssortGenerator(
     protected readonly FrozenSet<MongoId> RagfairItemInvalidBaseTypes =
     [
         BaseClasses.LOOT_CONTAINER, // Safe, barrel cache etc
+        BaseClasses.LOCATION_CONTAINER,
+        BaseClasses.STATIONARY_WEAPON,
         BaseClasses.STASH, // Player inventory stash
         BaseClasses.SORTING_TABLE,
         BaseClasses.INVENTORY,

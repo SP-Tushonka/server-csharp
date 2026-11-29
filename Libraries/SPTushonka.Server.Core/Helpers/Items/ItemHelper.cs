@@ -35,6 +35,8 @@ public class ItemHelper(
     protected static readonly HashSet<MongoId> _defaultInvalidBaseTypes =
     [
         BaseClasses.LOOT_CONTAINER,
+        BaseClasses.LOCATION_CONTAINER,
+        BaseClasses.STATIONARY_WEAPON,
         BaseClasses.MOB_CONTAINER,
         BaseClasses.STASH,
         BaseClasses.SORTING_TABLE,
