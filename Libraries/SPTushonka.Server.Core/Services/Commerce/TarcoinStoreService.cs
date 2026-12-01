@@ -386,15 +386,10 @@ public class TarcoinStoreService(
                 var rows = entry.RowsCount * quantity;
                 profileHelper.AddStashRowsBonusToProfile(sessionId, rows);
                 profile.PurchasedShopStashRows = (profile.PurchasedShopStashRows ?? 0) + rows;
-                bonusTypes.Add(BonusType.StashRows);
 
-                // The client adds the rows to the profile the change is keyed by
-                var stashRowsChange = new WsProfileChangeEvent
-                {
-                    EventType = NotificationEventType.StashRows,
-                    Changes = new Dictionary<string, double?> { { profile.CharacterData!.PmcData!.Id.ToString(), rows } },
-                };
-                notifications.Add(() => NotifyAsync(sessionId, stashRowsChange));
+                // The client reloads the profile, rows included, for this bonus type. A StashRows profile change on top
+                // forces it back to the main menu wherever the player is, which breaks a trader screen that is loading
+                bonusTypes.Add(BonusType.StashRows);
 
                 continue;
             }
