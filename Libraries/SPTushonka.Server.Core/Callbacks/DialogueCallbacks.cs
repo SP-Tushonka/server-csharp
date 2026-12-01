@@ -54,12 +54,13 @@ public class DialogueCallbacks(TimeUtil timeUtil, HttpResponseUtil httpResponseU
 
     /// <summary>
     ///     Handle client/mail/dialog/list
-    ///     TODO: request properties are not handled
     /// </summary>
     /// <returns></returns>
     public ValueTask<string> GetMailDialogList(string url, GetMailDialogListRequestData request, MongoId sessionID)
     {
-        return new ValueTask<string>(httpResponseUtil.GetBody(dialogueController.GenerateDialogueList(sessionID), 0, null, false));
+        var dialogues = dialogueController.GenerateDialogueList(sessionID, request.Offset ?? 0, request.Limit);
+
+        return new ValueTask<string>(httpResponseUtil.GetBody(dialogues, 0, null, false));
     }
 
     /// <summary>
