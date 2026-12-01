@@ -144,8 +144,10 @@ public class DialogueController(
     ///     Set the content of the dialogue on the list tab.
     /// </summary>
     /// <param name="sessionId">Session Id</param>
-    /// <returns>list of dialogs</returns>
-    public List<DialogueInfo> GenerateDialogueList(MongoId sessionId)
+    /// <param name="offset">Number of dialogs the client already holds</param>
+    /// <param name="limit">Most dialogs to return, all of them when null</param>
+    /// <returns>list of dialogs, newest message first</returns>
+    public List<DialogueInfo> GenerateDialogueList(MongoId sessionId, int offset = 0, int? limit = null)
     {
         var data = new List<DialogueInfo>();
         foreach (var (_, dialog) in dialogueHelper.GetDialogsForProfile(sessionId))
@@ -159,7 +161,12 @@ public class DialogueController(
             data.Add(dialogueInfo);
         }
 
-        return data;
+        // The client asks for the next page while the last one came back full, so a page has to end the list
+        return data.OrderByDescending(info => info.Message?.DateTime ?? 0)
+            .ThenBy(info => info.Id.ToString())
+            .Skip(Math.Max(offset, 0))
+            .Take(limit is > 0 ? limit.Value : int.MaxValue)
+            .ToList();
     }
 
     /// <summary>
