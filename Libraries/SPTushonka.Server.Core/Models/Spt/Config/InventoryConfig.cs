@@ -70,6 +70,12 @@ public record RewardGroup
 
     [JsonPropertyName("rewardTplPool")]
     public required Dictionary<MongoId, double> RewardTplPool { get; set; }
+
+    /// <summary>
+    ///     Should each template in the pool be given at most once per opening
+    /// </summary>
+    [JsonPropertyName("unique")]
+    public bool Unique { get; set; }
 }
 
 public record SealedAirdropContainerSettings

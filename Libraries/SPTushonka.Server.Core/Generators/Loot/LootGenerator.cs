@@ -738,9 +738,16 @@ public class LootGenerator(
 
         foreach (var group in rewardContainerDetails.RewardGroups ?? [])
         {
-            for (var index = 0; index < group.Count; index++)
+            var pool = group.Unique ? new Dictionary<MongoId, double>(group.RewardTplPool) : group.RewardTplPool;
+            for (var index = 0; index < group.Count && pool.Count > 0; index++)
             {
-                itemsToReturn.Add(CreateRewardItem(weightedRandomHelper.GetWeightedValue(group.RewardTplPool)));
+                var tpl = weightedRandomHelper.GetWeightedValue(pool);
+                if (group.Unique)
+                {
+                    pool.Remove(tpl);
+                }
+
+                itemsToReturn.Add(CreateRewardItem(tpl));
             }
         }
 
