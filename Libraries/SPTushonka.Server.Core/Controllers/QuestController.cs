@@ -457,13 +457,13 @@ public class QuestController(
                         // Remove the item
                         // If the removed item has a numeric `location` property, re-calculate all the child
                         // element `location` properties of the parent so they are sequential, while retaining order
-                        if (removedItem.Location?.GetType() == typeof(int))
+                        if (removedItem.Location is int)
                         {
                             var childItems = pmcData.Inventory.Items.GetItemWithChildren(removedItem.ParentId);
                             childItems.RemoveAt(0); // Remove the parent
 
                             // Sort by the current `location` and update
-                            childItems.Sort((a, b) => (int)a.Location > (int)b.Location ? 1 : -1);
+                            childItems.Sort((a, b) => (a.Location is int left ? left : 0).CompareTo(b.Location is int right ? right : 0));
 
                             for (var i = 0; i < childItems.Count; i++)
                             {

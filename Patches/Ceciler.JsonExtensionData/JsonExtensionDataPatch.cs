@@ -32,7 +32,7 @@ public class JsonExtensionDataPatch : IPatcher
             if (
                 !typeDefinition.Namespace.Contains("SPTarkov.Server.Core.Models")
                 || typeDefinition.IsInterface
-                || typeDefinition.IsEnum
+                || typeDefinition.IsValueType
                 || IsStaticClass(typeDefinition)
                 || processed.Contains(typeDefinition.FullName)
                 || typeDefinition.IsAbstract

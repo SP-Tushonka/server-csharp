@@ -23,7 +23,7 @@ public class ItemCopyTests
     public void DeepCopy_FullyPopulatedItem_SharesNoMutableObject()
     {
         var item = (Item)Populate(typeof(Item), 0)!;
-        item.Location = Populate(typeof(ItemLocation), 0);
+        item.Location = (ItemLocation)Populate(typeof(ItemLocation), 0)!;
 
         var copy = item.DeepCopy();
 
@@ -34,7 +34,7 @@ public class ItemCopyTests
     public void DeepCopy_FullyPopulatedItem_KeepsEveryValue()
     {
         var item = (Item)Populate(typeof(Item), 0)!;
-        item.Location = Populate(typeof(ItemLocation), 0);
+        item.Location = (ItemLocation)Populate(typeof(ItemLocation), 0)!;
 
         var copy = item.DeepCopy();
 
@@ -142,6 +142,12 @@ public class ItemCopyTests
 
     private static void AssertNothingShared(object original, object copy, string path)
     {
+        if (original is ItemLocationOrIndex location && location.Value is not null)
+        {
+            AssertNothingShared(location.Value, ((ItemLocationOrIndex)copy).Value!, path);
+            return;
+        }
+
         if (original.GetType().IsValueType || original is string)
         {
             return;

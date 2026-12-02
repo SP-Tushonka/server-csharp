@@ -205,14 +205,12 @@ public static class ItemExtensions
     /// <returns>SlotId OR slotId, locationX, locationY.</returns>
     public static string GetChildId(this Item item)
     {
-        if (item.Location is null)
+        if (item.Location is not ItemLocation location)
         {
             return item.SlotId;
         }
 
-        var LocationTyped = (ItemLocation)item.Location;
-
-        return $"{item.SlotId},{LocationTyped.X},{LocationTyped.Y}";
+        return $"{item.SlotId},{location.X},{location.Y}";
     }
 
     public static bool IsVertical(this ItemLocation itemLocation)
@@ -368,18 +366,7 @@ public static class ItemExtensions
 
     public static ItemLocation? GetParsedLocation(this Item item)
     {
-        if (item.Location is null)
-        {
-            return null;
-        }
-
-        if (item.Location is JsonElement element)
-        {
-            // TODO: when is this true
-            return element.ToObject<ItemLocation>();
-        }
-
-        return (ItemLocation)item.Location;
+        return item.Location is ItemLocation location ? location : null;
     }
 
     /// <summary>

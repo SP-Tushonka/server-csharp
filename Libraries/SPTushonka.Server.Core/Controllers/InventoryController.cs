@@ -222,14 +222,14 @@ public class InventoryController(
                 continue;
             }
 
-            if (action.VariableId is null || action.Value?.Int is null)
+            if (action.VariableId is null || action.Value?.Int is not int value)
             {
                 continue;
             }
 
             pmcData.Variables ??= [];
-            pmcData.Variables[action.VariableId.Value] = action.Value.Int.Value;
-            changedVariables[action.VariableId.Value] = action.Value.Int.Value;
+            pmcData.Variables[action.VariableId.Value] = value;
+            changedVariables[action.VariableId.Value] = value;
         }
     }
 
@@ -320,10 +320,7 @@ public class InventoryController(
                     var hideoutAreaType = Enum.Parse<HideoutAreas>(areaName ?? "NotSet");
 
                     var desiredArea = pmcData.Hideout.Areas.FirstOrDefault(area => area.Type == hideoutAreaType);
-                    if (desiredArea is not null)
-                    {
-                        desiredArea.Level = (int?)newValue;
-                    }
+                    desiredArea?.Level = (int?)newValue;
 
                     break;
                 }

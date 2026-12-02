@@ -31,7 +31,7 @@ public record Item
     }
 
     [JsonPropertyName("location")]
-    public object? Location { get; set; } // TODO: Can be IItemLocation or number
+    public ItemLocationOrIndex? Location { get; set; }
 
     [JsonPropertyName("desc")]
     public string? Desc { get; set; }
@@ -93,9 +93,15 @@ public record ItemLocation
     public bool? Rotation { get; set; }
 
     [JsonPropertyName("r")]
-    [JsonConverter(typeof(JsonStringEnumConverter))]
     public ItemRotation R { get; set; }
 }
+
+/// <summary>
+///     Position of an item in its parent.
+///     A grid location inside a container, or the index of a cartridge stack inside a magazine
+/// </summary>
+[JsonConverter(typeof(ItemLocationOrIndexConverter))]
+public union ItemLocationOrIndex(ItemLocation, int);
 
 public enum ItemRotation
 {

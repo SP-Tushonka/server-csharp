@@ -719,11 +719,7 @@ public class PostDbLoadService(
     {
         foreach (var craftId in craftIdsToUnlock)
         {
-            var recipe = hideoutTable.Production.Recipes.FirstOrDefault(craft => craft.Id == craftId);
-            if (recipe is not null)
-            {
-                recipe.Locked = false;
-            }
+            hideoutTable.Production.Recipes.FirstOrDefault(craft => craft.Id == craftId)?.Locked = false;
         }
     }
 

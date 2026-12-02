@@ -1,4 +1,5 @@
 ﻿using NUnit.Framework;
+using SPTarkov.Server.Core.Extensions;
 using SPTarkov.Server.Core.Generators.Loot;
 using SPTarkov.Server.Core.Helpers;
 using SPTarkov.Server.Core.Helpers.Bot;
@@ -71,9 +72,9 @@ public class BotGeneratorHelperTests
         Assert.AreEqual(ItemAddedResult.SUCCESS, result);
 
         var weaponRoot = weaponWithChildren.FirstOrDefault(item => item.Id == rootWeaponId);
-        Assert.AreEqual((weaponRoot.Location as ItemLocation).X, 0);
-        Assert.AreEqual((weaponRoot.Location as ItemLocation).Y, 0);
-        Assert.AreEqual((weaponRoot.Location as ItemLocation).R, ItemRotation.Vertical);
+        Assert.AreEqual(weaponRoot.GetParsedLocation()!.X, 0);
+        Assert.AreEqual(weaponRoot.GetParsedLocation()!.Y, 0);
+        Assert.AreEqual(weaponRoot.GetParsedLocation()!.R, ItemRotation.Vertical);
     }
 
     private static List<Item> CreateMp18(MongoId rootWeaponId)
@@ -149,12 +150,12 @@ public class BotGeneratorHelperTests
         Assert.AreEqual(ItemAddedResult.SUCCESS, result);
 
         var weaponRoot = weaponWithChildren.FirstOrDefault(item => item.Id == rootWeaponId);
-        Assert.AreEqual((weaponRoot.Location as ItemLocation).X, 0);
-        Assert.AreEqual((weaponRoot.Location as ItemLocation).Y, 0);
-        Assert.AreEqual((weaponRoot.Location as ItemLocation).R, ItemRotation.Horizontal);
+        Assert.AreEqual(weaponRoot.GetParsedLocation()!.X, 0);
+        Assert.AreEqual(weaponRoot.GetParsedLocation()!.Y, 0);
+        Assert.AreEqual(weaponRoot.GetParsedLocation()!.R, ItemRotation.Horizontal);
         foreach (var item in botInventory.Items.Where(i => tplsToAdd.ContainsKey(i.Template)))
         {
-            var location = item.Location as ItemLocation;
+            var location = item.GetParsedLocation()!;
             Assert.True(location.X >= 0 && location.X <= 3, "Error! An item was misplaced on the X axis inside the item grid!");
             Assert.AreEqual(1, location.Y, "Error! An item was misplaced on the Y axis inside the item grid!");
         }
@@ -210,9 +211,9 @@ public class BotGeneratorHelperTests
         Assert.AreEqual(ItemAddedResult.SUCCESS, result);
 
         var weaponRoot = weaponWithChildren.FirstOrDefault(item => item.Id == rootWeaponId);
-        Assert.AreEqual((weaponRoot.Location as ItemLocation).X, 1);
-        Assert.AreEqual((weaponRoot.Location as ItemLocation).Y, 0);
-        Assert.AreEqual((weaponRoot.Location as ItemLocation).R, ItemRotation.Vertical);
+        Assert.AreEqual(weaponRoot.GetParsedLocation()!.X, 1);
+        Assert.AreEqual(weaponRoot.GetParsedLocation()!.Y, 0);
+        Assert.AreEqual(weaponRoot.GetParsedLocation()!.R, ItemRotation.Vertical);
     }
 
     /// <summary>
@@ -264,7 +265,7 @@ public class BotGeneratorHelperTests
                 botInventory,
                 1,
                 1,
-                (ItemLocation)itemToAdd.Location
+                itemToAdd.GetParsedLocation()
             );
         }
 
@@ -285,9 +286,9 @@ public class BotGeneratorHelperTests
         var weaponRoot = weaponWithChildren.FirstOrDefault(item => item.Id == rootWeaponId);
         Assert.AreEqual("1", weaponRoot.SlotId);
 
-        Assert.AreEqual((weaponRoot.Location as ItemLocation).X, 0);
-        Assert.AreEqual((weaponRoot.Location as ItemLocation).Y, 0);
-        Assert.AreEqual((weaponRoot.Location as ItemLocation).R, ItemRotation.Vertical);
+        Assert.AreEqual(weaponRoot.GetParsedLocation()!.X, 0);
+        Assert.AreEqual(weaponRoot.GetParsedLocation()!.Y, 0);
+        Assert.AreEqual(weaponRoot.GetParsedLocation()!.R, ItemRotation.Vertical);
     }
 
     /// <summary>
@@ -340,7 +341,7 @@ public class BotGeneratorHelperTests
                 botInventory,
                 1,
                 1,
-                (ItemLocation)itemToAdd.Location
+                itemToAdd.GetParsedLocation()
             );
         }
 
@@ -425,7 +426,7 @@ public class BotGeneratorHelperTests
                 botInventory,
                 1,
                 1,
-                (ItemLocation)itemToAdd.Location
+                itemToAdd.GetParsedLocation()
             );
         }
 

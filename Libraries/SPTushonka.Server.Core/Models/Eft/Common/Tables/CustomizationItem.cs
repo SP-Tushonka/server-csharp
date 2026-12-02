@@ -27,7 +27,7 @@ public record CustomizationItem
 public class CustomizationProperties
 {
     [JsonPropertyName("Prefab")]
-    public object? Prefab { get; set; } // Prefab object or string
+    public PrefabOrName? Prefab { get; set; }
 
     [JsonPropertyName("WatchPrefab")]
     public Prefab? WatchPrefab { get; set; }

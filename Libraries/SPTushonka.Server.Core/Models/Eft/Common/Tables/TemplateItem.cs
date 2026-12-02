@@ -1737,6 +1737,12 @@ public record Prefab
     public required string Rcid { get; set; }
 }
 
+/// <summary>
+///     Prefab of a customization, given as a bundle path or as a name
+/// </summary>
+[JsonConverter(typeof(PrefabOrNameConverter))]
+public union PrefabOrName(Prefab, string);
+
 public record Grid
 {
     [JsonPropertyName("_name")]

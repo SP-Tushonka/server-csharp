@@ -1,5 +1,6 @@
 using System.Text.Json.Serialization;
 using SPTarkov.Server.Core.Models.Eft.Common.Request;
+using SPTarkov.Server.Core.Models.Eft.Common.Tables;
 
 namespace SPTarkov.Server.Core.Models.Eft.Inventory;
 
@@ -14,7 +15,7 @@ public record To
     public string? Container { get; set; }
 
     [JsonPropertyName("location")]
-    public object? Location { get; set; } // TODO: types given IItemLocation or number
+    public ItemLocationOrIndex? Location { get; set; }
 
     [JsonPropertyName("isSearched")]
     public bool? IsSearched { get; set; }
@@ -29,7 +30,7 @@ public record Container
     public string? ContainerName { get; set; }
 
     [JsonPropertyName("location")]
-    public object? Location { get; set; } // TODO: types given: ILocation or number - BSG data object shows as location only.
+    public ItemLocationOrIndex? Location { get; set; }
 }
 
 public record Location

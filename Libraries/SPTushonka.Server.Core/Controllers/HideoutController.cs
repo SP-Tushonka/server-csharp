@@ -1202,10 +1202,7 @@ public class HideoutController(
         }
 
         // Regenerate new hideout seed
-        if (pmcData.Hideout is not null)
-        {
-            pmcData.Hideout.Seed = rng.ToSeedHex();
-        }
+        pmcData.Hideout?.Seed = rng.ToSeedHex();
 
         if (energy.Current < 1)
         {

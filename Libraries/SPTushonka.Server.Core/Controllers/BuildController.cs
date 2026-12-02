@@ -63,10 +63,7 @@ public class BuildController(
             {
                 // Find presets secure container
                 var secureContainer = defaultPreset.Items?.FirstOrDefault(item => item.SlotId == secureContainerSlotId);
-                if (secureContainer is not null)
-                {
-                    secureContainer.Template = playerSecureContainer.Template;
-                }
+                secureContainer?.Template = playerSecureContainer.Template;
             }
         }
 

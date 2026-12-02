@@ -18,39 +18,45 @@ public class StringOrIntConverterFactory : JsonConverterFactory
 
 public class StringOrIntConverter : JsonConverter<StringOrInt>
 {
-    public override StringOrInt? Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
+    public override StringOrInt Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
     {
         switch (reader.TokenType)
         {
             case JsonTokenType.String:
-                return new StringOrInt(reader.GetString(), null);
+                return reader.GetString()!;
 
             case JsonTokenType.Number:
                 if (reader.TryGetInt32(out var intValue))
                 {
-                    return new StringOrInt(null, intValue);
+                    return intValue;
                 }
                 break;
 
             case JsonTokenType.Null:
-                return new StringOrInt(null, null);
+                return default;
 
             default:
                 throw new Exception($"Unable to translate object type {reader.TokenType} to StringOrInt.");
         }
 
-        return null;
+        return default;
     }
 
     public override void Write(Utf8JsonWriter writer, StringOrInt value, JsonSerializerOptions options)
     {
-        if (value.IsString)
+        switch (value.Value)
         {
-            JsonSerializer.Serialize(writer, value.String, options);
-        }
-        else
-        {
-            JsonSerializer.Serialize(writer, value.Int!.Value, options);
+            case string text:
+                writer.WriteStringValue(text);
+                break;
+
+            case int number:
+                writer.WriteNumberValue(number);
+                break;
+
+            default:
+                writer.WriteNullValue();
+                break;
         }
     }
 }

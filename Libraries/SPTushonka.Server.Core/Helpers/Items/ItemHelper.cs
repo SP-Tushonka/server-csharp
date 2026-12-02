@@ -1024,10 +1024,7 @@ public class ItemHelper(
         {
             if (IsOfBaseclasses(item.Template, [BaseClasses.MONEY, BaseClasses.AMMO]))
             {
-                if (item.Upd is not null)
-                {
-                    item.Upd.SpawnedInSession = null;
-                }
+                item.Upd?.SpawnedInSession = null;
 
                 continue;
             }
@@ -1251,7 +1248,7 @@ public class ItemHelper(
         double? currentStoredCartridgeCount = 0;
         var maxPerStack = Math.Min(ammoBoxMaxCartridgeCount ?? 0, cartridgeMaxStackSize ?? 0);
         // Find location based on Max ammo box size
-        var location = Math.Ceiling(ammoBoxMaxCartridgeCount / maxPerStack ?? 0) - 1;
+        var location = (int)Math.Ceiling(ammoBoxMaxCartridgeCount / maxPerStack ?? 0) - 1;
 
         while (currentStoredCartridgeCount < ammoBoxMaxCartridgeCount)
         {
@@ -1495,7 +1492,7 @@ public class ItemHelper(
     /// <param name="stackCount">Count of cartridges inside parent</param>
     /// <param name="location">Location inside parent (e.g. 0, 1)</param>
     /// <returns>Item</returns>
-    public Item CreateCartridges(MongoId parentId, MongoId ammoTpl, int stackCount, double location)
+    public Item CreateCartridges(MongoId parentId, MongoId ammoTpl, int stackCount, int location)
     {
         return new Item
         {

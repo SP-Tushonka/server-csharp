@@ -124,10 +124,7 @@ public class InRaidHelper(
 
         foreach (var item in itemsToRemovePropertyFrom)
         {
-            if (item.Upd is not null)
-            {
-                item.Upd.SpawnedInSession = false;
-            }
+            item.Upd?.SpawnedInSession = false;
         }
     }
 
