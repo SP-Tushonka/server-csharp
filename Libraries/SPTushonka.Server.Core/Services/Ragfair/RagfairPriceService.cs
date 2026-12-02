@@ -280,8 +280,12 @@ public class RagfairPriceService(
         // Iterate over each item in the offer.
         foreach (var item in offerItems)
         {
-            // Skip over armor inserts as those are not factored into item prices.
-            if (itemHelper.IsOfBaseclass(item.Template, BaseClasses.BUILT_IN_INSERTS))
+            // Skip built-in armor inserts only when prices come from prices.json, which prices the whole armor.
+            // With handbook prices the inserts carry most of the armor's value, so they must be counted.
+            if (
+                !ragfairConfig.Dynamic.GenerateBaseFleaPrices.UseHandbookPrice
+                && itemHelper.IsOfBaseclass(item.Template, BaseClasses.BUILT_IN_INSERTS)
+            )
             {
                 continue;
             }
