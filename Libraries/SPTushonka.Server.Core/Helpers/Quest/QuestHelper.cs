@@ -1232,7 +1232,7 @@ public class QuestHelper(
         foreach (var quest in quests)
         {
             var copy = RecordCopier.Copy(quest)!;
-            copy.Rewards = quest.Rewards is null ? null : [with(quest.Rewards)];
+            copy.Rewards = quest.Rewards is null ? null : new(quest.Rewards);
             copies.Add(copy);
         }
 
