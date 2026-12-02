@@ -1692,33 +1692,44 @@ public class ItemHelper(
     /// <returns>Item array with updated IDs</returns>
     public List<Item> ReparentItemAndChildren(Item rootItem, List<Item> itemWithChildren)
     {
-        var oldRootId = itemWithChildren[0].Id;
-        Dictionary<string, MongoId> idMappings = [];
-
-        idMappings[oldRootId] = rootItem.Id;
-
-        foreach (var mod in itemWithChildren)
+        // Runs for every generated flea offer. Item lists are short, so a linear search beats building dictionaries
+        var count = itemWithChildren.Count;
+        var oldIds = new MongoId[count];
+        var newIds = new MongoId[count];
+        var newIdTexts = new string?[count];
+        for (var i = 0; i < count; i++)
         {
-            var modId = mod.Id.ToString();
+            oldIds[i] = itemWithChildren[i].Id;
+            newIds[i] = i == 0 ? rootItem.Id : new MongoId();
+        }
 
-            if (!idMappings.TryGetValue(modId, out var idValue))
+        // Parents outside the list get a new id too, shared by every item pointing at the same one
+        Dictionary<string, string>? outsideParents = null;
+
+        for (var i = 0; i < count; i++)
+        {
+            var mod = itemWithChildren[i];
+            mod.Id = newIds[i];
+            if (mod.ParentId is null)
             {
-                idValue = new MongoId();
-                idMappings[modId] = idValue;
+                continue;
             }
 
-            // Has parentId + no remapping exists for its parent
-            if (mod.ParentId != null && (!idMappings.ContainsKey(mod.ParentId) || idMappings?[mod.ParentId] is null))
-            // Make remapping for items parentId
+            var parentIndex = mod.ParentId.TryParseMongoId(out var parentId) ? Array.IndexOf(oldIds, parentId) : -1;
+            if (parentIndex >= 0)
             {
-                idMappings![mod.ParentId] = new MongoId();
+                mod.ParentId = newIdTexts[parentIndex] ??= newIds[parentIndex].ToString();
+                continue;
             }
 
-            mod.Id = idValue;
-            if (mod.ParentId != null)
+            outsideParents ??= new Dictionary<string, string>(1);
+            if (!outsideParents.TryGetValue(mod.ParentId, out var newOutsideParent))
             {
-                mod.ParentId = idMappings[mod.ParentId];
+                newOutsideParent = new MongoId().ToString();
+                outsideParents[mod.ParentId] = newOutsideParent;
             }
+
+            mod.ParentId = newOutsideParent;
         }
 
         // Force item's details into first location of presetItems

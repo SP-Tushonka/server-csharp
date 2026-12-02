@@ -181,6 +181,11 @@ public static class Program
         var configuration = await ConfigLoader.Initialize(_earlyLogger!, startupCancellation.Token);
         var earlyServiceProvider = ProgramHelpers.CreateEarlySptProvider(loggerFactory, configuration, ProgramStatics.MODS());
 
+        if (!ProgramStatics.DEBUG())
+        {
+            earlyServiceProvider.GetRequiredService<DatabaseImporter>().VerifyShippedFiles();
+        }
+
         List<SptMod> loadedMods = [];
 
         if (ProgramStatics.MODS())
@@ -212,14 +217,8 @@ public static class Program
         var cancellationToken = startupCancellation.Token;
         var dbImporter = earlyServiceProvider.GetRequiredService<DatabaseImporter>();
 
-        var shouldVerify = !ProgramStatics.DEBUG();
-        if (shouldVerify)
-        {
-            await dbImporter.LoadHashesAsync(cancellationToken);
-        }
-
         var tables =
-            await dbImporter.LoadDatabaseAsync(shouldVerify, cancellationToken)
+            await dbImporter.LoadDatabaseAsync(cancellationToken)
             ?? throw new NullReferenceException("Failed to import database tables.");
 
         // Create web builder and logger

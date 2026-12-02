@@ -1003,7 +1003,7 @@ public class QuestHelper(
         var completedQuestId = request.QuestId;
 
         // Keep a copy of player quest statuses from their profile (Must be gathered prior to applyQuestReward() & failQuests())
-        var clientQuestsClone = cloner.Clone(GetClientQuests(sessionId));
+        var clientQuestsClone = GetClientQuests(sessionId);
 
         const QuestStatusEnum newQuestState = QuestStatusEnum.Success;
         UpdateQuestState(pmcData, newQuestState, completedQuestId);
@@ -1145,7 +1145,17 @@ public class QuestHelper(
                         : conditionToFulfil.Target.Item == null ? null
                         : [conditionToFulfil.Target.Item]
                     ) ?? [];
-                var prerequisiteQuest = profile.Quests!.FirstOrDefault(profileQuest => questIdsToFulfil.Contains(profileQuest.QId));
+                // Matching against the strings would convert every profile quest id to a new string
+                List<MongoId> prerequisiteIds = [];
+                foreach (var questIdToFulfil in questIdsToFulfil)
+                {
+                    if (questIdToFulfil.TryParseMongoId(out var prerequisiteId))
+                    {
+                        prerequisiteIds.Add(prerequisiteId);
+                    }
+                }
+
+                var prerequisiteQuest = profile.Quests!.FirstOrDefault(profileQuest => prerequisiteIds.Contains(profileQuest.QId));
 
                 if (prerequisiteQuest is null)
                 {
@@ -1207,7 +1217,26 @@ public class QuestHelper(
             }
         }
 
-        return UpdateQuestsForGameEdition(cloner.Clone(questsToShowPlayer)!, profile.Info!.GameVersion!);
+        return UpdateQuestsForGameEdition(CopyForClient(questsToShowPlayer), profile.Info!.GameVersion!);
+    }
+
+    /// <summary>
+    ///     Copy quests so the caller can change their status and rewards without touching the database.
+    ///     Everything below the top level, such as conditions and text, stays shared with the database and must be treated as read only.
+    /// </summary>
+    /// <param name="quests">Database quests</param>
+    /// <returns>Shallow copies with their own rewards dictionary</returns>
+    protected static List<Models.Eft.Common.Tables.Quest> CopyForClient(List<Models.Eft.Common.Tables.Quest> quests)
+    {
+        var copies = new List<Models.Eft.Common.Tables.Quest>(quests.Count);
+        foreach (var quest in quests)
+        {
+            var copy = RecordCopier.Copy(quest)!;
+            copy.Rewards = quest.Rewards is null ? null : [with(quest.Rewards)];
+            copies.Add(copy);
+        }
+
+        return copies;
     }
 
     /// <summary>

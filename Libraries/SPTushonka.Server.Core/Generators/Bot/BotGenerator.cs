@@ -144,13 +144,45 @@ public class BotGenerator(
         var botRole = botGenerationDetails.IsPmc
             ? botBaseClone.Info.Side // Use side to get usec.json or bear.json when bot will be PMC
             : botGenerationDetails.Role;
-        var botJsonTemplateClone = cloner.Clone(botHelper.GetBotTemplate(botRole));
+        var botJsonTemplateClone = CloneBotTemplate(botHelper.GetBotTemplate(botRole));
         if (botJsonTemplateClone is null)
         {
             logger.Error($"Unable to retrieve: {botRole} bot template, cannot generate bot of this type");
         }
 
         return GenerateBot(sessionId, botBaseClone, botJsonTemplateClone, botGenerationDetails);
+    }
+
+    /// <summary>
+    ///     Copy a role's template for one bot. Difficulty settings, experience, names, health and skills stay shared
+    ///     with the database, generation only reads them.
+    /// </summary>
+    /// <param name="template">Role's template from the database</param>
+    /// <returns>Copy safe to change for this bot, or null when there is no template</returns>
+    public BotType? CloneBotTemplate(BotType? template)
+    {
+        if (template is null)
+        {
+            return null;
+        }
+
+        var source = RecordCopier.Copy(template)!;
+        source.BotDifficulty = null!;
+        source.BotExperience = null!;
+        source.FirstNames = null!;
+        source.LastNames = null!;
+        source.BotHealth = null!;
+        source.BotSkills = null!;
+
+        var clone = cloner.Clone(source)!;
+        clone.BotDifficulty = template.BotDifficulty;
+        clone.BotExperience = template.BotExperience;
+        clone.FirstNames = template.FirstNames;
+        clone.LastNames = template.LastNames;
+        clone.BotHealth = template.BotHealth;
+        clone.BotSkills = template.BotSkills;
+
+        return clone;
     }
 
     /// <summary>

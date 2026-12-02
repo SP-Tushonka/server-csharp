@@ -1,5 +1,6 @@
 ﻿using System.Text.Json.Serialization;
 using SPTarkov.Server.Core.Models.Common;
+using SPTarkov.Server.Core.Utils.Json.Converters;
 
 namespace SPTarkov.Server.Core.Models.Eft.Common.Tables;
 
@@ -34,5 +35,6 @@ public record TraderDialogElement
     public required Dictionary<MongoId, int> StartPoints { get; set; }
 
     [JsonPropertyName("localization")]
+    [JsonConverter(typeof(LocalisationDictionaryConverter<string>))]
     public required Dictionary<string, Dictionary<string, string>> LocalizationDictionary { get; set; }
 }

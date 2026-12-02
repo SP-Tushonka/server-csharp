@@ -52,6 +52,26 @@ public class QuestHelperTests
         );
     }
 
+    [Test]
+    public void GetClientQuests_ReturnsCopies_DatabaseQuestUntouched()
+    {
+        var sessionId = AddProfileFulfillingGoodTimes(GameEditions.STANDARD);
+
+        var quest = _questHelper.GetClientQuests(sessionId).First(q => q.Rewards?.Count > 0);
+        var dbQuest = _questHelper.GetQuestsFromDb().First(q => q.Id == quest.Id);
+        var dbRewards = dbQuest.Rewards!;
+        var dbRewardCount = dbRewards.Count;
+
+        var dbStatus = dbQuest.SptStatus;
+        quest.Rewards!.Clear();
+        quest.SptStatus = QuestStatusEnum.Fail;
+
+        Assert.That(quest, Is.Not.SameAs(dbQuest));
+        Assert.That(dbQuest.Rewards, Is.SameAs(dbRewards));
+        Assert.That(dbQuest.Rewards, Has.Count.EqualTo(dbRewardCount));
+        Assert.That(dbQuest.SptStatus, Is.EqualTo(dbStatus));
+    }
+
     private MongoId AddProfileFulfillingGoodTimes(string gameVersion)
     {
         var sessionId = new MongoId();
