@@ -356,7 +356,7 @@ public class RagfairOfferGenerator(
         for (var index = 0; index < offerCount; index++)
         {
             // Clone the item so we don't have shared references and generate new item IDs
-            var clonedAssort = cloner.Clone(assortItemWithChildren);
+            var clonedAssort = assortItemWithChildren.DeepCopy();
             itemHelper.ReparentItemAndChildren(clonedAssort[0], clonedAssort);
 
             // Clear unnecessary properties

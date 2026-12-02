@@ -42,7 +42,7 @@ public class TraderAssortHelper(
     /// <returns>a traders' assorts</returns>
     public TraderAssort GetAssort(MongoId sessionId, MongoId traderId, bool showLockedAssorts = false)
     {
-        var traderClone = cloner.Clone(traderTable.GetTrader(traderId));
+        var trader = traderTable.GetTrader(traderId);
         var fullProfile = profileHelper.GetFullProfile(sessionId);
         var pmcProfile = fullProfile?.CharacterData?.PmcData;
 
@@ -51,19 +51,21 @@ public class TraderAssortHelper(
             return fenceService.GetFenceAssorts(pmcProfile);
         }
 
+        var assort = cloner.Clone(trader.Assort)!;
+
         // Season pass offers go in first so their loyalty level is enforced like every other offer
-        battlePassAssortHelper.AppendClaimedOffers(pmcProfile, traderId, traderClone.Assort);
+        battlePassAssortHelper.AppendClaimedOffers(pmcProfile, traderId, assort);
 
         // Strip assorts player should not see yet
         if (!showLockedAssorts)
         {
-            traderClone.Assort = assortHelper.StripLockedLoyaltyAssort(pmcProfile, traderId, traderClone.Assort);
+            assort = assortHelper.StripLockedLoyaltyAssort(pmcProfile, traderId, assort);
         }
 
-        ResetBuyRestrictionCurrentValue(traderClone.Assort.Items);
+        ResetBuyRestrictionCurrentValue(assort.Items);
 
         // Append nextResupply value to assorts so client knows when refresh is occuring
-        traderClone.Assort.NextResupply = traderClone.Base.NextResupply;
+        assort.NextResupply = trader.Base.NextResupply;
 
         // Adjust displayed assort counts based on values stored in profile
         var assortPurchasesFromTrader = traderPurchasePersisterService.GetProfileTraderPurchases(sessionId, traderId);
@@ -71,13 +73,13 @@ public class TraderAssortHelper(
         foreach (var assortId in assortPurchasesFromTrader ?? [])
         {
             // Find assort we want to update current buy count of
-            var assortToAdjust = traderClone.Assort.Items.FirstOrDefault(x => x.Id == assortId.Key);
+            var assortToAdjust = assort.Items.FirstOrDefault(x => x.Id == assortId.Key);
             if (assortToAdjust is null)
             {
                 if (logger.IsLogEnabled(LogLevel.Debug))
                 {
                     logger.Debug(
-                        $"Cannot find trader: {traderClone.Base.Nickname} assort: {assortId} to adjust BuyRestrictionCurrent value, skipping"
+                        $"Cannot find trader: {trader.Base.Nickname} assort: {assortId} to adjust BuyRestrictionCurrent value, skipping"
                     );
                 }
 
@@ -99,21 +101,15 @@ public class TraderAssortHelper(
             assortToAdjust.Upd.BuyRestrictionCurrent = (int)(assortPurchasesFromTrader[assortId.Key].PurchaseCount ?? 0);
         }
 
-        traderClone.Assort = assortHelper.StripLockedQuestAssort(
-            pmcProfile,
-            traderId,
-            traderClone.Assort,
-            MergedQuestAssorts,
-            showLockedAssorts
-        );
+        assort = assortHelper.StripLockedQuestAssort(pmcProfile, traderId, assort, MergedQuestAssorts, showLockedAssorts);
 
         // Filter out root assorts that are blacklisted for this profile
         if (fullProfile.SptData.BlacklistedItemTemplates?.Count > 0)
         {
-            traderClone.Assort.RemoveItemsFromAssort(fullProfile.SptData.BlacklistedItemTemplates);
+            assort.RemoveItemsFromAssort(fullProfile.SptData.BlacklistedItemTemplates);
         }
 
-        return traderClone.Assort;
+        return assort;
     }
 
     /// <summary>

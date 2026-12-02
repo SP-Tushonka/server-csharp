@@ -60,11 +60,6 @@ public sealed class ModLoader(ISptLogger<ModLoader> logger, ModValidator modVali
 
     private async Task LoadPrepatchesForPrepatchPass()
     {
-        if (!await TryLoadServerCoreBytes())
-        {
-            return;
-        }
-
         if (File.Exists(PatchedAssemblyName))
         {
             File.Delete(PatchedAssemblyName);
@@ -86,15 +81,15 @@ public sealed class ModLoader(ISptLogger<ModLoader> logger, ModValidator modVali
         {
             LoadEnumPrepatch(Path.GetFileName(patcherDirectory), patcherDirectory);
         }
+
+        if (_enumPrepatches.Count > 0 && !await TryLoadServerCoreBytes())
+        {
+            _enumPrepatches.Clear();
+        }
     }
 
     private async Task LoadMods(bool isPrepatchedProcess, CancellationToken cancellationToken = default)
     {
-        if (!await TryLoadServerCoreBytes())
-        {
-            return;
-        }
-
         if (!Directory.Exists(ModPath))
         {
             Directory.CreateDirectory(ModPath);

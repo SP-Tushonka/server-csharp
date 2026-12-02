@@ -1,4 +1,5 @@
 #:package System.IO.Hashing@10.0.9
+#:property TargetFramework=net10.0
 
 using System.Collections.Concurrent;
 using System.IO.Hashing;

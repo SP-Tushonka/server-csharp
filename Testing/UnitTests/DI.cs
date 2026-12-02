@@ -54,7 +54,7 @@ public class DI
 
         var serviceProvider = services.BuildServiceProvider();
         var dbImporter = serviceProvider.GetRequiredService<DatabaseImporter>();
-        var tables = dbImporter.LoadDatabaseAsync(false).GetAwaiter().GetResult();
+        var tables = dbImporter.LoadDatabaseAsync().GetAwaiter().GetResult();
 
         return tables is null ? throw new InvalidOperationException("Tables aren't loaded lol") : tables;
     }

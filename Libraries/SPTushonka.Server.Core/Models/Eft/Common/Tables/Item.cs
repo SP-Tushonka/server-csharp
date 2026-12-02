@@ -1,4 +1,5 @@
 using System.Text.Json.Serialization;
+using SPTarkov.Server.Core.Extensions;
 using SPTarkov.Server.Core.Models.Common;
 using SPTarkov.Server.Core.Models.Enums;
 using SPTarkov.Server.Core.Utils.Json.Converters;
@@ -19,7 +20,7 @@ public record Item
     public string? ParentId
     {
         get { return field; }
-        set { field = value == null ? null : string.Intern(value); }
+        set { field = value == null || value.IsValidMongoId() ? value : string.Intern(value); }
     }
 
     [JsonPropertyName("slotId")]

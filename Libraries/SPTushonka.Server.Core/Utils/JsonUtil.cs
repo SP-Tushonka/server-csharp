@@ -1,6 +1,7 @@
 using System.Text.Encodings.Web;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using System.Text.Json.Serialization.Metadata;
 using SPTarkov.DI.Annotations;
 using SPTarkov.Server.Core.Utils.Json;
 
@@ -26,6 +27,7 @@ public class JsonUtil
 #endif
             Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping,
             NewLine = "\n",
+            TypeInfoResolver = new DefaultJsonTypeInfoResolver { Modifiers = { ExtensionDataFieldModifier.Apply } },
         };
 
         foreach (var registrator in registrators)

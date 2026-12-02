@@ -14,9 +14,10 @@
     <InformationalVersion>$(Version)</InformationalVersion>
     <!-- Project settings -->
     <TargetFramework>net10.0</TargetFramework>
-    <LangVersion>latest</LangVersion>
+    <LangVersion>15</LangVersion>
     <Nullable>enable</Nullable>
     <RepositoryType>Git</RepositoryType>
     <CETCompat>false</CETCompat>
+    <JSModulesEnabled>false</JSModulesEnabled>
   </PropertyGroup>
 </Project>

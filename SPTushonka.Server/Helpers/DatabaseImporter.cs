@@ -1,5 +1,8 @@
 using System.Diagnostics;
+using System.IO.Hashing;
+using System.Runtime.CompilerServices;
 using System.Text;
+using System.Text.Json;
 using SPTarkov.Common.Models.Logging;
 using SPTarkov.Server.Core.Exceptions.Database;
 using SPTarkov.Server.Core.Services.Locales;
@@ -11,55 +14,64 @@ namespace SPTarkov.Server.Helpers;
 public sealed class DatabaseImporter(
     ISptLogger<DatabaseImporter> logger,
     ServerLocalisationService serverLocalisationService,
-    ImporterUtil importerUtil,
-    JsonUtil jsonUtil
+    ImporterUtil importerUtil
 )
 {
     private const string SptDataPath = "./SPT_Data/";
+    private const string ManifestPath = SptDataPath + "checks.dat";
     private const int MaxReportedMissingFiles = 10;
-    private readonly Dictionary<string, string> _databaseHashes = [];
+    private const int HashBufferSize = 1 << 16;
 
-    public async Task LoadHashesAsync(CancellationToken cancellationToken = default)
+    /// <summary>
+    ///     Check every shipped file exists and every database file matches the shipped manifest
+    /// </summary>
+    /// <exception cref="ValidationErrorException">A file is missing, modified or not part of the manifest</exception>
+    [MethodImpl(MethodImplOptions.AggressiveOptimization)]
+    public void VerifyShippedFiles()
     {
-        var checksFilePath = Path.Combine(SptDataPath, "checks.dat");
-
-        if (!File.Exists(checksFilePath))
-        {
-            throw new ValidationErrorException(serverLocalisationService.GetText("validation_error_exception", checksFilePath));
-        }
-
+        Dictionary<string, string> expectedHashes;
         try
         {
-            await using var fs = File.OpenRead(checksFilePath);
-
-            using var reader = new StreamReader(fs, Encoding.ASCII);
-            var base64Content = await reader.ReadToEndAsync(cancellationToken);
-
-            var jsonBytes = Convert.FromBase64String(base64Content);
-
-            await using var ms = new MemoryStream(jsonBytes);
-
-            var FileHashes = await jsonUtil.DeserializeFromMemoryStreamAsync<List<FileHash>>(ms, cancellationToken) ?? [];
-
-            foreach (var hash in FileHashes)
-            {
-                _databaseHashes.Add(hash.Path, hash.Hash);
-            }
+            expectedHashes = ReadManifest();
         }
         catch (Exception ex)
         {
-            throw new ValidationErrorException(serverLocalisationService.GetText("validation_error_exception", checksFilePath), ex);
+            throw new ValidationErrorException(serverLocalisationService.GetText("validation_error_exception", ManifestPath), ex);
         }
 
-        VerifyFilesExist();
+        VerifyFilesExist(expectedHashes);
+        VerifyDatabaseHashes(expectedHashes);
+    }
+
+    // The JIT will not inline this with a catch block inside. The caller catches for it
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    private static Dictionary<string, string> ReadManifest()
+    {
+        using var document = JsonDocument.Parse(Convert.FromBase64String(File.ReadAllText(ManifestPath, Encoding.ASCII)));
+
+        var hashes = new Dictionary<string, string>();
+        foreach (var entry in document.RootElement.EnumerateArray())
+        {
+            hashes.Add(entry.GetProperty("Path").GetString()!, entry.GetProperty("Hash").GetString()!);
+        }
+
+        return hashes;
     }
 
     /// <summary>
     /// Check every file the manifest lists is still on disk, a deleted file is never read so hash verification alone misses it
     /// </summary>
-    private void VerifyFilesExist()
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    private void VerifyFilesExist(Dictionary<string, string> expectedHashes)
     {
-        var missing = _databaseHashes.Keys.Where(path => !File.Exists(Path.Combine(SptDataPath, path))).ToList();
+        var missing = new List<string>();
+        foreach (var path in expectedHashes.Keys)
+        {
+            if (!File.Exists(Path.Combine(SptDataPath, path)))
+            {
+                missing.Add(path);
+            }
+        }
 
         if (missing.Count == 0)
         {
@@ -81,16 +93,36 @@ public sealed class DatabaseImporter(
         throw new ValidationErrorException(serverLocalisationService.GetText("validation_error_missing_files", missing.Count));
     }
 
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    private void VerifyDatabaseHashes(Dictionary<string, string> expectedHashes)
+    {
+        foreach (var file in Directory.EnumerateFiles($"{SptDataPath}database", "*.json", SearchOption.AllDirectories))
+        {
+            var hasher = new XxHash3();
+            using (var stream = new FileStream(file, FileMode.Open, FileAccess.Read, FileShare.Read, HashBufferSize))
+            {
+                hasher.Append(stream);
+            }
+
+            var relativePath = Path.GetRelativePath(SptDataPath, file).Replace('\\', '/');
+            if (
+                !expectedHashes.TryGetValue(relativePath, out var expectedHash)
+                || expectedHash != Convert.ToHexString(hasher.GetCurrentHash())
+            )
+            {
+                throw new ValidationErrorException(serverLocalisationService.GetText("validation_error_file", relativePath));
+            }
+        }
+    }
+
     /// <summary>
     /// Read all json files in database folder and map into a json object
     /// </summary>
-    /// <param name="filePath">path to database folder</param>
-    /// <param name="shouldVerifyDatabase">if the database should be verified after deserialization</param>
     /// <param name="cancellationToken">
     /// The <see cref="CancellationToken"/> that can be used to cancel the database hydration operation.
     /// </param>
     /// <returns></returns>
-    public async Task<DatabaseTables?> LoadDatabaseAsync(bool shouldVerifyDatabase, CancellationToken cancellationToken = default)
+    public async Task<DatabaseTables?> LoadDatabaseAsync(CancellationToken cancellationToken = default)
     {
         try
         {
@@ -100,7 +132,6 @@ public sealed class DatabaseImporter(
 
             var dataToImport = await importerUtil.LoadRecursiveAsync<DatabaseTables>(
                 $"{SptDataPath}database/",
-                shouldVerifyDatabase ? VerifyDatabaseAsync : null,
                 cancellationToken: cancellationToken
             );
 
@@ -117,26 +148,5 @@ public sealed class DatabaseImporter(
 
             throw;
         }
-    }
-
-    /// <summary>
-    /// Compare the hash computed while the file was being deserialised against the shipped manifest.
-    /// </summary>
-    public Task VerifyDatabaseAsync(string fileName, string computedHash, CancellationToken cancellationToken)
-    {
-        var relativePath = fileName.StartsWith(SptDataPath, StringComparison.OrdinalIgnoreCase) ? fileName[SptDataPath.Length..] : fileName;
-
-        if (!_databaseHashes.TryGetValue(relativePath, out var expectedHash) || expectedHash != computedHash)
-        {
-            throw new ValidationErrorException(serverLocalisationService.GetText("validation_error_file", fileName));
-        }
-
-        return Task.CompletedTask;
-    }
-
-    private sealed class FileHash
-    {
-        public string Path { get; set; } = string.Empty;
-        public string Hash { get; set; } = string.Empty;
     }
 }

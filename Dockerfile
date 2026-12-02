@@ -3,7 +3,12 @@
 # ---------------------------------------------------------------------------
 # Build Stage
 # ---------------------------------------------------------------------------
-FROM --platform=$BUILDPLATFORM mcr.microsoft.com/dotnet/sdk:10.0 AS build
+FROM --platform=$BUILDPLATFORM mcr.microsoft.com/dotnet/runtime:10.0 AS runtime10
+
+FROM --platform=$BUILDPLATFORM mcr.microsoft.com/dotnet/sdk:11.0 AS build
+
+# Ceciler runs on net10.0 during publish
+COPY --from=runtime10 /usr/share/dotnet/shared/Microsoft.NETCore.App /usr/share/dotnet/shared/Microsoft.NETCore.App
 
 ARG TARGETARCH
 ARG SptVersion=4.1.0

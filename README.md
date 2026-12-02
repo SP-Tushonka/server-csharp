@@ -40,7 +40,7 @@ One of the following is required:
 
 ### Initial Setup
 
-1. Download and install the [.net 10.0 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/10.0).
+1. Download and install the [.net 11.0 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/11.0) and the [.net 10.0 runtime](https://dotnet.microsoft.com/en-us/download/dotnet/10.0).
 2. Run `git clone https://github.com/SP-Tushonka/server-csharp.git server` to clone the repository
 3. Run `git lfs pull` to download LFS files locally.
 4. Open the `project/server-csharp.sln` file in Visual Studio or Rider

@@ -141,7 +141,10 @@ public class BotGenerator(
         );
 
         // Get raw json data for bot (Cloned)
-        var botJsonTemplateClone = cloner.Clone(botHelper.GetBotTemplate(botGenerationDetails.Role));
+        var botJsonTemplateClone = CloneBotTemplate(
+            botHelper.GetBotTemplate(botGenerationDetails.Role),
+            botGenerationDetails.BotDifficulty
+        );
         if (botJsonTemplateClone is null)
         {
             logger.Error($"Unable to retrieve: {botGenerationDetails.Role} bot template, cannot generate bot of this type");
@@ -152,6 +155,85 @@ public class BotGenerator(
         }
 
         return GenerateBot(sessionId, botBaseClone, botJsonTemplateClone, botGenerationDetails);
+    }
+
+    /// <summary>
+    ///     Copy a role's template for one bot, keeping only the variant for its difficulty.
+    ///     Difficulty, experience, names, health, skills, weapon builds, equipment builds and mod weights are shared with the database and must not be changed
+    /// </summary>
+    /// <param name="template">Role's template from the database</param>
+    /// <param name="difficulty">Difficulty of the bot being generated</param>
+    /// <returns>Copy of the template for this bot, or null when there is no template</returns>
+    public BotType? CloneBotTemplate(BotType? template, string? difficulty)
+    {
+        if (template is null)
+        {
+            return null;
+        }
+
+        var source = RecordCopier.Copy(template)!;
+        source.BotInventory = WithoutRecordedData(template.BotInventory)!;
+        source.BotDifficulty = null!;
+        source.BotExperience = null!;
+        source.FirstNames = null!;
+        source.LastNames = null!;
+        source.BotHealth = null!;
+        source.BotSkills = null!;
+
+        BotTypeVariant? variant = null;
+        if (difficulty is not null && template.DifficultyVariants?.TryGetValue(difficulty, out variant) == true)
+        {
+            var variantSource = RecordCopier.Copy(variant)!;
+            variantSource.BotInventory = WithoutRecordedData(variant.BotInventory)!;
+            variantSource.FirstNames = null!;
+            source.DifficultyVariants = new Dictionary<string, BotTypeVariant> { [difficulty] = variantSource };
+        }
+        else if (template.DifficultyVariants is not null)
+        {
+            source.DifficultyVariants = [];
+        }
+
+        var clone = cloner.Clone(source)!;
+        RestoreRecordedData(clone.BotInventory, template.BotInventory);
+        clone.BotDifficulty = template.BotDifficulty;
+        clone.BotExperience = template.BotExperience;
+        clone.FirstNames = template.FirstNames;
+        clone.LastNames = template.LastNames;
+        clone.BotHealth = template.BotHealth;
+        clone.BotSkills = template.BotSkills;
+        if (variant is not null)
+        {
+            var variantClone = clone.DifficultyVariants![difficulty!];
+            RestoreRecordedData(variantClone.BotInventory, variant.BotInventory);
+            variantClone.FirstNames = variant.FirstNames;
+        }
+
+        return clone;
+    }
+
+    private static BotTypeInventory? WithoutRecordedData(BotTypeInventory? inventory)
+    {
+        var copy = RecordCopier.Copy(inventory);
+        if (copy is not null)
+        {
+            copy.WeaponBuilds = null;
+            copy.EquipmentBuilds = null;
+            copy.ModWeights = null;
+        }
+
+        return copy;
+    }
+
+    private static void RestoreRecordedData(BotTypeInventory? target, BotTypeInventory? source)
+    {
+        if (target is null || source is null)
+        {
+            return;
+        }
+
+        target.WeaponBuilds = source.WeaponBuilds;
+        target.EquipmentBuilds = source.EquipmentBuilds;
+        target.ModWeights = source.ModWeights;
     }
 
     /// <summary>

@@ -35,7 +35,7 @@ public record TraderDialogElement
     public required Dictionary<MongoId, int> StartPoints { get; set; }
 
     [JsonPropertyName("localization")]
-    [JsonConverter(typeof(EmptyArrayAsDictionaryConverter<string, Dictionary<MongoId, string>>))]
+    [JsonConverter(typeof(LocalisationDictionaryConverter<MongoId>))]
     public required Dictionary<string, Dictionary<MongoId, string>> LocalizationDictionary { get; set; }
 }
 

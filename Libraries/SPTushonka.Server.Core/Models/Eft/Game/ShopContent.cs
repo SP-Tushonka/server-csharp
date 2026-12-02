@@ -1,5 +1,6 @@
 ﻿using System.Text.Json.Serialization;
 using SPTarkov.Server.Core.Models.Common;
+using SPTarkov.Server.Core.Utils.Json.Converters;
 
 namespace SPTarkov.Server.Core.Models.Eft.Game;
 
@@ -19,6 +20,7 @@ public sealed record ShopContent
 
     // Keyed by language, then by key such as "offer.<id>.name".
     [JsonPropertyName("locale")]
+    [JsonConverter(typeof(LocalisationDictionaryConverter<string>))]
     public required Dictionary<string, Dictionary<string, string>> Locale { get; set; }
 }
 

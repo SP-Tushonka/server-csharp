@@ -128,6 +128,7 @@ public record Quest
     public bool? InBufferZoneOnly { get; set; }
 
     [JsonPropertyName("localization")]
+    [JsonConverter(typeof(LocalisationDictionaryConverter<string>))]
     public Dictionary<string, Dictionary<string, string>>? Localization { get; set; }
 
     [JsonPropertyName("mailSettings")]

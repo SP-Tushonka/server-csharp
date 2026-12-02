@@ -1,6 +1,7 @@
 ﻿using System.Collections.Concurrent;
 using SPTarkov.Common.Models.Logging;
 using SPTarkov.DI.Annotations;
+using SPTarkov.Server.Core.Extensions;
 using SPTarkov.Server.Core.Helpers.Items;
 using SPTarkov.Server.Core.Helpers.Profile;
 using SPTarkov.Server.Core.Helpers.Server;
@@ -231,14 +232,34 @@ public class TarcoinStoreService(
 
     public ShopOffer? GetOffer(string offerId)
     {
-        return shopTable.Content.Offers.FirstOrDefault(offer => offer.Id.ToString() == offerId);
+        if (!offerId.TryParseMongoId(out var id))
+        {
+            return null;
+        }
+
+        foreach (var offer in shopTable.Content.Offers)
+        {
+            if (offer.Id == id)
+            {
+                return offer;
+            }
+        }
+
+        return null;
     }
 
     public List<ShopPrice> GetPrices(IEnumerable<string> offerIds)
     {
-        var wanted = offerIds.ToHashSet();
+        HashSet<MongoId> wanted = [];
+        foreach (var offerId in offerIds)
+        {
+            if (offerId.TryParseMongoId(out var id))
+            {
+                wanted.Add(id);
+            }
+        }
 
-        return shopTable.Content.Prices.Where(price => wanted.Contains(price.Id.ToString())).ToList();
+        return shopTable.Content.Prices.Where(price => wanted.Contains(price.Id)).ToList();
     }
 
     /// <summary>
@@ -604,7 +625,8 @@ public class TarcoinStoreService(
     private int ItemCopies(ShopOffer offer)
     {
         // A bundle lists each offer it contains only once. The page tile's itemsCount holds the real total
-        var itemsCount = shopTable.Content.Pages.SelectMany(page => page.Blocks).FirstOrDefault(block => block.OfferId == offer.Id)?.ItemsCount ?? 1;
+        var itemsCount =
+            shopTable.Content.Pages.SelectMany(page => page.Blocks).FirstOrDefault(block => block.OfferId == offer.Id)?.ItemsCount ?? 1;
 
         return offer.Items.Count > 0 && itemsCount > offer.Items.Count && itemsCount % offer.Items.Count == 0
             ? itemsCount / offer.Items.Count
@@ -737,7 +759,7 @@ public class TarcoinStoreService(
         {
             return false;
         }
-        
+
         var deliverables = CollectDeliverables(offer, out _, out _);
         if (deliverables.Count > 0 && deliverables.All(IsConsumable))
         {

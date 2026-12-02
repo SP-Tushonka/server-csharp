@@ -110,7 +110,7 @@ public class HandbookHelper(ISptLogger<HandbookHelper> logger, TemplateTable tem
             return itemPrice;
         }
 
-        var handbookItem = templateTable.Handbook.Items.FirstOrDefault(item => item.Id == tpl);
+        var handbookItem = FindHandbookItem(tpl);
         if (handbookItem is null)
         {
             const int newValue = 0;
@@ -131,6 +131,19 @@ public class HandbookHelper(ISptLogger<HandbookHelper> logger, TemplateTable tem
         }
 
         return handbookItem.Price!.Value;
+    }
+    
+    private HandbookItem? FindHandbookItem(MongoId tpl)
+    {
+        foreach (var item in templateTable.Handbook.Items)
+        {
+            if (item.Id == tpl)
+            {
+                return item;
+            }
+        }
+
+        return null;
     }
 
     /// <summary>

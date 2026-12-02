@@ -618,7 +618,7 @@ public class QuestHelper(
         var completedQuestId = request.QuestId;
 
         // Keep a copy of player quest statuses from their profile (Must be gathered prior to applyQuestReward() & failQuests())
-        var clientQuestsClone = cloner.Clone(GetClientQuests(sessionId));
+        var clientQuestsClone = GetClientQuests(sessionId);
 
         const QuestStatusEnum newQuestState = QuestStatusEnum.Success;
         UpdateQuestState(pmcData, newQuestState, completedQuestId);
@@ -637,7 +637,11 @@ public class QuestHelper(
 
         // Check for linked failed + unrestartable quests (only get quests not already failed
         var questsToFail = GetQuestsFromProfileFailedByCompletingQuest(completedQuestId, pmcData);
-        questsToFail.AddRange(mainStoryChapterHelper.RunningAlternativesOf(completedQuestId, pmcData).Where(alternative => !questsToFail.Contains(alternative)));
+        questsToFail.AddRange(
+            mainStoryChapterHelper
+                .RunningAlternativesOf(completedQuestId, pmcData)
+                .Where(alternative => !questsToFail.Contains(alternative))
+        );
         if (questsToFail.Count > 0)
         {
             FailQuests(sessionId, pmcData, questsToFail, completeQuestResponse);
@@ -762,9 +766,9 @@ public class QuestHelper(
             {
                 if (
                     profile.GetQuestStatus(startedWith)
-                    is QuestStatusEnum.Locked
-                        or QuestStatusEnum.AvailableForStart
-                        or QuestStatusEnum.AvailableAfter
+                        is QuestStatusEnum.Locked
+                            or QuestStatusEnum.AvailableForStart
+                            or QuestStatusEnum.AvailableAfter
                     || mainStoryChapterHelper.FailConditionsMet(profile, quest)
                 )
                 {
@@ -821,7 +825,11 @@ public class QuestHelper(
             if (questRequirements.Count == 0 && loyaltyRequirements.Count == 0 && standingRequirements.Count == 0)
             {
                 // A task behind a hidden gate starts once a dialogue opens the gate, ahead of the task listed before it
-                var storyStatus = storyProgressHelper.ResolveStorylineStatus(profile, quest, questConfig.HiddenVariableGates.ContainsKey(quest.Id));
+                var storyStatus = storyProgressHelper.ResolveStorylineStatus(
+                    profile,
+                    quest,
+                    questConfig.HiddenVariableGates.ContainsKey(quest.Id)
+                );
                 if (storyStatus is null)
                 {
                     continue;
@@ -844,7 +852,16 @@ public class QuestHelper(
                         : conditionToFulfil.Target.Item == null ? null
                         : [conditionToFulfil.Target.Item]
                     ) ?? [];
-                var prerequisiteQuest = profile.Quests!.FirstOrDefault(profileQuest => questIdsToFulfil.Contains(profileQuest.QId));
+                List<MongoId> prerequisiteIds = [];
+                foreach (var questIdToFulfil in questIdsToFulfil)
+                {
+                    if (questIdToFulfil.TryParseMongoId(out var prerequisiteId))
+                    {
+                        prerequisiteIds.Add(prerequisiteId);
+                    }
+                }
+
+                var prerequisiteQuest = profile.Quests!.FirstOrDefault(profileQuest => prerequisiteIds.Contains(profileQuest.QId));
 
                 if (prerequisiteQuest is null)
                 {
@@ -936,7 +953,26 @@ public class QuestHelper(
             return GetClientQuests(sessionId);
         }
 
-        return UpdateQuestsForGameEdition(cloner.Clone(questsToShowPlayer)!, profile.Info!.GameVersion!);
+        return UpdateQuestsForGameEdition(CopyForClient(questsToShowPlayer), profile.Info!.GameVersion!);
+    }
+
+    /// <summary>
+    ///     Copy quests so their status and rewards can be changed.
+    ///     Conditions, text and everything else below the top level are shared with the database and must not be changed
+    /// </summary>
+    /// <param name="quests">Database quests</param>
+    /// <returns>Shallow copies with their own rewards dictionary</returns>
+    protected static List<Models.Eft.Common.Tables.Quest> CopyForClient(List<Models.Eft.Common.Tables.Quest> quests)
+    {
+        var copies = new List<Models.Eft.Common.Tables.Quest>(quests.Count);
+        foreach (var quest in quests)
+        {
+            var copy = RecordCopier.Copy(quest)!;
+            copy.Rewards = quest.Rewards is null ? null : [with(quest.Rewards)];
+            copies.Add(copy);
+        }
+
+        return copies;
     }
 
     /// <summary>

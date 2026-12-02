@@ -108,7 +108,7 @@ public class PresetHelper(GlobalTable globalTable, ItemHelper itemHelper, IClone
     /// <returns>True if the preset is of the given base class, false otherwise</returns>
     public bool IsPresetBaseClass(MongoId id, MongoId baseClass)
     {
-        return IsPreset(id) && itemHelper.IsOfBaseclass(GetPreset(id)!.Encyclopedia!.Value, baseClass);
+        return globalTable.ItemPresets.TryGetValue(id, out var preset) && itemHelper.IsOfBaseclass(preset.Encyclopedia!.Value, baseClass);
     }
 
     /// <summary>
