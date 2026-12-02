@@ -49,6 +49,7 @@ public partial class ProfileFixerService(
         VerifyQuestProductionUnlocks(pmcProfile);
         FixOrphanedInsurance(pmcProfile);
         CheckForAndFixCircularParentReferences(pmcProfile);
+        FixCartridgePositions(pmcProfile);
 
         if (pmcProfile.Hideout is not null)
         {
@@ -678,6 +679,29 @@ public partial class ProfileFixerService(
                     logger.Error(serverLocalisationService.GetText("fixer-trader_found", traderId.ToString()));
                 }
             }
+        }
+    }
+
+    /// <summary>
+    ///     Close gaps in the cartridge positions of every magazine and ammo box, which stop the client loading the profile
+    /// </summary>
+    /// <param name="pmcProfile">Profile to check and repair</param>
+    public void FixCartridgePositions(PmcData pmcProfile)
+    {
+        var items = pmcProfile.Inventory?.Items;
+        if (items is null)
+        {
+            return;
+        }
+
+        var parentIds = items
+            .Where(item => item.SlotId == "cartridges" && item.ParentId is not null)
+            .Select(item => item.ParentId!)
+            .ToHashSet();
+        var fixedCount = parentIds.Count(parentId => items.RenumberCartridges(parentId));
+        if (fixedCount > 0)
+        {
+            logger.Warning($"Closed gaps in the cartridge positions of {fixedCount} magazine(s) in profile: {pmcProfile.Id}");
         }
     }
 

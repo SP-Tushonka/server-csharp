@@ -383,6 +383,51 @@ public static class ItemExtensions
     }
 
     /// <summary>
+    ///     Get the position of a cartridge stack inside its magazine or ammo box, a stack without a location sits at 0
+    /// </summary>
+    /// <param name="item">Cartridge stack</param>
+    /// <returns>Position of the stack, -1 when its location is not a position</returns>
+    public static int GetCartridgePosition(this Item item)
+    {
+        return item.Location switch
+        {
+            null => 0,
+            int position => position,
+            JsonElement element when element.ValueKind == JsonValueKind.Number => element.GetInt32(),
+            _ => -1,
+        };
+    }
+
+    /// <summary>
+    ///     Renumber the cartridge stacks of a magazine or ammo box to positions 0, 1, 2 in their current order.
+    ///     The client refuses to load a profile whose stacks skip a position
+    /// </summary>
+    /// <param name="items">Inventory holding the stacks</param>
+    /// <param name="parentId">Magazine or ammo box to renumber</param>
+    /// <returns>True when a stack changed position</returns>
+    public static bool RenumberCartridges(this List<Item> items, string parentId)
+    {
+        var stacks = items
+            .Where(item => item.ParentId == parentId && item.SlotId == "cartridges")
+            .OrderBy(item => item.GetCartridgePosition())
+            .ToList();
+
+        var changed = false;
+        for (var position = 0; position < stacks.Count; position++)
+        {
+            if (stacks[position].GetCartridgePosition() == position)
+            {
+                continue;
+            }
+
+            stacks[position].Location = position;
+            changed = true;
+        }
+
+        return changed;
+    }
+
+    /// <summary>
     ///     Get a list of the item IDs (NOT tpls) inside a secure container
     /// </summary>
     /// <param name="items">Inventory items to look for secure container in</param>
