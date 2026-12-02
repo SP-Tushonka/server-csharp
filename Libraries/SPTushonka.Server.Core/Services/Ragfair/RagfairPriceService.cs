@@ -75,9 +75,9 @@ public class RagfairPriceService(
 
         foreach (var (itemTpl, handbookPrice) in StaticPrices)
         {
-            // Get new price to use
+            // Get new price to use, an ammo box's handbook price is the empty box so add the cartridges it comes with
             var newBasePrice =
-                handbookPrice
+                (handbookPrice + GetAmmoBoxContentsPrice(itemTpl))
                 * (GetFleaBasePriceMultiplier(itemTpl, config) + GetHideoutCraftMultiplier(itemTpl, config, hideoutCraftItems));
             if (newBasePrice == 0)
             {
@@ -97,6 +97,23 @@ public class RagfairPriceService(
 
             pricePool[itemTpl] = newBasePrice;
         }
+    }
+
+    protected double GetAmmoBoxContentsPrice(MongoId itemTpl)
+    {
+        if (StaticPrices is null || !itemHelper.IsOfBaseclass(itemTpl, BaseClasses.AMMO_BOX))
+        {
+            return 0;
+        }
+
+        var stackSlot = itemHelper.GetItem(itemTpl).Value?.Properties?.StackSlots?.FirstOrDefault();
+        var cartridgeTpl = stackSlot?.Properties?.Filters?.FirstOrDefault()?.Filter?.FirstOrDefault();
+        if (cartridgeTpl is null || !StaticPrices.TryGetValue(cartridgeTpl.Value, out var cartridgePrice))
+        {
+            return 0;
+        }
+
+        return cartridgePrice * (stackSlot!.MaxCount ?? 0);
     }
 
     /// <summary>
@@ -263,8 +280,12 @@ public class RagfairPriceService(
         // Iterate over each item in the offer.
         foreach (var item in offerItems)
         {
-            // Skip over armor inserts as those are not factored into item prices.
-            if (itemHelper.IsOfBaseclass(item.Template, BaseClasses.BUILT_IN_INSERTS))
+            // Skip built-in armor inserts only when prices come from prices.json, which prices the whole armor.
+            // With handbook prices the inserts carry most of the armor's value, so they must be counted.
+            if (
+                !ragfairConfig.Dynamic.GenerateBaseFleaPrices.UseHandbookPrice
+                && itemHelper.IsOfBaseclass(item.Template, BaseClasses.BUILT_IN_INSERTS)
+            )
             {
                 continue;
             }
