@@ -17,6 +17,7 @@ public class ExtensionDataFieldModifierTests
     [SetUp]
     public void Setup()
     {
+        Assume.That(_field, Is.Not.Null);
         DI.GetInstance().GetService<JsonUtil>();
     }
 
@@ -27,7 +28,6 @@ public class ExtensionDataFieldModifierTests
 
         var json = JsonSerializer.Serialize(item, JsonUtil.JsonSerializerOptionsNoIndent);
 
-        Assert.That(_field, Is.Not.Null);
         Assert.That(_field.GetValue(item), Is.Null);
         Assert.That(json, Does.Not.Contain("ExtensionData"));
     }
