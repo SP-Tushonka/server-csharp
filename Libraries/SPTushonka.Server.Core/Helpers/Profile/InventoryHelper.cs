@@ -534,6 +534,13 @@ public class InventoryHelper(
                 insuredItems.RemoveAt(insuredItemIndex);
             }
         }
+
+        // Crafts, upgrades and barters can take a stack from the middle of a magazine
+        var rootItem = itemAndChildrenToRemove[0];
+        if (rootItem.SlotId == "cartridges")
+        {
+            inventoryItems.RenumberCartridges(rootItem.ParentId!);
+        }
     }
 
     /// <summary>

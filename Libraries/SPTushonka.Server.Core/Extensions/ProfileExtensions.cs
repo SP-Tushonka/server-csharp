@@ -318,6 +318,12 @@ public static class ProfileExtensions
                 insuredItems.RemoveAt(insuredItemIndex);
             }
         }
+
+        var rootItem = itemAndChildrenToRemove[0];
+        if (rootItem.SlotId == "cartridges")
+        {
+            inventoryItems.RenumberCartridges(rootItem.ParentId!);
+        }
     }
 
     /// <summary>
