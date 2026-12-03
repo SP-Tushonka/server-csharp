@@ -3,6 +3,8 @@ using NUnit.Framework;
 using SPTarkov.Server.Core.Helpers.Quest;
 using SPTarkov.Server.Core.Migration;
 using SPTarkov.Server.Core.Migration.Migrations._5._0;
+using SPTarkov.Server.Core.Models.Eft.Common;
+using SPTarkov.Server.Core.Models.Eft.Profile;
 using SPTarkov.Server.Core.Models.Spt.Config;
 using SPTarkov.Server.Core.Models.Spt.Tables;
 using SPTarkov.Server.Core.Utils;
@@ -16,6 +18,11 @@ public class ProfileRepairMigrationTests
     private const string BlueFireSell = "67b892b832f50fb7ec084426";
     private const string TheyAreAlreadyHere = "6903d779fdfc4078740a4bd0";
     private const string TheyAreAlreadyHereStartVariable = "690941b7e110c6855b7427ff";
+    private const string SkyfallCase = "67bde59edb4b617a6c0d69f8";
+    private const string SkyfallCaseHandOver = "679cdee4ce3a208fee0ad657";
+    private const string LabyrinthResearchNote = "68d2fdbbf8817df4690db3d5";
+    private const string LabyrinthResearchNoteTask = "68e3a3e51edf1ca810009a99";
+    private const string QuestStash = "5fe4977574f15b4ad31b66b8";
 
     [Test]
     public void RemoveDuplicateQuests_RepeatedEntry_KeepsTheFirst()
@@ -135,6 +142,45 @@ public class ProfileRepairMigrationTests
         };
 
         Assert.That(CanMigrate(migration, profile), Is.EqualTo(expected));
+    }
+
+    [TestCase(SkyfallCase, SkyfallCaseHandOver, 5, true)]
+    [TestCase(SkyfallCase, SkyfallCaseHandOver, 2, false)]
+    [TestCase(LabyrinthResearchNote, LabyrinthResearchNoteTask, 5, false)]
+    public void RemoveFailedQuestItems_ItemInQuestStash_IsRemovedWhenOnlyAFailedQuestAskedForIt(
+        string template,
+        string questId,
+        int status,
+        bool expected
+    )
+    {
+        var migration = DI.GetInstance().GetService<RemoveFailedQuestItems>();
+        var profile = Profile(Quest(questId, status));
+        profile["characters"]!["pmc"]!["Inventory"] = new JsonObject
+        {
+            ["questStashItems"] = QuestStash,
+            ["items"] = new JsonArray(
+                new JsonObject
+                {
+                    ["_id"] = "676db384777490e23c45b657",
+                    ["_tpl"] = template,
+                    ["parentId"] = QuestStash,
+                    ["slotId"] = "hideout",
+                }
+            ),
+        };
+
+        Assert.That(CanMigrate(migration, profile), Is.EqualTo(expected));
+        if (!expected)
+        {
+            return;
+        }
+
+        var pmc = DI.GetInstance().GetService<JsonUtil>().Deserialize<PmcData>(profile["characters"]!["pmc"]!.ToJsonString())!;
+        pmc.InsuredItems = [];
+        migration.PostMigrate(new SptProfile { CharacterData = new Characters { PmcData = pmc } });
+
+        Assert.That(pmc.Inventory!.Items, Is.Empty);
     }
 
     private static bool CanMigrate(IProfileMigration migration, JsonObject profile)
