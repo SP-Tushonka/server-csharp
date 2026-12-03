@@ -13,6 +13,8 @@ public class BlackDivisionGenerationTests
     private static readonly MongoId Afak = new("60098ad7c2240c0fe85c570a");
     private static readonly MongoId Calok = new("5e8488fa988a8701445df1e4");
     private static readonly MongoId FerrumDogtag = new("6a461aed7391ab085a093760");
+    private static readonly MongoId Euros = new("569668774bdc2da2298b4568");
+    private static readonly MongoId Dollars = new("5696686a4bdc2da3298b456a");
 
     private BotGenerator _generator = default!;
     private MongoId _sessionId;
@@ -47,6 +49,19 @@ public class BlackDivisionGenerationTests
             Assert.That(bot.Info!.Settings!.Role, Is.EqualTo("bossWedge"));
             Assert.That(bot.Info.Nickname, Is.Not.EqualTo("Wedge"));
             Assert.That(bot.Inventory!.Items!.Any(item => item.SlotId == "SecondPrimaryWeapon"), Is.False);
+        }
+    }
+
+    [TestCase("normal", 2500, 5000)]
+    [TestCase("easy", 500, 1000)]
+    public void GenerateBot_Wedge_CarriesMoneyStacksOfHisRank(string difficulty, int smallest, int largest)
+    {
+        for (var i = 0; i < 20; i++)
+        {
+            var money = Generate("bossWedge", difficulty)
+                .Inventory!.Items!.Where(item => item.Template == Euros || item.Template == Dollars);
+
+            Assert.That(money.Select(item => item.Upd!.StackObjectsCount), Has.All.InRange(smallest, largest));
         }
     }
 

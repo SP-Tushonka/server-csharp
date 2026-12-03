@@ -243,13 +243,15 @@ public class BotLootGenerator(
         );
         var currencySlots = itemCounts.OrderByPlacement("currency", containersBotHasAvailable, weightedRandomHelper);
         currencyItemCount -= TakeGuaranteedLoot(currencyPool, currencySlots);
+
+        // The loot key names the difficulty variant, Wedge's guards carry far smaller stacks than Wedge
         AddLootFromPool(
             botId,
             currencyPool,
             currencySlots,
             currencyItemCount,
             botInventory,
-            botGenerationDetails.RoleLowercase,
+            botGenerationDetails.LootCacheKey,
             null,
             0,
             botGenerationDetails.IsPmc
@@ -473,7 +475,7 @@ public class BotLootGenerator(
                 equipmentSlots,
                 1,
                 botInventory,
-                botGenerationDetails.RoleLowercase,
+                botGenerationDetails.LootCacheKey,
                 null,
                 0,
                 botGenerationDetails.IsPmc
@@ -933,22 +935,29 @@ public class BotLootGenerator(
     /// <summary>
     ///     Randomise the stack size of a money object, uses different values for pmc or scavs
     /// </summary>
-    /// <param name="botRole">Role bot has that has money stack</param>
+    /// <param name="botRole">Role of the bot with the money stack, or its loot key such as bosswedge/easy</param>
     /// <param name="itemTemplate">item details from db</param>
     /// <param name="moneyItem">Money item to randomise</param>
     public void RandomiseMoneyStackSize(string botRole, TemplateItem itemTemplate, Item moneyItem)
     {
-        // Get all currency weights for this bot type
-        if (!botConfig.CurrencyStackSize.TryGetValue(botRole, out var currencyWeights))
+        // A difficulty variant falls back to its role's sizes, then to the defaults
+        if (!TryGetCurrencyWeight(botRole, moneyItem.Template, out var currencyWeight))
         {
-            currencyWeights = botConfig.CurrencyStackSize["default"];
+            TryGetCurrencyWeight(botRole.Split('/')[0], moneyItem.Template, out currencyWeight);
         }
 
-        var currencyWeight = currencyWeights[moneyItem.Template];
+        currencyWeight ??= botConfig.CurrencyStackSize["default"][moneyItem.Template];
 
         moneyItem.AddUpd();
 
         moneyItem.Upd.StackObjectsCount = int.Parse(weightedRandomHelper.GetWeightedValue(currencyWeight));
+    }
+
+    private bool TryGetCurrencyWeight(string key, string currencyTpl, out Dictionary<string, double>? weight)
+    {
+        weight = null;
+
+        return botConfig.CurrencyStackSize.TryGetValue(key, out var weights) && weights.TryGetValue(currencyTpl, out weight);
     }
 
     /// <summary>
