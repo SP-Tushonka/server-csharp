@@ -6,6 +6,7 @@ using SPTarkov.Server.Core.Models.Eft.Common.Tables;
 using SPTarkov.Server.Core.Models.Eft.Profile;
 using SPTarkov.Server.Core.Models.Enums;
 using SPTarkov.Server.Core.Servers;
+using SPTarkov.Server.Core.Utils.Json;
 
 namespace UnitTests.Tests.Helpers;
 
@@ -71,6 +72,36 @@ public class QuestHelperTests
         Assert.That(dbQuest.Rewards, Is.SameAs(dbRewards));
         Assert.That(dbQuest.Rewards, Has.Count.EqualTo(dbRewardCount));
         Assert.That(dbQuest.SptStatus, Is.EqualTo(dbStatus));
+    }
+
+    [TestCase(0.1, false)]
+    [TestCase(0.2, true)]
+    public void TraderStandingRequirementCheck_FractionalRequirement_ComparesUnrounded(double standing, bool expected)
+    {
+        var condition = new QuestCondition
+        {
+            Id = new MongoId(),
+            DynamicLocale = false,
+            ConditionType = "TraderStanding",
+            Target = new ListOrT<string>(null, Traders.PRAPOR.ToString()),
+            Value = 0.2,
+            CompareMethod = ">=",
+        };
+        var pmc = new PmcData
+        {
+            TradersInfo = new Dictionary<MongoId, TraderInfo>
+            {
+                {
+                    Traders.PRAPOR,
+                    new TraderInfo { Standing = standing }
+                },
+            },
+        };
+
+        Assert.That(
+            DI.GetInstance().GetService<QuestAvailabilityHelper>().TraderStandingRequirementCheck(condition, pmc),
+            Is.EqualTo(expected)
+        );
     }
 
     private MongoId AddProfileFulfillingGoodTimes(string gameVersion)
