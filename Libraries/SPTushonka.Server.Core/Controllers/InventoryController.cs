@@ -514,7 +514,7 @@ public class InventoryController(
 
             inventoryItem.ParentId = change.ParentId;
             inventoryItem.SlotId = change.SlotId;
-            inventoryItem.Location = change.Location ?? null;
+            inventoryItem.Location = change.Location;
         }
     }
 
@@ -844,11 +844,11 @@ public class InventoryController(
         itemOne.SlotId = request.To.Container;
 
         // Request object has location data, add it in, otherwise remove existing location from object
-        itemOne.Location = request.To.Location ?? null;
+        itemOne.Location = request.To.Location;
 
         itemTwo.ParentId = request.To2.Id;
         itemTwo.SlotId = request.To2.Container;
-        itemTwo.Location = request.To2.Location ?? null;
+        itemTwo.Location = request.To2.Location;
 
         // Client already informed of inventory locations, nothing for us to do
         return eventOutputHolder.GetOutput(sessionId);

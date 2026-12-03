@@ -1061,7 +1061,7 @@ public class InventoryHelper(
                 itemToMove.SlotId = request.To.Container;
 
                 // Update location object
-                itemToMove.Location = request.To.Location ?? null; // No location in request, delete it
+                itemToMove.Location = request.To.Location;
             }
 
             toItems.Add(itemToMove);
