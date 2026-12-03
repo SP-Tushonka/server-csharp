@@ -1,11 +1,15 @@
 using NUnit.Framework;
+using SPTarkov.Server.Core.Helpers.Profile;
 using SPTarkov.Server.Core.Helpers.Quest;
 using SPTarkov.Server.Core.Models.Common;
 using SPTarkov.Server.Core.Models.Eft.Common;
 using SPTarkov.Server.Core.Models.Eft.Common.Tables;
 using SPTarkov.Server.Core.Models.Eft.Profile;
+using SPTarkov.Server.Core.Models.Eft.Quests;
 using SPTarkov.Server.Core.Models.Enums;
+using SPTarkov.Server.Core.Routers;
 using SPTarkov.Server.Core.Servers;
+using SPTarkov.Server.Core.Utils.Cloners;
 using SPTarkov.Server.Core.Utils.Json;
 
 namespace UnitTests.Tests.Helpers;
@@ -14,6 +18,12 @@ namespace UnitTests.Tests.Helpers;
 public class QuestHelperTests
 {
     private const int GoodTimesLevelRequirement = 27;
+
+    private static readonly MongoId BadRepEvidence = new("5967530a86f77462ba22226b");
+    private static readonly MongoId BadRepEvidenceCase = new("5938188786f77474f723e87f");
+    private static readonly MongoId SupplyPlans = new("596a0e1686f7741ddf17dbee");
+    private static readonly MongoId KindOfSabotage = new("596a101f86f7741ddb481582");
+    private static readonly MongoId SupplyPlansCase = new("5938878586f7741b797c562f");
 
     private QuestHelper _questHelper = default!;
     private SaveServer _saveServer = default!;
@@ -88,10 +98,97 @@ public class QuestHelperTests
         };
         var pmc = new PmcData
         {
-            TradersInfo = new Dictionary<MongoId, TraderInfo> { { Traders.PRAPOR, new TraderInfo { Standing = standing } } },
+            TradersInfo = new Dictionary<MongoId, TraderInfo>
+            {
+                {
+                    Traders.PRAPOR,
+                    new TraderInfo { Standing = standing }
+                },
+            },
         };
 
         Assert.That(_questHelper.TraderStandingRequirementCheck(condition, pmc), Is.EqualTo(expected));
+    }
+
+    [TestCase(null, true)]
+    [TestCase(true, true)]
+    [TestCase(false, false)]
+    public void FailQuest_QuestItemOnlyItNeeds_RemovedUnlessTheRequestKeepsIt(bool? removeExcessItems, bool removed)
+    {
+        var pmc = AddProfileWithQuestItem(BadRepEvidenceCase, BadRepEvidence);
+        var sessionId = pmc.SessionId!.Value;
+        var caseId = pmc.Inventory!.Items!.Single(item => item.Template == BadRepEvidenceCase).Id;
+        var output = DI.GetInstance().GetService<EventOutputHolder>().GetOutput(sessionId);
+
+        _questHelper.FailQuest(
+            pmc,
+            new FailQuestRequestData { QuestId = BadRepEvidence, RemoveExcessItems = removeExcessItems },
+            sessionId,
+            output
+        );
+
+        Assert.That(pmc.Inventory.Items.Any(item => item.Id == caseId), Is.EqualTo(!removed));
+        Assert.That(output.ProfileChanges[sessionId].Items.DeletedItems.Any(item => item.Id == caseId), Is.EqualTo(removed));
+    }
+
+    [Test]
+    public void FailQuest_QuestItemAnotherRunningQuestNeeds_IsKept()
+    {
+        var pmc = AddProfileWithQuestItem(SupplyPlansCase, SupplyPlans, KindOfSabotage);
+        var sessionId = pmc.SessionId!.Value;
+
+        _questHelper.FailQuest(
+            pmc,
+            new FailQuestRequestData { QuestId = KindOfSabotage },
+            sessionId,
+            DI.GetInstance().GetService<EventOutputHolder>().GetOutput(sessionId)
+        );
+
+        Assert.That(pmc.Inventory!.Items!.Any(item => item.Template == SupplyPlansCase), Is.True);
+    }
+
+    private PmcData AddProfileWithQuestItem(MongoId questItemTpl, params MongoId[] startedQuests)
+    {
+        var profileHelper = DI.GetInstance().GetService<ProfileHelper>();
+        var template = DI.GetInstance().GetService<ICloner>().Clone(profileHelper.GetProfileTemplateForSide("Standard", "Usec"))!;
+        var sessionId = new MongoId();
+        var pmc = template.Character!;
+        pmc.Id = sessionId;
+        pmc.SessionId = sessionId;
+        pmc.RepeatableQuests = [];
+        pmc.Quests = startedQuests
+            .Select(questId => new QuestStatus
+            {
+                QId = questId,
+                StartTime = 0,
+                Status = QuestStatusEnum.Started,
+                StatusTimers = new Dictionary<QuestStatusEnum, double> { { QuestStatusEnum.Started, 0 } },
+            })
+            .ToList();
+        pmc.Inventory!.Items!.Add(
+            new Item
+            {
+                Id = new MongoId(),
+                Template = questItemTpl,
+                ParentId = pmc.Inventory.QuestStashItems.ToString(),
+                SlotId = "hideout",
+            }
+        );
+
+        _saveServer.AddProfile(
+            new SptProfile
+            {
+                ProfileInfo = new SPTarkov.Server.Core.Models.Eft.Profile.Info { ProfileId = sessionId, Edition = "Standard" },
+                CharacterData = new Characters { PmcData = pmc, ScavData = new PmcData() },
+                DialogueRecords = template.Dialogues ?? [],
+                UserBuildData = template.UserBuilds,
+                SptData = profileHelper.GetDefaultSptDataObject(),
+                InsuranceList = [],
+                TraderPurchases = [],
+            }
+        );
+
+        return pmc;
     }
 
     private MongoId AddProfileFulfillingGoodTimes(string gameVersion)
