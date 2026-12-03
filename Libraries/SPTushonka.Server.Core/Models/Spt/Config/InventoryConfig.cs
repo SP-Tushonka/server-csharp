@@ -68,6 +68,12 @@ public record RewardGroup
     [JsonPropertyName("count")]
     public int Count { get; set; }
 
+    /// <summary>
+    ///     Largest number of rewards the group gives, each opening rolls between count and this. Unset gives exactly count
+    /// </summary>
+    [JsonPropertyName("maxCount")]
+    public int? MaxCount { get; set; }
+
     [JsonPropertyName("rewardTplPool")]
     public required Dictionary<MongoId, double> RewardTplPool { get; set; }
 
@@ -76,6 +82,12 @@ public record RewardGroup
     /// </summary>
     [JsonPropertyName("unique")]
     public bool Unique { get; set; }
+
+    /// <summary>
+    ///     Stack size range of each reward from the pool, unset gives single items
+    /// </summary>
+    [JsonPropertyName("stackSize")]
+    public MinMax<int>? StackSize { get; set; }
 }
 
 public record SealedAirdropContainerSettings

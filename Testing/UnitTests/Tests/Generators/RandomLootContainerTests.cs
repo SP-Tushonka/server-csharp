@@ -60,17 +60,18 @@ public class RandomLootContainerTests
     public void GetRandomLootContainerLoot_TicketCase_GivesTheTicketCardsEurosAndTwoGoldItems()
     {
         var config = _config.RandomLootContainers[TicketCase];
-        var colored = config.RewardGroups![0].RewardTplPool.Keys.ToHashSet();
-        var gold = config.RewardGroups[2].RewardTplPool.Keys.ToHashSet();
+        var colored = config.RewardGroups![1].RewardTplPool.Keys.ToHashSet();
+        var gold = config.RewardGroups[3].RewardTplPool.Keys.ToHashSet();
         for (var opening = 0; opening < 200; opening++)
         {
             var rewards = _generator.GetRandomLootContainerLoot(config).Select(reward => reward[0]).ToList();
 
-            Assert.That(rewards, Has.Count.EqualTo(7));
+            var euros = rewards.Where(item => item.Template == Money.EUROS).Select(item => item.Upd!.StackObjectsCount).ToList();
+            Assert.That(euros, Has.Count.InRange(30, 50).And.All.InRange(30, 100));
+            Assert.That(rewards, Has.Count.EqualTo(euros.Count + 6));
             Assert.That(rewards.Count(item => item.Template == KruglovKeycard), Is.EqualTo(1));
             Assert.That(rewards.Count(item => item.Template == LabsAccessKeycard), Is.EqualTo(2));
             Assert.That(rewards.Count(item => colored.Contains(item.Template)), Is.EqualTo(1));
-            Assert.That(rewards.Single(item => item.Template == Money.EUROS).Upd!.StackObjectsCount, Is.InRange(500, 10000));
             var golds = rewards.Where(item => gold.Contains(item.Template)).Select(item => item.Template).ToList();
             Assert.That(golds, Has.Count.EqualTo(2).And.Unique);
         }

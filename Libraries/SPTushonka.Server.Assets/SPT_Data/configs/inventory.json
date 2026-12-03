@@ -1429,13 +1429,20 @@
         "67bdea8667098e658f064695": {
           "min": 1,
           "max": 1
-        },
-        "569668774bdc2da2298b4568": {
-          "min": 500,
-          "max": 10000
         }
       },
       "rewardGroups": [
+        {
+          "count": 30,
+          "maxCount": 50,
+          "rewardTplPool": {
+            "569668774bdc2da2298b4568": 1
+          },
+          "stackSize": {
+            "min": 30,
+            "max": 100
+          }
+        },
         {
           "count": 1,
           "rewardTplPool": {

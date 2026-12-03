@@ -739,7 +739,8 @@ public class LootGenerator(
         foreach (var group in rewardContainerDetails.RewardGroups ?? [])
         {
             var pool = group.Unique ? new Dictionary<MongoId, double>(group.RewardTplPool) : group.RewardTplPool;
-            for (var index = 0; index < group.Count && pool.Count > 0; index++)
+            var count = group.MaxCount is null ? group.Count : randomUtil.GetInt(group.Count, group.MaxCount.Value);
+            for (var index = 0; index < count && pool.Count > 0; index++)
             {
                 var tpl = weightedRandomHelper.GetWeightedValue(pool);
                 if (group.Unique)
@@ -747,7 +748,9 @@ public class LootGenerator(
                     pool.Remove(tpl);
                 }
 
-                itemsToReturn.Add(CreateRewardItem(tpl));
+                itemsToReturn.Add(
+                    CreateRewardItem(tpl, group.StackSize is null ? null : randomUtil.GetInt(group.StackSize.Min, group.StackSize.Max))
+                );
             }
         }
 
