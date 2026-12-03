@@ -188,6 +188,75 @@ public class StoryProgressHelper(
     }
 
     /// <summary>
+    ///     Add or advance every profile only quest whose partner quest has started
+    /// </summary>
+    /// <param name="profile">Player profile</param>
+    public void TrackProfileOnlyQuests(PmcData profile)
+    {
+        profile.Quests ??= [];
+        foreach (var (questId, partnerId) in questConfig.ProfileOnlyQuests)
+        {
+            var partner = profile.Quests.FirstOrDefault(quest => quest.QId == partnerId);
+            var expected = ProfileOnlyQuestRecord(questId, partner, timeUtil.GetTimeStamp());
+            if (expected is null)
+            {
+                continue;
+            }
+
+            var tracked = profile.Quests.FirstOrDefault(quest => quest.QId == questId);
+            if (tracked is null)
+            {
+                profile.Quests.Add(expected);
+                continue;
+            }
+
+            if (tracked.Status == expected.Status || tracked.Status == QuestStatusEnum.Success)
+            {
+                continue;
+            }
+
+            tracked.Status = expected.Status;
+            foreach (var (status, timestamp) in expected.StatusTimers)
+            {
+                tracked.StatusTimers.TryAdd(status, timestamp);
+            }
+        }
+    }
+
+    /// <summary>
+    ///     Get the record a profile only quest holds while its partner quest is in its current state
+    /// </summary>
+    /// <param name="questId">Profile only quest</param>
+    /// <param name="partner">Profile record of the quest it runs alongside</param>
+    /// <param name="now">Timestamp for a state change the partner has no timer for</param>
+    /// <returns>Record to hold, null while the partner has not started</returns>
+    public static QuestStatus? ProfileOnlyQuestRecord(MongoId questId, QuestStatus? partner, long now)
+    {
+        if (partner?.Status is not (QuestStatusEnum.Started or QuestStatusEnum.AvailableForFinish or QuestStatusEnum.Success))
+        {
+            return null;
+        }
+
+        var startedAt = (long)partner.StatusTimers.GetValueOrDefault(QuestStatusEnum.Started, now);
+        var record = new QuestStatus
+        {
+            QId = questId,
+            StartTime = startedAt,
+            Status = QuestStatusEnum.Started,
+            StatusTimers = new Dictionary<QuestStatusEnum, double> { { QuestStatusEnum.Started, startedAt } },
+            CompletedConditions = [],
+        };
+
+        if (partner.Status == QuestStatusEnum.Success)
+        {
+            record.Status = QuestStatusEnum.Success;
+            record.StatusTimers[QuestStatusEnum.Success] = partner.StatusTimers.GetValueOrDefault(QuestStatusEnum.Success, now);
+        }
+
+        return record;
+    }
+
+    /// <summary>
     ///     Start the quests configured to begin when the player accepts a quest
     /// </summary>
     /// <param name="profile">Player profile</param>

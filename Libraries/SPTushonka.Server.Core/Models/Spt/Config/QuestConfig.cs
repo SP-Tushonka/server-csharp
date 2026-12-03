@@ -67,6 +67,13 @@ public record QuestConfig : BaseConfig
     public Dictionary<MongoId, MongoId> StartedWithQuests { get; set; } = [];
 
     /// <summary>
+    ///     Hidden quests kept in the profile only, keyed by quest with the quest they run alongside. Personal notes need
+    ///     them started before they spawn, so they start and succeed with that quest and are never listed
+    /// </summary>
+    [JsonPropertyName("profileOnlyQuests")]
+    public Dictionary<MongoId, MongoId> ProfileOnlyQuests { get; set; } = [];
+
+    /// <summary>
     ///     Locations added to the location selection when a quest completes, keyed by the quest
     /// </summary>
     [JsonPropertyName("questLocationUnlocks")]

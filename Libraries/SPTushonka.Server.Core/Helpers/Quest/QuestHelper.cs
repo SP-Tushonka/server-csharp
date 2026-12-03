@@ -715,6 +715,11 @@ public class QuestHelper(
         var allQuests = GetQuestsFromDb();
         foreach (var quest in allQuests)
         {
+            if (questConfig.ProfileOnlyQuests.ContainsKey(quest.Id))
+            {
+                continue;
+            }
+
             // Player already accepted the quest, show it regardless of status
             var questInProfile = profile.Quests!.FirstOrDefault(x =>
                 x.QId == quest.Id && x.Status is not (QuestStatusEnum.Locked or QuestStatusEnum.AvailableForStart)
@@ -946,6 +951,8 @@ public class QuestHelper(
             chapter.SptStatus = profileQuest.Status;
             questsToShowPlayer.Add(chapter);
         }
+
+        storyProgressHelper.TrackProfileOnlyQuests(profile);
 
         // A completed chapter can unlock further quests, so the list is built again
         if (storyProgressHelper.CompleteFinishedChapters(profile, questsToShowPlayer))

@@ -30,6 +30,8 @@ public class QuestChapterStartTests
     private static readonly MongoId BlueFireAfterDeal = new("67b892bb1c013f0fcb058246");
     private static readonly MongoId SideHustle = new("6ac4c42976842fabb501d5b8");
     private static readonly MongoId Doxed = new("6ac4c726a3ea5ab42a074d3a");
+    private static readonly MongoId UnheardDocumentsTask = new("67ced01df816f16d9a00d586");
+    private static readonly MongoId UnheardDocumentsGate = new("694a6c7b2ff4f21af6040103");
 
     private QuestHelper _questHelper = default!;
     private RepairStoryChapters _repairStoryChapters = default!;
@@ -45,6 +47,20 @@ public class QuestChapterStartTests
             DI.GetInstance().GetService<TimeUtil>()
         );
         _saveServer = DI.GetInstance().GetService<SaveServer>();
+    }
+
+    [TestCase(QuestStatusEnum.Started)]
+    [TestCase(QuestStatusEnum.Success)]
+    public void GetClientQuests_UnheardDocumentsTaskReached_KeepsTheirGateInTheProfileOnly(QuestStatusEnum taskStatus)
+    {
+        var sessionId = AddProfile(TourQuest);
+        AddQuest(sessionId, UnheardDocumentsTask, taskStatus);
+
+        var listed = _questHelper.GetClientQuests(sessionId);
+
+        var gate = _saveServer.GetProfile(sessionId).CharacterData!.PmcData!.Quests!.Single(q => q.QId == UnheardDocumentsGate);
+        Assert.That(gate.Status, Is.EqualTo(taskStatus));
+        Assert.That(listed.Any(q => q.Id == UnheardDocumentsGate), Is.False);
     }
 
     [Test]

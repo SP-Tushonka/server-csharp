@@ -85,6 +85,33 @@ public class ProfileRepairMigrationTests
         Assert.That(CanMigrate(migration, profile), Is.False);
     }
 
+    [TestCase(2, 2)]
+    [TestCase(4, 4)]
+    [TestCase(1, null)]
+    public void AddProfileOnlyQuests_UnheardDocumentsTaskReached_AddsTheirGate(int taskStatus, int? expectedGateStatus)
+    {
+        var migration = new AddProfileOnlyQuests(
+            DI.GetInstance().GetService<QuestConfig>(),
+            DI.GetInstance().GetService<JsonUtil>(),
+            DI.GetInstance().GetService<TimeUtil>()
+        );
+        var profile = Profile(Quest("67ced01df816f16d9a00d586", taskStatus));
+
+        Assert.That(CanMigrate(migration, profile), Is.EqualTo(expectedGateStatus is not null));
+        if (expectedGateStatus is null)
+        {
+            return;
+        }
+
+        migration.Migrate(profile);
+
+        var gate = profile["characters"]!["pmc"]!["Quests"]!
+            .AsArray()
+            .Single(quest => quest!["qid"]!.GetValue<string>() == "694a6c7b2ff4f21af6040103");
+        Assert.That(gate!["status"]!.GetValue<int>(), Is.EqualTo(expectedGateStatus));
+        Assert.That(CanMigrate(migration, profile), Is.False);
+    }
+
     [TestCase("67499b9b909d2013670a5029", true)]
     [TestCase("5449016a4bdc2d6f028b456f", false)]
     public void MoveQuestItemsToQuestStash_ItemInMainStash_IsPickedUpWhenItBelongsInTheQuestStash(string template, bool expected)
