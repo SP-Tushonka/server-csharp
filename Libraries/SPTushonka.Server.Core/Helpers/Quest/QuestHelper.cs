@@ -692,7 +692,10 @@ public class QuestHelper(
         // The client's own QuestFail request never sends the flag, so only an explicit false keeps the items
         if (quest is not null && failRequest.RemoveExcessItems != false)
         {
-            RemoveQuestItemsOfFailedQuest(pmcData, quest, sessionId, updatedOutput);
+            foreach (var itemId in GetUnneededQuestItems(pmcData, [quest]))
+            {
+                pmcData.RemoveItem(itemId, sessionId, updatedOutput);
+            }
         }
 
         // Merge all daily/weekly/scav daily quests into one array and look for the matching quest by id
@@ -720,27 +723,27 @@ public class QuestHelper(
     }
 
     /// <summary>
-    ///     Remove the quest items a failed quest needed from the quest stashes, keeping those another running quest still needs
+    ///     Get the quest items in the quest stashes that failed quests asked for and no running quest still needs
     /// </summary>
     /// <param name="pmcData">Player profile</param>
-    /// <param name="failedQuest">Quest that failed</param>
-    /// <param name="sessionId">Session id</param>
-    /// <param name="output">Client response the removed items are reported in</param>
-    protected void RemoveQuestItemsOfFailedQuest(
-        PmcData pmcData,
-        Models.Eft.Common.Tables.Quest failedQuest,
-        MongoId sessionId,
-        ItemEventRouterResponse output
-    )
+    /// <param name="failedQuests">Quests that failed</param>
+    /// <returns>Ids of the quest items to remove</returns>
+    public List<MongoId> GetUnneededQuestItems(PmcData pmcData, IReadOnlyCollection<Models.Eft.Common.Tables.Quest> failedQuests)
     {
+        var failedIds = failedQuests.Select(quest => quest.Id).ToHashSet();
         var stillNeeded = pmcData
-            .Quests!.Where(quest => quest.QId != failedQuest.Id && StartedOrAvailToFinish.Contains(quest.Status))
+            .Quests!.Where(quest => !failedIds.Contains(quest.QId) && StartedOrAvailToFinish.Contains(quest.Status))
             .SelectMany(quest => GetQuestItemTargets(GetQuestFromDb(quest.QId, pmcData)))
             .ToHashSet();
-        var unneeded = GetQuestItemTargets(failedQuest).Where(tpl => !stillNeeded.Contains(tpl)).ToHashSet();
+
+        // Some quests ask for notes, which are not quest items and stay with the player
+        var unneeded = failedQuests
+            .SelectMany(GetQuestItemTargets)
+            .Where(tpl => !stillNeeded.Contains(tpl) && templateTable.Items.GetValueOrDefault(tpl)?.Properties?.QuestItem == true)
+            .ToHashSet();
         if (unneeded.Count == 0)
         {
-            return;
+            return [];
         }
 
         var questStashIds = new HashSet<string?>
@@ -748,14 +751,11 @@ public class QuestHelper(
             pmcData.Inventory!.QuestRaidItems?.ToString(),
             pmcData.Inventory.QuestStashItems?.ToString(),
         };
-        var itemIds = pmcData
+
+        return pmcData
             .Inventory.Items!.Where(item => questStashIds.Contains(item.ParentId) && unneeded.Contains(item.Template))
             .Select(item => item.Id)
             .ToList();
-        foreach (var itemId in itemIds)
-        {
-            pmcData.RemoveItem(itemId, sessionId, output);
-        }
     }
 
     /// <summary>
