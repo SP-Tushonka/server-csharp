@@ -357,6 +357,12 @@ public class QuestHelper(
         // Create a dialog message for completing the quest.
         var quest = GetQuestFromDb(failRequest.QuestId, pmcData);
 
+        // The client's own QuestFail request never sends the flag, so only an explicit false keeps the items
+        if (quest is not null && failRequest.RemoveExcessItems != false)
+        {
+            RemoveQuestItemsOfFailedQuest(pmcData, quest, sessionId, updatedOutput);
+        }
+
         // Merge all daily/weekly/scav daily quests into one array and look for the matching quest by id
         var matchingRepeatableQuest = pmcData
             .RepeatableQuests!.SelectMany(repeatableType => repeatableType.ActiveQuests!)
@@ -369,6 +375,58 @@ public class QuestHelper(
         }
 
         updatedOutput.ProfileChanges[sessionId].Quests!.AddRange(FailedUnlocked(failRequest.QuestId, sessionId));
+    }
+
+    /// <summary>
+    ///     Remove the quest items a failed quest needed from the quest stashes, keeping those another running quest still needs
+    /// </summary>
+    /// <param name="pmcData">Player profile</param>
+    /// <param name="failedQuest">Quest that failed</param>
+    /// <param name="sessionId">Session id</param>
+    /// <param name="output">Client response the removed items are reported in</param>
+    protected void RemoveQuestItemsOfFailedQuest(
+        PmcData pmcData,
+        Models.Eft.Common.Tables.Quest failedQuest,
+        MongoId sessionId,
+        ItemEventRouterResponse output
+    )
+    {
+        var stillNeeded = pmcData
+            .Quests!.Where(quest => quest.QId != failedQuest.Id && StartedOrAvailToFinish.Contains(quest.Status))
+            .SelectMany(quest => GetQuestItemTargets(GetQuestFromDb(quest.QId, pmcData)))
+            .ToHashSet();
+        var unneeded = GetQuestItemTargets(failedQuest).Where(tpl => !stillNeeded.Contains(tpl)).ToHashSet();
+        if (unneeded.Count == 0)
+        {
+            return;
+        }
+
+        var questStashIds = new HashSet<string?>
+        {
+            pmcData.Inventory!.QuestRaidItems?.ToString(),
+            pmcData.Inventory.QuestStashItems?.ToString(),
+        };
+        var itemIds = pmcData
+            .Inventory.Items!.Where(item => questStashIds.Contains(item.ParentId) && unneeded.Contains(item.Template))
+            .Select(item => item.Id)
+            .ToList();
+        foreach (var itemId in itemIds)
+        {
+            pmcData.RemoveItem(itemId, sessionId, output);
+        }
+    }
+
+    /// <summary>
+    ///     Get the items a quest's find, hand over and leave item conditions ask for
+    /// </summary>
+    /// <param name="quest">Quest to read</param>
+    /// <returns>Item templates the quest asks for</returns>
+    protected static IEnumerable<MongoId> GetQuestItemTargets(Models.Eft.Common.Tables.Quest? quest)
+    {
+        return (quest?.Conditions.AvailableForFinish ?? [])
+            .Where(condition => condition.ConditionType is "FindItem" or "HandoverItem" or "LeaveItemAtLocation")
+            .SelectMany(condition => condition.Target?.IsItem == true ? [condition.Target.Item!] : condition.Target?.List ?? [])
+            .Select(tpl => new MongoId(tpl));
     }
 
     /// <summary>

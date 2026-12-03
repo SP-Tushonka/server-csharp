@@ -756,6 +756,7 @@ public class QuestChapterStartTests
         pmc.Bonuses = [];
         pmc.RepeatableQuests = [];
         pmc.Achievements = [];
+        pmc.Inventory = new BotBaseInventory { Items = [] };
 
         _questHelper.CompleteQuest(pmc, new CompleteQuestRequestData { QuestId = BlueFireKeep }, sessionId);
 
