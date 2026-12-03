@@ -148,7 +148,6 @@ public class QuestHelper(
     /// <returns>true if standing is high enough to fulfill quest requirement</returns>
     public bool TraderStandingRequirementCheck(QuestCondition questProperties, PmcData profile)
     {
-        var requiredLoyaltyLevel = Convert.ToInt32(questProperties.Value);
         if (
             !profile.TradersInfo!.TryGetValue(
                 questProperties.Target!.IsItem ? questProperties.Target.Item! : questProperties.Target.List!.FirstOrDefault()!,
@@ -159,7 +158,7 @@ public class QuestHelper(
             logger.Error(serverLocalisationService.GetText("quest-unable_to_find_trader_in_profile", questProperties.Target));
         }
 
-        return CompareAvailableForValues(trader?.Standing ?? 1, requiredLoyaltyLevel, questProperties.CompareMethod!);
+        return CompareAvailableForValues(trader?.Standing ?? 1, questProperties.Value ?? 0, questProperties.CompareMethod!);
     }
 
     /// <summary>
