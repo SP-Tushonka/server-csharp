@@ -111,10 +111,46 @@ public record QuestConfig : BaseConfig
     public required List<RepeatableQuestConfig> RepeatableQuests { get; set; }
 
     /// <summary>
+    ///     Repeatable groups whose quests are drawn from fixed pools in the repeatable quest database instead of being generated
+    /// </summary>
+    [JsonPropertyName("fixedRepeatableQuests")]
+    public List<FixedRepeatableQuestConfig> FixedRepeatableQuests { get; set; } = [];
+
+    /// <summary>
     ///     Maps internal map names to their mongoId: Key - internal :: val - Mongoid
     /// </summary>
     [JsonPropertyName("locationIdMap")]
     public required Dictionary<string, string> LocationIdMap { get; set; }
+}
+
+public record FixedRepeatableQuestConfig
+{
+    [JsonPropertyName("id")]
+    public required MongoId Id { get; set; }
+
+    /// <summary>
+    ///     Group name the client is sent, also the key of the group's pool
+    /// </summary>
+    [JsonPropertyName("name")]
+    public required string Name { get; set; }
+
+    /// <summary>
+    ///     Seconds until the group draws new quests
+    /// </summary>
+    [JsonPropertyName("resetTime")]
+    public required long ResetTime { get; set; }
+
+    [JsonPropertyName("numQuests")]
+    public required int NumQuests { get; set; }
+
+    [JsonPropertyName("freeChanges")]
+    public int FreeChanges { get; set; }
+
+    /// <summary>
+    ///     Quest that has to succeed before the group is offered
+    /// </summary>
+    [JsonPropertyName("unlockedByQuest")]
+    public MongoId? UnlockedByQuest { get; set; }
 }
 
 public record RepeatableQuestTemplates

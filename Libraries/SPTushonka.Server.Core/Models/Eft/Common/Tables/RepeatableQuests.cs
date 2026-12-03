@@ -31,6 +31,12 @@ public record RepeatableQuestDatabase
 
     [JsonPropertyName("samples")]
     public List<SampleQuests?>? Samples { get; set; }
+
+    /// <summary>
+    ///     Captured quests that fixed repeatable groups draw from, keyed by group name
+    /// </summary>
+    [JsonPropertyName("fixedPools")]
+    public Dictionary<string, List<RepeatableQuest>>? FixedPools { get; set; }
 }
 
 public record RepeatableQuestStatus

@@ -626,5 +626,737 @@
       ]
     }
   },
+  "fixedPools": {
+    "Daily_icebreaker": [
+      {
+        "_id": "6ac5088ecb2ac33dfb046604",
+        "traderId": "5ac3b934156ae10c4430e83c",
+        "location": "any",
+        "image": "/files/quest/icon/616d993bc8c5ad2ab30ff6ba.jpg",
+        "type": "Completion",
+        "isKey": false,
+        "restartable": false,
+        "instantComplete": false,
+        "secretQuest": false,
+        "canShowNotificationsInGame": true,
+        "side": "Pmc",
+        "status": 0,
+        "name": "6a95ef8333e9e8c836021f3d name 5ac3b934156ae10c4430e83c",
+        "note": "6a95ef8333e9e8c836021f3d note 5ac3b934156ae10c4430e83c",
+        "description": "6a95ef8333e9e8c836021f3d description 5ac3b934156ae10c4430e83c 6a95ff0233e9e8c836021f4b",
+        "successMessageText": "6a95ef8333e9e8c836021f3d successMessageText 5ac3b934156ae10c4430e83c 6a95ff0233e9e8c836021f4b",
+        "failMessageText": "6a95ef8333e9e8c836021f3d failMessageText 5ac3b934156ae10c4430e83c 6a95ff0233e9e8c836021f4b",
+        "startedMessageText": "6a95ef8333e9e8c836021f3d startedMessageText 5ac3b934156ae10c4430e83c 6a95ff0233e9e8c836021f4b",
+        "changeQuestMessageText": "6a95ef8333e9e8c836021f3d changeQuestMessageText 5ac3b934156ae10c4430e83c 6a95ff0233e9e8c836021f4b",
+        "acceptPlayerMessage": "6a95ef8333e9e8c836021f3d acceptPlayerMessage 5ac3b934156ae10c4430e83c",
+        "declinePlayerMessage": "6a95ef8333e9e8c836021f3d declinePlayerMessage 5ac3b934156ae10c4430e83c",
+        "completePlayerMessage": "6a95ef8333e9e8c836021f3d completePlayerMessage 5ac3b934156ae10c4430e83c",
+        "acceptanceAndFinishingSource": "eft",
+        "progressSource": "eft",
+        "rankingModes": [],
+        "gameModes": [],
+        "arenaLocations": [],
+        "changeCost": [],
+        "changeStandingCost": 0,
+        "conditions": {
+          "AvailableForStart": [],
+          "AvailableForFinish": [
+            {
+              "id": "6ac5088ecb2ac33dfb046603",
+              "index": 0,
+              "dynamicLocale": true,
+              "visibilityConditions": [],
+              "globalQuestCounterId": "",
+              "parentId": "",
+              "target": [
+                "59e3639286f7741777737013"
+              ],
+              "value": 1,
+              "minDurability": 0,
+              "maxDurability": 0,
+              "dogtagLevel": 0,
+              "onlyFoundInRaid": true,
+              "isEncoded": false,
+              "includeEquipment": true,
+              "conditionType": "HandoverItem"
+            }
+          ],
+          "Fail": []
+        },
+        "rewards": {
+          "Started": [],
+          "Success": [
+            {
+              "id": "6ac5088ecb2ac33dfb046605",
+              "type": "Experience",
+              "value": 13549,
+              "unknown": false,
+              "isHidden": false,
+              "isImportant": false,
+              "availableInGameEditions": [],
+              "gameMode": [
+                "regular",
+                "pve",
+                "pvp-season"
+              ]
+            },
+            {
+              "id": "6ac5088ecb2ac33dfb046606",
+              "type": "Item",
+              "value": 2,
+              "target": "90f2b79b2fc69b82b412a32c",
+              "findInRaid": false,
+              "items": [
+                {
+                  "_id": "1acf94b696b801302f41dbe0",
+                  "_tpl": "6a8c4c7999baf8bd5802f7fe",
+                  "upd": {
+                    "StackObjectsCount": 1
+                  }
+                },
+                {
+                  "_id": "90f2b79b2fc69b82b412a32c",
+                  "_tpl": "6a8c4c7999baf8bd5802f7fe",
+                  "upd": {
+                    "StackObjectsCount": 1
+                  }
+                }
+              ],
+              "isDeliverByMail": true,
+              "isEncoded": false,
+              "unknown": false,
+              "isHidden": false,
+              "isImportant": false,
+              "availableInGameEditions": [],
+              "gameMode": [
+                "regular",
+                "pve",
+                "pvp-season"
+              ]
+            }
+          ],
+          "Fail": []
+        }
+      },
+      {
+        "_id": "6ace6e87e048d1e621030fc6",
+        "traderId": "5ac3b934156ae10c4430e83c",
+        "location": "any",
+        "image": "/files/quest/icon/616d993bc8c5ad2ab30ff6ba.jpg",
+        "type": "Completion",
+        "isKey": false,
+        "restartable": false,
+        "instantComplete": false,
+        "secretQuest": false,
+        "canShowNotificationsInGame": true,
+        "side": "Pmc",
+        "status": 0,
+        "name": "6a95ef8333e9e8c836021f3d name 5ac3b934156ae10c4430e83c",
+        "note": "6a95ef8333e9e8c836021f3d note 5ac3b934156ae10c4430e83c",
+        "description": "6a95ef8333e9e8c836021f3d description 5ac3b934156ae10c4430e83c 6a95ff0233e9e8c836021f4b",
+        "successMessageText": "6a95ef8333e9e8c836021f3d successMessageText 5ac3b934156ae10c4430e83c 6a95ff0233e9e8c836021f4b",
+        "failMessageText": "6a95ef8333e9e8c836021f3d failMessageText 5ac3b934156ae10c4430e83c 6a95ff0233e9e8c836021f4b",
+        "startedMessageText": "6a95ef8333e9e8c836021f3d startedMessageText 5ac3b934156ae10c4430e83c 6a95ff0233e9e8c836021f4b",
+        "changeQuestMessageText": "6a95ef8333e9e8c836021f3d changeQuestMessageText 5ac3b934156ae10c4430e83c 6a95ff0233e9e8c836021f4b",
+        "acceptPlayerMessage": "6a95ef8333e9e8c836021f3d acceptPlayerMessage 5ac3b934156ae10c4430e83c",
+        "declinePlayerMessage": "6a95ef8333e9e8c836021f3d declinePlayerMessage 5ac3b934156ae10c4430e83c",
+        "completePlayerMessage": "6a95ef8333e9e8c836021f3d completePlayerMessage 5ac3b934156ae10c4430e83c",
+        "acceptanceAndFinishingSource": "eft",
+        "progressSource": "eft",
+        "rankingModes": [],
+        "gameModes": [],
+        "arenaLocations": [],
+        "changeCost": [],
+        "changeStandingCost": 0,
+        "conditions": {
+          "AvailableForStart": [],
+          "AvailableForFinish": [
+            {
+              "id": "6ace6e87e048d1e621030fc5",
+              "index": 0,
+              "dynamicLocale": true,
+              "visibilityConditions": [],
+              "globalQuestCounterId": "",
+              "parentId": "",
+              "target": [
+                "5d1b304286f774253763a528"
+              ],
+              "value": 1,
+              "minDurability": 0,
+              "maxDurability": 0,
+              "dogtagLevel": 0,
+              "onlyFoundInRaid": true,
+              "isEncoded": false,
+              "includeEquipment": true,
+              "conditionType": "HandoverItem"
+            }
+          ],
+          "Fail": []
+        },
+        "rewards": {
+          "Started": [],
+          "Success": [
+            {
+              "id": "6ace6e87e048d1e621030fc7",
+              "type": "Experience",
+              "value": 10761,
+              "unknown": false,
+              "isHidden": false,
+              "isImportant": false,
+              "availableInGameEditions": [],
+              "gameMode": [
+                "regular",
+                "pve",
+                "pvp-season"
+              ]
+            },
+            {
+              "id": "6ace6e87e048d1e621030fc8",
+              "type": "Item",
+              "value": 1,
+              "target": "17666c116427605ed50ca056",
+              "findInRaid": false,
+              "items": [
+                {
+                  "_id": "17666c116427605ed50ca056",
+                  "_tpl": "6a8c4c7999baf8bd5802f7fe",
+                  "upd": {
+                    "StackObjectsCount": 1
+                  }
+                }
+              ],
+              "isDeliverByMail": true,
+              "isEncoded": false,
+              "unknown": false,
+              "isHidden": false,
+              "isImportant": false,
+              "availableInGameEditions": [],
+              "gameMode": [
+                "regular",
+                "pve",
+                "pvp-season"
+              ]
+            }
+          ],
+          "Fail": []
+        }
+      },
+      {
+        "_id": "6ad859e7b7539d1368050526",
+        "traderId": "5ac3b934156ae10c4430e83c",
+        "location": "any",
+        "image": "/files/quest/icon/616d993bc8c5ad2ab30ff6ba.jpg",
+        "type": "Completion",
+        "isKey": false,
+        "restartable": false,
+        "instantComplete": false,
+        "secretQuest": false,
+        "canShowNotificationsInGame": true,
+        "side": "Pmc",
+        "status": 0,
+        "name": "6a95ef8333e9e8c836021f3d name 5ac3b934156ae10c4430e83c",
+        "note": "6a95ef8333e9e8c836021f3d note 5ac3b934156ae10c4430e83c",
+        "description": "6a95ef8333e9e8c836021f3d description 5ac3b934156ae10c4430e83c 6a95ff0233e9e8c836021f4b",
+        "successMessageText": "6a95ef8333e9e8c836021f3d successMessageText 5ac3b934156ae10c4430e83c 6a95ff0233e9e8c836021f4b",
+        "failMessageText": "6a95ef8333e9e8c836021f3d failMessageText 5ac3b934156ae10c4430e83c 6a95ff0233e9e8c836021f4b",
+        "startedMessageText": "6a95ef8333e9e8c836021f3d startedMessageText 5ac3b934156ae10c4430e83c 6a95ff0233e9e8c836021f4b",
+        "changeQuestMessageText": "6a95ef8333e9e8c836021f3d changeQuestMessageText 5ac3b934156ae10c4430e83c 6a95ff0233e9e8c836021f4b",
+        "acceptPlayerMessage": "6a95ef8333e9e8c836021f3d acceptPlayerMessage 5ac3b934156ae10c4430e83c",
+        "declinePlayerMessage": "6a95ef8333e9e8c836021f3d declinePlayerMessage 5ac3b934156ae10c4430e83c",
+        "completePlayerMessage": "6a95ef8333e9e8c836021f3d completePlayerMessage 5ac3b934156ae10c4430e83c",
+        "acceptanceAndFinishingSource": "eft",
+        "progressSource": "eft",
+        "rankingModes": [],
+        "gameModes": [],
+        "arenaLocations": [],
+        "changeCost": [],
+        "changeStandingCost": 0,
+        "conditions": {
+          "AvailableForStart": [],
+          "AvailableForFinish": [
+            {
+              "id": "6ad859e7b7539d1368050525",
+              "index": 0,
+              "dynamicLocale": true,
+              "visibilityConditions": [],
+              "globalQuestCounterId": "",
+              "parentId": "",
+              "target": [
+                "5e2af4d286f7746d4159f07a"
+              ],
+              "value": 1,
+              "minDurability": 0,
+              "maxDurability": 0,
+              "dogtagLevel": 0,
+              "onlyFoundInRaid": true,
+              "isEncoded": false,
+              "includeEquipment": true,
+              "conditionType": "HandoverItem"
+            }
+          ],
+          "Fail": []
+        },
+        "rewards": {
+          "Started": [],
+          "Success": [
+            {
+              "id": "6ad859e7b7539d1368050527",
+              "type": "Experience",
+              "value": 9599,
+              "unknown": false,
+              "isHidden": false,
+              "isImportant": false,
+              "availableInGameEditions": [],
+              "gameMode": [
+                "regular",
+                "pve",
+                "pvp-season"
+              ]
+            },
+            {
+              "id": "6ad859e7b7539d1368050528",
+              "type": "Item",
+              "value": 1,
+              "target": "8f1dfbe2b69fa1acfaecc3ef",
+              "findInRaid": false,
+              "items": [
+                {
+                  "_id": "8f1dfbe2b69fa1acfaecc3ef",
+                  "_tpl": "6a8c4c7999baf8bd5802f7fe",
+                  "upd": {
+                    "StackObjectsCount": 1
+                  }
+                }
+              ],
+              "isDeliverByMail": true,
+              "isEncoded": false,
+              "unknown": false,
+              "isHidden": false,
+              "isImportant": false,
+              "availableInGameEditions": [],
+              "gameMode": [
+                "regular",
+                "pve",
+                "pvp-season"
+              ]
+            }
+          ],
+          "Fail": []
+        }
+      },
+      {
+        "_id": "6ada494de97a738d2109420d",
+        "traderId": "5ac3b934156ae10c4430e83c",
+        "location": "any",
+        "image": "/files/quest/icon/616d993bc8c5ad2ab30ff6ba.jpg",
+        "type": "Completion",
+        "isKey": false,
+        "restartable": false,
+        "instantComplete": false,
+        "secretQuest": false,
+        "canShowNotificationsInGame": true,
+        "side": "Pmc",
+        "status": 0,
+        "name": "6a95ef8333e9e8c836021f3d name 5ac3b934156ae10c4430e83c",
+        "note": "6a95ef8333e9e8c836021f3d note 5ac3b934156ae10c4430e83c",
+        "description": "6a95ef8333e9e8c836021f3d description 5ac3b934156ae10c4430e83c 6a95ff0233e9e8c836021f4b",
+        "successMessageText": "6a95ef8333e9e8c836021f3d successMessageText 5ac3b934156ae10c4430e83c 6a95ff0233e9e8c836021f4b",
+        "failMessageText": "6a95ef8333e9e8c836021f3d failMessageText 5ac3b934156ae10c4430e83c 6a95ff0233e9e8c836021f4b",
+        "startedMessageText": "6a95ef8333e9e8c836021f3d startedMessageText 5ac3b934156ae10c4430e83c 6a95ff0233e9e8c836021f4b",
+        "changeQuestMessageText": "6a95ef8333e9e8c836021f3d changeQuestMessageText 5ac3b934156ae10c4430e83c 6a95ff0233e9e8c836021f4b",
+        "acceptPlayerMessage": "6a95ef8333e9e8c836021f3d acceptPlayerMessage 5ac3b934156ae10c4430e83c",
+        "declinePlayerMessage": "6a95ef8333e9e8c836021f3d declinePlayerMessage 5ac3b934156ae10c4430e83c",
+        "completePlayerMessage": "6a95ef8333e9e8c836021f3d completePlayerMessage 5ac3b934156ae10c4430e83c",
+        "acceptanceAndFinishingSource": "eft",
+        "progressSource": "eft",
+        "rankingModes": [],
+        "gameModes": [],
+        "arenaLocations": [],
+        "changeCost": [],
+        "changeStandingCost": 0,
+        "conditions": {
+          "AvailableForStart": [],
+          "AvailableForFinish": [
+            {
+              "id": "6ada494de97a738d2109420c",
+              "index": 0,
+              "dynamicLocale": true,
+              "visibilityConditions": [],
+              "globalQuestCounterId": "",
+              "parentId": "",
+              "target": [
+                "590c346786f77423e50ed342"
+              ],
+              "value": 1,
+              "minDurability": 0,
+              "maxDurability": 0,
+              "dogtagLevel": 0,
+              "onlyFoundInRaid": true,
+              "isEncoded": false,
+              "includeEquipment": true,
+              "conditionType": "HandoverItem"
+            }
+          ],
+          "Fail": []
+        },
+        "rewards": {
+          "Started": [],
+          "Success": [
+            {
+              "id": "6ada494de97a738d2109420e",
+              "type": "Experience",
+              "value": 9754,
+              "unknown": false,
+              "isHidden": false,
+              "isImportant": false,
+              "availableInGameEditions": [],
+              "gameMode": [
+                "regular",
+                "pve",
+                "pvp-season"
+              ]
+            },
+            {
+              "id": "6ada494de97a738d2109420f",
+              "type": "Item",
+              "value": 1,
+              "target": "047d952453df607bc37dd9cc",
+              "findInRaid": false,
+              "items": [
+                {
+                  "_id": "047d952453df607bc37dd9cc",
+                  "_tpl": "6a8c4c7999baf8bd5802f7fe",
+                  "upd": {
+                    "StackObjectsCount": 1
+                  }
+                }
+              ],
+              "isDeliverByMail": true,
+              "isEncoded": false,
+              "unknown": false,
+              "isHidden": false,
+              "isImportant": false,
+              "availableInGameEditions": [],
+              "gameMode": [
+                "regular",
+                "pve",
+                "pvp-season"
+              ]
+            }
+          ],
+          "Fail": []
+        }
+      },
+      {
+        "_id": "6adb9bc9de2a23c0fe085871",
+        "traderId": "5ac3b934156ae10c4430e83c",
+        "location": "any",
+        "image": "/files/quest/icon/616d993bc8c5ad2ab30ff6ba.jpg",
+        "type": "Completion",
+        "isKey": false,
+        "restartable": false,
+        "instantComplete": false,
+        "secretQuest": false,
+        "canShowNotificationsInGame": true,
+        "side": "Pmc",
+        "status": 0,
+        "name": "6a95ef8333e9e8c836021f3d name 5ac3b934156ae10c4430e83c",
+        "note": "6a95ef8333e9e8c836021f3d note 5ac3b934156ae10c4430e83c",
+        "description": "6a95ef8333e9e8c836021f3d description 5ac3b934156ae10c4430e83c 6a95ff0233e9e8c836021f4b",
+        "successMessageText": "6a95ef8333e9e8c836021f3d successMessageText 5ac3b934156ae10c4430e83c 6a95ff0233e9e8c836021f4b",
+        "failMessageText": "6a95ef8333e9e8c836021f3d failMessageText 5ac3b934156ae10c4430e83c 6a95ff0233e9e8c836021f4b",
+        "startedMessageText": "6a95ef8333e9e8c836021f3d startedMessageText 5ac3b934156ae10c4430e83c 6a95ff0233e9e8c836021f4b",
+        "changeQuestMessageText": "6a95ef8333e9e8c836021f3d changeQuestMessageText 5ac3b934156ae10c4430e83c 6a95ff0233e9e8c836021f4b",
+        "acceptPlayerMessage": "6a95ef8333e9e8c836021f3d acceptPlayerMessage 5ac3b934156ae10c4430e83c",
+        "declinePlayerMessage": "6a95ef8333e9e8c836021f3d declinePlayerMessage 5ac3b934156ae10c4430e83c",
+        "completePlayerMessage": "6a95ef8333e9e8c836021f3d completePlayerMessage 5ac3b934156ae10c4430e83c",
+        "acceptanceAndFinishingSource": "eft",
+        "progressSource": "eft",
+        "rankingModes": [],
+        "gameModes": [],
+        "arenaLocations": [],
+        "changeCost": [],
+        "changeStandingCost": 0,
+        "conditions": {
+          "AvailableForStart": [],
+          "AvailableForFinish": [
+            {
+              "id": "6adb9bc9de2a23c0fe085870",
+              "index": 0,
+              "dynamicLocale": true,
+              "visibilityConditions": [],
+              "globalQuestCounterId": "",
+              "parentId": "",
+              "target": [
+                "590c595c86f7747884343ad7"
+              ],
+              "value": 1,
+              "minDurability": 0,
+              "maxDurability": 0,
+              "dogtagLevel": 0,
+              "onlyFoundInRaid": true,
+              "isEncoded": false,
+              "includeEquipment": true,
+              "conditionType": "HandoverItem"
+            }
+          ],
+          "Fail": []
+        },
+        "rewards": {
+          "Started": [],
+          "Success": [
+            {
+              "id": "6adb9bc9de2a23c0fe085872",
+              "type": "Experience",
+              "value": 9288,
+              "unknown": false,
+              "isHidden": false,
+              "isImportant": false,
+              "availableInGameEditions": [],
+              "gameMode": [
+                "regular",
+                "pve",
+                "pvp-season"
+              ]
+            },
+            {
+              "id": "6adb9bc9de2a23c0fe085873",
+              "type": "Item",
+              "value": 1,
+              "target": "2d3d8b496ccd37cd863ea26e",
+              "findInRaid": false,
+              "items": [
+                {
+                  "_id": "2d3d8b496ccd37cd863ea26e",
+                  "_tpl": "6a8c4c7999baf8bd5802f7fe",
+                  "upd": {
+                    "StackObjectsCount": 1
+                  }
+                }
+              ],
+              "isDeliverByMail": true,
+              "isEncoded": false,
+              "unknown": false,
+              "isHidden": false,
+              "isImportant": false,
+              "availableInGameEditions": [],
+              "gameMode": [
+                "regular",
+                "pve",
+                "pvp-season"
+              ]
+            }
+          ],
+          "Fail": []
+        }
+      },
+      {
+        "_id": "6ae063bdd0ba6c93e5107cf5",
+        "traderId": "5ac3b934156ae10c4430e83c",
+        "location": "any",
+        "image": "/files/quest/icon/616d993bc8c5ad2ab30ff6ba.jpg",
+        "type": "Completion",
+        "isKey": false,
+        "restartable": false,
+        "instantComplete": false,
+        "secretQuest": false,
+        "canShowNotificationsInGame": true,
+        "side": "Pmc",
+        "status": 0,
+        "name": "6a95ef8333e9e8c836021f3d name 5ac3b934156ae10c4430e83c",
+        "note": "6a95ef8333e9e8c836021f3d note 5ac3b934156ae10c4430e83c",
+        "description": "6a95ef8333e9e8c836021f3d description 5ac3b934156ae10c4430e83c 6a95ff0233e9e8c836021f4b",
+        "successMessageText": "6a95ef8333e9e8c836021f3d successMessageText 5ac3b934156ae10c4430e83c 6a95ff0233e9e8c836021f4b",
+        "failMessageText": "6a95ef8333e9e8c836021f3d failMessageText 5ac3b934156ae10c4430e83c 6a95ff0233e9e8c836021f4b",
+        "startedMessageText": "6a95ef8333e9e8c836021f3d startedMessageText 5ac3b934156ae10c4430e83c 6a95ff0233e9e8c836021f4b",
+        "changeQuestMessageText": "6a95ef8333e9e8c836021f3d changeQuestMessageText 5ac3b934156ae10c4430e83c 6a95ff0233e9e8c836021f4b",
+        "acceptPlayerMessage": "6a95ef8333e9e8c836021f3d acceptPlayerMessage 5ac3b934156ae10c4430e83c",
+        "declinePlayerMessage": "6a95ef8333e9e8c836021f3d declinePlayerMessage 5ac3b934156ae10c4430e83c",
+        "completePlayerMessage": "6a95ef8333e9e8c836021f3d completePlayerMessage 5ac3b934156ae10c4430e83c",
+        "acceptanceAndFinishingSource": "eft",
+        "progressSource": "eft",
+        "rankingModes": [],
+        "gameModes": [],
+        "arenaLocations": [],
+        "changeCost": [],
+        "changeStandingCost": 0,
+        "conditions": {
+          "AvailableForStart": [],
+          "AvailableForFinish": [
+            {
+              "id": "6ae063bdd0ba6c93e5107cf4",
+              "index": 0,
+              "dynamicLocale": true,
+              "visibilityConditions": [],
+              "globalQuestCounterId": "",
+              "parentId": "",
+              "target": [
+                "5e2af41e86f774755a234b67"
+              ],
+              "value": 1,
+              "minDurability": 0,
+              "maxDurability": 0,
+              "dogtagLevel": 0,
+              "onlyFoundInRaid": true,
+              "isEncoded": false,
+              "includeEquipment": true,
+              "conditionType": "HandoverItem"
+            }
+          ],
+          "Fail": []
+        },
+        "rewards": {
+          "Started": [],
+          "Success": [
+            {
+              "id": "6ae063bdd0ba6c93e5107cf6",
+              "type": "Experience",
+              "value": 9954,
+              "unknown": false,
+              "isHidden": false,
+              "isImportant": false,
+              "availableInGameEditions": [],
+              "gameMode": [
+                "regular",
+                "pve",
+                "pvp-season"
+              ]
+            },
+            {
+              "id": "6ae063bdd0ba6c93e5107cf7",
+              "type": "Item",
+              "value": 1,
+              "target": "bb57a23ae308134401ed30a3",
+              "findInRaid": false,
+              "items": [
+                {
+                  "_id": "bb57a23ae308134401ed30a3",
+                  "_tpl": "6a8c4c7999baf8bd5802f7fe",
+                  "upd": {
+                    "StackObjectsCount": 1
+                  }
+                }
+              ],
+              "isDeliverByMail": true,
+              "isEncoded": false,
+              "unknown": false,
+              "isHidden": false,
+              "isImportant": false,
+              "availableInGameEditions": [],
+              "gameMode": [
+                "regular",
+                "pve",
+                "pvp-season"
+              ]
+            }
+          ],
+          "Fail": []
+        }
+      },
+      {
+        "_id": "6ae366f0297a90768e0b34d7",
+        "traderId": "5ac3b934156ae10c4430e83c",
+        "location": "any",
+        "image": "/files/quest/icon/616d993bc8c5ad2ab30ff6ba.jpg",
+        "type": "Completion",
+        "isKey": false,
+        "restartable": false,
+        "instantComplete": false,
+        "secretQuest": false,
+        "canShowNotificationsInGame": true,
+        "side": "Pmc",
+        "status": 0,
+        "name": "6a95ef8333e9e8c836021f3d name 5ac3b934156ae10c4430e83c",
+        "note": "6a95ef8333e9e8c836021f3d note 5ac3b934156ae10c4430e83c",
+        "description": "6a95ef8333e9e8c836021f3d description 5ac3b934156ae10c4430e83c 6a95ff0233e9e8c836021f4b",
+        "successMessageText": "6a95ef8333e9e8c836021f3d successMessageText 5ac3b934156ae10c4430e83c 6a95ff0233e9e8c836021f4b",
+        "failMessageText": "6a95ef8333e9e8c836021f3d failMessageText 5ac3b934156ae10c4430e83c 6a95ff0233e9e8c836021f4b",
+        "startedMessageText": "6a95ef8333e9e8c836021f3d startedMessageText 5ac3b934156ae10c4430e83c 6a95ff0233e9e8c836021f4b",
+        "changeQuestMessageText": "6a95ef8333e9e8c836021f3d changeQuestMessageText 5ac3b934156ae10c4430e83c 6a95ff0233e9e8c836021f4b",
+        "acceptPlayerMessage": "6a95ef8333e9e8c836021f3d acceptPlayerMessage 5ac3b934156ae10c4430e83c",
+        "declinePlayerMessage": "6a95ef8333e9e8c836021f3d declinePlayerMessage 5ac3b934156ae10c4430e83c",
+        "completePlayerMessage": "6a95ef8333e9e8c836021f3d completePlayerMessage 5ac3b934156ae10c4430e83c",
+        "acceptanceAndFinishingSource": "eft",
+        "progressSource": "eft",
+        "rankingModes": [],
+        "gameModes": [],
+        "arenaLocations": [],
+        "changeCost": [],
+        "changeStandingCost": 0,
+        "conditions": {
+          "AvailableForStart": [],
+          "AvailableForFinish": [
+            {
+              "id": "6ae366f0297a90768e0b34d6",
+              "index": 0,
+              "dynamicLocale": true,
+              "visibilityConditions": [],
+              "globalQuestCounterId": "",
+              "parentId": "",
+              "target": [
+                "590a358486f77429692b2790"
+              ],
+              "value": 1,
+              "minDurability": 0,
+              "maxDurability": 0,
+              "dogtagLevel": 0,
+              "onlyFoundInRaid": true,
+              "isEncoded": false,
+              "includeEquipment": true,
+              "conditionType": "HandoverItem"
+            }
+          ],
+          "Fail": []
+        },
+        "rewards": {
+          "Started": [],
+          "Success": [
+            {
+              "id": "6ae366f0297a90768e0b34d8",
+              "type": "Experience",
+              "value": 11834,
+              "unknown": false,
+              "isHidden": false,
+              "isImportant": false,
+              "availableInGameEditions": [],
+              "gameMode": [
+                "regular",
+                "pve",
+                "pvp-season"
+              ]
+            },
+            {
+              "id": "6ae366f0297a90768e0b34d9",
+              "type": "Item",
+              "value": 1,
+              "target": "e59cf7118cdd2e06dc1c47bd",
+              "findInRaid": false,
+              "items": [
+                {
+                  "_id": "e59cf7118cdd2e06dc1c47bd",
+                  "_tpl": "6a8c4c7999baf8bd5802f7fe",
+                  "upd": {
+                    "StackObjectsCount": 1
+                  }
+                }
+              ],
+              "isDeliverByMail": true,
+              "isEncoded": false,
+              "unknown": false,
+              "isHidden": false,
+              "isImportant": false,
+              "availableInGameEditions": [],
+              "gameMode": [
+                "regular",
+                "pve",
+                "pvp-season"
+              ]
+            }
+          ],
+          "Fail": []
+        }
+      }
+    ]
+  },
   "samples": []
 }

@@ -38,6 +38,7 @@ public class RepeatableQuestController(
     CompletionQuestGenerator completionQuestGenerator,
     ExplorationQuestGenerator explorationQuestGenerator,
     PickupQuestGenerator pickupQuestGenerator,
+    FixedRepeatableQuestGenerator fixedRepeatableQuestGenerator,
     TimeUtil timeUtil,
     RandomUtil randomUtil,
     HttpResponseUtil httpResponseUtil,
@@ -142,16 +143,30 @@ public class RepeatableQuestController(
 
         // Get config for this repeatable subtype (daily/weekly/scav)
         var repeatableConfig = questConfig.RepeatableQuests.FirstOrDefault(config => config.Name == repeatablesOfTypeInProfile.Name);
+        var fixedGroupConfig = questConfig.FixedRepeatableQuests.FirstOrDefault(config => config.Name == repeatablesOfTypeInProfile.Name);
 
-        // If the configuration dictates to replace with the same quest type, adjust the available quest types
-        if (repeatableConfig?.KeepDailyQuestTypeOnReplacement is not null && repeatableConfig.KeepDailyQuestTypeOnReplacement)
+        RepeatableQuest? newRepeatableQuest;
+        if (fixedGroupConfig is not null)
         {
-            repeatableConfig.Types = [questToReplace.Type.ToString()];
+            newRepeatableQuest = fixedRepeatableQuestGenerator.Draw(fixedGroupConfig, 1, questToReplace).FirstOrDefault();
+        }
+        else
+        {
+            // If the configuration dictates to replace with the same quest type, adjust the available quest types
+            if (repeatableConfig?.KeepDailyQuestTypeOnReplacement is not null && repeatableConfig.KeepDailyQuestTypeOnReplacement)
+            {
+                repeatableConfig.Types = [questToReplace.Type.ToString()];
+            }
+
+            // Generate meta-data for what type/level range of quests can be generated for player
+            var allowedQuestTypes = GenerateQuestPool(repeatableConfig, pmcData.Info.Level.GetValueOrDefault(1));
+            newRepeatableQuest = AttemptToGenerateRepeatableQuest(sessionID, pmcData, allowedQuestTypes, repeatableConfig);
+            if (newRepeatableQuest is not null)
+            {
+                newRepeatableQuest.Side = Enum.GetName(repeatableConfig.Side);
+            }
         }
 
-        // Generate meta-data for what type/level range of quests can be generated for player
-        var allowedQuestTypes = GenerateQuestPool(repeatableConfig, pmcData.Info.Level.GetValueOrDefault(1));
-        var newRepeatableQuest = AttemptToGenerateRepeatableQuest(sessionID, pmcData, allowedQuestTypes, repeatableConfig);
         if (newRepeatableQuest is null)
         {
             // Unable to find quest being replaced
@@ -163,13 +178,12 @@ public class RepeatableQuestController(
         }
 
         // Add newly generated quest to daily/weekly/scav type array
-        newRepeatableQuest.Side = Enum.GetName(repeatableConfig.Side);
         repeatablesOfTypeInProfile.ActiveQuests.Add(newRepeatableQuest);
 
         if (logger.IsLogEnabled(LogLevel.Debug))
         {
             logger.Debug(
-                $"Removing: {repeatableConfig.Name} quest: {questToReplace.Id} from trader: {questToReplace.TraderId} as its been replaced"
+                $"Removing: {repeatablesOfTypeInProfile.Name} quest: {questToReplace.Id} from trader: {questToReplace.TraderId} as its been replaced"
             );
         }
 
@@ -183,7 +197,9 @@ public class RepeatableQuestController(
         repeatablesOfTypeInProfile.ChangeRequirement[newRepeatableQuest.Id] = new ChangeRequirement
         {
             ChangeCost = newRepeatableQuest.ChangeCost,
-            ChangeStandingCost = randomUtil.GetArrayValue(repeatableConfig.StandingChangeCost),
+            ChangeStandingCost = repeatableConfig is null
+                ? newRepeatableQuest.ChangeStandingCost ?? 0
+                : randomUtil.GetArrayValue(repeatableConfig.StandingChangeCost),
         };
 
         // Check if we should charge player for replacing quest
@@ -645,7 +661,59 @@ public class RepeatableQuestController(
             );
         }
 
+        foreach (var groupConfig in questConfig.FixedRepeatableQuests)
+        {
+            if (fixedRepeatableQuestGenerator.IsUnlocked(pmcData, groupConfig))
+            {
+                returnData.Add(GetFixedRepeatableGroup(pmcData, groupConfig, currentTime));
+            }
+        }
+
         return returnData;
+    }
+
+    /// <summary>
+    ///     Get a fixed repeatable group from the profile, drawing new quests from its pool once the old ones expired
+    /// </summary>
+    /// <param name="pmcData">Players PMC profile</param>
+    /// <param name="groupConfig">Group to get</param>
+    /// <param name="currentTime">Current timestamp</param>
+    /// <returns>The group as stored in the profile</returns>
+    protected PmcDataRepeatableQuest GetFixedRepeatableGroup(PmcData pmcData, FixedRepeatableQuestConfig groupConfig, long currentTime)
+    {
+        var group = pmcData.RepeatableQuests.FirstOrDefault(repeatable => repeatable.Name == groupConfig.Name);
+        if (group is null)
+        {
+            group = new PmcDataRepeatableQuest
+            {
+                Id = groupConfig.Id,
+                Name = groupConfig.Name,
+                ActiveQuests = [],
+                InactiveQuests = [],
+                EndTime = 0,
+                FreeChanges = groupConfig.FreeChanges,
+                FreeChangesAvailable = groupConfig.FreeChanges,
+                ChangeRequirement = [],
+            };
+            pmcData.RepeatableQuests.Add(group);
+        }
+
+        if (currentTime < group.EndTime - 1)
+        {
+            return group;
+        }
+
+        group.EndTime = currentTime + groupConfig.ResetTime;
+        group.InactiveQuests = [];
+        ProcessExpiredQuests(group, pmcData);
+        group.ActiveQuests!.AddRange(fixedRepeatableQuestGenerator.Draw(groupConfig, groupConfig.NumQuests - group.ActiveQuests.Count));
+        group.ChangeRequirement = group.ActiveQuests.ToDictionary(
+            quest => quest.Id,
+            quest => new ChangeRequirement { ChangeCost = quest.ChangeCost, ChangeStandingCost = quest.ChangeStandingCost ?? 0 }
+        );
+        group.FreeChangesAvailable = group.FreeChanges;
+
+        return group;
     }
 
     /// <summary>
