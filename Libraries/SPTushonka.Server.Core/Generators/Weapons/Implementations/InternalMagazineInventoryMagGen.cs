@@ -20,6 +20,18 @@ public class InternalMagazineInventoryMagGen(BotWeaponGeneratorHelper botWeaponG
 
     public void Process(InventoryMagGen inventoryMagGen)
     {
+        var looseAmmo = inventoryMagGen.GetLooseAmmo();
+        if (looseAmmo is not null)
+        {
+            botWeaponGeneratorHelper.AddLooseAmmoStacks(
+                inventoryMagGen.GetBotId(),
+                inventoryMagGen.GetAmmoTemplate(),
+                looseAmmo,
+                inventoryMagGen.GetPmcInventory()
+            );
+            return;
+        }
+
         var bulletCount = botWeaponGeneratorHelper.GetRandomizedBulletCount(
             inventoryMagGen.GetMagCount(),
             inventoryMagGen.GetMagazineTemplate()

@@ -79,6 +79,43 @@ public static class GenerationCountHelpers
 
         AddSecureCounts(bot, items, equipmentId);
         AddChamberCounts(bot, items, equipmentId);
+        AddLooseAmmoCounts(bot, items, equipmentId, containers);
+    }
+
+    // Weapons without a detachable magazine carry their spare rounds as loose stacks
+    private static void AddLooseAmmoCounts(GeneratedBot bot, List<DumpItem> items, string equipmentId, Dictionary<string, string> containers)
+    {
+        foreach (var slot in _weaponSlots)
+        {
+            var weapon = items.FirstOrDefault(item => item.parentId == equipmentId && item.slotId == slot);
+            var ammoTpl = weapon is null || !TakesLooseRounds(items, weapon) ? null : LoadedAmmo(items, weapon);
+            if (ammoTpl is null || !ItemTemplateHelper.Items.TryGetValue(new MongoId(ammoTpl), out var ammo))
+            {
+                continue;
+            }
+
+            var fullStack = Math.Max(ammo.Properties?.StackMaxSize ?? 1, 1);
+            var stacks = items.Where(item => item._tpl == ammoTpl && item.parentId is not null && containers.ContainsKey(item.parentId)).ToList();
+            Increment(bot, $"looseAmmo/{slot}", stacks.Count);
+            foreach (var stack in stacks)
+            {
+                Place(bot, $"looseAmmo/{slot}", containers[stack.parentId!]);
+                Increment(bot, "looseAmmoStackPercent", (int)Math.Round(100d * (stack.upd?.StackObjectsCount ?? 1) / fullStack));
+            }
+        }
+    }
+
+    private static bool TakesLooseRounds(List<DumpItem> items, DumpItem weapon)
+    {
+        var loaded = items.FirstOrDefault(item => item.parentId == weapon._id && item.slotId == "mod_magazine");
+        if (loaded is null)
+        {
+            return ItemTemplateHelper.Items.TryGetValue(new MongoId(weapon._tpl), out var template)
+                && template.Properties?.ReloadMode == ReloadMode.OnlyBarrel;
+        }
+
+        return ItemTemplateHelper.Items.TryGetValue(new MongoId(loaded._tpl), out var magazine)
+            && magazine.Properties?.ReloadMagType == ReloadMode.InternalMagazine;
     }
 
     private static void AddMagazinePlacement(GeneratedBot bot, List<DumpItem> items, string equipmentId, Dictionary<string, string> containers)
@@ -222,6 +259,19 @@ public static class GenerationCountHelpers
                 continue;
             }
 
+            if (category.StartsWith("looseAmmo/"))
+            {
+                weights.LooseAmmoStacks ??= [];
+                weights.LooseAmmoStacks[category["looseAmmo/".Length..]] = Learned(null, learned);
+                continue;
+            }
+
+            if (category == "looseAmmoStackPercent")
+            {
+                weights.LooseAmmoStackSize = StackSizeRange(histogram);
+                continue;
+            }
+
             switch (category)
             {
                 case "secureLoot": weights.SecureLoot = Learned(null, learned); break;
@@ -238,6 +288,30 @@ public static class GenerationCountHelpers
                 default: weights.BackpackLoot = Learned(weights.BackpackLoot, learned); break;
             }
         }
+    }
+
+    // A few bots carry a stray stack outside the usual range, so the outer percent on each side is left out
+    private static MinMax<double> StackSizeRange(Dictionary<int, int> percentages)
+    {
+        var ordered = percentages.OrderBy(entry => entry.Key).ToList();
+        var total = ordered.Sum(entry => entry.Value);
+
+        return new MinMax<double>(Percentile(ordered, total, 0.01) / 100d, Percentile(ordered, total, 0.99) / 100d);
+    }
+
+    private static int Percentile(List<KeyValuePair<int, int>> ordered, int total, double share)
+    {
+        var seen = 0;
+        foreach (var (percent, count) in ordered)
+        {
+            seen += count;
+            if (seen >= share * total)
+            {
+                return percent;
+            }
+        }
+
+        return ordered[^1].Key;
     }
 
     // The whitelist stays hand written, only the counts are learned

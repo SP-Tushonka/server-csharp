@@ -23,6 +23,18 @@ public class BarrelInventoryMagGen(RandomUtil randomUtil, BotWeaponGeneratorHelp
 
     public void Process(InventoryMagGen inventoryMagGen)
     {
+        var looseAmmo = inventoryMagGen.GetLooseAmmo();
+        if (looseAmmo is not null)
+        {
+            botWeaponGeneratorHelper.AddLooseAmmoStacks(
+                inventoryMagGen.GetBotId(),
+                inventoryMagGen.GetAmmoTemplate(),
+                looseAmmo,
+                inventoryMagGen.GetPmcInventory()
+            );
+            return;
+        }
+
         // Can't be done by _props.ammoType as grenade launcher shoots grenades with ammoType of "buckshot"
         double? randomisedAmmoStackSize;
         if (inventoryMagGen.GetAmmoTemplate().Properties.StackMaxRandom == 1)

@@ -242,8 +242,21 @@ public record GenerationWeightingItems
     public Dictionary<string, GenerationData>? ChamberedRounds { get; set; }
 
     /// <summary>
-    ///     Share of each kind of item held per container, keyed by loot category or by weapon slot for its spare magazines.
-    ///     A kind without an entry uses the default order
+    ///     Loose stacks of spare rounds for a weapon without a detachable magazine, keyed by weapon slot.
+    ///     A slot without an entry gets rounds from the magazine weights
+    /// </summary>
+    [JsonPropertyName("looseAmmoStacks")]
+    public Dictionary<string, GenerationData>? LooseAmmoStacks { get; set; }
+
+    /// <summary>
+    ///     Size of each loose stack of spare rounds as a share of a full stack
+    /// </summary>
+    [JsonPropertyName("looseAmmoStackSize")]
+    public MinMax<double>? LooseAmmoStackSize { get; set; }
+
+    /// <summary>
+    ///     Share of each kind of item held per container, keyed by loot category, by weapon slot for its spare magazines
+    ///     or by looseAmmo/ and the weapon slot for its loose rounds. A kind without an entry uses the default order
     /// </summary>
     [JsonPropertyName("placement")]
     public Dictionary<string, Dictionary<string, double>>? Placement { get; set; }

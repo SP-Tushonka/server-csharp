@@ -819,7 +819,29 @@ public class BotInventoryGenerator(
                 weaponSlot.Slot.ToString(),
                 [EquipmentSlots.TacticalVest, EquipmentSlots.Pockets],
                 weightedRandomHelper
-            )
+            ),
+            GetLooseAmmo(itemGenerationWeights.Items, weaponSlot.Slot.ToString())
+        );
+    }
+
+    /// <summary>
+    ///     Draw the loose stacks of spare rounds a weapon in this slot carries
+    /// </summary>
+    /// <param name="weights">Generation weights of the bot</param>
+    /// <param name="weaponSlot">Slot the weapon is in</param>
+    /// <returns>Loose ammo to add, null when the bot type has no weights for the slot</returns>
+    protected LooseAmmoGeneration? GetLooseAmmo(GenerationWeightingItems weights, string weaponSlot)
+    {
+        var stackWeights = weights.LooseAmmoStacks?.GetValueOrDefault(weaponSlot);
+        if (stackWeights?.Weights is null)
+        {
+            return null;
+        }
+
+        return new LooseAmmoGeneration(
+            (int)weightedRandomHelper.GetWeightedValue(stackWeights.Weights),
+            weights.LooseAmmoStackSize ?? new MinMax<double>(0.33, 1),
+            weights.OrderByPlacement($"looseAmmo/{weaponSlot}", [EquipmentSlots.TacticalVest, EquipmentSlots.Pockets], weightedRandomHelper)
         );
     }
 }

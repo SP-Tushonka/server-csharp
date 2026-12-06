@@ -4,6 +4,8 @@ using SPTarkov.Server.Core.Helpers.Items;
 using SPTarkov.Server.Core.Models.Common;
 using SPTarkov.Server.Core.Models.Eft.Common.Tables;
 using SPTarkov.Server.Core.Models.Enums;
+using SPTarkov.Server.Core.Models.Spt.Bots;
+using SPTarkov.Server.Core.Utils;
 
 namespace SPTarkov.Server.Core.Helpers.Bot;
 
@@ -12,7 +14,8 @@ public class BotWeaponGeneratorHelper(
     ISptLogger<BotWeaponGeneratorHelper> logger,
     ItemHelper itemHelper,
     WeightedRandomHelper weightedRandomHelper,
-    BotGeneratorHelper botGeneratorHelper
+    BotGeneratorHelper botGeneratorHelper,
+    RandomUtil randomUtil
 )
 {
     private static readonly HashSet<string> _magCheck = ["CylinderMagazine", "SpringDrivenCylinder"];
@@ -94,6 +97,43 @@ public class BotWeaponGeneratorHelper(
         itemHelper.FillMagazineWithCartridge(magazine, magTemplate, ammoTpl, 1);
 
         return magazine;
+    }
+
+    /// <summary>
+    ///     Add loose stacks of a cartridge to a bot's inventory, each stack sized at random within the given share of a full stack
+    /// </summary>
+    /// <param name="botId">Bots unique identifier</param>
+    /// <param name="ammoTemplate">Cartridge to add</param>
+    /// <param name="looseAmmo">Number of stacks, their size and the containers they go into</param>
+    /// <param name="inventory">Bot inventory to add the stacks to</param>
+    public void AddLooseAmmoStacks(MongoId botId, TemplateItem ammoTemplate, LooseAmmoGeneration looseAmmo, BotBaseInventory inventory)
+    {
+        var fullStack = Math.Max(ammoTemplate.Properties?.StackMaxSize ?? 1, 1);
+        var smallest = Math.Clamp((int)Math.Ceiling(looseAmmo.StackSize.Min * fullStack), 1, fullStack);
+        var largest = Math.Clamp((int)Math.Floor(looseAmmo.StackSize.Max * fullStack), smallest, fullStack);
+
+        for (var i = 0; i < looseAmmo.StackCount; i++)
+        {
+            var stack = new Item
+            {
+                Id = new MongoId(),
+                Template = ammoTemplate.Id,
+                Upd = new Upd { StackObjectsCount = randomUtil.GetInt(smallest, largest) },
+            };
+
+            var result = botGeneratorHelper.AddItemWithChildrenToEquipmentSlot(
+                botId,
+                looseAmmo.Containers,
+                stack.Id,
+                stack.Template,
+                [stack],
+                inventory
+            );
+            if (result is ItemAddedResult.NO_SPACE or ItemAddedResult.NO_CONTAINERS)
+            {
+                break;
+            }
+        }
     }
 
     /// <summary>

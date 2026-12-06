@@ -2,6 +2,7 @@
 using SPTarkov.Server.Core.Models.Common;
 using SPTarkov.Server.Core.Models.Eft.Common.Tables;
 using SPTarkov.Server.Core.Models.Enums;
+using SPTarkov.Server.Core.Models.Spt.Bots;
 
 namespace SPTarkov.Server.Core.Generators.Weapons;
 
@@ -15,6 +16,7 @@ public class InventoryMagGen()
     private readonly MongoId _botId;
     private readonly TemplateItem? _weaponTemplate;
     private readonly HashSet<EquipmentSlots>? _magazineContainers;
+    private readonly LooseAmmoGeneration? _looseAmmo;
 
     public InventoryMagGen(
         GenerationData magCounts,
@@ -23,7 +25,8 @@ public class InventoryMagGen()
         TemplateItem ammoTemplate,
         BotBaseInventory pmcInventory,
         MongoId botId,
-        HashSet<EquipmentSlots>? magazineContainers = null
+        HashSet<EquipmentSlots>? magazineContainers = null,
+        LooseAmmoGeneration? looseAmmo = null
     )
         : this()
     {
@@ -34,6 +37,16 @@ public class InventoryMagGen()
         _pmcInventory = pmcInventory;
         _botId = botId;
         _magazineContainers = magazineContainers;
+        _looseAmmo = looseAmmo;
+    }
+
+    /// <summary>
+    ///     Loose spare rounds for a weapon without a detachable magazine
+    /// </summary>
+    /// <returns>Loose ammo to add, null when the rounds come from the magazine weights</returns>
+    public LooseAmmoGeneration? GetLooseAmmo()
+    {
+        return _looseAmmo;
     }
 
     /// <summary>

@@ -438,6 +438,7 @@ public class BotWeaponGenerator(
     /// <param name="botRole">The bot type we're generating extra mags for</param>
     /// <param name="secureAmmoStacks">Ammo stacks to put in the secure container, the bot config count when null</param>
     /// <param name="magazineContainers">Containers spare magazines go into in order, the vest then pockets when null</param>
+    /// <param name="looseAmmo">Loose spare rounds for a weapon without a detachable magazine, rounds from the magazine weights when null</param>
     public void AddExtraMagazinesToInventory(
         MongoId botId,
         GenerateWeaponResult generatedWeaponResult,
@@ -445,7 +446,8 @@ public class BotWeaponGenerator(
         BotBaseInventory inventory,
         string botRole,
         int? secureAmmoStacks = null,
-        HashSet<EquipmentSlots>? magazineContainers = null
+        HashSet<EquipmentSlots>? magazineContainers = null,
+        LooseAmmoGeneration? looseAmmo = null
     )
     {
         var weaponAndMods = generatedWeaponResult.Weapon;
@@ -482,7 +484,8 @@ public class BotWeaponGenerator(
             ammoTemplate.Value,
             inventory,
             botId,
-            magazineContainers
+            magazineContainers,
+            looseAmmo
         );
 
         InventoryMagGenComponents.FirstOrDefault(v => v.CanHandleInventoryMagGen(inventoryMagGenModel)).Process(inventoryMagGenModel);
