@@ -487,8 +487,8 @@ public class SeasonalEventService(
     ///     Get the underlying bot type for an event bot e.g. `peacefullZryachiyEvent` will return `bossZryachiy`
     /// </summary>
     /// <param name="eventBotRole">Event bot role type</param>
-    /// <returns>Bot role as string</returns>
-    public string GetBaseRoleForEventBot(string? eventBotRole)
+    /// <returns>Bot role as string, null when the event role has no mapping</returns>
+    public string? GetBaseRoleForEventBot(string? eventBotRole)
     {
         return seasonalEventConfig.EventBotMapping.GetValueOrDefault(eventBotRole, null);
     }

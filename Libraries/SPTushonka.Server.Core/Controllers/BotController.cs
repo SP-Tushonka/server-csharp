@@ -239,7 +239,9 @@ public class BotController(
         {
             // Add eventRole data + reassign role property to be base type
             botGenerationDetails.EventRole = generateRequest.Role;
-            botGenerationDetails.Role = seasonalEventService.GetBaseRoleForEventBot(botGenerationDetails.EventRole);
+            // Event roles with their own bot type, such as the Scourge roles, have no mapping and generate as themselves
+            botGenerationDetails.Role =
+                seasonalEventService.GetBaseRoleForEventBot(botGenerationDetails.EventRole) ?? botGenerationDetails.EventRole;
         }
 
         // Event role must take priority to generate correctly
