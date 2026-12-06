@@ -59,21 +59,18 @@ public static class GenerationCountHelpers
 
         AddMagazinePlacement(bot, items, equipmentId, containers);
 
-        // Spare magazines are those matching the one loaded in the primary weapon
         var primary = items.FirstOrDefault(item => item.parentId == equipmentId && item.slotId == "FirstPrimaryWeapon");
-        var loaded = primary is null ? null : items.FirstOrDefault(item => item.parentId == primary._id && item.slotId == "mod_magazine");
-        var spareMagazines = loaded is null ? -1 : items.Count(item => item._tpl == loaded._tpl && item._id != loaded._id);
+        var spareMagazines = SpareMagazines(items, primary, containers);
 
         foreach (var (category, count) in counts)
         {
             if (category == "magazines")
             {
-                if (spareMagazines < 0)
+                if (spareMagazines is not null)
                 {
-                    continue;
+                    Increment(bot, category, spareMagazines.Count);
                 }
 
-                Increment(bot, category, spareMagazines);
                 continue;
             }
 
@@ -84,26 +81,43 @@ public static class GenerationCountHelpers
         AddChamberCounts(bot, items, equipmentId);
     }
 
-    // Spare magazines are those matching the one loaded in the weapon
     private static void AddMagazinePlacement(GeneratedBot bot, List<DumpItem> items, string equipmentId, Dictionary<string, string> containers)
     {
         foreach (var slot in _weaponSlots)
         {
             var weapon = items.FirstOrDefault(item => item.parentId == equipmentId && item.slotId == slot);
-            var loaded = weapon is null ? null : items.FirstOrDefault(item => item.parentId == weapon._id && item.slotId == "mod_magazine");
-            if (loaded is null)
+            foreach (var spare in SpareMagazines(items, weapon, containers) ?? [])
             {
-                continue;
-            }
-
-            foreach (var spare in items.Where(item => item._tpl == loaded._tpl && item._id != loaded._id && item.parentId is not null))
-            {
-                if (containers.TryGetValue(spare.parentId!, out var container))
-                {
-                    Place(bot, slot, container);
-                }
+                Place(bot, slot, containers[spare.parentId!]);
             }
         }
+    }
+
+    // Bots often carry a different magazine than the loaded one, and the client reloads from any the weapon accepts.
+    // Internal magazines never have spares, so counting them would give every weapon too many bots without one
+    private static List<DumpItem>? SpareMagazines(List<DumpItem> items, DumpItem? weapon, Dictionary<string, string> containers)
+    {
+        var loaded = weapon is null ? null : items.FirstOrDefault(item => item.parentId == weapon._id && item.slotId == "mod_magazine");
+        if (
+            loaded is null
+            || !ItemTemplateHelper.Items.TryGetValue(new MongoId(loaded._tpl), out var magazine)
+            || magazine.Properties?.ReloadMagType == ReloadMode.InternalMagazine
+            || !ItemTemplateHelper.Items.TryGetValue(new MongoId(weapon!._tpl), out var weaponTemplate)
+        )
+        {
+            return null;
+        }
+
+        var accepted = weaponTemplate.Properties?.Slots?.FirstOrDefault(slot => slot.Name == "mod_magazine")?.Properties?.Filters?.FirstOrDefault()?.Filter;
+        if (accepted is null)
+        {
+            return null;
+        }
+
+        return items
+            .Where(item => item._id != loaded._id && item.parentId is not null && containers.ContainsKey(item.parentId)
+                && accepted.Contains(new MongoId(item._tpl)))
+            .ToList();
     }
 
     private static void Place(GeneratedBot bot, string kind, string container)
