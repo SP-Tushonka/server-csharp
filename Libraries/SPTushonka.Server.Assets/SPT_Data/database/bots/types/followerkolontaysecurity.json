@@ -2495,6 +2495,19 @@
           "whitelist": {}
         }
       },
+      "looseAmmoStacks": {
+        "SecondPrimaryWeapon": {
+          "weights": {
+            "1": 1063,
+            "2": 520
+          },
+          "whitelist": {}
+        }
+      },
+      "looseAmmoStackSize": {
+        "max": 1,
+        "min": 0.33
+      },
       "placement": {
         "drinks": {
           "Backpack": 275
@@ -2516,6 +2529,9 @@
         "healing": {
           "Pockets": 2081,
           "Backpack": 388
+        },
+        "looseAmmo/SecondPrimaryWeapon": {
+          "Pockets": 2103
         },
         "SecondPrimaryWeapon": {
           "TacticalVest": 586,

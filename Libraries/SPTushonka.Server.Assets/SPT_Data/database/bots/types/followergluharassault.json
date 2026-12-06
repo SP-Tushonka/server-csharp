@@ -2434,8 +2434,7 @@
       },
       "magazines": {
         "weights": {
-          "0": 72,
-          "2": 1357
+          "2": 1429
         },
         "whitelist": {}
       },
@@ -2480,15 +2479,30 @@
           "whitelist": {}
         }
       },
+      "looseAmmoStacks": {
+        "SecondPrimaryWeapon": {
+          "weights": {
+            "1": 900
+          },
+          "whitelist": {}
+        }
+      },
+      "looseAmmoStackSize": {
+        "max": 1,
+        "min": 0.72
+      },
       "placement": {
         "FirstPrimaryWeapon": {
-          "TacticalVest": 2714
+          "TacticalVest": 2858
         },
         "grenades": {
           "TacticalVest": 3549
         },
         "healing": {
           "Pockets": 1429
+        },
+        "looseAmmo/SecondPrimaryWeapon": {
+          "Pockets": 900
         },
         "SecondPrimaryWeapon": {
           "TacticalVest": 769

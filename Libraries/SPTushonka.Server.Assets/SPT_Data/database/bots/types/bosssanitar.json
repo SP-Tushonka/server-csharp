@@ -2325,8 +2325,7 @@
       },
       "magazines": {
         "weights": {
-          "0": 389,
-          "2": 997
+          "2": 1330
         },
         "whitelist": {}
       },
@@ -2402,13 +2401,25 @@
           "whitelist": {}
         }
       },
+      "looseAmmoStacks": {
+        "FirstPrimaryWeapon": {
+          "weights": {
+            "2": 56
+          },
+          "whitelist": {}
+        }
+      },
+      "looseAmmoStackSize": {
+        "max": 1,
+        "min": 0.92
+      },
       "placement": {
         "drugs": {
           "Backpack": 94,
           "Pockets": 40
         },
         "FirstPrimaryWeapon": {
-          "Pockets": 1994
+          "Pockets": 2660
         },
         "grenades": {
           "Pockets": 2071
@@ -2418,6 +2429,9 @@
         },
         "Holster": {
           "Pockets": 2194
+        },
+        "looseAmmo/FirstPrimaryWeapon": {
+          "Pockets": 112
         },
         "stims": {
           "Backpack": 3897,

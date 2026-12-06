@@ -2540,10 +2540,13 @@
       },
       "magazines": {
         "weights": {
-          "0": 4854,
-          "1": 7683,
-          "2": 7932,
-          "3": 7565
+          "0": 49,
+          "1": 8473,
+          "2": 8914,
+          "3": 8477,
+          "4": 60,
+          "5": 28,
+          "6": 21
         },
         "whitelist": {}
       },
@@ -2590,14 +2593,27 @@
           "whitelist": {}
         }
       },
+      "looseAmmoStacks": {
+        "FirstPrimaryWeapon": {
+          "weights": {
+            "2": 2012
+          },
+          "whitelist": {}
+        }
+      },
+      "looseAmmoStackSize": {
+        "max": 1,
+        "min": 0.32
+      },
       "placement": {
         "drugs": {
           "TacticalVest": 9621,
           "Backpack": 3041
         },
         "FirstPrimaryWeapon": {
-          "TacticalVest": 43912,
-          "Pockets": 2330
+          "TacticalVest": 48975,
+          "Pockets": 3241,
+          "Backpack": 22
         },
         "grenades": {
           "Pockets": 38040
@@ -2607,9 +2623,12 @@
           "Backpack": 1042
         },
         "Holster": {
-          "Pockets": 53616,
-          "TacticalVest": 1347,
-          "Backpack": 1
+          "Pockets": 54882,
+          "TacticalVest": 1670,
+          "Backpack": 8
+        },
+        "looseAmmo/FirstPrimaryWeapon": {
+          "Pockets": 4024
         },
         "stims": {
           "Backpack": 1460
@@ -54347,10 +54366,10 @@
           },
           "magazines": {
             "weights": {
-              "0": 106,
-              "1": 803,
-              "2": 868,
-              "3": 721
+              "1": 799,
+              "2": 871,
+              "3": 721,
+              "4": 1
             },
             "whitelist": {}
           },
@@ -54397,13 +54416,26 @@
               "whitelist": {}
             }
           },
+          "looseAmmoStacks": {
+            "FirstPrimaryWeapon": {
+              "weights": {
+                "2": 106
+              },
+              "whitelist": {}
+            }
+          },
+          "looseAmmoStackSize": {
+            "max": 1,
+            "min": 0.32
+          },
           "placement": {
             "drugs": {
               "Backpack": 249
             },
             "FirstPrimaryWeapon": {
               "TacticalVest": 4346,
-              "Pockets": 356
+              "Pockets": 356,
+              "Backpack": 6
             },
             "grenades": {
               "Pockets": 3057
@@ -54414,7 +54446,11 @@
             },
             "Holster": {
               "Pockets": 4819,
-              "TacticalVest": 128
+              "TacticalVest": 128,
+              "Backpack": 1
+            },
+            "looseAmmo/FirstPrimaryWeapon": {
+              "Pockets": 212
             },
             "stims": {
               "Backpack": 125
@@ -61549,10 +61585,13 @@
           },
           "magazines": {
             "weights": {
-              "0": 934,
-              "1": 1334,
-              "2": 1431,
-              "3": 1435
+              "0": 12,
+              "1": 1485,
+              "2": 1598,
+              "3": 1597,
+              "4": 16,
+              "5": 11,
+              "6": 5
             },
             "whitelist": {}
           },
@@ -61599,13 +61638,26 @@
               "whitelist": {}
             }
           },
+          "looseAmmoStacks": {
+            "FirstPrimaryWeapon": {
+              "weights": {
+                "2": 410
+              },
+              "whitelist": {}
+            }
+          },
+          "looseAmmoStackSize": {
+            "max": 1,
+            "min": 0.32
+          },
           "placement": {
             "drugs": {
               "Backpack": 585
             },
             "FirstPrimaryWeapon": {
-              "TacticalVest": 8103,
-              "Pockets": 398
+              "TacticalVest": 9051,
+              "Pockets": 565,
+              "Backpack": 5
             },
             "grenades": {
               "Pockets": 6868
@@ -61615,8 +61667,12 @@
               "Backpack": 200
             },
             "Holster": {
-              "Pockets": 9891,
-              "TacticalVest": 220
+              "Pockets": 10135,
+              "TacticalVest": 302,
+              "Backpack": 2
+            },
+            "looseAmmo/FirstPrimaryWeapon": {
+              "Pockets": 820
             },
             "stims": {
               "TacticalVest": 520,

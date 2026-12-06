@@ -2311,6 +2311,19 @@
           "whitelist": {}
         }
       },
+      "looseAmmoStacks": {
+        "SecondPrimaryWeapon": {
+          "weights": {
+            "1": 1542,
+            "12": 600
+          },
+          "whitelist": {}
+        }
+      },
+      "looseAmmoStackSize": {
+        "max": 1,
+        "min": 0.32
+      },
       "placement": {
         "drinks": {
           "Pockets": 1601
@@ -2330,6 +2343,9 @@
         },
         "Holster": {
           "Pockets": 6198
+        },
+        "looseAmmo/SecondPrimaryWeapon": {
+          "Pockets": 8742
         },
         "SecondPrimaryWeapon": {
           "Pockets": 1172

@@ -2309,7 +2309,7 @@
       },
       "magazines": {
         "weights": {
-          "0": 610,
+          "0": 326,
           "2": 898
         },
         "whitelist": {}
@@ -2355,6 +2355,26 @@
           "whitelist": {}
         }
       },
+      "looseAmmoStacks": {
+        "SecondPrimaryWeapon": {
+          "weights": {
+            "1": 340,
+            "2": 1098
+          },
+          "whitelist": {}
+        },
+        "FirstPrimaryWeapon": {
+          "weights": {
+            "1": 154,
+            "2": 130
+          },
+          "whitelist": {}
+        }
+      },
+      "looseAmmoStackSize": {
+        "max": 1,
+        "min": 0.32
+      },
       "placement": {
         "currency": {
           "Backpack": 323
@@ -2375,6 +2395,12 @@
         "healing": {
           "Pockets": 582,
           "Backpack": 104
+        },
+        "looseAmmo/FirstPrimaryWeapon": {
+          "Pockets": 414
+        },
+        "looseAmmo/SecondPrimaryWeapon": {
+          "Pockets": 2536
         },
         "stims": {
           "Backpack": 53

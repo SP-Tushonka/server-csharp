@@ -2533,7 +2533,6 @@
       },
       "magazines": {
         "weights": {
-          "0": 290,
           "2": 1053
         },
         "whitelist": {}
@@ -2581,6 +2580,18 @@
           "whitelist": {}
         }
       },
+      "looseAmmoStacks": {
+        "FirstPrimaryWeapon": {
+          "weights": {
+            "2": 290
+          },
+          "whitelist": {}
+        }
+      },
+      "looseAmmoStackSize": {
+        "max": 1,
+        "min": 0.33
+      },
       "placement": {
         "FirstPrimaryWeapon": {
           "Pockets": 2106
@@ -2590,6 +2601,9 @@
         },
         "Holster": {
           "Pockets": 2686
+        },
+        "looseAmmo/FirstPrimaryWeapon": {
+          "Pockets": 580
         }
       }
     }

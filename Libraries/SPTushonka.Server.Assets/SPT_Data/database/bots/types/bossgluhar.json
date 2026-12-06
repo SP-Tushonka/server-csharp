@@ -2540,7 +2540,8 @@
       },
       "magazines": {
         "weights": {
-          "2": 1133
+          "2": 1073,
+          "4": 60
         },
         "whitelist": {}
       },
@@ -2598,9 +2599,22 @@
           "whitelist": {}
         }
       },
+      "looseAmmoStacks": {
+        "Holster": {
+          "weights": {
+            "1": 133,
+            "2": 151
+          },
+          "whitelist": {}
+        }
+      },
+      "looseAmmoStackSize": {
+        "max": 1,
+        "min": 0.33
+      },
       "placement": {
         "FirstPrimaryWeapon": {
-          "TacticalVest": 2266
+          "TacticalVest": 2386
         },
         "grenades": {
           "TacticalVest": 2124,
@@ -2612,8 +2626,11 @@
         "Holster": {
           "Pockets": 1508
         },
+        "looseAmmo/Holster": {
+          "Pockets": 435
+        },
         "SecondPrimaryWeapon": {
-          "TacticalVest": 1890
+          "TacticalVest": 2010
         },
         "stims": {
           "Pockets": 36

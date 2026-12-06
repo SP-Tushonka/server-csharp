@@ -2441,8 +2441,7 @@
       },
       "magazines": {
         "weights": {
-          "0": 160,
-          "2": 810
+          "2": 953
         },
         "whitelist": {}
       },
@@ -2490,6 +2489,18 @@
           "whitelist": {}
         }
       },
+      "looseAmmoStacks": {
+        "FirstPrimaryWeapon": {
+          "weights": {
+            "1": 17
+          },
+          "whitelist": {}
+        }
+      },
+      "looseAmmoStackSize": {
+        "max": 1,
+        "min": 0.33
+      },
       "placement": {
         "drinks": {
           "Backpack": 205
@@ -2499,7 +2510,7 @@
           "Backpack": 36
         },
         "FirstPrimaryWeapon": {
-          "TacticalVest": 1620
+          "TacticalVest": 1906
         },
         "food": {
           "Backpack": 136
@@ -2513,6 +2524,9 @@
         },
         "Holster": {
           "Pockets": 1940
+        },
+        "looseAmmo/FirstPrimaryWeapon": {
+          "Pockets": 17
         },
         "stims": {
           "Backpack": 71

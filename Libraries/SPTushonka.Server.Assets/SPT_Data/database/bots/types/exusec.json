@@ -2452,9 +2452,12 @@
       },
       "magazines": {
         "weights": {
-          "0": 462,
-          "2": 3320,
-          "3": 3053
+          "0": 28,
+          "2": 3434,
+          "3": 3150,
+          "4": 2,
+          "5": 2,
+          "6": 1
         },
         "whitelist": {}
       },
@@ -2501,6 +2504,18 @@
           "whitelist": {}
         }
       },
+      "looseAmmoStacks": {
+        "FirstPrimaryWeapon": {
+          "weights": {
+            "2": 218
+          },
+          "whitelist": {}
+        }
+      },
+      "looseAmmoStackSize": {
+        "max": 1,
+        "min": 0.32
+      },
       "placement": {
         "currency": {
           "Backpack": 291
@@ -2510,8 +2525,9 @@
           "Backpack": 317
         },
         "FirstPrimaryWeapon": {
-          "TacticalVest": 15254,
-          "Pockets": 545
+          "TacticalVest": 15790,
+          "Pockets": 549,
+          "Backpack": 3
         },
         "grenades": {
           "Pockets": 4670
@@ -2521,9 +2537,12 @@
           "Pockets": 2525
         },
         "Holster": {
-          "Pockets": 15084,
+          "Pockets": 15092,
           "TacticalVest": 1431,
-          "Backpack": 1
+          "Backpack": 2
+        },
+        "looseAmmo/FirstPrimaryWeapon": {
+          "Pockets": 436
         },
         "stims": {
           "Backpack": 164

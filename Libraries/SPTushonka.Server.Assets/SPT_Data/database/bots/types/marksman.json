@@ -2503,7 +2503,6 @@
       },
       "magazines": {
         "weights": {
-          "0": 11291,
           "5": 14107
         },
         "whitelist": {}
@@ -2538,9 +2537,25 @@
           "whitelist": {}
         }
       },
+      "looseAmmoStacks": {
+        "FirstPrimaryWeapon": {
+          "weights": {
+            "1": 5625,
+            "2": 5666
+          },
+          "whitelist": {}
+        }
+      },
+      "looseAmmoStackSize": {
+        "max": 0.6,
+        "min": 0.3
+      },
       "placement": {
         "FirstPrimaryWeapon": {
           "TacticalVest": 70535
+        },
+        "looseAmmo/FirstPrimaryWeapon": {
+          "TacticalVest": 16957
         }
       }
     }
@@ -8546,7 +8561,6 @@
           },
           "magazines": {
             "weights": {
-              "0": 5938,
               "5": 19434
             },
             "whitelist": {}
@@ -8581,9 +8595,25 @@
               "whitelist": {}
             }
           },
+          "looseAmmoStacks": {
+            "FirstPrimaryWeapon": {
+              "weights": {
+                "1": 4557,
+                "2": 1381
+              },
+              "whitelist": {}
+            }
+          },
+          "looseAmmoStackSize": {
+            "max": 0.99,
+            "min": 0.3
+          },
           "placement": {
             "FirstPrimaryWeapon": {
               "TacticalVest": 97170
+            },
+            "looseAmmo/FirstPrimaryWeapon": {
+              "TacticalVest": 7319
             }
           }
         }
@@ -11232,7 +11262,6 @@
           },
           "magazines": {
             "weights": {
-              "0": 11141,
               "1": 341,
               "3": 275,
               "5": 13569
@@ -11269,9 +11298,27 @@
               "whitelist": {}
             }
           },
+          "looseAmmoStacks": {
+            "FirstPrimaryWeapon": {
+              "weights": {
+                "1": 2807,
+                "2": 2755,
+                "3": 2867,
+                "4": 2712
+              },
+              "whitelist": {}
+            }
+          },
+          "looseAmmoStackSize": {
+            "max": 1,
+            "min": 0.32
+          },
           "placement": {
             "FirstPrimaryWeapon": {
               "TacticalVest": 69011
+            },
+            "looseAmmo/FirstPrimaryWeapon": {
+              "TacticalVest": 27766
             }
           }
         }
@@ -18408,7 +18455,6 @@
           },
           "magazines": {
             "weights": {
-              "0": 2915,
               "1": 583,
               "5": 623
             },
@@ -18443,9 +18489,25 @@
               "whitelist": {}
             }
           },
+          "looseAmmoStacks": {
+            "FirstPrimaryWeapon": {
+              "weights": {
+                "1": 1444,
+                "2": 1471
+              },
+              "whitelist": {}
+            }
+          },
+          "looseAmmoStackSize": {
+            "max": 1,
+            "min": 0.4
+          },
           "placement": {
             "FirstPrimaryWeapon": {
               "TacticalVest": 3698
+            },
+            "looseAmmo/FirstPrimaryWeapon": {
+              "TacticalVest": 4386
             }
           }
         }
