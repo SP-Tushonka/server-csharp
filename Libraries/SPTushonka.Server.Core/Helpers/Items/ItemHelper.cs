@@ -1323,12 +1323,7 @@ public class ItemHelper(
         }
 
         // Chose a randomly weighted cartridge that fits
-        var cartridgeTpl = DrawAmmoTpl(
-            chosenCaliber,
-            staticAmmoDist,
-            defaultCartridgeTpl,
-            weapon?.Properties?.Chambers?.FirstOrDefault()?.Properties?.Filters?.FirstOrDefault()?.Filter ?? null
-        );
+        var cartridgeTpl = DrawAmmoTpl(chosenCaliber, staticAmmoDist, defaultCartridgeTpl, GetCartridgeWhitelist(magTemplate, weapon));
         if (cartridgeTpl is null)
         {
             if (logger.IsLogEnabled(LogLevel.Debug))
@@ -1431,6 +1426,30 @@ public class ItemHelper(
     }
 
     /// <summary>
+    ///     Get the cartridges both a magazine and the chamber of its weapon accept
+    /// </summary>
+    /// <param name="magTemplate">Db template of magazine</param>
+    /// <param name="weapon">OPTIONAL - Weapon the magazine will be used for</param>
+    /// <returns>Accepted cartridge tpls, null when neither restricts them</returns>
+    protected static ISet<MongoId>? GetCartridgeWhitelist(TemplateItem magTemplate, TemplateItem? weapon)
+    {
+        // A caliber can hold cartridges the magazine refuses. The airsoft PMAG only takes BBs, which are Caliber556x45NATO
+        var magazineFilter = magTemplate.Properties?.Cartridges?.FirstOrDefault()?.Properties?.Filters?.FirstOrDefault()?.Filter;
+        var chamberFilter = weapon?.Properties?.Chambers?.FirstOrDefault()?.Properties?.Filters?.FirstOrDefault()?.Filter;
+        if (magazineFilter is null || magazineFilter.Count == 0)
+        {
+            return chamberFilter;
+        }
+
+        if (chamberFilter is null || chamberFilter.Count == 0)
+        {
+            return magazineFilter;
+        }
+
+        return magazineFilter.Where(chamberFilter.Contains).ToHashSet();
+    }
+
+    /// <summary>
     ///     Choose a random bullet type from the list of possible a magazine has
     /// </summary>
     /// <param name="magTemplate">Magazine template from Db</param>
@@ -1499,6 +1518,12 @@ public class ItemHelper(
             ammoArray.Add(
                 new ProbabilityObject<MongoId, float?>(ammoDetails.Tpl.Value, (double)ammoDetails.RelativeProbability!.Value, null)
             );
+        }
+
+        // An empty draw gives an empty MongoId rather than null, which would fill the magazine with an invalid tpl
+        if (ammoArray.Count == 0)
+        {
+            return fallbackCartridgeTpl;
         }
 
         return ammoArray.Draw().FirstOrDefault();
