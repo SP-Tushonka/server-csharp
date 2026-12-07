@@ -790,6 +790,12 @@ public class QuestHelper(
                     continue;
                 }
 
+                // Event quests leave the list once their event ends, even accepted or completed ones
+                if (!questAvailabilityHelper.ShowEventQuestToPlayer(quest.Id))
+                {
+                    continue;
+                }
+
                 quest.SptStatus = questInProfile.Status;
                 storyProgressHelper.StartChapterOfActiveTask(profile, quest.Id, quest.SptStatus.Value);
                 questsToShowPlayer.Add(quest);

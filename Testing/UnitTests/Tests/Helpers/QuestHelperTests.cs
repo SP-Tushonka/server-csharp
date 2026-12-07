@@ -24,6 +24,7 @@ public class QuestHelperTests
     private static readonly MongoId SupplyPlans = new("596a0e1686f7741ddf17dbee");
     private static readonly MongoId KindOfSabotage = new("596a101f86f7741ddb481582");
     private static readonly MongoId SupplyPlansCase = new("5938878586f7741b797c562f");
+    private static readonly MongoId FogOfWar = new("6a7637fed31fb1191903fc07");
 
     private QuestHelper _questHelper = default!;
     private SaveServer _saveServer = default!;
@@ -82,6 +83,28 @@ public class QuestHelperTests
         Assert.That(dbQuest.Rewards, Is.SameAs(dbRewards));
         Assert.That(dbQuest.Rewards, Has.Count.EqualTo(dbRewardCount));
         Assert.That(dbQuest.SptStatus, Is.EqualTo(dbStatus));
+    }
+
+    [Test]
+    public void GetClientQuests_CompletedQuestOfEndedEvent_IsHidden()
+    {
+        var sessionId = AddProfileFulfillingGoodTimes(GameEditions.STANDARD);
+        _saveServer
+            .GetProfile(sessionId)
+            .CharacterData!.PmcData!.Quests!.Add(
+                new QuestStatus
+                {
+                    QId = FogOfWar,
+                    StartTime = 0,
+                    Status = QuestStatusEnum.Success,
+                    StatusTimers = new Dictionary<QuestStatusEnum, double> { { QuestStatusEnum.Success, 0 } },
+                }
+            );
+
+        var quests = _questHelper.GetClientQuests(sessionId);
+
+        Assert.That(quests.Any(q => q.Id == FogOfWar), Is.False);
+        Assert.That(quests.Any(q => q.Id == QuestTpl.SHOOTING_CANS), Is.True);
     }
 
     [TestCase(0.1, false)]
