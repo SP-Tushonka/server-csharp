@@ -153,12 +153,12 @@ public static class Program
         var dumpItems = dump.Items.ToDictionary(item => item.Id);
         var incoming = dump
             .Items.Where(item => item.ParentId == "hideout")
-            .Select(root => OfferKey(dumpItems, dump.BarterScheme, dump.LoyalLevelItems, root))
+            .Select(root => OfferKey(dumpItems, dump.LoyalLevelItems, root))
             .ToHashSet();
 
         var stale = items
             .Values.Where(item => item.ParentId == "hideout" && !dumpItems.ContainsKey(item.Id))
-            .Where(root => incoming.Contains(OfferKey(items, barter, loyalty, root)))
+            .Where(root => incoming.Contains(OfferKey(items, loyalty, root)))
             .ToList();
         foreach (var root in stale)
         {
@@ -173,21 +173,13 @@ public static class Program
         }
     }
 
-    // The price is left out because an update reprices offers too, Peacekeeper's dollar prices moved in 1.2
-    private static string OfferKey(
-        Dictionary<MongoId, Item> items,
-        Dictionary<MongoId, List<List<BarterScheme>>> barter,
-        Dictionary<MongoId, int> loyalty,
-        Item root
-    )
+    // Price and buy limit are left out because an update can change both or turn a barter into a cash offer
+    private static string OfferKey(Dictionary<MongoId, Item> items, Dictionary<MongoId, int> loyalty, Item root)
     {
-        var currencies = barter.TryGetValue(root.Id, out var scheme)
-            ? string.Join("|", scheme.Select(option => string.Join(",", option.Select(part => part.Template).Order())))
-            : "";
         var parts = string.Join(",", Children(items, root.Id).Select(child => $"{child.SlotId}:{child.Template}").Order());
         var level = loyalty.TryGetValue(root.Id, out var value) ? value : 0;
 
-        return $"{root.Template}/{level}/{root.Upd?.BuyRestrictionMax}/{currencies}/{parts}";
+        return $"{root.Template}/{level}/{parts}";
     }
 
     private static List<Item> Children(Dictionary<MongoId, Item> items, MongoId parentId)
