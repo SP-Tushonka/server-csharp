@@ -31,8 +31,7 @@
       "ShowOnTarkovMapPvE": false,
       "SpawnMode": [
         "pve",
-        "regular",
-        "pvp-season"
+        "regular"
       ],
       "Supports": null,
       "Time": -1,
@@ -56,8 +55,7 @@
       "ShowOnTarkovMapPvE": false,
       "SpawnMode": [
         "pve",
-        "regular",
-        "pvp-season"
+        "regular"
       ],
       "Supports": null,
       "Time": -1,
@@ -68,7 +66,7 @@
       "BossChance": 100,
       "BossDifficult": "normal",
       "BossEscortAmount": "1",
-      "BossEscortDifficult": "normal",
+      "BossEscortDifficult": "easy",
       "BossEscortType": "pmcBEAR",
       "BossName": "pmcBEAR",
       "BossPlayer": false,
@@ -158,7 +156,7 @@
     },
     {
       "BossChance": 50,
-      "BossDifficult": "normal",
+      "BossDifficult": "hard",
       "BossEscortAmount": "0",
       "BossEscortDifficult": "normal",
       "BossEscortType": "pmcBEAR",
@@ -273,7 +271,7 @@
     },
     {
       "BossChance": 50,
-      "BossDifficult": "normal",
+      "BossDifficult": "hard",
       "BossEscortAmount": "0",
       "BossEscortDifficult": "normal",
       "BossEscortType": "pmcUSEC",
@@ -700,8 +698,7 @@
       "ZombieCallDeltaRadius": 20,
       "ZombieCallPeriodSec": 1,
       "ZombieCallRadiusLimit": 125,
-      "ZombieMultiplier": 5,
-      "InfectionPercentage": 0
+      "ZombieMultiplier": 5
     },
     "Khorovod": {
       "Chance": 0
@@ -793,13 +790,13 @@
           "Radius": 90
         }
       },
-      "CorePointId": 9,
+      "CorePointId": 11,
       "DelayToCanSpawnSec": 40,
       "Id": "034a5c3a-e649-4a29-abcf-1329bf9bfd67",
       "Infiltration": "",
       "Position": {
         "x": -156.87001,
-        "y": 27.1199989,
+        "y": 27.0899963,
         "z": -36.4400024
       },
       "Rotation": 199.077713,
@@ -976,13 +973,13 @@
           "Radius": 80
         }
       },
-      "CorePointId": 22,
+      "CorePointId": 17,
       "DelayToCanSpawnSec": 40,
       "Id": "07e34f39-02aa-47dc-81a0-22bf79865d2b",
       "Infiltration": "",
       "Position": {
         "x": 88.4200058,
-        "y": 21.43,
+        "y": 21.454998,
         "z": -168.57
       },
       "Rotation": 272.0034,
@@ -1007,13 +1004,13 @@
           "Radius": 90
         }
       },
-      "CorePointId": 9,
+      "CorePointId": 18,
       "DelayToCanSpawnSec": 40,
       "Id": "094ee174-233d-44ef-bc20-736ab77c342d",
       "Infiltration": "",
       "Position": {
         "x": -69.575,
-        "y": 27.218998,
+        "y": 27.1249962,
         "z": -99.7319946
       },
       "Rotation": 179.248642,
@@ -1278,13 +1275,13 @@
           "Radius": 120
         }
       },
-      "CorePointId": 16,
+      "CorePointId": 9,
       "DelayToCanSpawnSec": 40,
       "Id": "15b90531-bf89-42e7-9469-67592adb6e5e",
       "Infiltration": "",
       "Position": {
         "x": 281.22,
-        "y": 21.4098263,
+        "y": 21.36094,
         "z": 2.10700035
       },
       "Rotation": 264.516571,
@@ -1461,13 +1458,13 @@
           "Radius": 120
         }
       },
-      "CorePointId": 12,
+      "CorePointId": 22,
       "DelayToCanSpawnSec": 40,
       "Id": "19e752b4-0de5-4070-a1e2-1ffe9c74152b",
       "Infiltration": "",
       "Position": {
         "x": -253.06,
-        "y": 21.4300022,
+        "y": 21.3499985,
         "z": -378.590027
       },
       "Rotation": 76.86639,
@@ -1524,13 +1521,13 @@
           "Radius": 70
         }
       },
-      "CorePointId": 18,
+      "CorePointId": 73,
       "DelayToCanSpawnSec": 40,
       "Id": "1a98b7a9-1d19-40fd-a46c-2611193c18c1",
       "Infiltration": "",
       "Position": {
         "x": -27.0800018,
-        "y": 27.119,
+        "y": 27.1249962,
         "z": -2.06999969
       },
       "Rotation": 91.26827,
@@ -1555,13 +1552,13 @@
           "Radius": 90
         }
       },
-      "CorePointId": 3,
+      "CorePointId": 7,
       "DelayToCanSpawnSec": 40,
       "Id": "1ba46a45-5235-436f-a959-25201ef1efa2",
       "Infiltration": "",
       "Position": {
         "x": 18.861,
-        "y": 36.58,
+        "y": 36.6099968,
         "z": -81.736
       },
       "Rotation": 348.493042,
@@ -1587,13 +1584,13 @@
           "Radius": 70
         }
       },
-      "CorePointId": 22,
+      "CorePointId": 17,
       "DelayToCanSpawnSec": 40,
       "Id": "1c8f29bf-0fd6-4c5e-bfa8-0b4a65965891",
       "Infiltration": "",
       "Position": {
         "x": 80.9210052,
-        "y": 21.5700016,
+        "y": 21.4690266,
         "z": -167.82
       },
       "Rotation": 117.762833,
@@ -1739,13 +1736,13 @@
           "Radius": 60
         }
       },
-      "CorePointId": 17,
+      "CorePointId": 62,
       "DelayToCanSpawnSec": 40,
       "Id": "241780fa-bfb2-4ba5-b9e7-b680d6ab0880",
       "Infiltration": "",
       "Position": {
         "x": 490.49,
-        "y": 30.5290012,
+        "y": 30.4930553,
         "z": 189.799988
       },
       "Rotation": 76.86639,
@@ -1800,13 +1797,13 @@
           "Radius": 70
         }
       },
-      "CorePointId": 7,
+      "CorePointId": 14,
       "DelayToCanSpawnSec": 40,
       "Id": "25e96d6a-3b7a-4465-a54e-f051c9f69c2d",
       "Infiltration": "",
       "Position": {
         "x": 164.577,
-        "y": 21.4000015,
+        "y": 21.3499985,
         "z": -69.529
       },
       "Rotation": 263.716461,
@@ -1862,13 +1859,13 @@
           "Radius": 70
         }
       },
-      "CorePointId": 8,
+      "CorePointId": 96,
       "DelayToCanSpawnSec": 40,
       "Id": "27a57a11-fe49-4bf0-9ede-a36573df7694",
       "Infiltration": "",
       "Position": {
         "x": 70.7599945,
-        "y": 27.0864677,
+        "y": 27.1003761,
         "z": 170.909988
       },
       "Rotation": 0,
@@ -1923,13 +1920,13 @@
           "Radius": 110
         }
       },
-      "CorePointId": 6,
+      "CorePointId": 110,
       "DelayToCanSpawnSec": 40,
       "Id": "2806779b-7c93-4029-bd80-3965259cdcbb",
       "Infiltration": "",
       "Position": {
         "x": -260.36,
-        "y": 21.4300022,
+        "y": 21.3499985,
         "z": 219.11
       },
       "Rotation": 131.380173,
@@ -1954,13 +1951,13 @@
           "Radius": 120
         }
       },
-      "CorePointId": 12,
+      "CorePointId": 68,
       "DelayToCanSpawnSec": 40,
       "Id": "28918e93-aa97-4af4-b32f-147668466b9c",
       "Infiltration": "",
       "Position": {
         "x": -169.36,
-        "y": 21.3400021,
+        "y": 21.3672085,
         "z": -362.37
       },
       "Rotation": 346.780121,
@@ -2015,13 +2012,13 @@
           "Radius": 90
         }
       },
-      "CorePointId": 19,
+      "CorePointId": 35,
       "DelayToCanSpawnSec": 40,
       "Id": "2af6a7ee-c029-4c57-beaa-0c1859dfca1f",
       "Infiltration": "",
       "Position": {
         "x": 104.100006,
-        "y": 19.3100014,
+        "y": 19.2988987,
         "z": -393.88
       },
       "Rotation": 25.22027,
@@ -2077,13 +2074,13 @@
           "Radius": 70
         }
       },
-      "CorePointId": 3,
+      "CorePointId": 36,
       "DelayToCanSpawnSec": 40,
       "Id": "2bcf288d-0b0b-4b01-bf23-a8f6cd2e7d20",
       "Infiltration": "",
       "Position": {
         "x": 59.958,
-        "y": 36.63006,
+        "y": 36.6099968,
         "z": -81.907
       },
       "Rotation": 64.14227,
@@ -2108,13 +2105,13 @@
           "Radius": 70
         }
       },
-      "CorePointId": 19,
+      "CorePointId": 35,
       "DelayToCanSpawnSec": 40,
       "Id": "2be135f4-268c-4895-8bbb-be8732a3aa67",
       "Infiltration": "",
       "Position": {
         "x": 112.840004,
-        "y": 18.8300018,
+        "y": 18.5543938,
         "z": -366.81
       },
       "Rotation": 25.22027,
@@ -2199,13 +2196,13 @@
           "Radius": 60
         }
       },
-      "CorePointId": 17,
+      "CorePointId": 67,
       "DelayToCanSpawnSec": 40,
       "Id": "310a0f02-5e28-411d-a628-90dd8417caa0",
       "Infiltration": "",
       "Position": {
         "x": 515.6744,
-        "y": 25.3300018,
+        "y": 25.20413,
         "z": 107.53
       },
       "Rotation": 258.9735,
@@ -2230,13 +2227,13 @@
           "Radius": 60
         }
       },
-      "CorePointId": 17,
+      "CorePointId": 62,
       "DelayToCanSpawnSec": 40,
       "Id": "3182db90-bb71-44e9-b179-547f6ac637df",
       "Infiltration": "",
       "Position": {
         "x": 507.284,
-        "y": 25.6400013,
+        "y": 25.43847,
         "z": 148.496
       },
       "Rotation": 27.0172157,
@@ -2262,13 +2259,13 @@
           "Radius": 80
         }
       },
-      "CorePointId": 1,
+      "CorePointId": 5,
       "DelayToCanSpawnSec": 40,
       "Id": "33168ee7-aacb-418b-b949-055f8b319e85",
       "Infiltration": "",
       "Position": {
         "x": -65.831,
-        "y": 27.27,
+        "y": 27.265,
         "z": -275.619
       },
       "Rotation": 76.86639,
@@ -2623,13 +2620,13 @@
           "Radius": 70
         }
       },
-      "CorePointId": 5,
+      "CorePointId": 1,
       "DelayToCanSpawnSec": 40,
       "Id": "3806ee4a-b899-4242-95b1-4c46071bed0f",
       "Infiltration": "",
       "Position": {
         "x": -155.04,
-        "y": 21.38,
+        "y": 21.3622265,
         "z": -176.31
       },
       "Rotation": 351.717224,
@@ -2714,13 +2711,13 @@
           "Radius": 110
         }
       },
-      "CorePointId": 6,
+      "CorePointId": 90,
       "DelayToCanSpawnSec": 40,
       "Id": "3864c199-ea7f-462d-9020-a1d3a069deb9",
       "Infiltration": "",
       "Position": {
         "x": -138.319,
-        "y": 27.1252861,
+        "y": 27.1249962,
         "z": 153.20401
       },
       "Rotation": 238.732925,
@@ -2745,13 +2742,13 @@
           "Radius": 80
         }
       },
-      "CorePointId": 15,
+      "CorePointId": 27,
       "DelayToCanSpawnSec": 40,
       "Id": "38edb9f2-2611-460d-8b46-f81ee9fd6776",
       "Infiltration": "",
       "Position": {
         "x": -26.2800064,
-        "y": 21.455,
+        "y": 21.454998,
         "z": 81.5799942
       },
       "Rotation": 177.435867,
@@ -2867,13 +2864,13 @@
           "Radius": 70
         }
       },
-      "CorePointId": 18,
+      "CorePointId": 73,
       "DelayToCanSpawnSec": 40,
       "Id": "3cbd47aa-7cd5-466c-91e3-1d3d35f1d841",
       "Infiltration": "",
       "Position": {
         "x": -24.221,
-        "y": 27.119,
+        "y": 27.1249962,
         "z": -0.748000145
       },
       "Rotation": 91.26827,
@@ -2927,13 +2924,13 @@
           "Radius": 70
         }
       },
-      "CorePointId": 5,
+      "CorePointId": 1,
       "DelayToCanSpawnSec": 40,
       "Id": "3d8d1a57-29bf-4a8b-8f19-90359ea301b5",
       "Infiltration": "",
       "Position": {
         "x": -142.99,
-        "y": 21.38,
+        "y": 21.4526081,
         "z": -176.81
       },
       "Rotation": 351.717224,
@@ -2958,13 +2955,13 @@
           "Radius": 60
         }
       },
-      "CorePointId": 17,
+      "CorePointId": 67,
       "DelayToCanSpawnSec": 40,
       "Id": "3f109d05-fe80-4d32-9f4c-11dcb64ccbd0",
       "Infiltration": "",
       "Position": {
         "x": 515.75,
-        "y": 25.3300018,
+        "y": 25.2882328,
         "z": 105.78
       },
       "Rotation": 258.9735,
@@ -3111,13 +3108,13 @@
           "Radius": 70
         }
       },
-      "CorePointId": 22,
+      "CorePointId": 17,
       "DelayToCanSpawnSec": 40,
       "Id": "40effca1-2fba-4756-a295-528264d83e97",
       "Infiltration": "",
       "Position": {
         "x": 82.7830048,
-        "y": 21.43,
+        "y": 21.52281,
         "z": -179.78
       },
       "Rotation": 25.22027,
@@ -3172,13 +3169,13 @@
           "Radius": 110
         }
       },
-      "CorePointId": 6,
+      "CorePointId": 11,
       "DelayToCanSpawnSec": 40,
       "Id": "436d9075-2c76-47fc-ae00-eadbf8f0aef9",
       "Infiltration": "",
       "Position": {
         "x": -64.834,
-        "y": 21.3810024,
+        "y": 21.3499985,
         "z": 196.823
       },
       "Rotation": 173.220062,
@@ -3263,13 +3260,13 @@
           "Radius": 90
         }
       },
-      "CorePointId": 1,
+      "CorePointId": 107,
       "DelayToCanSpawnSec": 40,
       "Id": "477b3606-efaf-4b06-ac30-5c74ee6630ad",
       "Infiltration": "",
       "Position": {
         "x": 6.96,
-        "y": 27.12,
+        "y": 27.0899963,
         "z": -238.90799
       },
       "Rotation": 277.544922,
@@ -3294,13 +3291,13 @@
           "Radius": 75
         }
       },
-      "CorePointId": 9,
+      "CorePointId": 11,
       "DelayToCanSpawnSec": 40,
       "Id": "48d61bd6-99de-4781-bef4-e8f5490f3302",
       "Infiltration": "",
       "Position": {
         "x": -155.657013,
-        "y": 27.1199989,
+        "y": 27.0899963,
         "z": -36.6350021
       },
       "Rotation": 199.077713,
@@ -3324,13 +3321,13 @@
           "Radius": 70
         }
       },
-      "CorePointId": 5,
+      "CorePointId": 4,
       "DelayToCanSpawnSec": 40,
       "Id": "4a537db4-b715-43fb-9c9b-f6e4d8bac717",
       "Infiltration": "",
       "Position": {
         "x": -173.22,
-        "y": 21.38,
+        "y": 21.3499985,
         "z": -165.63
       },
       "Rotation": 174.43721,
@@ -3415,13 +3412,13 @@
           "Radius": 60
         }
       },
-      "CorePointId": 17,
+      "CorePointId": 62,
       "DelayToCanSpawnSec": 40,
       "Id": "4c1b43bb-ffa0-4e77-b0b3-92b790547bc9",
       "Infiltration": "",
       "Position": {
         "x": 488.69,
-        "y": 30.8700027,
+        "y": 30.691,
         "z": 189.31
       },
       "Rotation": 76.86639,
@@ -3567,13 +3564,13 @@
           "Radius": 70
         }
       },
-      "CorePointId": 22,
+      "CorePointId": 17,
       "DelayToCanSpawnSec": 40,
       "Id": "546d63a0-d7fc-4d75-8187-bd1aeca14c06",
       "Infiltration": "",
       "Position": {
         "x": 90.43201,
-        "y": 21.457,
+        "y": 21.454998,
         "z": -185.392
       },
       "Rotation": 251.944916,
@@ -3599,13 +3596,13 @@
           "Radius": 70
         }
       },
-      "CorePointId": 3,
+      "CorePointId": 36,
       "DelayToCanSpawnSec": 40,
       "Id": "56434985-a448-4936-9074-6f49bdf63931",
       "Infiltration": "",
       "Position": {
         "x": 59.119,
-        "y": 36.63006,
+        "y": 36.6099968,
         "z": -87.426
       },
       "Rotation": 57.2031174,
@@ -3811,13 +3808,13 @@
           "Radius": 110
         }
       },
-      "CorePointId": 6,
+      "CorePointId": 90,
       "DelayToCanSpawnSec": 40,
       "Id": "5d2b6645-df84-4335-936d-7605a13a4710",
       "Infiltration": "",
       "Position": {
         "x": -164.06,
-        "y": 21.3650017,
+        "y": 21.3995361,
         "z": 194.040009
       },
       "Rotation": 287.573242,
@@ -3842,13 +3839,13 @@
           "Radius": 120
         }
       },
-      "CorePointId": 12,
+      "CorePointId": 68,
       "DelayToCanSpawnSec": 40,
       "Id": "5d43c8fc-e5d0-4e5b-8dd4-92d053db4fea",
       "Infiltration": "",
       "Position": {
         "x": -207.43,
-        "y": 21.3502846,
+        "y": 21.3499985,
         "z": -354.62
       },
       "Rotation": 97.6164246,
@@ -3873,13 +3870,13 @@
           "Radius": 120
         }
       },
-      "CorePointId": 16,
+      "CorePointId": 9,
       "DelayToCanSpawnSec": 40,
       "Id": "5de63524-777d-415f-bb65-176f2cc66b96",
       "Infiltration": "",
       "Position": {
         "x": 264.680023,
-        "y": 21.3412533,
+        "y": 21.2379856,
         "z": -1.15999985
       },
       "Rotation": 182.805145,
@@ -4027,13 +4024,13 @@
           "Radius": 60
         }
       },
-      "CorePointId": 23,
+      "CorePointId": 120,
       "DelayToCanSpawnSec": 40,
       "Id": "626ca8f2-74e6-48e5-a2d3-e8b06041afcb",
       "Infiltration": "",
       "Position": {
         "x": 517.0044,
-        "y": 26.6500015,
+        "y": 26.5837612,
         "z": 72.56998
       },
       "Rotation": 258.9735,
@@ -4120,13 +4117,13 @@
           "Radius": 60
         }
       },
-      "CorePointId": 17,
+      "CorePointId": 62,
       "DelayToCanSpawnSec": 40,
       "Id": "6516947c-f98f-4d6b-b619-6b14c6236551",
       "Infiltration": "",
       "Position": {
         "x": 515.1244,
-        "y": 25.2300014,
+        "y": 25.1361542,
         "z": 132.94
       },
       "Rotation": 258.9735,
@@ -4151,13 +4148,13 @@
           "Radius": 60
         }
       },
-      "CorePointId": 17,
+      "CorePointId": 115,
       "DelayToCanSpawnSec": 40,
       "Id": "660bbec3-e1c8-4abb-8df9-79ebb1e32afe",
       "Infiltration": "",
       "Position": {
         "x": 423.628967,
-        "y": 27.138,
+        "y": 27.0872173,
         "z": 169.698
       },
       "Rotation": 76.86639,
@@ -4183,13 +4180,13 @@
           "Radius": 100
         }
       },
-      "CorePointId": 9,
+      "CorePointId": 112,
       "DelayToCanSpawnSec": 40,
       "Id": "66312a93-e049-4e6e-a7a8-e37353c1a28f",
       "Infiltration": "",
       "Position": {
         "x": -161.57,
-        "y": 27.1218243,
+        "y": 27.1343441,
         "z": -84.58
       },
       "Rotation": 34.6833954,
@@ -4274,14 +4271,14 @@
           "Radius": 60
         }
       },
-      "CorePointId": 17,
+      "CorePointId": 115,
       "DelayToCanSpawnSec": 40,
       "Id": "68985426-7ea3-4426-9ee3-17ab7006c78c",
       "Infiltration": "",
       "Position": {
-        "x": 424.401,
-        "y": 27.4830017,
-        "z": 171.551
+        "x": 424.405518,
+        "y": 27.4866848,
+        "z": 171.537231
       },
       "Rotation": 76.86639,
       "Sides": [
@@ -4396,13 +4393,13 @@
           "Radius": 70
         }
       },
-      "CorePointId": 28,
+      "CorePointId": 30,
       "DelayToCanSpawnSec": 40,
       "Id": "69fb210c-d48f-4220-b10a-793013eaa9ae",
       "Infiltration": "",
       "Position": {
         "x": 398.5,
-        "y": 18.2500019,
+        "y": 18.2955036,
         "z": -393
       },
       "Rotation": 25.22027,
@@ -4428,13 +4425,13 @@
           "Radius": 70
         }
       },
-      "CorePointId": 3,
+      "CorePointId": 6,
       "DelayToCanSpawnSec": 40,
       "Id": "6a4adaa1-c128-475a-b09b-4af6b565426b",
       "Infiltration": "",
       "Position": {
         "x": 56.58,
-        "y": 27.06,
+        "y": 27.1249962,
         "z": -11.05
       },
       "Rotation": 64.67698,
@@ -4520,13 +4517,13 @@
           "Radius": 75
         }
       },
-      "CorePointId": 24,
+      "CorePointId": 74,
       "DelayToCanSpawnSec": 40,
       "Id": "6c4ed27b-78e6-43d0-8c4d-3eddf49a0e77",
       "Infiltration": "",
       "Position": {
         "x": -55.034996,
-        "y": 27.12,
+        "y": 27.0899963,
         "z": -200.538
       },
       "Rotation": 248.358978,
@@ -4611,13 +4608,13 @@
           "Radius": 60
         }
       },
-      "CorePointId": 23,
+      "CorePointId": 120,
       "DelayToCanSpawnSec": 40,
       "Id": "718f2e0b-708a-40e8-a4f1-ef4c66bbdb0d",
       "Infiltration": "",
       "Position": {
         "x": 517.08,
-        "y": 26.6500015,
+        "y": 26.37281,
         "z": 70.81998
       },
       "Rotation": 258.9735,
@@ -4642,13 +4639,13 @@
           "Radius": 70
         }
       },
-      "CorePointId": 5,
+      "CorePointId": 2,
       "DelayToCanSpawnSec": 40,
       "Id": "71971bcf-7ae7-4444-af9d-cf65a2597d29",
       "Infiltration": "",
       "Position": {
         "x": -183.057,
-        "y": 21.373,
+        "y": 21.3499985,
         "z": -130.534
       },
       "Rotation": 174.43721,
@@ -4764,13 +4761,13 @@
           "Radius": 70
         }
       },
-      "CorePointId": 3,
+      "CorePointId": 6,
       "DelayToCanSpawnSec": 40,
       "Id": "73446ed9-6d08-420d-843d-0f974dd5d0f0",
       "Infiltration": "",
       "Position": {
         "x": 60.467,
-        "y": 36.735,
+        "y": 36.5749969,
         "z": -29.253
       },
       "Rotation": 174.43721,
@@ -5340,13 +5337,13 @@
           "Radius": 75
         }
       },
-      "CorePointId": 15,
+      "CorePointId": 27,
       "DelayToCanSpawnSec": 40,
       "Id": "7fc87472-26fa-4a6d-9afe-3db4c1daa42e",
       "Infiltration": "",
       "Position": {
         "x": -28.2820053,
-        "y": 21.5170021,
+        "y": 21.454998,
         "z": 74.645
       },
       "Rotation": 96.8581161,
@@ -5401,13 +5398,13 @@
           "Radius": 70
         }
       },
-      "CorePointId": 28,
+      "CorePointId": 54,
       "DelayToCanSpawnSec": 40,
       "Id": "80d1afb9-d671-4bf5-a5e3-9f528b84b25a",
       "Infiltration": "",
       "Position": {
         "x": 304.99,
-        "y": 18.8800011,
+        "y": 18.8004837,
         "z": -302.77002
       },
       "Rotation": 25.22027,
@@ -5493,13 +5490,13 @@
           "Radius": 70
         }
       },
-      "CorePointId": 6,
+      "CorePointId": 11,
       "DelayToCanSpawnSec": 40,
       "Id": "819d59ac-f111-4e9c-ae36-a970d5e21b7a",
       "Infiltration": "",
       "Position": {
         "x": -256.849976,
-        "y": 21.6000023,
+        "y": 21.3389587,
         "z": 131.94
       },
       "Rotation": 15.8873672,
@@ -5524,13 +5521,13 @@
           "Radius": 60
         }
       },
-      "CorePointId": 23,
+      "CorePointId": 76,
       "DelayToCanSpawnSec": 40,
       "Id": "81af7c46-f927-453c-825e-cb334e7477c6",
       "Infiltration": "",
       "Position": {
         "x": 433.659973,
-        "y": 31.3080025,
+        "y": 31.211319,
         "z": 80.8499756
       },
       "Rotation": 76.86639,
@@ -5555,13 +5552,13 @@
           "Radius": 110
         }
       },
-      "CorePointId": 6,
+      "CorePointId": 90,
       "DelayToCanSpawnSec": 40,
       "Id": "835eb7ac-471f-4330-9e72-9358c2d73349",
       "Infiltration": "",
       "Position": {
         "x": -163.34,
-        "y": 21.3653564,
+        "y": 21.3499985,
         "z": 160.96
       },
       "Rotation": 287.573242,
@@ -5586,13 +5583,13 @@
           "Radius": 70
         }
       },
-      "CorePointId": 8,
+      "CorePointId": 96,
       "DelayToCanSpawnSec": 40,
       "Id": "84384ccc-b7d3-4003-9cc6-fcf8035dde29",
       "Infiltration": "",
       "Position": {
         "x": 73.5639954,
-        "y": 27.0864677,
+        "y": 27.09815,
         "z": 170.887
       },
       "Rotation": 0,
@@ -5739,13 +5736,13 @@
           "Radius": 110
         }
       },
-      "CorePointId": 6,
+      "CorePointId": 64,
       "DelayToCanSpawnSec": 40,
       "Id": "8a06b9c0-5558-44c3-904f-ddf4671e04bd",
       "Infiltration": "",
       "Position": {
         "x": -131.069992,
-        "y": 21.3502865,
+        "y": 21.3499985,
         "z": 130.480011
       },
       "Rotation": 338.0563,
@@ -5800,13 +5797,13 @@
           "Radius": 90
         }
       },
-      "CorePointId": 19,
+      "CorePointId": 89,
       "DelayToCanSpawnSec": 40,
       "Id": "8ac5dd68-de14-4ad8-9190-15ac35961c77",
       "Infiltration": "",
       "Position": {
         "x": -3.50999451,
-        "y": 21.5100021,
+        "y": 21.4729824,
         "z": -399.28
       },
       "Rotation": 25.22027,
@@ -5892,13 +5889,13 @@
           "Radius": 80
         }
       },
-      "CorePointId": 8,
+      "CorePointId": 15,
       "DelayToCanSpawnSec": 40,
       "Id": "8bbe17ce-f5ac-4296-802b-b092efec3dbb",
       "Infiltration": "",
       "Position": {
         "x": -83.233,
-        "y": 27.1000023,
+        "y": 27.1166477,
         "z": 140.055
       },
       "Rotation": 0,
@@ -5955,13 +5952,13 @@
           "Radius": 70
         }
       },
-      "CorePointId": 14,
+      "CorePointId": 34,
       "DelayToCanSpawnSec": 40,
       "Id": "915d9c80-5b8a-4875-bd3e-91e21321f7fb",
       "Infiltration": "",
       "Position": {
         "x": -84.05,
-        "y": 27.1200027,
+        "y": 27.0899963,
         "z": 77.84
       },
       "Rotation": 64.68137,
@@ -6078,13 +6075,13 @@
           "Radius": 70
         }
       },
-      "CorePointId": 19,
+      "CorePointId": 60,
       "DelayToCanSpawnSec": 40,
       "Id": "93eac7d9-d232-4006-b7d9-206baa14f61e",
       "Infiltration": "",
       "Position": {
         "x": 201.6,
-        "y": 19.3500023,
+        "y": 18.9249687,
         "z": -389.19
       },
       "Rotation": 25.22027,
@@ -6140,13 +6137,13 @@
           "Radius": 90
         }
       },
-      "CorePointId": 14,
+      "CorePointId": 15,
       "DelayToCanSpawnSec": 40,
       "Id": "95bce193-eb9b-43d1-8166-05bf23fd5e71",
       "Infiltration": "",
       "Position": {
         "x": -93.382,
-        "y": 27.1000023,
+        "y": 27.0899963,
         "z": 139.597992
       },
       "Rotation": 0,
@@ -6261,13 +6258,13 @@
           "Radius": 70
         }
       },
-      "CorePointId": 28,
+      "CorePointId": 52,
       "DelayToCanSpawnSec": 40,
       "Id": "9868f9fa-bb66-4e87-82b3-b773cbc080c3",
       "Infiltration": "",
       "Position": {
         "x": 284.123,
-        "y": 20.9830017,
+        "y": 20.946991,
         "z": -195.844009
       },
       "Rotation": 263.716461,
@@ -6323,13 +6320,13 @@
           "Radius": 90
         }
       },
-      "CorePointId": 15,
+      "CorePointId": 27,
       "DelayToCanSpawnSec": 40,
       "Id": "9ad0a31c-c60e-4eae-b726-2638fe49b52c",
       "Infiltration": "",
       "Position": {
         "x": -26.5500031,
-        "y": 21.5170021,
+        "y": 21.454998,
         "z": 75.45
       },
       "Rotation": 76.86639,
@@ -6354,13 +6351,13 @@
           "Radius": 60
         }
       },
-      "CorePointId": 17,
+      "CorePointId": 62,
       "DelayToCanSpawnSec": 40,
       "Id": "a080fd80-804f-47a8-8ce5-14ace76b9d2d",
       "Infiltration": "",
       "Position": {
         "x": 515.2,
-        "y": 25.2300014,
+        "y": 25.11457,
         "z": 131.19
       },
       "Rotation": 258.9735,
@@ -6597,13 +6594,13 @@
           "Radius": 90
         }
       },
-      "CorePointId": 3,
+      "CorePointId": 7,
       "DelayToCanSpawnSec": 40,
       "Id": "aa23f4a8-4775-46f2-b40b-a8fef176210a",
       "Infiltration": "",
       "Position": {
         "x": 20.18,
-        "y": 36.6251869,
+        "y": 36.6099968,
         "z": -80.62
       },
       "Rotation": 53.03254,
@@ -6659,13 +6656,13 @@
           "Radius": 90
         }
       },
-      "CorePointId": 9,
+      "CorePointId": 112,
       "DelayToCanSpawnSec": 40,
       "Id": "ae584023-68d3-4b1d-8c98-15587a0bdc62",
       "Infiltration": "",
       "Position": {
         "x": -158.840012,
-        "y": 27.1199989,
+        "y": 27.0899963,
         "z": -73.64
       },
       "Rotation": 0,
@@ -6691,13 +6688,13 @@
           "Radius": 110
         }
       },
-      "CorePointId": 16,
+      "CorePointId": 8,
       "DelayToCanSpawnSec": 40,
       "Id": "b1b94db6-a075-4a18-bafc-9ea6128d3972",
       "Infiltration": "",
       "Position": {
         "x": 252.91,
-        "y": 21.4840012,
+        "y": 21.3499985,
         "z": 15.58
       },
       "Rotation": 345.420654,
@@ -6722,13 +6719,13 @@
           "Radius": 70
         }
       },
-      "CorePointId": 28,
+      "CorePointId": 38,
       "DelayToCanSpawnSec": 40,
       "Id": "b1d02816-ea93-4acd-8eec-8b5dcbd10367",
       "Infiltration": "",
       "Position": {
         "x": 306.2,
-        "y": 17.420002,
+        "y": 17.40301,
         "z": -388.7
       },
       "Rotation": 25.22027,
@@ -6845,13 +6842,13 @@
           "Radius": 120
         }
       },
-      "CorePointId": 12,
+      "CorePointId": 22,
       "DelayToCanSpawnSec": 40,
       "Id": "b4ef2b41-c78e-418f-8a9c-5902b3d25c8c",
       "Infiltration": "",
       "Position": {
         "x": -251.92,
-        "y": 21.4300022,
+        "y": 21.3499985,
         "z": -375.93
       },
       "Rotation": 76.86639,
@@ -6936,13 +6933,13 @@
           "Radius": 90
         }
       },
-      "CorePointId": 3,
+      "CorePointId": 7,
       "DelayToCanSpawnSec": 40,
       "Id": "b81518b5-0d0e-4f35-960d-8c11f1abefc7",
       "Infiltration": "",
       "Position": {
         "x": 14.8699989,
-        "y": 36.58,
+        "y": 36.6099968,
         "z": -81.87
       },
       "Rotation": 348.493042,
@@ -6997,13 +6994,13 @@
           "Radius": 70
         }
       },
-      "CorePointId": 12,
+      "CorePointId": 69,
       "DelayToCanSpawnSec": 40,
       "Id": "b8a9dd56-e97f-4158-94f4-3e021d555e8d",
       "Infiltration": "",
       "Position": {
         "x": -245.079987,
-        "y": 21.3400021,
+        "y": 21.5089989,
         "z": -269.19
       },
       "Rotation": 346.780121,
@@ -7059,13 +7056,13 @@
           "Radius": 70
         }
       },
-      "CorePointId": 5,
+      "CorePointId": 2,
       "DelayToCanSpawnSec": 40,
       "Id": "ba5f5088-6bf2-4d63-a512-f8c9bdf875c9",
       "Infiltration": "",
       "Position": {
         "x": -173.06,
-        "y": 21.539,
+        "y": 21.5307732,
         "z": -120.93
       },
       "Rotation": 174.43721,
@@ -7090,13 +7087,13 @@
           "Radius": 60
         }
       },
-      "CorePointId": 23,
+      "CorePointId": 120,
       "DelayToCanSpawnSec": 40,
       "Id": "bb121bed-8bff-4482-990d-6da2233c7c85",
       "Infiltration": "",
       "Position": {
         "x": 496.349976,
-        "y": 26.28,
+        "y": 26.2448883,
         "z": 49.3499756
       },
       "Rotation": 258.9735,
@@ -7273,13 +7270,13 @@
           "Radius": 70
         }
       },
-      "CorePointId": 5,
+      "CorePointId": 3,
       "DelayToCanSpawnSec": 40,
       "Id": "c2b8a357-4d0e-4253-89ee-cb06f092ebc1",
       "Infiltration": "",
       "Position": {
         "x": -138.05,
-        "y": 21.37,
+        "y": 21.3499985,
         "z": -124.74
       },
       "Rotation": 174.43721,
@@ -7304,13 +7301,13 @@
           "Radius": 70
         }
       },
-      "CorePointId": 6,
+      "CorePointId": 11,
       "DelayToCanSpawnSec": 40,
       "Id": "c43b5829-1635-4fac-863e-1adb7ac5aee5",
       "Infiltration": "",
       "Position": {
         "x": -252.84,
-        "y": 21.45,
+        "y": 21.3499985,
         "z": 64.03
       },
       "Rotation": 81.599556,
@@ -7335,13 +7332,13 @@
           "Radius": 70
         }
       },
-      "CorePointId": 27,
+      "CorePointId": 17,
       "DelayToCanSpawnSec": 40,
       "Id": "c5fd3d67-e1ee-4d5a-8d3f-1113ecd32a7e",
       "Infiltration": "",
       "Position": {
         "x": 82.082,
-        "y": 21.457,
+        "y": 21.4556828,
         "z": -205.736008
       },
       "Rotation": 338.576935,
@@ -7366,13 +7363,13 @@
           "Radius": 120
         }
       },
-      "CorePointId": 4,
+      "CorePointId": 89,
       "DelayToCanSpawnSec": 40,
       "Id": "c962eb91-85b2-4f55-b96f-1727ce370a42",
       "Infiltration": "",
       "Position": {
         "x": -22.916,
-        "y": 20.4480019,
+        "y": 20.48989,
         "z": -348.080017
       },
       "Rotation": 25.22027,
@@ -7428,13 +7425,13 @@
           "Radius": 70
         }
       },
-      "CorePointId": 14,
+      "CorePointId": 34,
       "DelayToCanSpawnSec": 40,
       "Id": "cb2934b0-f7af-4493-9417-0b30c736c634",
       "Infiltration": "",
       "Position": {
         "x": -76.798996,
-        "y": 27.1200027,
+        "y": 27.0899963,
         "z": 83.478
       },
       "Rotation": 282.5483,
@@ -7459,13 +7456,13 @@
           "Radius": 80
         }
       },
-      "CorePointId": 9,
+      "CorePointId": 103,
       "DelayToCanSpawnSec": 40,
       "Id": "ce315b11-877a-464c-83fa-3abdc1f0fe04",
       "Infiltration": "",
       "Position": {
         "x": -69.982,
-        "y": 27.168,
+        "y": 27.159996,
         "z": -27.945
       },
       "Rotation": 102.751755,
@@ -7550,13 +7547,13 @@
           "Radius": 110
         }
       },
-      "CorePointId": 6,
+      "CorePointId": 64,
       "DelayToCanSpawnSec": 40,
       "Id": "d04ce946-ae12-4c6d-8998-f9cf2d109770",
       "Infiltration": "",
       "Position": {
-        "x": -179.2,
-        "y": 21.3650017,
+        "x": -179.200012,
+        "y": 21.3499985,
         "z": 109.593
       },
       "Rotation": 287.573242,
@@ -7581,13 +7578,13 @@
           "Radius": 70
         }
       },
-      "CorePointId": 5,
+      "CorePointId": 2,
       "DelayToCanSpawnSec": 40,
       "Id": "d16ebc22-6291-4341-9327-01823e9db7de",
       "Infiltration": "",
       "Position": {
         "x": -163.94,
-        "y": 21.54,
+        "y": 21.5163174,
         "z": -121.81
       },
       "Rotation": 174.43721,
@@ -7613,13 +7610,13 @@
           "Radius": 70
         }
       },
-      "CorePointId": 3,
+      "CorePointId": 6,
       "DelayToCanSpawnSec": 40,
       "Id": "d17d573b-f1d0-4f6b-a037-1885752f1907",
       "Infiltration": "",
       "Position": {
         "x": 59.221,
-        "y": 36.735,
+        "y": 36.5749969,
         "z": -28.921
       },
       "Rotation": 174.43721,
@@ -7827,13 +7824,13 @@
           "Radius": 60
         }
       },
-      "CorePointId": 17,
+      "CorePointId": 62,
       "DelayToCanSpawnSec": 40,
       "Id": "d597f4d1-8935-4585-86af-a1470ff57eba",
       "Infiltration": "",
       "Position": {
         "x": 507.359619,
-        "y": 25.6400013,
+        "y": 25.1101341,
         "z": 146.746
       },
       "Rotation": 146.452744,
@@ -7888,13 +7885,13 @@
           "Radius": 80
         }
       },
-      "CorePointId": 10,
+      "CorePointId": 19,
       "DelayToCanSpawnSec": 40,
       "Id": "d8683ca4-b744-4573-94f0-fd0cc294e09c",
       "Infiltration": "",
       "Position": {
         "x": -30.0230026,
-        "y": 21.455,
+        "y": 21.454998,
         "z": 81.76799
       },
       "Rotation": 177.435867,
@@ -7980,13 +7977,13 @@
           "Radius": 90
         }
       },
-      "CorePointId": 3,
+      "CorePointId": 6,
       "DelayToCanSpawnSec": 40,
       "Id": "d9686a7f-9e38-4229-8879-fd4e46d71e2b",
       "Infiltration": "",
       "Position": {
         "x": 24.0299988,
-        "y": 36.58,
+        "y": 36.6099968,
         "z": -38.05
       },
       "Rotation": 232.64743,
@@ -8011,13 +8008,13 @@
           "Radius": 70
         }
       },
-      "CorePointId": 2,
+      "CorePointId": 36,
       "DelayToCanSpawnSec": 40,
       "Id": "d9ca9b61-4632-421e-94f8-7e798935414d",
       "Infiltration": "",
       "Position": {
         "x": 59.081,
-        "y": 36.63006,
+        "y": 36.6099968,
         "z": -90.855
       },
       "Rotation": 0,
@@ -8073,13 +8070,13 @@
           "Radius": 70
         }
       },
-      "CorePointId": 15,
+      "CorePointId": 27,
       "DelayToCanSpawnSec": 40,
       "Id": "daac16c3-3e17-4a3f-b201-af57379d711b",
       "Infiltration": "",
       "Position": {
         "x": -26.4800034,
-        "y": 21.5170021,
+        "y": 21.454998,
         "z": 81.67999
       },
       "Rotation": 96.8581161,
@@ -8104,13 +8101,13 @@
           "Radius": 60
         }
       },
-      "CorePointId": 23,
+      "CorePointId": 120,
       "DelayToCanSpawnSec": 40,
       "Id": "dabc659a-836d-4070-81b2-f828fec299e4",
       "Infiltration": "",
       "Position": {
         "x": 496.274353,
-        "y": 26.28,
+        "y": 26.21671,
         "z": 51.0999756
       },
       "Rotation": 258.9735,
@@ -8315,13 +8312,13 @@
           "Radius": 80
         }
       },
-      "CorePointId": 24,
+      "CorePointId": 74,
       "DelayToCanSpawnSec": 40,
       "Id": "de77da19-4616-4823-beba-4b1c2cee5a25",
       "Infiltration": "",
       "Position": {
         "x": -51.92,
-        "y": 27.12,
+        "y": 27.0899963,
         "z": -204.12999
       },
       "Rotation": 248.358978,
@@ -8346,13 +8343,13 @@
           "Radius": 120
         }
       },
-      "CorePointId": 12,
+      "CorePointId": 22,
       "DelayToCanSpawnSec": 40,
       "Id": "df799e48-93d9-4f54-8d66-0899be786d8d",
       "Infiltration": "",
       "Position": {
         "x": -241.2,
-        "y": 21.3502846,
+        "y": 21.3499985,
         "z": -376.030029
       },
       "Rotation": 76.86639,
@@ -8409,13 +8406,13 @@
           "Radius": 80
         }
       },
-      "CorePointId": 9,
+      "CorePointId": 112,
       "DelayToCanSpawnSec": 40,
       "Id": "e2bfb6ff-5d49-4291-9c4e-4d53e0da5961",
       "Infiltration": "",
       "Position": {
         "x": -157.41,
-        "y": 27.1199989,
+        "y": 27.0899963,
         "z": -72.74
       },
       "Rotation": 0,
@@ -8440,13 +8437,13 @@
           "Radius": 80
         }
       },
-      "CorePointId": 1,
+      "CorePointId": 5,
       "DelayToCanSpawnSec": 40,
       "Id": "e3b3fb13-980f-48f3-ad9d-6fc39b01d92b",
       "Infiltration": "",
       "Position": {
         "x": -70.54,
-        "y": 27.12,
+        "y": 27.0899963,
         "z": -286.789978
       },
       "Rotation": 253.1366,
@@ -8531,13 +8528,13 @@
           "Radius": 70
         }
       },
-      "CorePointId": 5,
+      "CorePointId": 1,
       "DelayToCanSpawnSec": 40,
       "Id": "e86ba94a-2eb1-4cb5-90f9-3db3b9842a4d",
       "Infiltration": "",
       "Position": {
         "x": -180.98,
-        "y": 21.373,
+        "y": 21.3499985,
         "z": -144.7
       },
       "Rotation": 174.43721,
@@ -8562,13 +8559,13 @@
           "Radius": 120
         }
       },
-      "CorePointId": 16,
+      "CorePointId": 28,
       "DelayToCanSpawnSec": 40,
       "Id": "e8addc44-c799-47e4-bb78-29d7cb41f820",
       "Infiltration": "",
       "Position": {
         "x": 242.690018,
-        "y": 19.9140015,
+        "y": 19.9878788,
         "z": 94.02
       },
       "Rotation": 271.261841,
@@ -8623,13 +8620,13 @@
           "Radius": 70
         }
       },
-      "CorePointId": 7,
+      "CorePointId": 13,
       "DelayToCanSpawnSec": 40,
       "Id": "ea01f1cb-2cac-42bc-a26c-8551dfb3d9e5",
       "Infiltration": "",
       "Position": {
         "x": 273.330017,
-        "y": 21.460001,
+        "y": 21.3499985,
         "z": -46
       },
       "Rotation": 263.716461,
@@ -8654,13 +8651,13 @@
           "Radius": 110
         }
       },
-      "CorePointId": 6,
+      "CorePointId": 90,
       "DelayToCanSpawnSec": 40,
       "Id": "ea115f68-b1e8-4849-9b52-c14108a510ee",
       "Infiltration": "",
       "Position": {
         "x": -154.54,
-        "y": 21.3502865,
+        "y": 21.3499985,
         "z": 159.28
       },
       "Rotation": 76.86639,
@@ -8685,13 +8682,13 @@
           "Radius": 90
         }
       },
-      "CorePointId": 9,
+      "CorePointId": 112,
       "DelayToCanSpawnSec": 40,
       "Id": "eaa0829b-166a-4074-aeb5-a506227b792e",
       "Infiltration": "",
       "Position": {
         "x": -158.596008,
-        "y": 27.1218243,
+        "y": 27.0991478,
         "z": -84.05499
       },
       "Rotation": 34.6833954,
@@ -8747,13 +8744,13 @@
           "Radius": 80
         }
       },
-      "CorePointId": 1,
+      "CorePointId": 70,
       "DelayToCanSpawnSec": 40,
       "Id": "edcbe0bb-a0b1-40fa-8348-812c8ecff724",
       "Infiltration": "",
       "Position": {
         "x": -70.473,
-        "y": 27.12,
+        "y": 27.0899963,
         "z": -261.667
       },
       "Rotation": 266.3813,
@@ -8778,13 +8775,13 @@
           "Radius": 70
         }
       },
-      "CorePointId": 28,
+      "CorePointId": 32,
       "DelayToCanSpawnSec": 40,
       "Id": "edddd446-8987-4e22-87da-35a017f6cfc6",
       "Infiltration": "",
       "Position": {
         "x": 434.900024,
-        "y": 16.8800011,
+        "y": 16.747776,
         "z": -258.8
       },
       "Rotation": 263.716461,
@@ -8810,13 +8807,13 @@
           "Radius": 90
         }
       },
-      "CorePointId": 8,
+      "CorePointId": 15,
       "DelayToCanSpawnSec": 40,
       "Id": "f05a45ce-d090-4378-9b80-986e9d212fd0",
       "Infiltration": "",
       "Position": {
         "x": -87.519,
-        "y": 27.1000023,
+        "y": 27.0930271,
         "z": 140.036987
       },
       "Rotation": 0,
@@ -8841,13 +8838,13 @@
           "Radius": 80
         }
       },
-      "CorePointId": 9,
+      "CorePointId": 103,
       "DelayToCanSpawnSec": 40,
       "Id": "f112b1cc-ceb0-44bf-9568-4a864092f3e7",
       "Infiltration": "",
       "Position": {
         "x": -69.872,
-        "y": 27.168,
+        "y": 27.159996,
         "z": -26.6200027
       },
       "Rotation": 102.751755,
@@ -8933,13 +8930,13 @@
           "Radius": 120
         }
       },
-      "CorePointId": 16,
+      "CorePointId": 9,
       "DelayToCanSpawnSec": 40,
       "Id": "f2357f7c-bc36-49c6-a523-71f47f400bc4",
       "Infiltration": "",
       "Position": {
         "x": 280.98,
-        "y": 21.37,
+        "y": 21.3499985,
         "z": 28.06
       },
       "Rotation": 271.261841,
@@ -8964,13 +8961,13 @@
           "Radius": 70
         }
       },
-      "CorePointId": 5,
+      "CorePointId": 3,
       "DelayToCanSpawnSec": 40,
       "Id": "f4b48328-c25e-47fb-ba3b-3bdd133d592e",
       "Infiltration": "",
       "Position": {
         "x": -153.12,
-        "y": 21.36,
+        "y": 21.3499985,
         "z": -125.94
       },
       "Rotation": 174.43721,
@@ -8996,13 +8993,13 @@
           "Radius": 75
         }
       },
-      "CorePointId": 24,
+      "CorePointId": 74,
       "DelayToCanSpawnSec": 40,
       "Id": "f5c0fe75-030f-4908-8f32-3008170659c4",
       "Infiltration": "",
       "Position": {
         "x": -35.6460037,
-        "y": 27.3000011,
+        "y": 27.26777,
         "z": -194.558
       },
       "Rotation": 0,
@@ -9391,6 +9388,38 @@
     {
       "TemplateId": "634959225289190e5e773b3b",
       "Value": 6
+    },
+    {
+      "TemplateId": "68f260d7b84c6e1f8a09cffd",
+      "Value": 1
+    },
+    {
+      "TemplateId": "68f25faa22c8979ee308f4da",
+      "Value": 1
+    },
+    {
+      "TemplateId": "66572c82ad599021091c6118",
+      "Value": 1
+    },
+    {
+      "TemplateId": "68f25f1201fb9de974058be4",
+      "Value": 1
+    },
+    {
+      "TemplateId": "68f25eef19a2b503d70dc291",
+      "Value": 1
+    },
+    {
+      "TemplateId": "68f25f3a5d977110860c3350",
+      "Value": 1
+    },
+    {
+      "TemplateId": "655c673673a43e23e857aebd",
+      "Value": 1
+    },
+    {
+      "TemplateId": "68f25eba19a2b503d70dc28f",
+      "Value": 1
     }
   ],
   "secretExits": [

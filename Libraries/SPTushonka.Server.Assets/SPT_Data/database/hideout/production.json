@@ -270,14 +270,11 @@
           "isEncoded": false,
           "isSpawnedInSession": false,
           "type": "Item"
-        },
-        {
-          "type": "QuestComplete"
         }
       ],
       "productionTime": 8000.0,
       "needFuelForAllProductionTime": false,
-      "locked": true,
+      "locked": false,
       "endProduct": "628d0618d1ba6e4fa07ce5a4",
       "continuous": false,
       "count": 1,
@@ -11006,7 +11003,7 @@
       "requirements": [
         {
           "areaType": 10,
-          "requiredLevel": 1,
+          "requiredLevel": 3,
           "type": "Area"
         },
         {
@@ -11028,14 +11025,11 @@
         {
           "templateId": "63a0b208f444d32d6f03ea1e",
           "type": "Tool"
-        },
-        {
-          "type": "QuestComplete"
         }
       ],
       "productionTime": 3000.0,
       "needFuelForAllProductionTime": false,
-      "locked": true,
+      "locked": false,
       "endProduct": "5d6e6911a4b9361bd5780d52",
       "continuous": false,
       "count": 40,

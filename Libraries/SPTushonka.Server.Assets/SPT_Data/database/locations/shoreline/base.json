@@ -33,8 +33,7 @@
       "ShowOnTarkovMapPvE": false,
       "SpawnMode": [
         "pve",
-        "regular",
-        "pvp-season"
+        "regular"
       ],
       "Supports": null,
       "Time": -1,
@@ -135,8 +134,7 @@
       "ShowOnTarkovMapPvE": false,
       "SpawnMode": [
         "pve",
-        "regular",
-        "pvp-season"
+        "regular"
       ],
       "Supports": null,
       "Time": -1,
@@ -222,7 +220,7 @@
       "BossChance": 50,
       "BossDifficult": "normal",
       "BossEscortAmount": "0",
-      "BossEscortDifficult": "normal",
+      "BossEscortDifficult": "hard",
       "BossEscortType": "pmcBEAR",
       "BossName": "pmcBEAR",
       "BossPlayer": false,
@@ -270,7 +268,7 @@
     },
     {
       "BossChance": 100,
-      "BossDifficult": "easy",
+      "BossDifficult": "normal",
       "BossEscortAmount": "1",
       "BossEscortDifficult": "normal",
       "BossEscortType": "pmcUSEC",
@@ -295,7 +293,7 @@
     },
     {
       "BossChance": 100,
-      "BossDifficult": "easy",
+      "BossDifficult": "normal",
       "BossEscortAmount": "0",
       "BossEscortDifficult": "normal",
       "BossEscortType": "pmcUSEC",
@@ -347,7 +345,7 @@
       "BossChance": 50,
       "BossDifficult": "normal",
       "BossEscortAmount": "0",
-      "BossEscortDifficult": "hard",
+      "BossEscortDifficult": "normal",
       "BossEscortType": "pmcUSEC",
       "BossName": "pmcUSEC",
       "BossPlayer": false,
@@ -926,8 +924,7 @@
       "ZombieCallDeltaRadius": 20,
       "ZombieCallPeriodSec": 1,
       "ZombieCallRadiusLimit": 200,
-      "ZombieMultiplier": 5,
-      "InfectionPercentage": 0
+      "ZombieMultiplier": 5
     },
     "Khorovod": {
       "Chance": 0
@@ -11114,6 +11111,34 @@
     {
       "TemplateId": "634959225289190e5e773b3b",
       "Value": 6
+    },
+    {
+      "TemplateId": "6ad9cd192b8132e9720f993a",
+      "Value": 0
+    },
+    {
+      "TemplateId": "655c669103999d3c810c025b",
+      "Value": 1
+    },
+    {
+      "TemplateId": "68f25faa22c8979ee308f4da",
+      "Value": 1
+    },
+    {
+      "TemplateId": "68f25eef19a2b503d70dc291",
+      "Value": 1
+    },
+    {
+      "TemplateId": "655c673673a43e23e857aebd",
+      "Value": 1
+    },
+    {
+      "TemplateId": "6ad9cf0b5394c084310cac90",
+      "Value": 1
+    },
+    {
+      "TemplateId": "68f25ce9b2b53abd200b9551",
+      "Value": 1
     }
   ],
   "secretExits": [

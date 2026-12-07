@@ -31,8 +31,7 @@
       "ShowOnTarkovMapPvE": false,
       "SpawnMode": [
         "pve",
-        "regular",
-        "pvp-season"
+        "regular"
       ],
       "Supports": [
         {
@@ -165,7 +164,7 @@
       "BossChance": 100,
       "BossDifficult": "hard",
       "BossEscortAmount": "1",
-      "BossEscortDifficult": "normal",
+      "BossEscortDifficult": "hard",
       "BossEscortType": "pmcUSEC",
       "BossName": "pmcUSEC",
       "BossPlayer": false,
@@ -232,7 +231,7 @@
     },
     {
       "BossChance": 50,
-      "BossDifficult": "hard",
+      "BossDifficult": "normal",
       "BossEscortAmount": "0",
       "BossEscortDifficult": "normal",
       "BossEscortType": "pmcUSEC",
@@ -255,7 +254,7 @@
     },
     {
       "BossChance": 50,
-      "BossDifficult": "hard",
+      "BossDifficult": "easy",
       "BossEscortAmount": "0",
       "BossEscortDifficult": "normal",
       "BossEscortType": "pmcUSEC",
@@ -303,7 +302,7 @@
       "BossChance": 100,
       "BossDifficult": "impossible",
       "BossEscortAmount": "1",
-      "BossEscortDifficult": "normal",
+      "BossEscortDifficult": "hard",
       "BossEscortType": "pmcBEAR",
       "BossName": "pmcBEAR",
       "BossPlayer": false,
@@ -370,7 +369,7 @@
     },
     {
       "BossChance": 50,
-      "BossDifficult": "hard",
+      "BossDifficult": "normal",
       "BossEscortAmount": "0",
       "BossEscortDifficult": "normal",
       "BossEscortType": "pmcBEAR",
@@ -817,8 +816,7 @@
       "ZombieCallDeltaRadius": 20,
       "ZombieCallPeriodSec": 1,
       "ZombieCallRadiusLimit": 125,
-      "ZombieMultiplier": 5,
-      "InfectionPercentage": 0
+      "ZombieMultiplier": 5
     },
     "Khorovod": {
       "Chance": 0
@@ -827,11 +825,22 @@
   "MinMaxBots": [],
   "SpawnPointParams": [
     {
-      "BotZoneName": "ZoneSubStorage",
+      "Id": "0046beaa-6af4-40d6-b031-b73a4d9229f7",
+      "Position": {
+        "x": 31.49,
+        "y": -12.2499924,
+        "z": -146.815
+      },
+      "Rotation": 79.13992,
+      "Sides": [
+        "Savage"
+      ],
       "Categories": [
         "Player",
         "Bot"
       ],
+      "Infiltration": "",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -843,25 +852,25 @@
           "Radius": 20
         }
       },
-      "CorePointId": 6,
-      "DelayToCanSpawnSec": 4,
-      "Id": "0046beaa-6af4-40d6-b031-b73a4d9229f7",
-      "Infiltration": "",
-      "Position": {
-        "x": 31.49,
-        "y": -12.2260056,
-        "z": -146.815
-      },
-      "Rotation": 79.13992,
-      "Sides": [
-        "Savage"
-      ]
+      "BotZoneName": "ZoneSubStorage",
+      "CorePointId": 20
     },
     {
-      "BotZoneName": "",
+      "Id": "00c42177-c407-4f54-9382-2d1044cc5970",
+      "Position": {
+        "x": 148.69,
+        "y": -10.8204985,
+        "z": 38.0700073
+      },
+      "Rotation": 201.86,
+      "Sides": [
+        "All"
+      ],
       "Categories": [
         "Player"
       ],
+      "Infiltration": "Common",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -873,26 +882,26 @@
           "Radius": 50
         }
       },
-      "CorePointId": 0,
-      "DelayToCanSpawnSec": 4,
-      "Id": "00c42177-c407-4f54-9382-2d1044cc5970",
-      "Infiltration": "Common",
-      "Position": {
-        "x": 148.69,
-        "y": -10.8204985,
-        "z": 38.0700073
-      },
-      "Rotation": 201.86,
-      "Sides": [
-        "All"
-      ]
+      "BotZoneName": "",
+      "CorePointId": 0
     },
     {
-      "BotZoneName": "ZoneBarrack",
+      "Id": "0191ca45-e575-4f46-838a-e3c817badd84",
+      "Position": {
+        "x": -255.55,
+        "y": -5.29999542,
+        "z": -5.03
+      },
+      "Rotation": 84.70626,
+      "Sides": [
+        "Savage"
+      ],
       "Categories": [
         "Player",
         "Bot"
       ],
+      "Infiltration": "",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -904,26 +913,26 @@
           "Radius": 150
         }
       },
-      "CorePointId": 7,
-      "DelayToCanSpawnSec": 4,
-      "Id": "0191ca45-e575-4f46-838a-e3c817badd84",
-      "Infiltration": "",
-      "Position": {
-        "x": -255.55,
-        "y": -5.246002,
-        "z": -5.03
-      },
-      "Rotation": 84.70626,
-      "Sides": [
-        "Savage"
-      ]
+      "BotZoneName": "ZoneBarrack",
+      "CorePointId": 9
     },
     {
-      "BotZoneName": "ZoneRailStrorage",
+      "Id": "01ab7938-e8ec-45a8-9435-0ce639927784",
+      "Position": {
+        "x": 137.168,
+        "y": -6.473221,
+        "z": -231.952
+      },
+      "Rotation": 281.0713,
+      "Sides": [
+        "Savage"
+      ],
       "Categories": [
         "Player",
         "Bot"
       ],
+      "Infiltration": "",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -935,25 +944,25 @@
           "Radius": 80
         }
       },
-      "CorePointId": 2,
-      "DelayToCanSpawnSec": 4,
-      "Id": "01ab7938-e8ec-45a8-9435-0ce639927784",
-      "Infiltration": "",
-      "Position": {
-        "x": 137.168,
-        "y": -6.505005,
-        "z": -231.952
-      },
-      "Rotation": 281.0713,
-      "Sides": [
-        "Savage"
-      ]
+      "BotZoneName": "ZoneRailStrorage",
+      "CorePointId": 10
     },
     {
-      "BotZoneName": "",
+      "Id": "0438fda7-9b94-4052-a234-211b5598ec62",
+      "Position": {
+        "x": -115.929993,
+        "y": -5.47,
+        "z": -22.95398
+      },
+      "Rotation": 170,
+      "Sides": [
+        "All"
+      ],
       "Categories": [
         "Player"
       ],
+      "Infiltration": "Common",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -965,26 +974,26 @@
           "Radius": 50
         }
       },
-      "CorePointId": 0,
-      "DelayToCanSpawnSec": 4,
-      "Id": "0438fda7-9b94-4052-a234-211b5598ec62",
-      "Infiltration": "Common",
-      "Position": {
-        "x": -115.929993,
-        "y": -5.47,
-        "z": -22.95398
-      },
-      "Rotation": 170,
-      "Sides": [
-        "All"
-      ]
+      "BotZoneName": "",
+      "CorePointId": 0
     },
     {
-      "BotZoneName": "",
+      "Id": "0741db23-e8c9-474a-8c0b-ec7e6f5ebe78",
+      "Position": {
+        "x": -45.5930176,
+        "y": -6.478,
+        "z": 29.5580139
+      },
+      "Rotation": 28.0800037,
+      "Sides": [
+        "Pmc"
+      ],
       "Categories": [
         "Coop",
         "Group"
       ],
+      "Infiltration": "Common",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -996,40 +1005,11 @@
           "Radius": 100
         }
       },
-      "CorePointId": 0,
-      "DelayToCanSpawnSec": 4,
-      "Id": "0741db23-e8c9-474a-8c0b-ec7e6f5ebe78",
-      "Infiltration": "Common",
-      "Position": {
-        "x": -45.5930176,
-        "y": -6.478,
-        "z": 29.5580139
-      },
-      "Rotation": 28.0800037,
-      "Sides": [
-        "Pmc"
-      ]
+      "BotZoneName": "",
+      "CorePointId": 0
     },
     {
-      "BotZoneName": "",
-      "Categories": [
-        "Player"
-      ],
-      "ColliderParams": {
-        "_parent": "SpawnSphereParams",
-        "_props": {
-          "Center": {
-            "x": 0,
-            "y": 0,
-            "z": 0
-          },
-          "Radius": 50
-        }
-      },
-      "CorePointId": 0,
-      "DelayToCanSpawnSec": 4,
       "Id": "08f46995-7af7-4f7f-85d2-be46143d1ed0",
-      "Infiltration": "Common",
       "Position": {
         "x": 62.28003,
         "y": -6.927332,
@@ -1038,13 +1018,12 @@
       "Rotation": 7.00999975,
       "Sides": [
         "All"
-      ]
-    },
-    {
-      "BotZoneName": "",
+      ],
       "Categories": [
         "Player"
       ],
+      "Infiltration": "Common",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -1056,10 +1035,11 @@
           "Radius": 50
         }
       },
-      "CorePointId": 0,
-      "DelayToCanSpawnSec": 4,
+      "BotZoneName": "",
+      "CorePointId": 0
+    },
+    {
       "Id": "0a5669a9-4221-4e76-b4ac-67ea8c8bfc7e",
-      "Infiltration": "Common",
       "Position": {
         "x": 86.823,
         "y": -6.77,
@@ -1068,13 +1048,12 @@
       "Rotation": 254.950012,
       "Sides": [
         "All"
-      ]
-    },
-    {
-      "BotZoneName": "",
+      ],
       "Categories": [
         "Player"
       ],
+      "Infiltration": "Common",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -1086,10 +1065,11 @@
           "Radius": 50
         }
       },
-      "CorePointId": 0,
-      "DelayToCanSpawnSec": 4,
+      "BotZoneName": "",
+      "CorePointId": 0
+    },
+    {
       "Id": "0d4507f6-c500-4928-a941-7cd5f2a76f7b",
-      "Infiltration": "Common",
       "Position": {
         "x": 60.71997,
         "y": -6.70799828,
@@ -1098,13 +1078,12 @@
       "Rotation": 184.72,
       "Sides": [
         "All"
-      ]
-    },
-    {
-      "BotZoneName": "",
+      ],
       "Categories": [
         "Player"
       ],
+      "Infiltration": "Common",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -1116,10 +1095,11 @@
           "Radius": 50
         }
       },
-      "CorePointId": 0,
-      "DelayToCanSpawnSec": 4,
+      "BotZoneName": "",
+      "CorePointId": 0
+    },
+    {
       "Id": "0f45c9a8-21a6-4671-9ee9-27ee5508cab7",
-      "Infiltration": "Common",
       "Position": {
         "x": 142.890015,
         "y": -10.8204985,
@@ -1128,13 +1108,42 @@
       "Rotation": 201.86,
       "Sides": [
         "All"
-      ]
-    },
-    {
-      "BotZoneName": "",
+      ],
       "Categories": [
         "Player"
       ],
+      "Infiltration": "Common",
+      "DelayToCanSpawnSec": 4,
+      "ColliderParams": {
+        "_parent": "SpawnSphereParams",
+        "_props": {
+          "Center": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "Radius": 50
+        }
+      },
+      "BotZoneName": "",
+      "CorePointId": 0
+    },
+    {
+      "Id": "119bf539-a9d7-400e-a69d-f7e36f715193",
+      "Position": {
+        "x": -168.593018,
+        "y": -6.298,
+        "z": 55.697998
+      },
+      "Rotation": 117.288177,
+      "Sides": [
+        "All"
+      ],
+      "Categories": [
+        "Player"
+      ],
+      "Infiltration": "Common",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -1146,27 +1155,27 @@
           "Radius": 35
         }
       },
-      "CorePointId": 0,
-      "DelayToCanSpawnSec": 4,
-      "Id": "119bf539-a9d7-400e-a69d-f7e36f715193",
-      "Infiltration": "Common",
-      "Position": {
-        "x": -168.593018,
-        "y": -6.298,
-        "z": 55.697998
-      },
-      "Rotation": 117.288177,
-      "Sides": [
-        "All"
-      ]
+      "BotZoneName": "",
+      "CorePointId": 0
     },
     {
-      "BotZoneName": "ZoneSubCommand",
+      "Id": "12f3bab6-1f46-4ee6-b1b5-6a2d0f414d8f",
+      "Position": {
+        "x": -104.219,
+        "y": -14.4999924,
+        "z": 33.834
+      },
+      "Rotation": 102.590828,
+      "Sides": [
+        "Savage"
+      ],
       "Categories": [
         "Player",
         "Bot",
         "Boss"
       ],
+      "Infiltration": "",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -1178,27 +1187,27 @@
           "Radius": 20
         }
       },
-      "CorePointId": 3,
-      "DelayToCanSpawnSec": 4,
-      "Id": "12f3bab6-1f46-4ee6-b1b5-6a2d0f414d8f",
-      "Infiltration": "",
-      "Position": {
-        "x": -104.219,
-        "y": -14.4960022,
-        "z": 33.834
-      },
-      "Rotation": 102.590828,
-      "Sides": [
-        "Savage"
-      ]
+      "BotZoneName": "ZoneSubCommand",
+      "CorePointId": 7
     },
     {
-      "BotZoneName": "ZoneSubCommand",
+      "Id": "136dcd3c-daf9-4b5d-a823-eeb3b3e89f49",
+      "Position": {
+        "x": -86.14,
+        "y": -14.3740692,
+        "z": 21.38
+      },
+      "Rotation": 96.64535,
+      "Sides": [
+        "Savage"
+      ],
       "Categories": [
         "Player",
         "Bot",
         "Boss"
       ],
+      "Infiltration": "",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -1210,25 +1219,25 @@
           "Radius": 15
         }
       },
-      "CorePointId": 3,
-      "DelayToCanSpawnSec": 4,
-      "Id": "136dcd3c-daf9-4b5d-a823-eeb3b3e89f49",
-      "Infiltration": "",
-      "Position": {
-        "x": -86.14,
-        "y": -14.3970032,
-        "z": 21.38
-      },
-      "Rotation": 96.64535,
-      "Sides": [
-        "Savage"
-      ]
+      "BotZoneName": "ZoneSubCommand",
+      "CorePointId": 25
     },
     {
-      "BotZoneName": "",
+      "Id": "14afdaf7-3bc8-4930-a982-a6ee62011177",
+      "Position": {
+        "x": 164.5,
+        "y": -6.817665,
+        "z": -234.905991
+      },
+      "Rotation": 28.0800037,
+      "Sides": [
+        "All"
+      ],
       "Categories": [
         "Player"
       ],
+      "Infiltration": "Common",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -1240,41 +1249,11 @@
           "Radius": 52
         }
       },
-      "CorePointId": 0,
-      "DelayToCanSpawnSec": 4,
-      "Id": "14afdaf7-3bc8-4930-a982-a6ee62011177",
-      "Infiltration": "Common",
-      "Position": {
-        "x": 164.5,
-        "y": -6.817665,
-        "z": -234.905991
-      },
-      "Rotation": 28.0800037,
-      "Sides": [
-        "All"
-      ]
+      "BotZoneName": "",
+      "CorePointId": 0
     },
     {
-      "BotZoneName": "",
-      "Categories": [
-        "Coop",
-        "Group"
-      ],
-      "ColliderParams": {
-        "_parent": "SpawnSphereParams",
-        "_props": {
-          "Center": {
-            "x": 0,
-            "y": 0,
-            "z": 0
-          },
-          "Radius": 100
-        }
-      },
-      "CorePointId": 0,
-      "DelayToCanSpawnSec": 4,
       "Id": "14b54bc4-64b6-4d9f-b21f-ec4d00ea12c4",
-      "Infiltration": "Common",
       "Position": {
         "x": -40.9580078,
         "y": -6.471,
@@ -1283,14 +1262,13 @@
       "Rotation": 28.0800037,
       "Sides": [
         "Pmc"
-      ]
-    },
-    {
-      "BotZoneName": "",
+      ],
       "Categories": [
         "Coop",
-        "Opposite"
+        "Group"
       ],
+      "Infiltration": "Common",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -1302,10 +1280,11 @@
           "Radius": 100
         }
       },
-      "CorePointId": 0,
-      "DelayToCanSpawnSec": 4,
+      "BotZoneName": "",
+      "CorePointId": 0
+    },
+    {
       "Id": "154b9369-bff9-4365-a3d4-484355549dc7",
-      "Infiltration": "Common",
       "Position": {
         "x": 213.62,
         "y": -6.85,
@@ -1314,14 +1293,13 @@
       "Rotation": 283.845032,
       "Sides": [
         "Pmc"
-      ]
-    },
-    {
-      "BotZoneName": "",
+      ],
       "Categories": [
         "Coop",
-        "Group"
+        "Opposite"
       ],
+      "Infiltration": "Common",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -1333,10 +1311,11 @@
           "Radius": 100
         }
       },
-      "CorePointId": 0,
-      "DelayToCanSpawnSec": 4,
+      "BotZoneName": "",
+      "CorePointId": 0
+    },
+    {
       "Id": "15b6e485-67c8-4d29-837b-c1d5576684a9",
-      "Infiltration": "Common",
       "Position": {
         "x": -50.0700073,
         "y": -6.48,
@@ -1345,14 +1324,44 @@
       "Rotation": 28.0800037,
       "Sides": [
         "Pmc"
-      ]
+      ],
+      "Categories": [
+        "Coop",
+        "Group"
+      ],
+      "Infiltration": "Common",
+      "DelayToCanSpawnSec": 4,
+      "ColliderParams": {
+        "_parent": "SpawnSphereParams",
+        "_props": {
+          "Center": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "Radius": 100
+        }
+      },
+      "BotZoneName": "",
+      "CorePointId": 0
     },
     {
-      "BotZoneName": "ZoneRailStrorage",
+      "Id": "16012aa8-5e34-4b1e-a08f-b97d1fccc976",
+      "Position": {
+        "x": 146.036,
+        "y": -6.96394348,
+        "z": -230.529
+      },
+      "Rotation": 281.0713,
+      "Sides": [
+        "Savage"
+      ],
       "Categories": [
         "Player",
         "Bot"
       ],
+      "Infiltration": "",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -1364,40 +1373,11 @@
           "Radius": 80
         }
       },
-      "CorePointId": 2,
-      "DelayToCanSpawnSec": 4,
-      "Id": "16012aa8-5e34-4b1e-a08f-b97d1fccc976",
-      "Infiltration": "",
-      "Position": {
-        "x": 146.036,
-        "y": -6.84999847,
-        "z": -230.529
-      },
-      "Rotation": 281.0713,
-      "Sides": [
-        "Savage"
-      ]
+      "BotZoneName": "ZoneRailStrorage",
+      "CorePointId": 10
     },
     {
-      "BotZoneName": "",
-      "Categories": [
-        "Player"
-      ],
-      "ColliderParams": {
-        "_parent": "SpawnSphereParams",
-        "_props": {
-          "Center": {
-            "x": 0,
-            "y": 0,
-            "z": 0
-          },
-          "Radius": 50
-        }
-      },
-      "CorePointId": 0,
-      "DelayToCanSpawnSec": 4,
       "Id": "17a95066-caca-4f93-b4ab-23feeede1153",
-      "Infiltration": "Common",
       "Position": {
         "x": 147.06,
         "y": -10.8204985,
@@ -1406,44 +1386,12 @@
       "Rotation": 201.86,
       "Sides": [
         "All"
-      ]
-    },
-    {
-      "BotZoneName": "",
-      "Categories": [
-        "Coop",
-        "Group"
       ],
-      "ColliderParams": {
-        "_parent": "SpawnSphereParams",
-        "_props": {
-          "Center": {
-            "x": 0,
-            "y": 0,
-            "z": 0
-          },
-          "Radius": 100
-        }
-      },
-      "CorePointId": 0,
-      "DelayToCanSpawnSec": 4,
-      "Id": "18381674-3e66-4089-848f-f58600be9689",
-      "Infiltration": "Common",
-      "Position": {
-        "x": -40.8300171,
-        "y": -6.48,
-        "z": 26.2000122
-      },
-      "Rotation": 28.0800037,
-      "Sides": [
-        "Pmc"
-      ]
-    },
-    {
-      "BotZoneName": "",
       "Categories": [
         "Player"
       ],
+      "Infiltration": "Common",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -1455,26 +1403,26 @@
           "Radius": 50
         }
       },
-      "CorePointId": 0,
-      "DelayToCanSpawnSec": 4,
-      "Id": "191b8914-96c6-4216-b90c-d3748c9148de",
-      "Infiltration": "Common",
-      "Position": {
-        "x": 148.81,
-        "y": -10.8204985,
-        "z": 36.23001
-      },
-      "Rotation": 201.86,
-      "Sides": [
-        "All"
-      ]
+      "BotZoneName": "",
+      "CorePointId": 0
     },
     {
-      "BotZoneName": "ZonePTOR2",
-      "Categories": [
-        "Player",
-        "Bot"
+      "Id": "18381674-3e66-4089-848f-f58600be9689",
+      "Position": {
+        "x": -40.8300171,
+        "y": -6.48,
+        "z": 26.2000122
+      },
+      "Rotation": 28.0800037,
+      "Sides": [
+        "Pmc"
       ],
+      "Categories": [
+        "Coop",
+        "Group"
+      ],
+      "Infiltration": "Common",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -1486,25 +1434,86 @@
           "Radius": 100
         }
       },
-      "CorePointId": 5,
+      "BotZoneName": "",
+      "CorePointId": 0
+    },
+    {
+      "Id": "191b8914-96c6-4216-b90c-d3748c9148de",
+      "Position": {
+        "x": 148.81,
+        "y": -10.8204985,
+        "z": 36.23001
+      },
+      "Rotation": 201.86,
+      "Sides": [
+        "All"
+      ],
+      "Categories": [
+        "Player"
+      ],
+      "Infiltration": "Common",
       "DelayToCanSpawnSec": 4,
+      "ColliderParams": {
+        "_parent": "SpawnSphereParams",
+        "_props": {
+          "Center": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "Radius": 50
+        }
+      },
+      "BotZoneName": "",
+      "CorePointId": 0
+    },
+    {
       "Id": "19ba2fbc-d0c2-4464-b46b-922800b2405c",
-      "Infiltration": "",
       "Position": {
         "x": 96.7,
-        "y": -7.022003,
+        "y": -7,
         "z": -16.16
       },
       "Rotation": 109.706451,
       "Sides": [
         "Savage"
-      ]
+      ],
+      "Categories": [
+        "Player",
+        "Bot"
+      ],
+      "Infiltration": "",
+      "DelayToCanSpawnSec": 4,
+      "ColliderParams": {
+        "_parent": "SpawnSphereParams",
+        "_props": {
+          "Center": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "Radius": 100
+        }
+      },
+      "BotZoneName": "ZonePTOR2",
+      "CorePointId": 28
     },
     {
-      "BotZoneName": "",
+      "Id": "1a174d20-8119-4054-9ce1-fcaf015f28bf",
+      "Position": {
+        "x": 189.640015,
+        "y": -6.782763,
+        "z": -101.459991
+      },
+      "Rotation": 216.03,
+      "Sides": [
+        "All"
+      ],
       "Categories": [
         "Player"
       ],
+      "Infiltration": "Common",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -1516,26 +1525,26 @@
           "Radius": 52
         }
       },
-      "CorePointId": 0,
-      "DelayToCanSpawnSec": 4,
-      "Id": "1a174d20-8119-4054-9ce1-fcaf015f28bf",
-      "Infiltration": "Common",
-      "Position": {
-        "x": 189.640015,
-        "y": -6.782763,
-        "z": -101.459991
-      },
-      "Rotation": 216.03,
-      "Sides": [
-        "All"
-      ]
+      "BotZoneName": "",
+      "CorePointId": 0
     },
     {
-      "BotZoneName": "ZoneSubStorage",
+      "Id": "1adb3c80-7799-4059-ac41-72aa5b8c9d23",
+      "Position": {
+        "x": 73.38,
+        "y": -15.5,
+        "z": -38.34
+      },
+      "Rotation": 186.0699,
+      "Sides": [
+        "Savage"
+      ],
       "Categories": [
         "Player",
         "Bot"
       ],
+      "Infiltration": "",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -1547,26 +1556,26 @@
           "Radius": 30
         }
       },
-      "CorePointId": 2,
-      "DelayToCanSpawnSec": 4,
-      "Id": "1adb3c80-7799-4059-ac41-72aa5b8c9d23",
-      "Infiltration": "",
-      "Position": {
-        "x": 73.38,
-        "y": -15.5040054,
-        "z": -38.34
-      },
-      "Rotation": 186.0699,
-      "Sides": [
-        "Savage"
-      ]
+      "BotZoneName": "ZoneSubStorage",
+      "CorePointId": 2
     },
     {
-      "BotZoneName": "",
+      "Id": "1ae36267-0f66-4dbe-af1d-60e0e9778805",
+      "Position": {
+        "x": 215.52002,
+        "y": -6.85,
+        "z": -114.519989
+      },
+      "Rotation": 283.845032,
+      "Sides": [
+        "Pmc"
+      ],
       "Categories": [
         "Coop",
         "Opposite"
       ],
+      "Infiltration": "Common",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -1578,25 +1587,25 @@
           "Radius": 100
         }
       },
-      "CorePointId": 0,
-      "DelayToCanSpawnSec": 4,
-      "Id": "1ae36267-0f66-4dbe-af1d-60e0e9778805",
-      "Infiltration": "Common",
-      "Position": {
-        "x": 215.52002,
-        "y": -6.85,
-        "z": -114.519989
-      },
-      "Rotation": 283.845032,
-      "Sides": [
-        "Pmc"
-      ]
+      "BotZoneName": "",
+      "CorePointId": 0
     },
     {
-      "BotZoneName": "",
+      "Id": "1b553fc5-00fb-4973-a94c-1bacec06efdc",
+      "Position": {
+        "x": 164.81,
+        "y": -5.1726656,
+        "z": -161.37
+      },
+      "Rotation": 354.619965,
+      "Sides": [
+        "All"
+      ],
       "Categories": [
         "Player"
       ],
+      "Infiltration": "Common",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -1608,27 +1617,27 @@
           "Radius": 55
         }
       },
-      "CorePointId": 0,
-      "DelayToCanSpawnSec": 4,
-      "Id": "1b553fc5-00fb-4973-a94c-1bacec06efdc",
-      "Infiltration": "Common",
-      "Position": {
-        "x": 164.81,
-        "y": -5.1726656,
-        "z": -161.37
-      },
-      "Rotation": 354.619965,
-      "Sides": [
-        "All"
-      ]
+      "BotZoneName": "",
+      "CorePointId": 0
     },
     {
-      "BotZoneName": "ZoneSubCommand",
+      "Id": "1b85e1e8-cf70-4763-8b19-2fd9d0287131",
+      "Position": {
+        "x": -90.439,
+        "y": -14.4736557,
+        "z": 14.514
+      },
+      "Rotation": 96.64535,
+      "Sides": [
+        "Savage"
+      ],
       "Categories": [
         "Player",
         "Bot",
         "Boss"
       ],
+      "Infiltration": "",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -1640,26 +1649,26 @@
           "Radius": 20
         }
       },
-      "CorePointId": 3,
-      "DelayToCanSpawnSec": 4,
-      "Id": "1b85e1e8-cf70-4763-8b19-2fd9d0287131",
-      "Infiltration": "",
-      "Position": {
-        "x": -90.439,
-        "y": -14.5108719,
-        "z": 14.514
-      },
-      "Rotation": 96.64535,
-      "Sides": [
-        "Savage"
-      ]
+      "BotZoneName": "ZoneSubCommand",
+      "CorePointId": 25
     },
     {
-      "BotZoneName": "ZoneBarrack",
+      "Id": "1e03b572-d180-49df-9d33-73af6bd1f566",
+      "Position": {
+        "x": -62.3,
+        "y": -7.008629,
+        "z": 37.87
+      },
+      "Rotation": 347.314056,
+      "Sides": [
+        "Savage"
+      ],
       "Categories": [
         "Player",
         "Bot"
       ],
+      "Infiltration": "",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -1671,25 +1680,25 @@
           "Radius": 80
         }
       },
-      "CorePointId": 4,
-      "DelayToCanSpawnSec": 4,
-      "Id": "1e03b572-d180-49df-9d33-73af6bd1f566",
-      "Infiltration": "",
-      "Position": {
-        "x": -62.3,
-        "y": -7.024811,
-        "z": 37.87
-      },
-      "Rotation": 347.314056,
-      "Sides": [
-        "Savage"
-      ]
+      "BotZoneName": "ZoneBarrack",
+      "CorePointId": 18
     },
     {
-      "BotZoneName": "",
+      "Id": "1e5d8495-e764-497f-9209-f26bd9911a54",
+      "Position": {
+        "x": -167.830017,
+        "y": -6.303,
+        "z": 59.125
+      },
+      "Rotation": 135.641571,
+      "Sides": [
+        "All"
+      ],
       "Categories": [
         "Player"
       ],
+      "Infiltration": "Common",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -1701,26 +1710,26 @@
           "Radius": 35
         }
       },
-      "CorePointId": 0,
-      "DelayToCanSpawnSec": 4,
-      "Id": "1e5d8495-e764-497f-9209-f26bd9911a54",
-      "Infiltration": "Common",
-      "Position": {
-        "x": -167.830017,
-        "y": -6.303,
-        "z": 59.125
-      },
-      "Rotation": 135.641571,
-      "Sides": [
-        "All"
-      ]
+      "BotZoneName": "",
+      "CorePointId": 0
     },
     {
-      "BotZoneName": "",
+      "Id": "1fb48b81-e694-45ce-bd44-bca19bc16a35",
+      "Position": {
+        "x": -148.19,
+        "y": -6.9,
+        "z": 45.6799927
+      },
+      "Rotation": 112.108734,
+      "Sides": [
+        "Pmc"
+      ],
       "Categories": [
         "Coop",
         "Opposite"
       ],
+      "Infiltration": "Common",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -1732,25 +1741,25 @@
           "Radius": 100
         }
       },
-      "CorePointId": 0,
-      "DelayToCanSpawnSec": 4,
-      "Id": "1fb48b81-e694-45ce-bd44-bca19bc16a35",
-      "Infiltration": "Common",
-      "Position": {
-        "x": -148.19,
-        "y": -6.9,
-        "z": 45.6799927
-      },
-      "Rotation": 112.108734,
-      "Sides": [
-        "Pmc"
-      ]
+      "BotZoneName": "",
+      "CorePointId": 0
     },
     {
-      "BotZoneName": "",
+      "Id": "206ed703-1a5a-47b5-a354-b34cd6c267d2",
+      "Position": {
+        "x": -108.281006,
+        "y": -10.45,
+        "z": 73.56604
+      },
+      "Rotation": 96.94,
+      "Sides": [
+        "All"
+      ],
       "Categories": [
         "Player"
       ],
+      "Infiltration": "Common",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnBoxParams",
         "_props": {
@@ -1766,26 +1775,26 @@
           }
         }
       },
-      "CorePointId": 0,
-      "DelayToCanSpawnSec": 4,
-      "Id": "206ed703-1a5a-47b5-a354-b34cd6c267d2",
-      "Infiltration": "Common",
-      "Position": {
-        "x": -108.281006,
-        "y": -10.45,
-        "z": 73.56604
-      },
-      "Rotation": 96.94,
-      "Sides": [
-        "All"
-      ]
+      "BotZoneName": "",
+      "CorePointId": 0
     },
     {
-      "BotZoneName": "ZoneBunkerStorage",
+      "Id": "223574d1-ae68-406a-be75-696340297ca1",
+      "Position": {
+        "x": 226.305008,
+        "y": -6.91163254,
+        "z": 31.4150085
+      },
+      "Rotation": 186.0699,
+      "Sides": [
+        "Savage"
+      ],
       "Categories": [
         "Bot",
         "Boss"
       ],
+      "Infiltration": "",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -1797,25 +1806,25 @@
           "Radius": 70
         }
       },
-      "CorePointId": 9,
-      "DelayToCanSpawnSec": 4,
-      "Id": "223574d1-ae68-406a-be75-696340297ca1",
-      "Infiltration": "",
-      "Position": {
-        "x": 226.305008,
-        "y": -6.829998,
-        "z": 31.4150085
-      },
-      "Rotation": 186.0699,
-      "Sides": [
-        "Savage"
-      ]
+      "BotZoneName": "ZoneBunkerStorage",
+      "CorePointId": 13
     },
     {
-      "BotZoneName": "",
+      "Id": "2309b6fc-8e22-4101-8989-b43aa37a4e82",
+      "Position": {
+        "x": 63.0700073,
+        "y": -6.8792696,
+        "z": -171.97
+      },
+      "Rotation": 7.00999975,
+      "Sides": [
+        "All"
+      ],
       "Categories": [
         "Player"
       ],
+      "Infiltration": "Common",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -1827,26 +1836,26 @@
           "Radius": 45
         }
       },
-      "CorePointId": 0,
-      "DelayToCanSpawnSec": 4,
-      "Id": "2309b6fc-8e22-4101-8989-b43aa37a4e82",
-      "Infiltration": "Common",
-      "Position": {
-        "x": 63.0700073,
-        "y": -6.8792696,
-        "z": -171.97
-      },
-      "Rotation": 7.00999975,
-      "Sides": [
-        "All"
-      ]
+      "BotZoneName": "",
+      "CorePointId": 0
     },
     {
-      "BotZoneName": "ZoneSubStorage",
+      "Id": "24a49b0c-4bd3-4959-9b05-a1dd816122ca",
+      "Position": {
+        "x": 58.35,
+        "y": -12.2499924,
+        "z": -155.19
+      },
+      "Rotation": 0,
+      "Sides": [
+        "Savage"
+      ],
       "Categories": [
         "Bot",
         "Boss"
       ],
+      "Infiltration": "",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -1858,25 +1867,25 @@
           "Radius": 90
         }
       },
-      "CorePointId": 2,
-      "DelayToCanSpawnSec": 4,
-      "Id": "24a49b0c-4bd3-4959-9b05-a1dd816122ca",
-      "Infiltration": "",
-      "Position": {
-        "x": 58.35,
-        "y": -12.2260056,
-        "z": -155.19
-      },
-      "Rotation": 0,
-      "Sides": [
-        "Savage"
-      ]
+      "BotZoneName": "ZoneSubStorage",
+      "CorePointId": 2
     },
     {
-      "BotZoneName": "",
+      "Id": "24d23092-ce33-40cd-b1cf-b45c72f68fd9",
+      "Position": {
+        "x": -119.008972,
+        "y": -5.466,
+        "z": -24.3669739
+      },
+      "Rotation": 83.81,
+      "Sides": [
+        "All"
+      ],
       "Categories": [
         "Player"
       ],
+      "Infiltration": "Common",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -1888,25 +1897,25 @@
           "Radius": 50
         }
       },
-      "CorePointId": 0,
-      "DelayToCanSpawnSec": 4,
-      "Id": "24d23092-ce33-40cd-b1cf-b45c72f68fd9",
-      "Infiltration": "Common",
-      "Position": {
-        "x": -119.008972,
-        "y": -5.466,
-        "z": -24.3669739
-      },
-      "Rotation": 83.81,
-      "Sides": [
-        "All"
-      ]
+      "BotZoneName": "",
+      "CorePointId": 0
     },
     {
-      "BotZoneName": "",
+      "Id": "25353616-a83d-476e-b9e1-d30a67314b35",
+      "Position": {
+        "x": -160.515991,
+        "y": -6.293,
+        "z": 65.64099
+      },
+      "Rotation": 180.89,
+      "Sides": [
+        "All"
+      ],
       "Categories": [
         "Player"
       ],
+      "Infiltration": "Common",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -1918,26 +1927,26 @@
           "Radius": 35
         }
       },
-      "CorePointId": 0,
-      "DelayToCanSpawnSec": 4,
-      "Id": "25353616-a83d-476e-b9e1-d30a67314b35",
-      "Infiltration": "Common",
-      "Position": {
-        "x": -160.515991,
-        "y": -6.293,
-        "z": 65.64099
-      },
-      "Rotation": 180.89,
-      "Sides": [
-        "All"
-      ]
+      "BotZoneName": "",
+      "CorePointId": 0
     },
     {
-      "BotZoneName": "ZoneBarrack",
+      "Id": "272f555f-7e52-49ee-838d-6778794c8c4c",
+      "Position": {
+        "x": -143.15,
+        "y": -7.027931,
+        "z": -131.07
+      },
+      "Rotation": 84.70626,
+      "Sides": [
+        "Savage"
+      ],
       "Categories": [
         "Player",
         "BotPmc"
       ],
+      "Infiltration": "",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -1949,25 +1958,25 @@
           "Radius": 70
         }
       },
-      "CorePointId": 10,
-      "DelayToCanSpawnSec": 4,
-      "Id": "272f555f-7e52-49ee-838d-6778794c8c4c",
-      "Infiltration": "",
-      "Position": {
-        "x": -143.15,
-        "y": -6.866005,
-        "z": -131.07
-      },
-      "Rotation": 84.70626,
-      "Sides": [
-        "Savage"
-      ]
+      "BotZoneName": "ZoneBarrack",
+      "CorePointId": 29
     },
     {
-      "BotZoneName": "",
+      "Id": "2795dd2d-c233-4acc-835f-d76337b039b9",
+      "Position": {
+        "x": -79,
+        "y": 21.26,
+        "z": 193.82
+      },
+      "Rotation": 154.03,
+      "Sides": [
+        "All"
+      ],
       "Categories": [
         "Player"
       ],
+      "Infiltration": "Common",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -1979,25 +1988,25 @@
           "Radius": 50
         }
       },
-      "CorePointId": 0,
-      "DelayToCanSpawnSec": 4,
-      "Id": "2795dd2d-c233-4acc-835f-d76337b039b9",
-      "Infiltration": "Common",
-      "Position": {
-        "x": -79,
-        "y": 21.26,
-        "z": 193.82
-      },
-      "Rotation": 154.03,
-      "Sides": [
-        "All"
-      ]
+      "BotZoneName": "",
+      "CorePointId": 0
     },
     {
-      "BotZoneName": "",
+      "Id": "2835cac0-f7fa-4910-8e00-7de2fd4d2a2e",
+      "Position": {
+        "x": 171.62,
+        "y": -5.1726656,
+        "z": -167.66
+      },
+      "Rotation": 314.09,
+      "Sides": [
+        "All"
+      ],
       "Categories": [
         "Player"
       ],
+      "Infiltration": "Common",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -2009,26 +2018,26 @@
           "Radius": 60
         }
       },
-      "CorePointId": 0,
-      "DelayToCanSpawnSec": 4,
-      "Id": "2835cac0-f7fa-4910-8e00-7de2fd4d2a2e",
-      "Infiltration": "Common",
-      "Position": {
-        "x": 171.62,
-        "y": -5.1726656,
-        "z": -167.66
-      },
-      "Rotation": 314.09,
-      "Sides": [
-        "All"
-      ]
+      "BotZoneName": "",
+      "CorePointId": 0
     },
     {
-      "BotZoneName": "",
+      "Id": "289db12e-94af-42ab-ac89-0828b8d58709",
+      "Position": {
+        "x": -34.3300171,
+        "y": -6.45,
+        "z": 20.0800171
+      },
+      "Rotation": 28.0800037,
+      "Sides": [
+        "Pmc"
+      ],
       "Categories": [
         "Coop",
         "Group"
       ],
+      "Infiltration": "Common",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -2040,26 +2049,26 @@
           "Radius": 100
         }
       },
-      "CorePointId": 0,
-      "DelayToCanSpawnSec": 4,
-      "Id": "289db12e-94af-42ab-ac89-0828b8d58709",
-      "Infiltration": "Common",
-      "Position": {
-        "x": -34.3300171,
-        "y": -6.45,
-        "z": 20.0800171
-      },
-      "Rotation": 28.0800037,
-      "Sides": [
-        "Pmc"
-      ]
+      "BotZoneName": "",
+      "CorePointId": 0
     },
     {
-      "BotZoneName": "ZoneRailStrorage",
+      "Id": "308593b5-29c9-4874-9913-e77ebdc9c08f",
+      "Position": {
+        "x": 45.353,
+        "y": -0.8499985,
+        "z": -196.341
+      },
+      "Rotation": 0,
+      "Sides": [
+        "Savage"
+      ],
       "Categories": [
         "Player",
         "Bot"
       ],
+      "Infiltration": "",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -2071,25 +2080,25 @@
           "Radius": 70
         }
       },
-      "CorePointId": 2,
-      "DelayToCanSpawnSec": 4,
-      "Id": "308593b5-29c9-4874-9913-e77ebdc9c08f",
-      "Infiltration": "",
-      "Position": {
-        "x": 45.353,
-        "y": -0.788002,
-        "z": -196.341
-      },
-      "Rotation": 0,
-      "Sides": [
-        "Savage"
-      ]
+      "BotZoneName": "ZoneRailStrorage",
+      "CorePointId": 2
     },
     {
-      "BotZoneName": "",
+      "Id": "31b28d9e-82c9-40fe-aba4-9199c6a59bc5",
+      "Position": {
+        "x": 156.494324,
+        "y": -6.817665,
+        "z": -234.905991
+      },
+      "Rotation": 29.01,
+      "Sides": [
+        "All"
+      ],
       "Categories": [
         "Player"
       ],
+      "Infiltration": "Common",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -2101,26 +2110,26 @@
           "Radius": 52
         }
       },
-      "CorePointId": 0,
-      "DelayToCanSpawnSec": 4,
-      "Id": "31b28d9e-82c9-40fe-aba4-9199c6a59bc5",
-      "Infiltration": "Common",
-      "Position": {
-        "x": 156.494324,
-        "y": -6.817665,
-        "z": -234.905991
-      },
-      "Rotation": 29.01,
-      "Sides": [
-        "All"
-      ]
+      "BotZoneName": "",
+      "CorePointId": 0
     },
     {
-      "BotZoneName": "",
+      "Id": "320a99cf-bd60-4e05-b751-adabd7a32dbd",
+      "Position": {
+        "x": -150.01001,
+        "y": -6.9,
+        "z": 47.77002
+      },
+      "Rotation": 112.108734,
+      "Sides": [
+        "Pmc"
+      ],
       "Categories": [
         "Coop",
         "Opposite"
       ],
+      "Infiltration": "Common",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -2132,26 +2141,26 @@
           "Radius": 100
         }
       },
-      "CorePointId": 0,
-      "DelayToCanSpawnSec": 4,
-      "Id": "320a99cf-bd60-4e05-b751-adabd7a32dbd",
-      "Infiltration": "Common",
-      "Position": {
-        "x": -150.01001,
-        "y": -6.9,
-        "z": 47.77002
-      },
-      "Rotation": 112.108734,
-      "Sides": [
-        "Pmc"
-      ]
+      "BotZoneName": "",
+      "CorePointId": 0
     },
     {
-      "BotZoneName": "ZoneBarrack",
+      "Id": "3273cebd-ce19-423e-a22d-58133a360ffd",
+      "Position": {
+        "x": -74.085,
+        "y": -6.79999542,
+        "z": 27.013
+      },
+      "Rotation": 283.263184,
+      "Sides": [
+        "Savage"
+      ],
       "Categories": [
         "Player",
         "Bot"
       ],
+      "Infiltration": "",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -2163,25 +2172,25 @@
           "Radius": 80
         }
       },
-      "CorePointId": 4,
-      "DelayToCanSpawnSec": 4,
-      "Id": "3273cebd-ce19-423e-a22d-58133a360ffd",
-      "Infiltration": "",
-      "Position": {
-        "x": -74.085,
-        "y": -6.816002,
-        "z": 27.013
-      },
-      "Rotation": 283.263184,
-      "Sides": [
-        "Savage"
-      ]
+      "BotZoneName": "ZoneBarrack",
+      "CorePointId": 18
     },
     {
-      "BotZoneName": "",
+      "Id": "348e573d-a5bf-4488-a64e-3c047677153c",
+      "Position": {
+        "x": -162.341,
+        "y": -6.305,
+        "z": 62.19403
+      },
+      "Rotation": 180.89,
+      "Sides": [
+        "All"
+      ],
       "Categories": [
         "Player"
       ],
+      "Infiltration": "Common",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -2193,27 +2202,27 @@
           "Radius": 35
         }
       },
-      "CorePointId": 0,
-      "DelayToCanSpawnSec": 4,
-      "Id": "348e573d-a5bf-4488-a64e-3c047677153c",
-      "Infiltration": "Common",
-      "Position": {
-        "x": -162.341,
-        "y": -6.305,
-        "z": 62.19403
-      },
-      "Rotation": 180.89,
-      "Sides": [
-        "All"
-      ]
+      "BotZoneName": "",
+      "CorePointId": 0
     },
     {
-      "BotZoneName": "ZoneSubCommand",
+      "Id": "3509f26d-151a-4694-baa5-f2b9a765e233",
+      "Position": {
+        "x": -82.439,
+        "y": -14.4000015,
+        "z": 28.901
+      },
+      "Rotation": 96.64535,
+      "Sides": [
+        "Savage"
+      ],
       "Categories": [
         "Player",
         "Bot",
         "Boss"
       ],
+      "Infiltration": "",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -2225,25 +2234,25 @@
           "Radius": 25
         }
       },
-      "CorePointId": 3,
-      "DelayToCanSpawnSec": 4,
-      "Id": "3509f26d-151a-4694-baa5-f2b9a765e233",
-      "Infiltration": "",
-      "Position": {
-        "x": -82.439,
-        "y": -14.2580032,
-        "z": 28.901
-      },
-      "Rotation": 96.64535,
-      "Sides": [
-        "Savage"
-      ]
+      "BotZoneName": "ZoneSubCommand",
+      "CorePointId": 7
     },
     {
-      "BotZoneName": "",
+      "Id": "360bc6a9-2abe-4a62-8942-e6b9b3310219",
+      "Position": {
+        "x": 57.9000244,
+        "y": -6.70799828,
+        "z": 64.82001
+      },
+      "Rotation": 184.72,
+      "Sides": [
+        "All"
+      ],
       "Categories": [
         "Player"
       ],
+      "Infiltration": "Common",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -2255,25 +2264,25 @@
           "Radius": 50
         }
       },
-      "CorePointId": 0,
-      "DelayToCanSpawnSec": 4,
-      "Id": "360bc6a9-2abe-4a62-8942-e6b9b3310219",
-      "Infiltration": "Common",
-      "Position": {
-        "x": 57.9000244,
-        "y": -6.70799828,
-        "z": 64.82001
-      },
-      "Rotation": 184.72,
-      "Sides": [
-        "All"
-      ]
+      "BotZoneName": "",
+      "CorePointId": 0
     },
     {
-      "BotZoneName": "",
+      "Id": "37bc4422-3e90-46c1-bcdb-eed54d5697bd",
+      "Position": {
+        "x": 186.799988,
+        "y": -6.77978849,
+        "z": -105
+      },
+      "Rotation": 216.03,
+      "Sides": [
+        "All"
+      ],
       "Categories": [
         "Player"
       ],
+      "Infiltration": "Common",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -2285,25 +2294,25 @@
           "Radius": 52
         }
       },
-      "CorePointId": 0,
-      "DelayToCanSpawnSec": 4,
-      "Id": "37bc4422-3e90-46c1-bcdb-eed54d5697bd",
-      "Infiltration": "Common",
-      "Position": {
-        "x": 186.799988,
-        "y": -6.77978849,
-        "z": -105
-      },
-      "Rotation": 216.03,
-      "Sides": [
-        "All"
-      ]
+      "BotZoneName": "",
+      "CorePointId": 0
     },
     {
-      "BotZoneName": "",
+      "Id": "38e6ee1e-0d82-47bc-a1a7-e27f9b9ecb78",
+      "Position": {
+        "x": -27.8599854,
+        "y": 12.61,
+        "z": 184.18
+      },
+      "Rotation": 88.80001,
+      "Sides": [
+        "All"
+      ],
       "Categories": [
         "Player"
       ],
+      "Infiltration": "Common",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -2315,26 +2324,26 @@
           "Radius": 30
         }
       },
-      "CorePointId": 0,
-      "DelayToCanSpawnSec": 4,
-      "Id": "38e6ee1e-0d82-47bc-a1a7-e27f9b9ecb78",
-      "Infiltration": "Common",
-      "Position": {
-        "x": -27.8599854,
-        "y": 12.61,
-        "z": 184.18
-      },
-      "Rotation": 88.80001,
-      "Sides": [
-        "All"
-      ]
+      "BotZoneName": "",
+      "CorePointId": 0
     },
     {
-      "BotZoneName": "ZoneRailStrorage",
+      "Id": "3be37c1d-4ad6-4176-a633-3fac61cd231a",
+      "Position": {
+        "x": 169.477,
+        "y": -6.84999847,
+        "z": -238.085
+      },
+      "Rotation": 281.0713,
+      "Sides": [
+        "Savage"
+      ],
       "Categories": [
         "Player",
         "BotPmc"
       ],
+      "Infiltration": "",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -2346,25 +2355,25 @@
           "Radius": 80
         }
       },
-      "CorePointId": 2,
-      "DelayToCanSpawnSec": 4,
-      "Id": "3be37c1d-4ad6-4176-a633-3fac61cd231a",
-      "Infiltration": "",
-      "Position": {
-        "x": 169.477,
-        "y": -6.84999847,
-        "z": -238.085
-      },
-      "Rotation": 281.0713,
-      "Sides": [
-        "Savage"
-      ]
+      "BotZoneName": "ZoneRailStrorage",
+      "CorePointId": 10
     },
     {
-      "BotZoneName": "",
+      "Id": "400cfcd7-5776-467a-b7eb-8b0f9819f7d6",
+      "Position": {
+        "x": 23.6300049,
+        "y": -6.927332,
+        "z": 8.209991
+      },
+      "Rotation": 289.35,
+      "Sides": [
+        "All"
+      ],
       "Categories": [
         "Player"
       ],
+      "Infiltration": "Common",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -2376,26 +2385,26 @@
           "Radius": 40
         }
       },
-      "CorePointId": 0,
-      "DelayToCanSpawnSec": 4,
-      "Id": "400cfcd7-5776-467a-b7eb-8b0f9819f7d6",
-      "Infiltration": "Common",
-      "Position": {
-        "x": 23.6300049,
-        "y": -6.927332,
-        "z": 8.209991
-      },
-      "Rotation": 289.35,
-      "Sides": [
-        "All"
-      ]
+      "BotZoneName": "",
+      "CorePointId": 0
     },
     {
-      "BotZoneName": "ZoneBarrack",
+      "Id": "40916803-13c8-4291-9ed8-8d8d35883798",
+      "Position": {
+        "x": -174.14,
+        "y": -7,
+        "z": 1.2
+      },
+      "Rotation": 294.580322,
+      "Sides": [
+        "Savage"
+      ],
       "Categories": [
         "Player",
         "Bot"
       ],
+      "Infiltration": "",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -2407,26 +2416,26 @@
           "Radius": 80
         }
       },
-      "CorePointId": 7,
-      "DelayToCanSpawnSec": 4,
-      "Id": "40916803-13c8-4291-9ed8-8d8d35883798",
-      "Infiltration": "",
-      "Position": {
-        "x": -174.14,
-        "y": -6.87599945,
-        "z": 1.2
-      },
-      "Rotation": 294.580322,
-      "Sides": [
-        "Savage"
-      ]
+      "BotZoneName": "ZoneBarrack",
+      "CorePointId": 24
     },
     {
-      "BotZoneName": "ZoneRailStrorage",
+      "Id": "43088a08-07d2-4b49-ba7f-465ff76a5cda",
+      "Position": {
+        "x": -10.27,
+        "y": -7.02976227,
+        "z": -186.01
+      },
+      "Rotation": 0,
+      "Sides": [
+        "Savage"
+      ],
       "Categories": [
         "Player",
         "Bot"
       ],
+      "Infiltration": "",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -2438,40 +2447,11 @@
           "Radius": 100
         }
       },
-      "CorePointId": 6,
-      "DelayToCanSpawnSec": 4,
-      "Id": "43088a08-07d2-4b49-ba7f-465ff76a5cda",
-      "Infiltration": "",
-      "Position": {
-        "x": -10.27,
-        "y": -7.03700256,
-        "z": -186.01
-      },
-      "Rotation": 0,
-      "Sides": [
-        "Savage"
-      ]
+      "BotZoneName": "ZoneRailStrorage",
+      "CorePointId": 20
     },
     {
-      "BotZoneName": "",
-      "Categories": [
-        "Player"
-      ],
-      "ColliderParams": {
-        "_parent": "SpawnSphereParams",
-        "_props": {
-          "Center": {
-            "x": 0,
-            "y": 0,
-            "z": 0
-          },
-          "Radius": 50
-        }
-      },
-      "CorePointId": 0,
-      "DelayToCanSpawnSec": 4,
       "Id": "43ccaa18-724f-4b57-b617-9531a2013c71",
-      "Infiltration": "Common",
       "Position": {
         "x": -37.52002,
         "y": -6.79093742,
@@ -2480,44 +2460,12 @@
       "Rotation": 1.47,
       "Sides": [
         "All"
-      ]
-    },
-    {
-      "BotZoneName": "",
-      "Categories": [
-        "Coop",
-        "Opposite"
       ],
-      "ColliderParams": {
-        "_parent": "SpawnSphereParams",
-        "_props": {
-          "Center": {
-            "x": 0,
-            "y": 0,
-            "z": 0
-          },
-          "Radius": 100
-        }
-      },
-      "CorePointId": 0,
-      "DelayToCanSpawnSec": 4,
-      "Id": "45b2a94a-8e53-48d5-ad33-bcafdb0ec179",
-      "Infiltration": "Common",
-      "Position": {
-        "x": 216.200012,
-        "y": -6.85,
-        "z": -112.909973
-      },
-      "Rotation": 283.845032,
-      "Sides": [
-        "Pmc"
-      ]
-    },
-    {
-      "BotZoneName": "",
       "Categories": [
         "Player"
       ],
+      "Infiltration": "Common",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -2529,10 +2477,42 @@
           "Radius": 50
         }
       },
-      "CorePointId": 0,
-      "DelayToCanSpawnSec": 4,
-      "Id": "4705f3a7-01d8-4c9f-bf94-06687b8590f8",
+      "BotZoneName": "",
+      "CorePointId": 0
+    },
+    {
+      "Id": "45b2a94a-8e53-48d5-ad33-bcafdb0ec179",
+      "Position": {
+        "x": 216.200012,
+        "y": -6.85,
+        "z": -112.909973
+      },
+      "Rotation": 283.845032,
+      "Sides": [
+        "Pmc"
+      ],
+      "Categories": [
+        "Coop",
+        "Opposite"
+      ],
       "Infiltration": "Common",
+      "DelayToCanSpawnSec": 4,
+      "ColliderParams": {
+        "_parent": "SpawnSphereParams",
+        "_props": {
+          "Center": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "Radius": 100
+        }
+      },
+      "BotZoneName": "",
+      "CorePointId": 0
+    },
+    {
+      "Id": "4705f3a7-01d8-4c9f-bf94-06687b8590f8",
       "Position": {
         "x": 56.6699829,
         "y": -6.70799828,
@@ -2541,13 +2521,42 @@
       "Rotation": 203.36,
       "Sides": [
         "All"
-      ]
-    },
-    {
-      "BotZoneName": "",
+      ],
       "Categories": [
         "Player"
       ],
+      "Infiltration": "Common",
+      "DelayToCanSpawnSec": 4,
+      "ColliderParams": {
+        "_parent": "SpawnSphereParams",
+        "_props": {
+          "Center": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "Radius": 50
+        }
+      },
+      "BotZoneName": "",
+      "CorePointId": 0
+    },
+    {
+      "Id": "487c95ec-a07d-4b83-be98-d254990f8896",
+      "Position": {
+        "x": -27.9400024,
+        "y": 12.61,
+        "z": 181.580017
+      },
+      "Rotation": 264.97,
+      "Sides": [
+        "All"
+      ],
+      "Categories": [
+        "Player"
+      ],
+      "Infiltration": "Common",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -2559,26 +2568,26 @@
           "Radius": 30
         }
       },
-      "CorePointId": 0,
-      "DelayToCanSpawnSec": 4,
-      "Id": "487c95ec-a07d-4b83-be98-d254990f8896",
-      "Infiltration": "Common",
-      "Position": {
-        "x": -27.9400024,
-        "y": 12.61,
-        "z": 181.580017
-      },
-      "Rotation": 264.97,
-      "Sides": [
-        "All"
-      ]
+      "BotZoneName": "",
+      "CorePointId": 0
     },
     {
-      "BotZoneName": "ZoneBunkerStorage",
+      "Id": "4a38cf30-9551-4cfc-8e2a-834fd8c1abc6",
+      "Position": {
+        "x": 197.055008,
+        "y": -6.36403847,
+        "z": 42.002
+      },
+      "Rotation": 186.0699,
+      "Sides": [
+        "Savage"
+      ],
       "Categories": [
         "Player",
         "Bot"
       ],
+      "Infiltration": "",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -2590,26 +2599,26 @@
           "Radius": 85
         }
       },
-      "CorePointId": 9,
-      "DelayToCanSpawnSec": 4,
-      "Id": "4a38cf30-9551-4cfc-8e2a-834fd8c1abc6",
-      "Infiltration": "",
-      "Position": {
-        "x": 197.055008,
-        "y": -6.329996,
-        "z": 42.002
-      },
-      "Rotation": 186.0699,
-      "Sides": [
-        "Savage"
-      ]
+      "BotZoneName": "ZoneBunkerStorage",
+      "CorePointId": 13
     },
     {
-      "BotZoneName": "",
+      "Id": "4ef7931f-d559-4ad2-a850-8c53ff038651",
+      "Position": {
+        "x": -35.960022,
+        "y": -6.45,
+        "z": 21.8700256
+      },
+      "Rotation": 28.0800037,
+      "Sides": [
+        "Pmc"
+      ],
       "Categories": [
         "Coop",
         "Group"
       ],
+      "Infiltration": "Common",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -2621,25 +2630,25 @@
           "Radius": 100
         }
       },
-      "CorePointId": 0,
-      "DelayToCanSpawnSec": 4,
-      "Id": "4ef7931f-d559-4ad2-a850-8c53ff038651",
-      "Infiltration": "Common",
-      "Position": {
-        "x": -35.960022,
-        "y": -6.45,
-        "z": 21.8700256
-      },
-      "Rotation": 28.0800037,
-      "Sides": [
-        "Pmc"
-      ]
+      "BotZoneName": "",
+      "CorePointId": 0
     },
     {
-      "BotZoneName": "",
+      "Id": "503cb253-c40e-45ea-a820-37f45a521c98",
+      "Position": {
+        "x": 168.448,
+        "y": -6.817665,
+        "z": -234.905991
+      },
+      "Rotation": 15.7700033,
+      "Sides": [
+        "All"
+      ],
       "Categories": [
         "Player"
       ],
+      "Infiltration": "Common",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -2651,26 +2660,26 @@
           "Radius": 52
         }
       },
-      "CorePointId": 0,
-      "DelayToCanSpawnSec": 4,
-      "Id": "503cb253-c40e-45ea-a820-37f45a521c98",
-      "Infiltration": "Common",
-      "Position": {
-        "x": 168.448,
-        "y": -6.817665,
-        "z": -234.905991
-      },
-      "Rotation": 15.7700033,
-      "Sides": [
-        "All"
-      ]
+      "BotZoneName": "",
+      "CorePointId": 0
     },
     {
-      "BotZoneName": "ZoneRailStrorage",
+      "Id": "507b2031-2f8c-4e39-8c57-152d102727b1",
+      "Position": {
+        "x": 23.48,
+        "y": -5.09999847,
+        "z": -128.25
+      },
+      "Rotation": 110.272163,
+      "Sides": [
+        "Savage"
+      ],
       "Categories": [
         "Bot",
         "Boss"
       ],
+      "Infiltration": "",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -2682,25 +2691,25 @@
           "Radius": 90
         }
       },
-      "CorePointId": 6,
-      "DelayToCanSpawnSec": 4,
-      "Id": "507b2031-2f8c-4e39-8c57-152d102727b1",
-      "Infiltration": "",
-      "Position": {
-        "x": 23.48,
-        "y": -5.10800171,
-        "z": -128.25
-      },
-      "Rotation": 110.272163,
-      "Sides": [
-        "Savage"
-      ]
+      "BotZoneName": "ZoneRailStrorage",
+      "CorePointId": 20
     },
     {
-      "BotZoneName": "",
+      "Id": "5361df43-6ce8-4c33-a400-236f16aeb446",
+      "Position": {
+        "x": 160.198,
+        "y": -5.106186,
+        "z": -168.052
+      },
+      "Rotation": 26.43,
+      "Sides": [
+        "All"
+      ],
       "Categories": [
         "Player"
       ],
+      "Infiltration": "Common",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -2712,26 +2721,26 @@
           "Radius": 55
         }
       },
-      "CorePointId": 0,
-      "DelayToCanSpawnSec": 4,
-      "Id": "5361df43-6ce8-4c33-a400-236f16aeb446",
-      "Infiltration": "Common",
-      "Position": {
-        "x": 160.198,
-        "y": -5.106186,
-        "z": -168.052
-      },
-      "Rotation": 26.43,
-      "Sides": [
-        "All"
-      ]
+      "BotZoneName": "",
+      "CorePointId": 0
     },
     {
-      "BotZoneName": "ZonePTOR1",
+      "Id": "5615c9fb-fb7c-4504-82c4-796e0ecad660",
+      "Position": {
+        "x": -35.44,
+        "y": -7.04999542,
+        "z": -34.11
+      },
+      "Rotation": 105.6213,
+      "Sides": [
+        "Savage"
+      ],
       "Categories": [
         "Player",
         "Bot"
       ],
+      "Infiltration": "",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -2743,26 +2752,26 @@
           "Radius": 100
         }
       },
-      "CorePointId": 4,
-      "DelayToCanSpawnSec": 4,
-      "Id": "5615c9fb-fb7c-4504-82c4-796e0ecad660",
-      "Infiltration": "",
-      "Position": {
-        "x": -35.44,
-        "y": -7.036995,
-        "z": -34.11
-      },
-      "Rotation": 105.6213,
-      "Sides": [
-        "Savage"
-      ]
+      "BotZoneName": "ZonePTOR1",
+      "CorePointId": 18
     },
     {
-      "BotZoneName": "ZoneBarrack",
+      "Id": "5652f6a9-271f-4674-b0fd-98a5d816d0c7",
+      "Position": {
+        "x": -83.86,
+        "y": -7,
+        "z": 44.85
+      },
+      "Rotation": 347.314056,
+      "Sides": [
+        "Savage"
+      ],
       "Categories": [
         "Player",
         "Bot"
       ],
+      "Infiltration": "",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -2774,26 +2783,26 @@
           "Radius": 80
         }
       },
-      "CorePointId": 3,
-      "DelayToCanSpawnSec": 4,
-      "Id": "5652f6a9-271f-4674-b0fd-98a5d816d0c7",
-      "Infiltration": "",
-      "Position": {
-        "x": -83.86,
-        "y": -6.816002,
-        "z": 44.85
-      },
-      "Rotation": 347.314056,
-      "Sides": [
-        "Savage"
-      ]
+      "BotZoneName": "ZoneBarrack",
+      "CorePointId": 7
     },
     {
-      "BotZoneName": "ZoneRailStrorage",
+      "Id": "588e3a94-ef1f-4ae9-a254-83370720e756",
+      "Position": {
+        "x": 243.125,
+        "y": -7.09999847,
+        "z": -88.11
+      },
+      "Rotation": 281.0713,
+      "Sides": [
+        "Savage"
+      ],
       "Categories": [
         "Player",
         "Bot"
       ],
+      "Infiltration": "",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -2805,26 +2814,26 @@
           "Radius": 100
         }
       },
-      "CorePointId": 8,
-      "DelayToCanSpawnSec": 4,
-      "Id": "588e3a94-ef1f-4ae9-a254-83370720e756",
-      "Infiltration": "",
-      "Position": {
-        "x": 243.125,
-        "y": -7.088669,
-        "z": -88.11
-      },
-      "Rotation": 281.0713,
-      "Sides": [
-        "Savage"
-      ]
+      "BotZoneName": "ZoneRailStrorage",
+      "CorePointId": 11
     },
     {
-      "BotZoneName": "ZoneBunkerStorage",
+      "Id": "59a01e8a-14a1-4cb3-a6f1-5404bf64a2bd",
+      "Position": {
+        "x": 140.340012,
+        "y": -10.7591743,
+        "z": 22.3099976
+      },
+      "Rotation": 186.0699,
+      "Sides": [
+        "Savage"
+      ],
       "Categories": [
         "Player",
         "BotPmc"
       ],
+      "Infiltration": "",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -2836,26 +2845,26 @@
           "Radius": 70
         }
       },
-      "CorePointId": 9,
-      "DelayToCanSpawnSec": 4,
-      "Id": "59a01e8a-14a1-4cb3-a6f1-5404bf64a2bd",
-      "Infiltration": "",
-      "Position": {
-        "x": 140.340012,
-        "y": -10.7999973,
-        "z": 22.3099976
-      },
-      "Rotation": 186.0699,
-      "Sides": [
-        "Savage"
-      ]
+      "BotZoneName": "ZoneBunkerStorage",
+      "CorePointId": 13
     },
     {
-      "BotZoneName": "ZoneRailStrorage",
+      "Id": "5a491df9-2e9d-4862-b984-45f35f243624",
+      "Position": {
+        "x": -6.03,
+        "y": -7.04999542,
+        "z": -182.43
+      },
+      "Rotation": 0,
+      "Sides": [
+        "Savage"
+      ],
       "Categories": [
         "Player",
         "Bot"
       ],
+      "Infiltration": "",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -2867,40 +2876,11 @@
           "Radius": 100
         }
       },
-      "CorePointId": 6,
-      "DelayToCanSpawnSec": 4,
-      "Id": "5a491df9-2e9d-4862-b984-45f35f243624",
-      "Infiltration": "",
-      "Position": {
-        "x": -6.03,
-        "y": -6.96200562,
-        "z": -182.43
-      },
-      "Rotation": 0,
-      "Sides": [
-        "Savage"
-      ]
+      "BotZoneName": "ZoneRailStrorage",
+      "CorePointId": 20
     },
     {
-      "BotZoneName": "",
-      "Categories": [
-        "Player"
-      ],
-      "ColliderParams": {
-        "_parent": "SpawnSphereParams",
-        "_props": {
-          "Center": {
-            "x": 0,
-            "y": 0,
-            "z": 0
-          },
-          "Radius": 50
-        }
-      },
-      "CorePointId": 0,
-      "DelayToCanSpawnSec": 4,
       "Id": "5b546bd1-83c9-4c97-a0f8-4baab6305dba",
-      "Infiltration": "Common",
       "Position": {
         "x": -135.099976,
         "y": -6.665001,
@@ -2909,75 +2889,12 @@
       "Rotation": 2.98000026,
       "Sides": [
         "All"
-      ]
-    },
-    {
-      "BotZoneName": "",
-      "Categories": [
-        "Coop",
-        "Opposite"
       ],
-      "ColliderParams": {
-        "_parent": "SpawnSphereParams",
-        "_props": {
-          "Center": {
-            "x": 0,
-            "y": 0,
-            "z": 0
-          },
-          "Radius": 100
-        }
-      },
-      "CorePointId": 0,
-      "DelayToCanSpawnSec": 4,
-      "Id": "5bf94615-7ec0-4d85-8e14-95e7d570145a",
-      "Infiltration": "Common",
-      "Position": {
-        "x": 217.539978,
-        "y": -6.85,
-        "z": -109.72998
-      },
-      "Rotation": 283.845032,
-      "Sides": [
-        "Pmc"
-      ]
-    },
-    {
-      "BotZoneName": "",
-      "Categories": [
-        "Coop",
-        "Opposite"
-      ],
-      "ColliderParams": {
-        "_parent": "SpawnSphereParams",
-        "_props": {
-          "Center": {
-            "x": 0,
-            "y": 0,
-            "z": 0
-          },
-          "Radius": 100
-        }
-      },
-      "CorePointId": 0,
-      "DelayToCanSpawnSec": 4,
-      "Id": "5da7b7d0-dbb1-496f-9889-521485c3d71a",
-      "Infiltration": "Common",
-      "Position": {
-        "x": 214.640015,
-        "y": -6.85,
-        "z": -109.369995
-      },
-      "Rotation": 283.845032,
-      "Sides": [
-        "Pmc"
-      ]
-    },
-    {
-      "BotZoneName": "",
       "Categories": [
         "Player"
       ],
+      "Infiltration": "Common",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -2989,26 +2906,26 @@
           "Radius": 50
         }
       },
-      "CorePointId": 0,
-      "DelayToCanSpawnSec": 4,
-      "Id": "5ddf18ce-8b04-4a2f-a18c-352505ec1baa",
-      "Infiltration": "Common",
-      "Position": {
-        "x": -121.913025,
-        "y": -5.454,
-        "z": -21.6659851
-      },
-      "Rotation": 126.350006,
-      "Sides": [
-        "All"
-      ]
+      "BotZoneName": "",
+      "CorePointId": 0
     },
     {
-      "BotZoneName": "ZonePTOR2",
-      "Categories": [
-        "Player",
-        "Bot"
+      "Id": "5bf94615-7ec0-4d85-8e14-95e7d570145a",
+      "Position": {
+        "x": 217.539978,
+        "y": -6.85,
+        "z": -109.72998
+      },
+      "Rotation": 283.845032,
+      "Sides": [
+        "Pmc"
       ],
+      "Categories": [
+        "Coop",
+        "Opposite"
+      ],
+      "Infiltration": "Common",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -3020,26 +2937,118 @@
           "Radius": 100
         }
       },
-      "CorePointId": 5,
+      "BotZoneName": "",
+      "CorePointId": 0
+    },
+    {
+      "Id": "5da7b7d0-dbb1-496f-9889-521485c3d71a",
+      "Position": {
+        "x": 214.640015,
+        "y": -6.85,
+        "z": -109.369995
+      },
+      "Rotation": 283.845032,
+      "Sides": [
+        "Pmc"
+      ],
+      "Categories": [
+        "Coop",
+        "Opposite"
+      ],
+      "Infiltration": "Common",
       "DelayToCanSpawnSec": 4,
+      "ColliderParams": {
+        "_parent": "SpawnSphereParams",
+        "_props": {
+          "Center": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "Radius": 100
+        }
+      },
+      "BotZoneName": "",
+      "CorePointId": 0
+    },
+    {
+      "Id": "5ddf18ce-8b04-4a2f-a18c-352505ec1baa",
+      "Position": {
+        "x": -121.913025,
+        "y": -5.454,
+        "z": -21.6659851
+      },
+      "Rotation": 126.350006,
+      "Sides": [
+        "All"
+      ],
+      "Categories": [
+        "Player"
+      ],
+      "Infiltration": "Common",
+      "DelayToCanSpawnSec": 4,
+      "ColliderParams": {
+        "_parent": "SpawnSphereParams",
+        "_props": {
+          "Center": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "Radius": 50
+        }
+      },
+      "BotZoneName": "",
+      "CorePointId": 0
+    },
+    {
       "Id": "5fb04e0b-6630-4143-a587-00b657b0ba1b",
-      "Infiltration": "",
       "Position": {
         "x": 60.5,
-        "y": -6.87000275,
+        "y": -7.03354645,
         "z": -56.2
       },
       "Rotation": 105.6213,
       "Sides": [
         "Savage"
-      ]
-    },
-    {
-      "BotZoneName": "ZoneBarrack",
+      ],
       "Categories": [
         "Player",
         "Bot"
       ],
+      "Infiltration": "",
+      "DelayToCanSpawnSec": 4,
+      "ColliderParams": {
+        "_parent": "SpawnSphereParams",
+        "_props": {
+          "Center": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "Radius": 100
+        }
+      },
+      "BotZoneName": "ZonePTOR2",
+      "CorePointId": 15
+    },
+    {
+      "Id": "606ba6f1-996d-4412-b934-154a58c725bc",
+      "Position": {
+        "x": -268.49,
+        "y": -6.271141,
+        "z": 17.05
+      },
+      "Rotation": 84.70626,
+      "Sides": [
+        "Savage"
+      ],
+      "Categories": [
+        "Player",
+        "Bot"
+      ],
+      "Infiltration": "",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -3051,25 +3060,25 @@
           "Radius": 150
         }
       },
-      "CorePointId": 7,
-      "DelayToCanSpawnSec": 4,
-      "Id": "606ba6f1-996d-4412-b934-154a58c725bc",
-      "Infiltration": "",
-      "Position": {
-        "x": -268.49,
-        "y": -6.34600067,
-        "z": 17.05
-      },
-      "Rotation": 84.70626,
-      "Sides": [
-        "Savage"
-      ]
+      "BotZoneName": "ZoneBarrack",
+      "CorePointId": 9
     },
     {
-      "BotZoneName": "",
+      "Id": "6159ed20-e29b-45f3-8910-b8f20c40fe18",
+      "Position": {
+        "x": 25.8599854,
+        "y": -6.927332,
+        "z": 7.19000244
+      },
+      "Rotation": 281.74,
+      "Sides": [
+        "All"
+      ],
       "Categories": [
         "Player"
       ],
+      "Infiltration": "Common",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -3081,26 +3090,26 @@
           "Radius": 40
         }
       },
-      "CorePointId": 0,
-      "DelayToCanSpawnSec": 4,
-      "Id": "6159ed20-e29b-45f3-8910-b8f20c40fe18",
-      "Infiltration": "Common",
-      "Position": {
-        "x": 25.8599854,
-        "y": -6.927332,
-        "z": 7.19000244
-      },
-      "Rotation": 281.74,
-      "Sides": [
-        "All"
-      ]
+      "BotZoneName": "",
+      "CorePointId": 0
     },
     {
-      "BotZoneName": "ZonePTOR1",
+      "Id": "61885708-6c6a-4686-b592-bcb47d344f5e",
+      "Position": {
+        "x": 62.913,
+        "y": -6.699997,
+        "z": 58.242
+      },
+      "Rotation": 0,
+      "Sides": [
+        "Savage"
+      ],
       "Categories": [
         "Player",
         "BotPmc"
       ],
+      "Infiltration": "",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -3112,26 +3121,26 @@
           "Radius": 75
         }
       },
-      "CorePointId": 4,
-      "DelayToCanSpawnSec": 4,
-      "Id": "61885708-6c6a-4686-b592-bcb47d344f5e",
-      "Infiltration": "",
-      "Position": {
-        "x": 62.913,
-        "y": -6.705002,
-        "z": 58.242
-      },
-      "Rotation": 0,
-      "Sides": [
-        "Savage"
-      ]
+      "BotZoneName": "ZonePTOR1",
+      "CorePointId": 22
     },
     {
-      "BotZoneName": "ZoneBunkerStorage",
+      "Id": "6279a730-3fc5-4ab3-8a96-de4aa566342a",
+      "Position": {
+        "x": 249.138992,
+        "y": -6.518774,
+        "z": -28.2319946
+      },
+      "Rotation": 297.1585,
+      "Sides": [
+        "Savage"
+      ],
       "Categories": [
         "Player",
         "Bot"
       ],
+      "Infiltration": "",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -3143,41 +3152,11 @@
           "Radius": 70
         }
       },
-      "CorePointId": 9,
-      "DelayToCanSpawnSec": 4,
-      "Id": "6279a730-3fc5-4ab3-8a96-de4aa566342a",
-      "Infiltration": "",
-      "Position": {
-        "x": 249.138992,
-        "y": -6.44699669,
-        "z": -28.2319946
-      },
-      "Rotation": 297.1585,
-      "Sides": [
-        "Savage"
-      ]
+      "BotZoneName": "ZoneBunkerStorage",
+      "CorePointId": 11
     },
     {
-      "BotZoneName": "",
-      "Categories": [
-        "Coop",
-        "Group"
-      ],
-      "ColliderParams": {
-        "_parent": "SpawnSphereParams",
-        "_props": {
-          "Center": {
-            "x": 0,
-            "y": 0,
-            "z": 0
-          },
-          "Radius": 100
-        }
-      },
-      "CorePointId": 0,
-      "DelayToCanSpawnSec": 4,
       "Id": "64cc034d-d5b6-4d6b-8f9c-cb50175004de",
-      "Infiltration": "Common",
       "Position": {
         "x": -47.5999756,
         "y": -6.42,
@@ -3186,13 +3165,13 @@
       "Rotation": 28.0800037,
       "Sides": [
         "Pmc"
-      ]
-    },
-    {
-      "BotZoneName": "ZoneRailStrorage",
-      "Categories": [
-        "Bot"
       ],
+      "Categories": [
+        "Coop",
+        "Group"
+      ],
+      "Infiltration": "Common",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -3204,26 +3183,25 @@
           "Radius": 100
         }
       },
-      "CorePointId": 8,
-      "DelayToCanSpawnSec": 4,
+      "BotZoneName": "",
+      "CorePointId": 0
+    },
+    {
       "Id": "674e5308-4b6a-4b1e-84ee-af4abb6ce344",
-      "Infiltration": "",
       "Position": {
         "x": 230.42,
-        "y": -6.84999847,
+        "y": -7.04999542,
         "z": -117.53
       },
       "Rotation": 281.0713,
       "Sides": [
         "Savage"
-      ]
-    },
-    {
-      "BotZoneName": "",
-      "Categories": [
-        "Coop",
-        "Group"
       ],
+      "Categories": [
+        "Bot"
+      ],
+      "Infiltration": "",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -3235,10 +3213,11 @@
           "Radius": 100
         }
       },
-      "CorePointId": 0,
-      "DelayToCanSpawnSec": 4,
+      "BotZoneName": "ZoneRailStrorage",
+      "CorePointId": 11
+    },
+    {
       "Id": "68091dec-b042-4e80-9caf-b6a9e8a43877",
-      "Infiltration": "Common",
       "Position": {
         "x": -32.23999,
         "y": -6.47,
@@ -3247,15 +3226,45 @@
       "Rotation": 28.0800037,
       "Sides": [
         "Pmc"
-      ]
+      ],
+      "Categories": [
+        "Coop",
+        "Group"
+      ],
+      "Infiltration": "Common",
+      "DelayToCanSpawnSec": 4,
+      "ColliderParams": {
+        "_parent": "SpawnSphereParams",
+        "_props": {
+          "Center": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "Radius": 100
+        }
+      },
+      "BotZoneName": "",
+      "CorePointId": 0
     },
     {
-      "BotZoneName": "ZoneSubCommand",
+      "Id": "68b06ccb-08dd-4876-8ae8-ea1316131589",
+      "Position": {
+        "x": -117.59,
+        "y": -14.5999985,
+        "z": 58.736
+      },
+      "Rotation": 102.590828,
+      "Sides": [
+        "Savage"
+      ],
       "Categories": [
         "Player",
         "Bot",
         "Boss"
       ],
+      "Infiltration": "",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -3267,25 +3276,25 @@
           "Radius": 20
         }
       },
-      "CorePointId": 3,
-      "DelayToCanSpawnSec": 4,
-      "Id": "68b06ccb-08dd-4876-8ae8-ea1316131589",
-      "Infiltration": "",
-      "Position": {
-        "x": -117.59,
-        "y": -14.5930023,
-        "z": 58.736
-      },
-      "Rotation": 102.590828,
-      "Sides": [
-        "Savage"
-      ]
+      "BotZoneName": "ZoneSubCommand",
+      "CorePointId": 7
     },
     {
-      "BotZoneName": "",
+      "Id": "68e38aa2-a4b7-4d5d-939d-d561e7638f99",
+      "Position": {
+        "x": 141.38,
+        "y": -10.8204985,
+        "z": 41.1300049
+      },
+      "Rotation": 201.86,
+      "Sides": [
+        "All"
+      ],
       "Categories": [
         "Player"
       ],
+      "Infiltration": "Common",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -3297,26 +3306,26 @@
           "Radius": 50
         }
       },
-      "CorePointId": 0,
-      "DelayToCanSpawnSec": 4,
-      "Id": "68e38aa2-a4b7-4d5d-939d-d561e7638f99",
-      "Infiltration": "Common",
-      "Position": {
-        "x": 141.38,
-        "y": -10.8204985,
-        "z": 41.1300049
-      },
-      "Rotation": 201.86,
-      "Sides": [
-        "All"
-      ]
+      "BotZoneName": "",
+      "CorePointId": 0
     },
     {
-      "BotZoneName": "ZoneBarrack",
+      "Id": "6a5f6553-2d94-4f8f-bd12-48b2afb28181",
+      "Position": {
+        "x": -154.14,
+        "y": -6.15000153,
+        "z": -9.22
+      },
+      "Rotation": 294.580322,
+      "Sides": [
+        "Savage"
+      ],
       "Categories": [
         "Player",
         "Bot"
       ],
+      "Infiltration": "",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -3328,26 +3337,26 @@
           "Radius": 80
         }
       },
-      "CorePointId": 7,
-      "DelayToCanSpawnSec": 4,
-      "Id": "6a5f6553-2d94-4f8f-bd12-48b2afb28181",
-      "Infiltration": "",
-      "Position": {
-        "x": -154.14,
-        "y": -6.16899872,
-        "z": -9.22
-      },
-      "Rotation": 294.580322,
-      "Sides": [
-        "Savage"
-      ]
+      "BotZoneName": "ZoneBarrack",
+      "CorePointId": 31
     },
     {
-      "BotZoneName": "ZonePTOR1",
+      "Id": "6b3b2159-9af0-4028-a31f-feb46521ea9c",
+      "Position": {
+        "x": 19.875,
+        "y": -6.949997,
+        "z": 8.476
+      },
+      "Rotation": 283.380371,
+      "Sides": [
+        "Savage"
+      ],
       "Categories": [
         "Player",
         "BotPmc"
       ],
+      "Infiltration": "",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -3359,25 +3368,25 @@
           "Radius": 90
         }
       },
-      "CorePointId": 4,
-      "DelayToCanSpawnSec": 4,
-      "Id": "6b3b2159-9af0-4028-a31f-feb46521ea9c",
-      "Infiltration": "",
-      "Position": {
-        "x": 19.875,
-        "y": -6.89300537,
-        "z": 8.476
-      },
-      "Rotation": 283.380371,
-      "Sides": [
-        "Savage"
-      ]
+      "BotZoneName": "ZonePTOR1",
+      "CorePointId": 14
     },
     {
-      "BotZoneName": "",
+      "Id": "6dca997c-477d-4029-8f7f-3f9d5060a4f6",
+      "Position": {
+        "x": 173.98999,
+        "y": -5.1726656,
+        "z": -166.78
+      },
+      "Rotation": 314.09,
+      "Sides": [
+        "All"
+      ],
       "Categories": [
         "Player"
       ],
+      "Infiltration": "Common",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -3389,25 +3398,25 @@
           "Radius": 55
         }
       },
-      "CorePointId": 0,
-      "DelayToCanSpawnSec": 4,
-      "Id": "6dca997c-477d-4029-8f7f-3f9d5060a4f6",
-      "Infiltration": "Common",
-      "Position": {
-        "x": 173.98999,
-        "y": -5.1726656,
-        "z": -166.78
-      },
-      "Rotation": 314.09,
-      "Sides": [
-        "All"
-      ]
+      "BotZoneName": "",
+      "CorePointId": 0
     },
     {
-      "BotZoneName": "",
+      "Id": "6f6a1207-c890-4087-9b83-8d8f975c561a",
+      "Position": {
+        "x": 188.81,
+        "y": -6.84417343,
+        "z": -106.419983
+      },
+      "Rotation": 154.03,
+      "Sides": [
+        "All"
+      ],
       "Categories": [
         "Player"
       ],
+      "Infiltration": "Common",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -3419,25 +3428,25 @@
           "Radius": 52
         }
       },
-      "CorePointId": 0,
-      "DelayToCanSpawnSec": 4,
-      "Id": "6f6a1207-c890-4087-9b83-8d8f975c561a",
-      "Infiltration": "Common",
-      "Position": {
-        "x": 188.81,
-        "y": -6.84417343,
-        "z": -106.419983
-      },
-      "Rotation": 154.03,
-      "Sides": [
-        "All"
-      ]
+      "BotZoneName": "",
+      "CorePointId": 0
     },
     {
-      "BotZoneName": "",
+      "Id": "70efb1d6-60a1-47cd-8c08-86dae0389f48",
+      "Position": {
+        "x": -50.73999,
+        "y": -6.49,
+        "z": 15.7000122
+      },
+      "Rotation": 12.37,
+      "Sides": [
+        "All"
+      ],
       "Categories": [
         "Player"
       ],
+      "Infiltration": "Common",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -3449,26 +3458,26 @@
           "Radius": 40
         }
       },
-      "CorePointId": 0,
-      "DelayToCanSpawnSec": 4,
-      "Id": "70efb1d6-60a1-47cd-8c08-86dae0389f48",
-      "Infiltration": "Common",
-      "Position": {
-        "x": -50.73999,
-        "y": -6.49,
-        "z": 15.7000122
-      },
-      "Rotation": 12.37,
-      "Sides": [
-        "All"
-      ]
+      "BotZoneName": "",
+      "CorePointId": 0
     },
     {
-      "BotZoneName": "ZoneBarrack",
+      "Id": "716c5d8c-4c09-4cd5-8bc7-58a9eb6767a2",
+      "Position": {
+        "x": -168.392,
+        "y": -6.24999237,
+        "z": 62.464
+      },
+      "Rotation": 110.272163,
+      "Sides": [
+        "Savage"
+      ],
       "Categories": [
         "Player",
         "BotPmc"
       ],
+      "Infiltration": "",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -3480,26 +3489,26 @@
           "Radius": 70
         }
       },
-      "CorePointId": 7,
-      "DelayToCanSpawnSec": 4,
-      "Id": "716c5d8c-4c09-4cd5-8bc7-58a9eb6767a2",
-      "Infiltration": "",
-      "Position": {
-        "x": -168.392,
-        "y": -6.310997,
-        "z": 62.464
-      },
-      "Rotation": 110.272163,
-      "Sides": [
-        "Savage"
-      ]
+      "BotZoneName": "ZoneBarrack",
+      "CorePointId": 6
     },
     {
-      "BotZoneName": "ZoneBarrack",
+      "Id": "717b3772-11bd-4129-a81a-02da749619bf",
+      "Position": {
+        "x": -11.76,
+        "y": 19,
+        "z": 170.053
+      },
+      "Rotation": 155.628082,
+      "Sides": [
+        "Savage"
+      ],
       "Categories": [
         "Player",
         "Bot"
       ],
+      "Infiltration": "",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -3511,26 +3520,26 @@
           "Radius": 80
         }
       },
-      "CorePointId": 11,
-      "DelayToCanSpawnSec": 4,
-      "Id": "717b3772-11bd-4129-a81a-02da749619bf",
-      "Infiltration": "",
-      "Position": {
-        "x": -11.76,
-        "y": 19.022995,
-        "z": 170.053
-      },
-      "Rotation": 155.628082,
-      "Sides": [
-        "Savage"
-      ]
+      "BotZoneName": "ZoneBarrack",
+      "CorePointId": 32
     },
     {
-      "BotZoneName": "ZoneSubStorage",
+      "Id": "71e06e55-f2f7-4c6a-b40b-6c11c6c6cce9",
+      "Position": {
+        "x": 41.44,
+        "y": -12.2499924,
+        "z": -110.21
+      },
+      "Rotation": 79.13992,
+      "Sides": [
+        "Savage"
+      ],
       "Categories": [
         "Player",
         "Bot"
       ],
+      "Infiltration": "",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -3542,40 +3551,11 @@
           "Radius": 20
         }
       },
-      "CorePointId": 6,
-      "DelayToCanSpawnSec": 4,
-      "Id": "71e06e55-f2f7-4c6a-b40b-6c11c6c6cce9",
-      "Infiltration": "",
-      "Position": {
-        "x": 41.44,
-        "y": -12.2260056,
-        "z": -110.21
-      },
-      "Rotation": 79.13992,
-      "Sides": [
-        "Savage"
-      ]
+      "BotZoneName": "ZoneSubStorage",
+      "CorePointId": 2
     },
     {
-      "BotZoneName": "",
-      "Categories": [
-        "Player"
-      ],
-      "ColliderParams": {
-        "_parent": "SpawnSphereParams",
-        "_props": {
-          "Center": {
-            "x": 0,
-            "y": 0,
-            "z": 0
-          },
-          "Radius": 50
-        }
-      },
-      "CorePointId": 0,
-      "DelayToCanSpawnSec": 4,
       "Id": "736c5c9d-155a-4772-9ca0-3bbc4523b37e",
-      "Infiltration": "Common",
       "Position": {
         "x": -137.969971,
         "y": -7.050001,
@@ -3584,13 +3564,12 @@
       "Rotation": 2.98000026,
       "Sides": [
         "All"
-      ]
-    },
-    {
-      "BotZoneName": "",
+      ],
       "Categories": [
         "Player"
       ],
+      "Infiltration": "Common",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -3602,10 +3581,11 @@
           "Radius": 50
         }
       },
-      "CorePointId": 0,
-      "DelayToCanSpawnSec": 4,
+      "BotZoneName": "",
+      "CorePointId": 0
+    },
+    {
       "Id": "73cc9203-6243-4b8f-96bf-c61bda3bd80a",
-      "Infiltration": "Common",
       "Position": {
         "x": -36.3699951,
         "y": -6.98216534,
@@ -3614,13 +3594,12 @@
       "Rotation": 12.24,
       "Sides": [
         "All"
-      ]
-    },
-    {
-      "BotZoneName": "",
+      ],
       "Categories": [
         "Player"
       ],
+      "Infiltration": "Common",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -3629,13 +3608,14 @@
             "y": 0,
             "z": 0
           },
-          "Radius": 40
+          "Radius": 50
         }
       },
-      "CorePointId": 0,
-      "DelayToCanSpawnSec": 4,
+      "BotZoneName": "",
+      "CorePointId": 0
+    },
+    {
       "Id": "741a7272-8fe2-4d4b-a4d6-1f7a34995f88",
-      "Infiltration": "Common",
       "Position": {
         "x": 22.6699829,
         "y": -6.9191,
@@ -3644,13 +3624,12 @@
       "Rotation": 289.35,
       "Sides": [
         "All"
-      ]
-    },
-    {
-      "BotZoneName": "",
+      ],
       "Categories": [
         "Player"
       ],
+      "Infiltration": "Common",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -3662,10 +3641,11 @@
           "Radius": 40
         }
       },
-      "CorePointId": 0,
-      "DelayToCanSpawnSec": 4,
+      "BotZoneName": "",
+      "CorePointId": 0
+    },
+    {
       "Id": "74e240c1-45b8-4f62-a5a1-aa4cd2729df6",
-      "Infiltration": "Common",
       "Position": {
         "x": 23.22998,
         "y": -6.8962636,
@@ -3674,14 +3654,43 @@
       "Rotation": 289.35,
       "Sides": [
         "All"
-      ]
+      ],
+      "Categories": [
+        "Player"
+      ],
+      "Infiltration": "Common",
+      "DelayToCanSpawnSec": 4,
+      "ColliderParams": {
+        "_parent": "SpawnSphereParams",
+        "_props": {
+          "Center": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "Radius": 40
+        }
+      },
+      "BotZoneName": "",
+      "CorePointId": 0
     },
     {
-      "BotZoneName": "ZoneRailStrorage",
+      "Id": "74ec6705-ade9-4f3e-9483-a27f7ab26b8a",
+      "Position": {
+        "x": 217.322,
+        "y": -7.002907,
+        "z": -172.024
+      },
+      "Rotation": 281.0713,
+      "Sides": [
+        "Savage"
+      ],
       "Categories": [
         "Player",
         "Bot"
       ],
+      "Infiltration": "",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -3693,26 +3702,26 @@
           "Radius": 80
         }
       },
-      "CorePointId": 8,
-      "DelayToCanSpawnSec": 4,
-      "Id": "74ec6705-ade9-4f3e-9483-a27f7ab26b8a",
-      "Infiltration": "",
-      "Position": {
-        "x": 217.322,
-        "y": -6.91000366,
-        "z": -172.024
-      },
-      "Rotation": 281.0713,
-      "Sides": [
-        "Savage"
-      ]
+      "BotZoneName": "ZoneRailStrorage",
+      "CorePointId": 17
     },
     {
-      "BotZoneName": "ZoneRailStrorage",
+      "Id": "75c4db0d-e048-4110-a3ea-7ea5bc28746f",
+      "Position": {
+        "x": -5.967,
+        "y": -7.0409317,
+        "z": -180.038
+      },
+      "Rotation": 0,
+      "Sides": [
+        "Savage"
+      ],
       "Categories": [
         "Player",
         "Bot"
       ],
+      "Infiltration": "",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -3724,25 +3733,25 @@
           "Radius": 100
         }
       },
-      "CorePointId": 6,
-      "DelayToCanSpawnSec": 4,
-      "Id": "75c4db0d-e048-4110-a3ea-7ea5bc28746f",
-      "Infiltration": "",
-      "Position": {
-        "x": -5.967,
-        "y": -6.996002,
-        "z": -180.038
-      },
-      "Rotation": 0,
-      "Sides": [
-        "Savage"
-      ]
+      "BotZoneName": "ZoneRailStrorage",
+      "CorePointId": 20
     },
     {
-      "BotZoneName": "",
+      "Id": "76888d25-113b-4601-a3d1-7edbaedcba9b",
+      "Position": {
+        "x": 189.450012,
+        "y": -6.80541134,
+        "z": -96.26001
+      },
+      "Rotation": 322.68,
+      "Sides": [
+        "All"
+      ],
       "Categories": [
         "Player"
       ],
+      "Infiltration": "Common",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -3754,26 +3763,26 @@
           "Radius": 52
         }
       },
-      "CorePointId": 0,
-      "DelayToCanSpawnSec": 4,
-      "Id": "76888d25-113b-4601-a3d1-7edbaedcba9b",
-      "Infiltration": "Common",
-      "Position": {
-        "x": 189.450012,
-        "y": -6.80541134,
-        "z": -96.26001
-      },
-      "Rotation": 322.68,
-      "Sides": [
-        "All"
-      ]
+      "BotZoneName": "",
+      "CorePointId": 0
     },
     {
-      "BotZoneName": "ZoneRailStrorage",
+      "Id": "77f875b5-1d94-4a47-a00e-77af8802bda0",
+      "Position": {
+        "x": 39.721,
+        "y": -0.299995422,
+        "z": -188.589
+      },
+      "Rotation": 0,
+      "Sides": [
+        "Savage"
+      ],
       "Categories": [
         "Player",
         "Bot"
       ],
+      "Infiltration": "",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -3785,25 +3794,25 @@
           "Radius": 70
         }
       },
-      "CorePointId": 2,
-      "DelayToCanSpawnSec": 4,
-      "Id": "77f875b5-1d94-4a47-a00e-77af8802bda0",
-      "Infiltration": "",
-      "Position": {
-        "x": 39.721,
-        "y": -0.206001282,
-        "z": -188.589
-      },
-      "Rotation": 0,
-      "Sides": [
-        "Savage"
-      ]
+      "BotZoneName": "ZoneRailStrorage",
+      "CorePointId": 2
     },
     {
-      "BotZoneName": "",
+      "Id": "7864de7f-7b35-49f6-9ebd-2af5b13f26d2",
+      "Position": {
+        "x": 55.9299927,
+        "y": -6.70799828,
+        "z": 65.1099854
+      },
+      "Rotation": 184.72,
+      "Sides": [
+        "All"
+      ],
       "Categories": [
         "Player"
       ],
+      "Infiltration": "Common",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -3815,26 +3824,26 @@
           "Radius": 50
         }
       },
-      "CorePointId": 0,
-      "DelayToCanSpawnSec": 4,
-      "Id": "7864de7f-7b35-49f6-9ebd-2af5b13f26d2",
-      "Infiltration": "Common",
-      "Position": {
-        "x": 55.9299927,
-        "y": -6.70799828,
-        "z": 65.1099854
-      },
-      "Rotation": 184.72,
-      "Sides": [
-        "All"
-      ]
+      "BotZoneName": "",
+      "CorePointId": 0
     },
     {
-      "BotZoneName": "",
+      "Id": "7975dfd9-5a16-4157-80fd-5f99a3cde652",
+      "Position": {
+        "x": -150.76001,
+        "y": -6.9,
+        "z": 45.1300049
+      },
+      "Rotation": 112.108734,
+      "Sides": [
+        "Pmc"
+      ],
       "Categories": [
         "Coop",
         "Opposite"
       ],
+      "Infiltration": "Common",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -3846,26 +3855,26 @@
           "Radius": 100
         }
       },
-      "CorePointId": 0,
-      "DelayToCanSpawnSec": 4,
-      "Id": "7975dfd9-5a16-4157-80fd-5f99a3cde652",
-      "Infiltration": "Common",
-      "Position": {
-        "x": -150.76001,
-        "y": -6.9,
-        "z": 45.1300049
-      },
-      "Rotation": 112.108734,
-      "Sides": [
-        "Pmc"
-      ]
+      "BotZoneName": "",
+      "CorePointId": 0
     },
     {
-      "BotZoneName": "ZonePTOR2",
+      "Id": "7a0af8dc-8f5b-4bde-884a-ec0d89d5cca4",
+      "Position": {
+        "x": 82.249,
+        "y": -6.79999542,
+        "z": -36.318
+      },
+      "Rotation": 0,
+      "Sides": [
+        "Savage"
+      ],
       "Categories": [
         "Player",
         "BotPmc"
       ],
+      "Infiltration": "",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -3877,26 +3886,26 @@
           "Radius": 90
         }
       },
-      "CorePointId": 5,
-      "DelayToCanSpawnSec": 4,
-      "Id": "7a0af8dc-8f5b-4bde-884a-ec0d89d5cca4",
-      "Infiltration": "",
-      "Position": {
-        "x": 82.249,
-        "y": -6.746002,
-        "z": -36.318
-      },
-      "Rotation": 0,
-      "Sides": [
-        "Savage"
-      ]
+      "BotZoneName": "ZonePTOR2",
+      "CorePointId": 15
     },
     {
-      "BotZoneName": "",
+      "Id": "7df08a3e-3488-4077-8bec-48eac7903934",
+      "Position": {
+        "x": -42.0599976,
+        "y": -6.47,
+        "z": 23.9200134
+      },
+      "Rotation": 28.0800037,
+      "Sides": [
+        "Pmc"
+      ],
       "Categories": [
         "Coop",
         "Group"
       ],
+      "Infiltration": "Common",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -3908,25 +3917,25 @@
           "Radius": 100
         }
       },
-      "CorePointId": 0,
-      "DelayToCanSpawnSec": 4,
-      "Id": "7df08a3e-3488-4077-8bec-48eac7903934",
-      "Infiltration": "Common",
-      "Position": {
-        "x": -42.0599976,
-        "y": -6.47,
-        "z": 23.9200134
-      },
-      "Rotation": 28.0800037,
-      "Sides": [
-        "Pmc"
-      ]
+      "BotZoneName": "",
+      "CorePointId": 0
     },
     {
-      "BotZoneName": "",
+      "Id": "7fce3e48-e5eb-4db4-9c45-9f063aea47b7",
+      "Position": {
+        "x": -115.359009,
+        "y": -5.447,
+        "z": -26.6069946
+      },
+      "Rotation": 28.36,
+      "Sides": [
+        "All"
+      ],
       "Categories": [
         "Player"
       ],
+      "Infiltration": "Common",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -3938,26 +3947,26 @@
           "Radius": 50
         }
       },
-      "CorePointId": 0,
-      "DelayToCanSpawnSec": 4,
-      "Id": "7fce3e48-e5eb-4db4-9c45-9f063aea47b7",
-      "Infiltration": "Common",
-      "Position": {
-        "x": -115.359009,
-        "y": -5.447,
-        "z": -26.6069946
-      },
-      "Rotation": 28.36,
-      "Sides": [
-        "All"
-      ]
+      "BotZoneName": "",
+      "CorePointId": 0
     },
     {
-      "BotZoneName": "ZoneBarrack",
+      "Id": "84c0620b-96f2-40c8-a525-30408e4d17ed",
+      "Position": {
+        "x": -149.914,
+        "y": -6.15000153,
+        "z": -10.41
+      },
+      "Rotation": 96.64535,
+      "Sides": [
+        "Savage"
+      ],
       "Categories": [
         "Player",
         "Bot"
       ],
+      "Infiltration": "",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -3969,26 +3978,26 @@
           "Radius": 80
         }
       },
-      "CorePointId": 7,
-      "DelayToCanSpawnSec": 4,
-      "Id": "84c0620b-96f2-40c8-a525-30408e4d17ed",
-      "Infiltration": "",
-      "Position": {
-        "x": -149.914,
-        "y": -6.18400574,
-        "z": -10.41
-      },
-      "Rotation": 96.64535,
-      "Sides": [
-        "Savage"
-      ]
+      "BotZoneName": "ZoneBarrack",
+      "CorePointId": 31
     },
     {
-      "BotZoneName": "",
+      "Id": "853a88d5-ecf3-4131-aa49-bfd53a45e627",
+      "Position": {
+        "x": -40.5900269,
+        "y": -6.47,
+        "z": 20.52002
+      },
+      "Rotation": 28.0800037,
+      "Sides": [
+        "Pmc"
+      ],
       "Categories": [
         "Coop",
         "Group"
       ],
+      "Infiltration": "Common",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -4000,25 +4009,25 @@
           "Radius": 100
         }
       },
-      "CorePointId": 0,
-      "DelayToCanSpawnSec": 4,
-      "Id": "853a88d5-ecf3-4131-aa49-bfd53a45e627",
-      "Infiltration": "Common",
-      "Position": {
-        "x": -40.5900269,
-        "y": -6.47,
-        "z": 20.52002
-      },
-      "Rotation": 28.0800037,
-      "Sides": [
-        "Pmc"
-      ]
+      "BotZoneName": "",
+      "CorePointId": 0
     },
     {
-      "BotZoneName": "",
+      "Id": "85485da0-9a38-41c6-b322-d3f18520c484",
+      "Position": {
+        "x": 86.15997,
+        "y": -6.81,
+        "z": -36.5599976
+      },
+      "Rotation": 254.950012,
+      "Sides": [
+        "All"
+      ],
       "Categories": [
         "Player"
       ],
+      "Infiltration": "Common",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -4030,41 +4039,11 @@
           "Radius": 45
         }
       },
-      "CorePointId": 0,
-      "DelayToCanSpawnSec": 4,
-      "Id": "85485da0-9a38-41c6-b322-d3f18520c484",
-      "Infiltration": "Common",
-      "Position": {
-        "x": 86.15997,
-        "y": -6.81,
-        "z": -36.5599976
-      },
-      "Rotation": 254.950012,
-      "Sides": [
-        "All"
-      ]
+      "BotZoneName": "",
+      "CorePointId": 0
     },
     {
-      "BotZoneName": "",
-      "Categories": [
-        "Coop",
-        "Group"
-      ],
-      "ColliderParams": {
-        "_parent": "SpawnSphereParams",
-        "_props": {
-          "Center": {
-            "x": 0,
-            "y": 0,
-            "z": 0
-          },
-          "Radius": 100
-        }
-      },
-      "CorePointId": 0,
-      "DelayToCanSpawnSec": 4,
       "Id": "854ea99d-9c9a-4155-ba38-a3fb3f42226a",
-      "Infiltration": "Common",
       "Position": {
         "x": -43.3599854,
         "y": -6.469,
@@ -4073,14 +4052,13 @@
       "Rotation": 28.0800037,
       "Sides": [
         "Pmc"
-      ]
-    },
-    {
-      "BotZoneName": "",
+      ],
       "Categories": [
         "Coop",
-        "Opposite"
+        "Group"
       ],
+      "Infiltration": "Common",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -4092,10 +4070,11 @@
           "Radius": 100
         }
       },
-      "CorePointId": 0,
-      "DelayToCanSpawnSec": 4,
+      "BotZoneName": "",
+      "CorePointId": 0
+    },
+    {
       "Id": "859fbef2-6229-4b0c-9ab5-5788284fbd5f",
-      "Infiltration": "Common",
       "Position": {
         "x": -146.94,
         "y": -6.9,
@@ -4104,14 +4083,44 @@
       "Rotation": 112.108734,
       "Sides": [
         "Pmc"
-      ]
+      ],
+      "Categories": [
+        "Coop",
+        "Opposite"
+      ],
+      "Infiltration": "Common",
+      "DelayToCanSpawnSec": 4,
+      "ColliderParams": {
+        "_parent": "SpawnSphereParams",
+        "_props": {
+          "Center": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "Radius": 100
+        }
+      },
+      "BotZoneName": "",
+      "CorePointId": 0
     },
     {
-      "BotZoneName": "ZoneBarrack",
+      "Id": "86093e65-7d47-4987-b73a-0957e436b892",
+      "Position": {
+        "x": -11.234,
+        "y": 19,
+        "z": 168.129
+      },
+      "Rotation": 155.628082,
+      "Sides": [
+        "Savage"
+      ],
       "Categories": [
         "Player",
         "Bot"
       ],
+      "Infiltration": "",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -4123,40 +4132,11 @@
           "Radius": 80
         }
       },
-      "CorePointId": 11,
-      "DelayToCanSpawnSec": 4,
-      "Id": "86093e65-7d47-4987-b73a-0957e436b892",
-      "Infiltration": "",
-      "Position": {
-        "x": -11.234,
-        "y": 19.022995,
-        "z": 168.129
-      },
-      "Rotation": 155.628082,
-      "Sides": [
-        "Savage"
-      ]
+      "BotZoneName": "ZoneBarrack",
+      "CorePointId": 32
     },
     {
-      "BotZoneName": "",
-      "Categories": [
-        "Player"
-      ],
-      "ColliderParams": {
-        "_parent": "SpawnSphereParams",
-        "_props": {
-          "Center": {
-            "x": 0,
-            "y": 0,
-            "z": 0
-          },
-          "Radius": 50
-        }
-      },
-      "CorePointId": 0,
-      "DelayToCanSpawnSec": 4,
       "Id": "860a4540-4bb3-4976-b5af-221fd60d6e4c",
-      "Infiltration": "Common",
       "Position": {
         "x": 63.6900024,
         "y": -6.897411,
@@ -4165,44 +4145,12 @@
       "Rotation": 7.00999975,
       "Sides": [
         "All"
-      ]
-    },
-    {
-      "BotZoneName": "ZoneSubStorage",
-      "Categories": [
-        "Player",
-        "Bot"
       ],
-      "ColliderParams": {
-        "_parent": "SpawnSphereParams",
-        "_props": {
-          "Center": {
-            "x": 0,
-            "y": 0,
-            "z": 0
-          },
-          "Radius": 80
-        }
-      },
-      "CorePointId": 1,
-      "DelayToCanSpawnSec": 4,
-      "Id": "867d7379-42e6-44be-b8e6-a778409d446d",
-      "Infiltration": "",
-      "Position": {
-        "x": 83.169,
-        "y": -12.2200012,
-        "z": -123.123
-      },
-      "Rotation": 271.344574,
-      "Sides": [
-        "Savage"
-      ]
-    },
-    {
-      "BotZoneName": "",
       "Categories": [
         "Player"
       ],
+      "Infiltration": "Common",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -4214,10 +4162,42 @@
           "Radius": 50
         }
       },
-      "CorePointId": 0,
+      "BotZoneName": "",
+      "CorePointId": 0
+    },
+    {
+      "Id": "867d7379-42e6-44be-b8e6-a778409d446d",
+      "Position": {
+        "x": 83.169,
+        "y": -12.2499924,
+        "z": -123.123
+      },
+      "Rotation": 271.344574,
+      "Sides": [
+        "Savage"
+      ],
+      "Categories": [
+        "Player",
+        "Bot"
+      ],
+      "Infiltration": "",
       "DelayToCanSpawnSec": 4,
+      "ColliderParams": {
+        "_parent": "SpawnSphereParams",
+        "_props": {
+          "Center": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "Radius": 80
+        }
+      },
+      "BotZoneName": "ZoneSubStorage",
+      "CorePointId": 2
+    },
+    {
       "Id": "86d61f12-0b5f-4f3a-b085-c26fc1aeab12",
-      "Infiltration": "Common",
       "Position": {
         "x": -71.48999,
         "y": 21.43,
@@ -4226,13 +4206,42 @@
       "Rotation": 154.03,
       "Sides": [
         "All"
-      ]
-    },
-    {
-      "BotZoneName": "",
+      ],
       "Categories": [
         "Player"
       ],
+      "Infiltration": "Common",
+      "DelayToCanSpawnSec": 4,
+      "ColliderParams": {
+        "_parent": "SpawnSphereParams",
+        "_props": {
+          "Center": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "Radius": 50
+        }
+      },
+      "BotZoneName": "",
+      "CorePointId": 0
+    },
+    {
+      "Id": "89cfb3d1-b3bb-4bbf-8a96-b23a8357cf3e",
+      "Position": {
+        "x": -49.289978,
+        "y": -6.49,
+        "z": 18.1000061
+      },
+      "Rotation": 12.37,
+      "Sides": [
+        "All"
+      ],
+      "Categories": [
+        "Player"
+      ],
+      "Infiltration": "Common",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -4244,40 +4253,11 @@
           "Radius": 40
         }
       },
-      "CorePointId": 0,
-      "DelayToCanSpawnSec": 4,
-      "Id": "89cfb3d1-b3bb-4bbf-8a96-b23a8357cf3e",
-      "Infiltration": "Common",
-      "Position": {
-        "x": -49.289978,
-        "y": -6.49,
-        "z": 18.1000061
-      },
-      "Rotation": 12.37,
-      "Sides": [
-        "All"
-      ]
+      "BotZoneName": "",
+      "CorePointId": 0
     },
     {
-      "BotZoneName": "",
-      "Categories": [
-        "Player"
-      ],
-      "ColliderParams": {
-        "_parent": "SpawnSphereParams",
-        "_props": {
-          "Center": {
-            "x": 0,
-            "y": 0,
-            "z": 0
-          },
-          "Radius": 50
-        }
-      },
-      "CorePointId": 0,
-      "DelayToCanSpawnSec": 4,
       "Id": "8a9c0e57-c784-497c-a215-1c45b6256f8a",
-      "Infiltration": "Common",
       "Position": {
         "x": 85.05798,
         "y": -6.676,
@@ -4286,13 +4266,12 @@
       "Rotation": 337.909149,
       "Sides": [
         "All"
-      ]
-    },
-    {
-      "BotZoneName": "",
+      ],
       "Categories": [
         "Player"
       ],
+      "Infiltration": "Common",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -4304,10 +4283,11 @@
           "Radius": 50
         }
       },
-      "CorePointId": 0,
-      "DelayToCanSpawnSec": 4,
+      "BotZoneName": "",
+      "CorePointId": 0
+    },
+    {
       "Id": "8ae2749b-0955-4d4b-8da6-b6fa0846f773",
-      "Infiltration": "Common",
       "Position": {
         "x": -32.8599854,
         "y": -6.98216534,
@@ -4316,13 +4296,42 @@
       "Rotation": 86.59,
       "Sides": [
         "All"
-      ]
-    },
-    {
-      "BotZoneName": "",
+      ],
       "Categories": [
         "Player"
       ],
+      "Infiltration": "Common",
+      "DelayToCanSpawnSec": 4,
+      "ColliderParams": {
+        "_parent": "SpawnSphereParams",
+        "_props": {
+          "Center": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "Radius": 50
+        }
+      },
+      "BotZoneName": "",
+      "CorePointId": 0
+    },
+    {
+      "Id": "8b961fc6-835c-430c-822c-733424995c94",
+      "Position": {
+        "x": -163.706,
+        "y": -6.311,
+        "z": 61.1260376
+      },
+      "Rotation": 180.89,
+      "Sides": [
+        "All"
+      ],
+      "Categories": [
+        "Player"
+      ],
+      "Infiltration": "Common",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -4334,26 +4343,26 @@
           "Radius": 35
         }
       },
-      "CorePointId": 0,
-      "DelayToCanSpawnSec": 4,
-      "Id": "8b961fc6-835c-430c-822c-733424995c94",
-      "Infiltration": "Common",
-      "Position": {
-        "x": -163.706,
-        "y": -6.311,
-        "z": 61.1260376
-      },
-      "Rotation": 180.89,
-      "Sides": [
-        "All"
-      ]
+      "BotZoneName": "",
+      "CorePointId": 0
     },
     {
-      "BotZoneName": "",
+      "Id": "8e2e20fb-73c2-4fb8-914d-03e4fc0b607a",
+      "Position": {
+        "x": -148.890015,
+        "y": -6.9,
+        "z": 43.8500366
+      },
+      "Rotation": 112.108734,
+      "Sides": [
+        "Pmc"
+      ],
       "Categories": [
         "Coop",
         "Opposite"
       ],
+      "Infiltration": "Common",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -4365,25 +4374,25 @@
           "Radius": 100
         }
       },
-      "CorePointId": 0,
-      "DelayToCanSpawnSec": 4,
-      "Id": "8e2e20fb-73c2-4fb8-914d-03e4fc0b607a",
-      "Infiltration": "Common",
-      "Position": {
-        "x": -148.890015,
-        "y": -6.9,
-        "z": 43.8500366
-      },
-      "Rotation": 112.108734,
-      "Sides": [
-        "Pmc"
-      ]
+      "BotZoneName": "",
+      "CorePointId": 0
     },
     {
-      "BotZoneName": "",
+      "Id": "8f95ec4e-cdb4-40f6-8e95-1bc0e90f74dc",
+      "Position": {
+        "x": 25.6699829,
+        "y": -6.927332,
+        "z": 4.880005
+      },
+      "Rotation": 289.35,
+      "Sides": [
+        "All"
+      ],
       "Categories": [
         "Player"
       ],
+      "Infiltration": "Common",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -4395,26 +4404,26 @@
           "Radius": 40
         }
       },
-      "CorePointId": 0,
-      "DelayToCanSpawnSec": 4,
-      "Id": "8f95ec4e-cdb4-40f6-8e95-1bc0e90f74dc",
-      "Infiltration": "Common",
-      "Position": {
-        "x": 25.6699829,
-        "y": -6.927332,
-        "z": 4.880005
-      },
-      "Rotation": 289.35,
-      "Sides": [
-        "All"
-      ]
+      "BotZoneName": "",
+      "CorePointId": 0
     },
     {
-      "BotZoneName": "ZoneBunkerStorage",
+      "Id": "903ded63-3e74-4b8b-b5a6-7e46b799921b",
+      "Position": {
+        "x": 126.439987,
+        "y": -6.67198944,
+        "z": 45.4300079
+      },
+      "Rotation": 186.0699,
+      "Sides": [
+        "Savage"
+      ],
       "Categories": [
         "Player",
         "Bot"
       ],
+      "Infiltration": "",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -4426,119 +4435,26 @@
           "Radius": 70
         }
       },
-      "CorePointId": 9,
-      "DelayToCanSpawnSec": 4,
-      "Id": "903ded63-3e74-4b8b-b5a6-7e46b799921b",
-      "Infiltration": "",
-      "Position": {
-        "x": 126.439987,
-        "y": -6.771843,
-        "z": 45.4300079
-      },
-      "Rotation": 186.0699,
-      "Sides": [
-        "Savage"
-      ]
+      "BotZoneName": "ZoneBunkerStorage",
+      "CorePointId": 28
     },
     {
-      "BotZoneName": "ZoneRailStrorage",
-      "Categories": [
-        "Player",
-        "Bot"
-      ],
-      "ColliderParams": {
-        "_parent": "SpawnSphereParams",
-        "_props": {
-          "Center": {
-            "x": 0,
-            "y": 0,
-            "z": 0
-          },
-          "Radius": 100
-        }
-      },
-      "CorePointId": 8,
-      "DelayToCanSpawnSec": 4,
       "Id": "90a9fc6c-3006-4283-9d3e-a3bf60503096",
-      "Infiltration": "",
       "Position": {
         "x": 240.93,
-        "y": -7.053322,
+        "y": -7.02230072,
         "z": -94.94
       },
       "Rotation": 281.0713,
       "Sides": [
         "Savage"
-      ]
-    },
-    {
-      "BotZoneName": "ZoneBarrack",
+      ],
       "Categories": [
         "Player",
         "Bot"
       ],
-      "ColliderParams": {
-        "_parent": "SpawnSphereParams",
-        "_props": {
-          "Center": {
-            "x": 0,
-            "y": 0,
-            "z": 0
-          },
-          "Radius": 80
-        }
-      },
-      "CorePointId": 7,
-      "DelayToCanSpawnSec": 4,
-      "Id": "90b8eea8-f2f3-4b9c-9536-f60bc408c4b3",
       "Infiltration": "",
-      "Position": {
-        "x": -163.124,
-        "y": -6.16899872,
-        "z": -6.836
-      },
-      "Rotation": 294.580322,
-      "Sides": [
-        "Savage"
-      ]
-    },
-    {
-      "BotZoneName": "ZoneRailStrorage",
-      "Categories": [
-        "Player",
-        "Bot"
-      ],
-      "ColliderParams": {
-        "_parent": "SpawnSphereParams",
-        "_props": {
-          "Center": {
-            "x": 0,
-            "y": 0,
-            "z": 0
-          },
-          "Radius": 80
-        }
-      },
-      "CorePointId": 8,
       "DelayToCanSpawnSec": 4,
-      "Id": "92730387-37c6-4656-8fcb-540d045683fb",
-      "Infiltration": "",
-      "Position": {
-        "x": 216.719,
-        "y": -6.86700439,
-        "z": -176.889
-      },
-      "Rotation": 281.0713,
-      "Sides": [
-        "Savage"
-      ]
-    },
-    {
-      "BotZoneName": "",
-      "Categories": [
-        "Coop",
-        "Opposite"
-      ],
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -4550,10 +4466,73 @@
           "Radius": 100
         }
       },
-      "CorePointId": 0,
+      "BotZoneName": "ZoneRailStrorage",
+      "CorePointId": 11
+    },
+    {
+      "Id": "90b8eea8-f2f3-4b9c-9536-f60bc408c4b3",
+      "Position": {
+        "x": -163.124,
+        "y": -6.15000153,
+        "z": -6.836
+      },
+      "Rotation": 294.580322,
+      "Sides": [
+        "Savage"
+      ],
+      "Categories": [
+        "Player",
+        "Bot"
+      ],
+      "Infiltration": "",
       "DelayToCanSpawnSec": 4,
+      "ColliderParams": {
+        "_parent": "SpawnSphereParams",
+        "_props": {
+          "Center": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "Radius": 80
+        }
+      },
+      "BotZoneName": "ZoneBarrack",
+      "CorePointId": 31
+    },
+    {
+      "Id": "92730387-37c6-4656-8fcb-540d045683fb",
+      "Position": {
+        "x": 216.719,
+        "y": -6.981598,
+        "z": -176.889
+      },
+      "Rotation": 281.0713,
+      "Sides": [
+        "Savage"
+      ],
+      "Categories": [
+        "Player",
+        "Bot"
+      ],
+      "Infiltration": "",
+      "DelayToCanSpawnSec": 4,
+      "ColliderParams": {
+        "_parent": "SpawnSphereParams",
+        "_props": {
+          "Center": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "Radius": 80
+        }
+      },
+      "BotZoneName": "ZoneRailStrorage",
+      "CorePointId": 17
+    },
+    {
       "Id": "92e15d2b-c690-447e-abe0-a7ab7014dfc5",
-      "Infiltration": "Common",
       "Position": {
         "x": -147.5,
         "y": -6.9,
@@ -4562,14 +4541,13 @@
       "Rotation": 112.108734,
       "Sides": [
         "Pmc"
-      ]
-    },
-    {
-      "BotZoneName": "",
+      ],
       "Categories": [
         "Coop",
         "Opposite"
       ],
+      "Infiltration": "Common",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -4581,10 +4559,11 @@
           "Radius": 100
         }
       },
-      "CorePointId": 0,
-      "DelayToCanSpawnSec": 4,
+      "BotZoneName": "",
+      "CorePointId": 0
+    },
+    {
       "Id": "92e47a87-f606-400f-8557-a36a22bf88a8",
-      "Infiltration": "Common",
       "Position": {
         "x": 216.840027,
         "y": -6.85,
@@ -4593,14 +4572,44 @@
       "Rotation": 283.845032,
       "Sides": [
         "Pmc"
-      ]
+      ],
+      "Categories": [
+        "Coop",
+        "Opposite"
+      ],
+      "Infiltration": "Common",
+      "DelayToCanSpawnSec": 4,
+      "ColliderParams": {
+        "_parent": "SpawnSphereParams",
+        "_props": {
+          "Center": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "Radius": 100
+        }
+      },
+      "BotZoneName": "",
+      "CorePointId": 0
     },
     {
-      "BotZoneName": "ZoneBarrack",
+      "Id": "957dd42a-ddac-49f5-afe7-b36a7b9a22c8",
+      "Position": {
+        "x": -52.99,
+        "y": -6.90000153,
+        "z": 40.57
+      },
+      "Rotation": 347.314056,
+      "Sides": [
+        "Savage"
+      ],
       "Categories": [
         "Player",
         "Bot"
       ],
+      "Infiltration": "",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -4612,25 +4621,25 @@
           "Radius": 80
         }
       },
-      "CorePointId": 4,
-      "DelayToCanSpawnSec": 4,
-      "Id": "957dd42a-ddac-49f5-afe7-b36a7b9a22c8",
-      "Infiltration": "",
-      "Position": {
-        "x": -52.99,
-        "y": -6.816002,
-        "z": 40.57
-      },
-      "Rotation": 347.314056,
-      "Sides": [
-        "Savage"
-      ]
+      "BotZoneName": "ZoneBarrack",
+      "CorePointId": 18
     },
     {
-      "BotZoneName": "",
+      "Id": "9606681f-1eb4-465b-b1b3-0ce363746634",
+      "Position": {
+        "x": 192.44,
+        "y": -6.830794,
+        "z": -97.51999
+      },
+      "Rotation": 46.72,
+      "Sides": [
+        "All"
+      ],
       "Categories": [
         "Player"
       ],
+      "Infiltration": "Common",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -4642,41 +4651,11 @@
           "Radius": 52
         }
       },
-      "CorePointId": 0,
-      "DelayToCanSpawnSec": 4,
-      "Id": "9606681f-1eb4-465b-b1b3-0ce363746634",
-      "Infiltration": "Common",
-      "Position": {
-        "x": 192.44,
-        "y": -6.830794,
-        "z": -97.51999
-      },
-      "Rotation": 46.72,
-      "Sides": [
-        "All"
-      ]
+      "BotZoneName": "",
+      "CorePointId": 0
     },
     {
-      "BotZoneName": "",
-      "Categories": [
-        "Coop",
-        "Group"
-      ],
-      "ColliderParams": {
-        "_parent": "SpawnSphereParams",
-        "_props": {
-          "Center": {
-            "x": 0,
-            "y": 0,
-            "z": 0
-          },
-          "Radius": 100
-        }
-      },
-      "CorePointId": 0,
-      "DelayToCanSpawnSec": 4,
       "Id": "966f9ec5-32c5-4576-8940-430821816f51",
-      "Infiltration": "Common",
       "Position": {
         "x": -48.6500244,
         "y": -6.43,
@@ -4685,14 +4664,13 @@
       "Rotation": 28.0800037,
       "Sides": [
         "Pmc"
-      ]
-    },
-    {
-      "BotZoneName": "ZonePTOR1",
-      "Categories": [
-        "Player",
-        "Bot"
       ],
+      "Categories": [
+        "Coop",
+        "Group"
+      ],
+      "Infiltration": "Common",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -4704,26 +4682,26 @@
           "Radius": 100
         }
       },
-      "CorePointId": 5,
-      "DelayToCanSpawnSec": 4,
+      "BotZoneName": "",
+      "CorePointId": 0
+    },
+    {
       "Id": "9936b68d-1d38-4125-8794-8c32028e189a",
-      "Infiltration": "",
       "Position": {
         "x": 43.05,
-        "y": -6.786003,
+        "y": -6.949997,
         "z": -32.69
       },
       "Rotation": 260.9375,
       "Sides": [
         "Savage"
-      ]
-    },
-    {
-      "BotZoneName": "",
-      "Categories": [
-        "Coop",
-        "Opposite"
       ],
+      "Categories": [
+        "Player",
+        "Bot"
+      ],
+      "Infiltration": "",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -4735,10 +4713,11 @@
           "Radius": 100
         }
       },
-      "CorePointId": 0,
-      "DelayToCanSpawnSec": 4,
+      "BotZoneName": "ZonePTOR1",
+      "CorePointId": 15
+    },
+    {
       "Id": "996cd4d3-0de0-42b1-bd70-41bb00a25615",
-      "Infiltration": "Common",
       "Position": {
         "x": 214.5,
         "y": -6.86,
@@ -4747,14 +4726,44 @@
       "Rotation": 283.845032,
       "Sides": [
         "Pmc"
-      ]
+      ],
+      "Categories": [
+        "Coop",
+        "Opposite"
+      ],
+      "Infiltration": "Common",
+      "DelayToCanSpawnSec": 4,
+      "ColliderParams": {
+        "_parent": "SpawnSphereParams",
+        "_props": {
+          "Center": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "Radius": 100
+        }
+      },
+      "BotZoneName": "",
+      "CorePointId": 0
     },
     {
-      "BotZoneName": "ZoneRailStrorage",
+      "Id": "9b4624f3-8b90-456b-b61e-d95bf63e6af2",
+      "Position": {
+        "x": 189.99,
+        "y": -6.824814,
+        "z": -97.79
+      },
+      "Rotation": 281.0713,
+      "Sides": [
+        "Savage"
+      ],
       "Categories": [
         "Player",
         "BotPmc"
       ],
+      "Infiltration": "",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -4766,25 +4775,25 @@
           "Radius": 90
         }
       },
-      "CorePointId": 8,
-      "DelayToCanSpawnSec": 4,
-      "Id": "9b4624f3-8b90-456b-b61e-d95bf63e6af2",
-      "Infiltration": "",
-      "Position": {
-        "x": 189.99,
-        "y": -6.68300629,
-        "z": -97.79
-      },
-      "Rotation": 281.0713,
-      "Sides": [
-        "Savage"
-      ]
+      "BotZoneName": "ZoneRailStrorage",
+      "CorePointId": 11
     },
     {
-      "BotZoneName": "",
+      "Id": "9c7c218f-2e40-4f4d-9c35-7531fa1cd85e",
+      "Position": {
+        "x": -33.71997,
+        "y": -6.98216534,
+        "z": -156.91
+      },
+      "Rotation": 86.59,
+      "Sides": [
+        "All"
+      ],
       "Categories": [
         "Player"
       ],
+      "Infiltration": "Common",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -4796,41 +4805,11 @@
           "Radius": 50
         }
       },
-      "CorePointId": 0,
-      "DelayToCanSpawnSec": 4,
-      "Id": "9c7c218f-2e40-4f4d-9c35-7531fa1cd85e",
-      "Infiltration": "Common",
-      "Position": {
-        "x": -33.71997,
-        "y": -6.98216534,
-        "z": -156.91
-      },
-      "Rotation": 86.59,
-      "Sides": [
-        "All"
-      ]
+      "BotZoneName": "",
+      "CorePointId": 0
     },
     {
-      "BotZoneName": "",
-      "Categories": [
-        "Coop",
-        "Opposite"
-      ],
-      "ColliderParams": {
-        "_parent": "SpawnSphereParams",
-        "_props": {
-          "Center": {
-            "x": 0,
-            "y": 0,
-            "z": 0
-          },
-          "Radius": 100
-        }
-      },
-      "CorePointId": 0,
-      "DelayToCanSpawnSec": 4,
       "Id": "9d5b9214-a40b-4f09-a0c9-33dbac45f36f",
-      "Infiltration": "Common",
       "Position": {
         "x": 212.52002,
         "y": -6.85,
@@ -4839,14 +4818,13 @@
       "Rotation": 283.845032,
       "Sides": [
         "Pmc"
-      ]
-    },
-    {
-      "BotZoneName": "ZonePTOR2",
-      "Categories": [
-        "Player",
-        "Bot"
       ],
+      "Categories": [
+        "Coop",
+        "Opposite"
+      ],
+      "Infiltration": "Common",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -4858,26 +4836,57 @@
           "Radius": 100
         }
       },
-      "CorePointId": 9,
-      "DelayToCanSpawnSec": 4,
+      "BotZoneName": "",
+      "CorePointId": 0
+    },
+    {
       "Id": "9e4f3c8d-881a-4915-82ff-5ddacf17a496",
-      "Infiltration": "",
       "Position": {
         "x": 104.76,
-        "y": -7.008003,
+        "y": -6.93549347,
         "z": 12.853
       },
       "Rotation": 109.706451,
       "Sides": [
         "Savage"
-      ]
-    },
-    {
-      "BotZoneName": "ZoneRailStrorage",
+      ],
       "Categories": [
         "Player",
         "Bot"
       ],
+      "Infiltration": "",
+      "DelayToCanSpawnSec": 4,
+      "ColliderParams": {
+        "_parent": "SpawnSphereParams",
+        "_props": {
+          "Center": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "Radius": 100
+        }
+      },
+      "BotZoneName": "ZonePTOR2",
+      "CorePointId": 28
+    },
+    {
+      "Id": "9eb59560-93fe-40db-a40f-0b5d4b5a82c4",
+      "Position": {
+        "x": 219.21,
+        "y": -6.963127,
+        "z": -173.99
+      },
+      "Rotation": 281.0713,
+      "Sides": [
+        "Savage"
+      ],
+      "Categories": [
+        "Player",
+        "Bot"
+      ],
+      "Infiltration": "",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -4889,26 +4898,26 @@
           "Radius": 80
         }
       },
-      "CorePointId": 8,
-      "DelayToCanSpawnSec": 4,
-      "Id": "9eb59560-93fe-40db-a40f-0b5d4b5a82c4",
-      "Infiltration": "",
-      "Position": {
-        "x": 219.21,
-        "y": -6.91000366,
-        "z": -173.99
-      },
-      "Rotation": 281.0713,
-      "Sides": [
-        "Savage"
-      ]
+      "BotZoneName": "ZoneRailStrorage",
+      "CorePointId": 17
     },
     {
-      "BotZoneName": "ZoneRailStrorage",
+      "Id": "9f061766-2ffb-4630-9ce5-31b0004f101e",
+      "Position": {
+        "x": -7.279,
+        "y": -7.04999542,
+        "z": -183.433
+      },
+      "Rotation": 0,
+      "Sides": [
+        "Savage"
+      ],
       "Categories": [
         "Player",
         "Bot"
       ],
+      "Infiltration": "",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -4920,59 +4929,27 @@
           "Radius": 100
         }
       },
-      "CorePointId": 6,
-      "DelayToCanSpawnSec": 4,
-      "Id": "9f061766-2ffb-4630-9ce5-31b0004f101e",
-      "Infiltration": "",
-      "Position": {
-        "x": -7.279,
-        "y": -7.03700256,
-        "z": -183.433
-      },
-      "Rotation": 0,
-      "Sides": [
-        "Savage"
-      ]
+      "BotZoneName": "ZoneRailStrorage",
+      "CorePointId": 20
     },
     {
-      "BotZoneName": "ZoneSubCommand",
-      "Categories": [
-        "Player",
-        "Bot",
-        "Boss"
-      ],
-      "ColliderParams": {
-        "_parent": "SpawnSphereParams",
-        "_props": {
-          "Center": {
-            "x": 0,
-            "y": 0,
-            "z": 0
-          },
-          "Radius": 20
-        }
-      },
-      "CorePointId": 3,
-      "DelayToCanSpawnSec": 4,
       "Id": "a12f4704-4217-417b-b272-bdaef35b7ae4",
-      "Infiltration": "",
       "Position": {
         "x": -105.636,
-        "y": -14.4990005,
+        "y": -14.4999924,
         "z": 21.839
       },
       "Rotation": 102.590828,
       "Sides": [
         "Savage"
-      ]
-    },
-    {
-      "BotZoneName": "ZoneSubCommand",
+      ],
       "Categories": [
         "Player",
         "Bot",
         "Boss"
       ],
+      "Infiltration": "",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -4984,25 +4961,57 @@
           "Radius": 20
         }
       },
-      "CorePointId": 3,
-      "DelayToCanSpawnSec": 4,
+      "BotZoneName": "ZoneSubCommand",
+      "CorePointId": 25
+    },
+    {
       "Id": "a162593c-9a6b-427b-aa89-09eff20d3508",
-      "Infiltration": "",
       "Position": {
         "x": -99.945,
-        "y": -14.5070038,
+        "y": -14.4999924,
         "z": 17.43
       },
       "Rotation": 297.8055,
       "Sides": [
         "Savage"
-      ]
+      ],
+      "Categories": [
+        "Player",
+        "Bot",
+        "Boss"
+      ],
+      "Infiltration": "",
+      "DelayToCanSpawnSec": 4,
+      "ColliderParams": {
+        "_parent": "SpawnSphereParams",
+        "_props": {
+          "Center": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "Radius": 20
+        }
+      },
+      "BotZoneName": "ZoneSubCommand",
+      "CorePointId": 25
     },
     {
-      "BotZoneName": "",
+      "Id": "a42a953a-2ccc-4acd-9427-dbcc85dc9694",
+      "Position": {
+        "x": 160.22998,
+        "y": -6.817665,
+        "z": -234.905991
+      },
+      "Rotation": 28.0800018,
+      "Sides": [
+        "All"
+      ],
       "Categories": [
         "Player"
       ],
+      "Infiltration": "Common",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -5014,40 +5023,11 @@
           "Radius": 52
         }
       },
-      "CorePointId": 0,
-      "DelayToCanSpawnSec": 4,
-      "Id": "a42a953a-2ccc-4acd-9427-dbcc85dc9694",
-      "Infiltration": "Common",
-      "Position": {
-        "x": 160.22998,
-        "y": -6.817665,
-        "z": -234.905991
-      },
-      "Rotation": 28.0800018,
-      "Sides": [
-        "All"
-      ]
+      "BotZoneName": "",
+      "CorePointId": 0
     },
     {
-      "BotZoneName": "",
-      "Categories": [
-        "Player"
-      ],
-      "ColliderParams": {
-        "_parent": "SpawnSphereParams",
-        "_props": {
-          "Center": {
-            "x": 0,
-            "y": 0,
-            "z": 0
-          },
-          "Radius": 50
-        }
-      },
-      "CorePointId": 0,
-      "DelayToCanSpawnSec": 4,
       "Id": "a4484cbe-8a2d-4054-ab7f-38c562254d00",
-      "Infiltration": "Common",
       "Position": {
         "x": -34.8699951,
         "y": -6.98216534,
@@ -5056,14 +5036,12 @@
       "Rotation": 3.630001,
       "Sides": [
         "All"
-      ]
-    },
-    {
-      "BotZoneName": "",
-      "Categories": [
-        "Coop",
-        "Opposite"
       ],
+      "Categories": [
+        "Player"
+      ],
+      "Infiltration": "Common",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -5072,13 +5050,14 @@
             "y": 0,
             "z": 0
           },
-          "Radius": 100
+          "Radius": 50
         }
       },
-      "CorePointId": 0,
-      "DelayToCanSpawnSec": 4,
+      "BotZoneName": "",
+      "CorePointId": 0
+    },
+    {
       "Id": "a45293ef-65c6-4309-9f66-5e591aac01f2",
-      "Infiltration": "Common",
       "Position": {
         "x": 213,
         "y": -6.85,
@@ -5087,138 +5066,13 @@
       "Rotation": 283.845032,
       "Sides": [
         "Pmc"
-      ]
-    },
-    {
-      "BotZoneName": "ZoneSubStorage",
-      "Categories": [
-        "Player",
-        "Bot"
       ],
-      "ColliderParams": {
-        "_parent": "SpawnSphereParams",
-        "_props": {
-          "Center": {
-            "x": 0,
-            "y": 0,
-            "z": 0
-          },
-          "Radius": 20
-        }
-      },
-      "CorePointId": 1,
+      "Categories": [
+        "Coop",
+        "Opposite"
+      ],
+      "Infiltration": "Common",
       "DelayToCanSpawnSec": 4,
-      "Id": "a4a72aca-b8f1-48d6-900b-a08cbe744fd5",
-      "Infiltration": "",
-      "Position": {
-        "x": 121.965,
-        "y": -12.2470016,
-        "z": -120.284
-      },
-      "Rotation": 286.266541,
-      "Sides": [
-        "Savage"
-      ]
-    },
-    {
-      "BotZoneName": "ZoneRailStrorage",
-      "Categories": [
-        "Player",
-        "Bot"
-      ],
-      "ColliderParams": {
-        "_parent": "SpawnSphereParams",
-        "_props": {
-          "Center": {
-            "x": 0,
-            "y": 0,
-            "z": 0
-          },
-          "Radius": 80
-        }
-      },
-      "CorePointId": 2,
-      "DelayToCanSpawnSec": 4,
-      "Id": "a6e9bb37-b7e2-484f-b6db-07d908caaf38",
-      "Infiltration": "",
-      "Position": {
-        "x": 141.042,
-        "y": -6.49700165,
-        "z": -223.095
-      },
-      "Rotation": 315.001068,
-      "Sides": [
-        "Savage"
-      ]
-    },
-    {
-      "BotZoneName": "ZoneBarrack",
-      "Categories": [
-        "Player",
-        "BotPmc"
-      ],
-      "ColliderParams": {
-        "_parent": "SpawnSphereParams",
-        "_props": {
-          "Center": {
-            "x": 0,
-            "y": 0,
-            "z": 0
-          },
-          "Radius": 80
-        }
-      },
-      "CorePointId": 11,
-      "DelayToCanSpawnSec": 4,
-      "Id": "a702d518-6278-4b77-86f7-14eae6e847c7",
-      "Infiltration": "",
-      "Position": {
-        "x": -75.67,
-        "y": 21.2340012,
-        "z": 186.87
-      },
-      "Rotation": 163.78299,
-      "Sides": [
-        "Savage"
-      ]
-    },
-    {
-      "BotZoneName": "ZoneSubStorage",
-      "Categories": [
-        "Player",
-        "Bot"
-      ],
-      "ColliderParams": {
-        "_parent": "SpawnSphereParams",
-        "_props": {
-          "Center": {
-            "x": 0,
-            "y": 0,
-            "z": 0
-          },
-          "Radius": 20
-        }
-      },
-      "CorePointId": 6,
-      "DelayToCanSpawnSec": 4,
-      "Id": "a843bc4e-5a2e-4856-b81f-bf63a97301e5",
-      "Infiltration": "",
-      "Position": {
-        "x": 33.367,
-        "y": -12.2260056,
-        "z": -142.628
-      },
-      "Rotation": 79.13992,
-      "Sides": [
-        "Savage"
-      ]
-    },
-    {
-      "BotZoneName": "ZoneRailStrorage",
-      "Categories": [
-        "Player",
-        "Bot"
-      ],
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -5230,57 +5084,26 @@
           "Radius": 100
         }
       },
-      "CorePointId": 8,
-      "DelayToCanSpawnSec": 4,
-      "Id": "aa2abcb5-1560-44e5-b75a-d6e19f6af2e3",
-      "Infiltration": "",
+      "BotZoneName": "",
+      "CorePointId": 0
+    },
+    {
+      "Id": "a4a72aca-b8f1-48d6-900b-a08cbe744fd5",
       "Position": {
-        "x": 225.13,
-        "y": -6.84999847,
-        "z": -122.95
+        "x": 121.965,
+        "y": -12.2499924,
+        "z": -120.284
       },
-      "Rotation": 281.0713,
+      "Rotation": 286.266541,
       "Sides": [
         "Savage"
-      ]
-    },
-    {
-      "BotZoneName": "",
-      "Categories": [
-        "Player"
       ],
-      "ColliderParams": {
-        "_parent": "SpawnSphereParams",
-        "_props": {
-          "Center": {
-            "x": 0,
-            "y": 0,
-            "z": 0
-          },
-          "Radius": 50
-        }
-      },
-      "CorePointId": 0,
-      "DelayToCanSpawnSec": 4,
-      "Id": "acf4be5a-f177-49d4-8e0e-ba432d202862",
-      "Infiltration": "Common",
-      "Position": {
-        "x": -75.96997,
-        "y": 21.36,
-        "z": 194.040039
-      },
-      "Rotation": 154.03,
-      "Sides": [
-        "All"
-      ]
-    },
-    {
-      "BotZoneName": "ZoneSubCommand",
       "Categories": [
         "Player",
-        "Bot",
-        "Boss"
+        "Bot"
       ],
+      "Infiltration": "",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -5292,25 +5115,149 @@
           "Radius": 20
         }
       },
-      "CorePointId": 3,
-      "DelayToCanSpawnSec": 4,
-      "Id": "ad297700-9758-4ea9-9b55-3cfb099e0c95",
-      "Infiltration": "",
-      "Position": {
-        "x": -85.138,
-        "y": -14.5049973,
-        "z": 36.945
-      },
-      "Rotation": 96.64535,
-      "Sides": [
-        "Savage"
-      ]
+      "BotZoneName": "ZoneSubStorage",
+      "CorePointId": 1
     },
     {
-      "BotZoneName": "",
+      "Id": "a6e9bb37-b7e2-484f-b6db-07d908caaf38",
+      "Position": {
+        "x": 141.042,
+        "y": -6.657112,
+        "z": -223.095
+      },
+      "Rotation": 315.001068,
+      "Sides": [
+        "Savage"
+      ],
+      "Categories": [
+        "Player",
+        "Bot"
+      ],
+      "Infiltration": "",
+      "DelayToCanSpawnSec": 4,
+      "ColliderParams": {
+        "_parent": "SpawnSphereParams",
+        "_props": {
+          "Center": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "Radius": 80
+        }
+      },
+      "BotZoneName": "ZoneRailStrorage",
+      "CorePointId": 10
+    },
+    {
+      "Id": "a702d518-6278-4b77-86f7-14eae6e847c7",
+      "Position": {
+        "x": -75.67,
+        "y": 20.9226227,
+        "z": 186.87
+      },
+      "Rotation": 163.78299,
+      "Sides": [
+        "Savage"
+      ],
+      "Categories": [
+        "Player",
+        "BotPmc"
+      ],
+      "Infiltration": "",
+      "DelayToCanSpawnSec": 4,
+      "ColliderParams": {
+        "_parent": "SpawnSphereParams",
+        "_props": {
+          "Center": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "Radius": 80
+        }
+      },
+      "BotZoneName": "ZoneBarrack",
+      "CorePointId": 23
+    },
+    {
+      "Id": "a843bc4e-5a2e-4856-b81f-bf63a97301e5",
+      "Position": {
+        "x": 33.367,
+        "y": -12.2499924,
+        "z": -142.628
+      },
+      "Rotation": 79.13992,
+      "Sides": [
+        "Savage"
+      ],
+      "Categories": [
+        "Player",
+        "Bot"
+      ],
+      "Infiltration": "",
+      "DelayToCanSpawnSec": 4,
+      "ColliderParams": {
+        "_parent": "SpawnSphereParams",
+        "_props": {
+          "Center": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "Radius": 20
+        }
+      },
+      "BotZoneName": "ZoneSubStorage",
+      "CorePointId": 20
+    },
+    {
+      "Id": "aa2abcb5-1560-44e5-b75a-d6e19f6af2e3",
+      "Position": {
+        "x": 225.13,
+        "y": -7.04999542,
+        "z": -122.95
+      },
+      "Rotation": 281.0713,
+      "Sides": [
+        "Savage"
+      ],
+      "Categories": [
+        "Player",
+        "Bot"
+      ],
+      "Infiltration": "",
+      "DelayToCanSpawnSec": 4,
+      "ColliderParams": {
+        "_parent": "SpawnSphereParams",
+        "_props": {
+          "Center": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "Radius": 100
+        }
+      },
+      "BotZoneName": "ZoneRailStrorage",
+      "CorePointId": 11
+    },
+    {
+      "Id": "acf4be5a-f177-49d4-8e0e-ba432d202862",
+      "Position": {
+        "x": -75.96997,
+        "y": 21.36,
+        "z": 194.040039
+      },
+      "Rotation": 154.03,
+      "Sides": [
+        "All"
+      ],
       "Categories": [
         "Player"
       ],
+      "Infiltration": "Common",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -5322,10 +5269,43 @@
           "Radius": 50
         }
       },
-      "CorePointId": 0,
+      "BotZoneName": "",
+      "CorePointId": 0
+    },
+    {
+      "Id": "ad297700-9758-4ea9-9b55-3cfb099e0c95",
+      "Position": {
+        "x": -85.138,
+        "y": -14.4999924,
+        "z": 36.945
+      },
+      "Rotation": 96.64535,
+      "Sides": [
+        "Savage"
+      ],
+      "Categories": [
+        "Player",
+        "Bot",
+        "Boss"
+      ],
+      "Infiltration": "",
       "DelayToCanSpawnSec": 4,
+      "ColliderParams": {
+        "_parent": "SpawnSphereParams",
+        "_props": {
+          "Center": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "Radius": 20
+        }
+      },
+      "BotZoneName": "ZoneSubCommand",
+      "CorePointId": 7
+    },
+    {
       "Id": "af19e12e-6379-4032-b901-2d99a736e2f3",
-      "Infiltration": "Common",
       "Position": {
         "x": -78.65997,
         "y": 21.08,
@@ -5334,13 +5314,12 @@
       "Rotation": 154.03,
       "Sides": [
         "All"
-      ]
-    },
-    {
-      "BotZoneName": "",
+      ],
       "Categories": [
         "Player"
       ],
+      "Infiltration": "Common",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -5352,10 +5331,11 @@
           "Radius": 50
         }
       },
-      "CorePointId": 0,
-      "DelayToCanSpawnSec": 4,
+      "BotZoneName": "",
+      "CorePointId": 0
+    },
+    {
       "Id": "af2243f9-b799-47d1-80fb-b178b1823eb9",
-      "Infiltration": "Common",
       "Position": {
         "x": 62.8400269,
         "y": -6.70799828,
@@ -5364,15 +5344,44 @@
       "Rotation": 216.23,
       "Sides": [
         "All"
-      ]
+      ],
+      "Categories": [
+        "Player"
+      ],
+      "Infiltration": "Common",
+      "DelayToCanSpawnSec": 4,
+      "ColliderParams": {
+        "_parent": "SpawnSphereParams",
+        "_props": {
+          "Center": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "Radius": 50
+        }
+      },
+      "BotZoneName": "",
+      "CorePointId": 0
     },
     {
-      "BotZoneName": "ZoneSubCommand",
+      "Id": "b01c6198-9820-4551-afdf-9ffdfade2374",
+      "Position": {
+        "x": -89.81,
+        "y": -14.48555,
+        "z": 17.202
+      },
+      "Rotation": 12.218833,
+      "Sides": [
+        "Savage"
+      ],
       "Categories": [
         "Player",
         "Bot",
         "Boss"
       ],
+      "Infiltration": "",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -5384,57 +5393,26 @@
           "Radius": 25
         }
       },
-      "CorePointId": 3,
-      "DelayToCanSpawnSec": 4,
-      "Id": "b01c6198-9820-4551-afdf-9ffdfade2374",
-      "Infiltration": "",
-      "Position": {
-        "x": -89.81,
-        "y": -14.4660034,
-        "z": 17.202
-      },
-      "Rotation": 12.218833,
-      "Sides": [
-        "Savage"
-      ]
+      "BotZoneName": "ZoneSubCommand",
+      "CorePointId": 25
     },
     {
-      "BotZoneName": "ZonePTOR1",
-      "Categories": [
-        "Player",
-        "Bot"
-      ],
-      "ColliderParams": {
-        "_parent": "SpawnSphereParams",
-        "_props": {
-          "Center": {
-            "x": 0,
-            "y": 0,
-            "z": 0
-          },
-          "Radius": 100
-        }
-      },
-      "CorePointId": 4,
-      "DelayToCanSpawnSec": 4,
       "Id": "b0424261-fcc8-4b34-8914-66bd64657ca4",
-      "Infiltration": "",
       "Position": {
         "x": 1.843,
-        "y": -6.92733,
+        "y": -6.949997,
         "z": -39.999
       },
       "Rotation": 105.6213,
       "Sides": [
         "Savage"
-      ]
-    },
-    {
-      "BotZoneName": "",
-      "Categories": [
-        "Coop",
-        "Opposite"
       ],
+      "Categories": [
+        "Player",
+        "Bot"
+      ],
+      "Infiltration": "",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -5446,10 +5424,11 @@
           "Radius": 100
         }
       },
-      "CorePointId": 0,
-      "DelayToCanSpawnSec": 4,
+      "BotZoneName": "ZonePTOR1",
+      "CorePointId": 14
+    },
+    {
       "Id": "b0fe3793-dc02-49d6-8f96-6e9d92458b02",
-      "Infiltration": "Common",
       "Position": {
         "x": 214.210022,
         "y": -6.85,
@@ -5458,13 +5437,43 @@
       "Rotation": 283.845032,
       "Sides": [
         "Pmc"
-      ]
+      ],
+      "Categories": [
+        "Coop",
+        "Opposite"
+      ],
+      "Infiltration": "Common",
+      "DelayToCanSpawnSec": 4,
+      "ColliderParams": {
+        "_parent": "SpawnSphereParams",
+        "_props": {
+          "Center": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "Radius": 100
+        }
+      },
+      "BotZoneName": "",
+      "CorePointId": 0
     },
     {
-      "BotZoneName": "",
+      "Id": "b2fa9077-6179-4774-9aa9-fcbd7356f8b9",
+      "Position": {
+        "x": -114.937988,
+        "y": -10.443,
+        "z": 76.39899
+      },
+      "Rotation": 96.94,
+      "Sides": [
+        "All"
+      ],
       "Categories": [
         "Player"
       ],
+      "Infiltration": "Common",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnBoxParams",
         "_props": {
@@ -5480,27 +5489,27 @@
           }
         }
       },
-      "CorePointId": 0,
-      "DelayToCanSpawnSec": 4,
-      "Id": "b2fa9077-6179-4774-9aa9-fcbd7356f8b9",
-      "Infiltration": "Common",
-      "Position": {
-        "x": -114.937988,
-        "y": -10.443,
-        "z": 76.39899
-      },
-      "Rotation": 96.94,
-      "Sides": [
-        "All"
-      ]
+      "BotZoneName": "",
+      "CorePointId": 0
     },
     {
-      "BotZoneName": "ZoneSubCommand",
+      "Id": "b34c3968-0cf7-4984-9183-453697623f0e",
+      "Position": {
+        "x": -94.91,
+        "y": -15.2151794,
+        "z": 3.42
+      },
+      "Rotation": 96.64535,
+      "Sides": [
+        "Savage"
+      ],
       "Categories": [
         "Player",
         "Bot",
         "Boss"
       ],
+      "Infiltration": "",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -5512,41 +5521,11 @@
           "Radius": 30
         }
       },
-      "CorePointId": 3,
-      "DelayToCanSpawnSec": 4,
-      "Id": "b34c3968-0cf7-4984-9183-453697623f0e",
-      "Infiltration": "",
-      "Position": {
-        "x": -94.91,
-        "y": -14.75,
-        "z": 3.42
-      },
-      "Rotation": 96.64535,
-      "Sides": [
-        "Savage"
-      ]
+      "BotZoneName": "ZoneSubCommand",
+      "CorePointId": 25
     },
     {
-      "BotZoneName": "",
-      "Categories": [
-        "Coop",
-        "Group"
-      ],
-      "ColliderParams": {
-        "_parent": "SpawnSphereParams",
-        "_props": {
-          "Center": {
-            "x": 0,
-            "y": 0,
-            "z": 0
-          },
-          "Radius": 100
-        }
-      },
-      "CorePointId": 0,
-      "DelayToCanSpawnSec": 4,
       "Id": "b425c6d9-ccac-451d-a859-7c0ac171e618",
-      "Infiltration": "Common",
       "Position": {
         "x": -44.8309937,
         "y": -6.459,
@@ -5555,14 +5534,13 @@
       "Rotation": 28.0800037,
       "Sides": [
         "Pmc"
-      ]
-    },
-    {
-      "BotZoneName": "",
+      ],
       "Categories": [
         "Coop",
-        "Opposite"
+        "Group"
       ],
+      "Infiltration": "Common",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -5574,10 +5552,11 @@
           "Radius": 100
         }
       },
-      "CorePointId": 0,
-      "DelayToCanSpawnSec": 4,
+      "BotZoneName": "",
+      "CorePointId": 0
+    },
+    {
       "Id": "b5c0445f-4f81-471c-99bb-5488f14a8f55",
-      "Infiltration": "Common",
       "Position": {
         "x": -149.44,
         "y": -6.9,
@@ -5586,14 +5565,13 @@
       "Rotation": 112.108734,
       "Sides": [
         "Pmc"
-      ]
-    },
-    {
-      "BotZoneName": "ZonePTOR1",
-      "Categories": [
-        "Player",
-        "Bot"
       ],
+      "Categories": [
+        "Coop",
+        "Opposite"
+      ],
+      "Infiltration": "Common",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -5605,25 +5583,56 @@
           "Radius": 100
         }
       },
-      "CorePointId": 4,
-      "DelayToCanSpawnSec": 4,
+      "BotZoneName": "",
+      "CorePointId": 0
+    },
+    {
       "Id": "b5c45403-23bd-4ada-a2e8-1719c63dfbcd",
-      "Infiltration": "",
       "Position": {
         "x": -29.715,
-        "y": -6.75369263,
+        "y": -6.698738,
         "z": -12.45
       },
       "Rotation": 105.6213,
       "Sides": [
         "Savage"
-      ]
+      ],
+      "Categories": [
+        "Player",
+        "Bot"
+      ],
+      "Infiltration": "",
+      "DelayToCanSpawnSec": 4,
+      "ColliderParams": {
+        "_parent": "SpawnSphereParams",
+        "_props": {
+          "Center": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "Radius": 100
+        }
+      },
+      "BotZoneName": "ZonePTOR1",
+      "CorePointId": 18
     },
     {
-      "BotZoneName": "",
+      "Id": "b6f8e7e0-de74-4f7b-95ce-5e058b6e0050",
+      "Position": {
+        "x": -48.3200073,
+        "y": -6.49,
+        "z": 15.0599976
+      },
+      "Rotation": 12.37,
+      "Sides": [
+        "All"
+      ],
       "Categories": [
         "Player"
       ],
+      "Infiltration": "Common",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -5635,25 +5644,25 @@
           "Radius": 40
         }
       },
-      "CorePointId": 0,
-      "DelayToCanSpawnSec": 4,
-      "Id": "b6f8e7e0-de74-4f7b-95ce-5e058b6e0050",
-      "Infiltration": "Common",
-      "Position": {
-        "x": -48.3200073,
-        "y": -6.49,
-        "z": 15.0599976
-      },
-      "Rotation": 12.37,
-      "Sides": [
-        "All"
-      ]
+      "BotZoneName": "",
+      "CorePointId": 0
     },
     {
-      "BotZoneName": "",
+      "Id": "b7247acd-a58d-4c8f-887a-c8ac50d94b67",
+      "Position": {
+        "x": 170.349976,
+        "y": -6.817665,
+        "z": -234.905991
+      },
+      "Rotation": 28.0800037,
+      "Sides": [
+        "All"
+      ],
       "Categories": [
         "Player"
       ],
+      "Infiltration": "Common",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -5665,41 +5674,11 @@
           "Radius": 52
         }
       },
-      "CorePointId": 0,
-      "DelayToCanSpawnSec": 4,
-      "Id": "b7247acd-a58d-4c8f-887a-c8ac50d94b67",
-      "Infiltration": "Common",
-      "Position": {
-        "x": 170.349976,
-        "y": -6.817665,
-        "z": -234.905991
-      },
-      "Rotation": 28.0800037,
-      "Sides": [
-        "All"
-      ]
+      "BotZoneName": "",
+      "CorePointId": 0
     },
     {
-      "BotZoneName": "",
-      "Categories": [
-        "Coop",
-        "Group"
-      ],
-      "ColliderParams": {
-        "_parent": "SpawnSphereParams",
-        "_props": {
-          "Center": {
-            "x": 0,
-            "y": 0,
-            "z": 0
-          },
-          "Radius": 100
-        }
-      },
-      "CorePointId": 0,
-      "DelayToCanSpawnSec": 4,
       "Id": "b9725c82-b56b-4399-a5a0-af96fe5be188",
-      "Infiltration": "Common",
       "Position": {
         "x": -53.460022,
         "y": -6.48,
@@ -5708,14 +5687,13 @@
       "Rotation": 28.0800037,
       "Sides": [
         "Pmc"
-      ]
-    },
-    {
-      "BotZoneName": "ZonePTOR2",
-      "Categories": [
-        "Player",
-        "Bot"
       ],
+      "Categories": [
+        "Coop",
+        "Group"
+      ],
+      "Infiltration": "Common",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -5727,26 +5705,26 @@
           "Radius": 100
         }
       },
-      "CorePointId": 9,
-      "DelayToCanSpawnSec": 4,
+      "BotZoneName": "",
+      "CorePointId": 0
+    },
+    {
       "Id": "bdb55252-e2ce-4c4e-82b8-94f0217718a4",
-      "Infiltration": "",
       "Position": {
         "x": 102.418,
-        "y": -7.008003,
+        "y": -6.99827576,
         "z": 3.068
       },
       "Rotation": 109.706451,
       "Sides": [
         "Savage"
-      ]
-    },
-    {
-      "BotZoneName": "",
-      "Categories": [
-        "Coop",
-        "Group"
       ],
+      "Categories": [
+        "Player",
+        "Bot"
+      ],
+      "Infiltration": "",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -5758,10 +5736,11 @@
           "Radius": 100
         }
       },
-      "CorePointId": 0,
-      "DelayToCanSpawnSec": 4,
+      "BotZoneName": "ZonePTOR2",
+      "CorePointId": 28
+    },
+    {
       "Id": "bf2409cf-36b1-45f6-a891-711cfc4b8301",
-      "Infiltration": "Common",
       "Position": {
         "x": -49.6099854,
         "y": -6.42,
@@ -5770,14 +5749,44 @@
       "Rotation": 28.0800037,
       "Sides": [
         "Pmc"
-      ]
+      ],
+      "Categories": [
+        "Coop",
+        "Group"
+      ],
+      "Infiltration": "Common",
+      "DelayToCanSpawnSec": 4,
+      "ColliderParams": {
+        "_parent": "SpawnSphereParams",
+        "_props": {
+          "Center": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "Radius": 100
+        }
+      },
+      "BotZoneName": "",
+      "CorePointId": 0
     },
     {
-      "BotZoneName": "ZoneBunkerStorage",
+      "Id": "bfcffb47-5033-4f12-9dec-e42acf410bdd",
+      "Position": {
+        "x": 248.83,
+        "y": -5.974083,
+        "z": -18.0099945
+      },
+      "Rotation": 248.310242,
+      "Sides": [
+        "Savage"
+      ],
       "Categories": [
         "Player",
         "Bot"
       ],
+      "Infiltration": "",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -5789,26 +5798,26 @@
           "Radius": 70
         }
       },
-      "CorePointId": 9,
-      "DelayToCanSpawnSec": 4,
-      "Id": "bfcffb47-5033-4f12-9dec-e42acf410bdd",
-      "Infiltration": "",
-      "Position": {
-        "x": 248.83,
-        "y": -6.022997,
-        "z": -18.0099945
-      },
-      "Rotation": 248.310242,
-      "Sides": [
-        "Savage"
-      ]
+      "BotZoneName": "ZoneBunkerStorage",
+      "CorePointId": 13
     },
     {
-      "BotZoneName": "ZoneBarrack",
+      "Id": "c16e51c1-b370-4684-8e6b-9c43c658cd3f",
+      "Position": {
+        "x": -140.161,
+        "y": -7.04999542,
+        "z": -35.536
+      },
+      "Rotation": 130.028351,
+      "Sides": [
+        "Savage"
+      ],
       "Categories": [
         "Player",
         "Bot"
       ],
+      "Infiltration": "",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -5820,40 +5829,11 @@
           "Radius": 100
         }
       },
-      "CorePointId": 7,
-      "DelayToCanSpawnSec": 4,
-      "Id": "c16e51c1-b370-4684-8e6b-9c43c658cd3f",
-      "Infiltration": "",
-      "Position": {
-        "x": -140.161,
-        "y": -6.963005,
-        "z": -35.536
-      },
-      "Rotation": 130.028351,
-      "Sides": [
-        "Savage"
-      ]
+      "BotZoneName": "ZoneBarrack",
+      "CorePointId": 30
     },
     {
-      "BotZoneName": "",
-      "Categories": [
-        "Player"
-      ],
-      "ColliderParams": {
-        "_parent": "SpawnSphereParams",
-        "_props": {
-          "Center": {
-            "x": 0,
-            "y": 0,
-            "z": 0
-          },
-          "Radius": 50
-        }
-      },
-      "CorePointId": 0,
-      "DelayToCanSpawnSec": 4,
       "Id": "c1916fa5-33cc-42ae-84f9-0d4bee5820c1",
-      "Infiltration": "Common",
       "Position": {
         "x": 61.52002,
         "y": -6.927332,
@@ -5862,44 +5842,12 @@
       "Rotation": 7.00999975,
       "Sides": [
         "All"
-      ]
-    },
-    {
-      "BotZoneName": "ZonePTOR2",
-      "Categories": [
-        "Player",
-        "Bot"
       ],
-      "ColliderParams": {
-        "_parent": "SpawnSphereParams",
-        "_props": {
-          "Center": {
-            "x": 0,
-            "y": 0,
-            "z": 0
-          },
-          "Radius": 100
-        }
-      },
-      "CorePointId": 9,
-      "DelayToCanSpawnSec": 4,
-      "Id": "c1f2de48-ab5a-4293-b15c-49af49ada14f",
-      "Infiltration": "",
-      "Position": {
-        "x": 102.747,
-        "y": -6.9240036,
-        "z": -5.478
-      },
-      "Rotation": 109.706451,
-      "Sides": [
-        "Savage"
-      ]
-    },
-    {
-      "BotZoneName": "",
       "Categories": [
         "Player"
       ],
+      "Infiltration": "Common",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -5911,10 +5859,42 @@
           "Radius": 50
         }
       },
-      "CorePointId": 0,
+      "BotZoneName": "",
+      "CorePointId": 0
+    },
+    {
+      "Id": "c1f2de48-ab5a-4293-b15c-49af49ada14f",
+      "Position": {
+        "x": 102.747,
+        "y": -6.90000153,
+        "z": -5.478
+      },
+      "Rotation": 109.706451,
+      "Sides": [
+        "Savage"
+      ],
+      "Categories": [
+        "Player",
+        "Bot"
+      ],
+      "Infiltration": "",
       "DelayToCanSpawnSec": 4,
+      "ColliderParams": {
+        "_parent": "SpawnSphereParams",
+        "_props": {
+          "Center": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "Radius": 100
+        }
+      },
+      "BotZoneName": "ZonePTOR2",
+      "CorePointId": 28
+    },
+    {
       "Id": "c24ae3d6-ca2f-4ff7-97d2-962436e34a6e",
-      "Infiltration": "Common",
       "Position": {
         "x": -115.723022,
         "y": -5.444,
@@ -5923,13 +5903,42 @@
       "Rotation": 170,
       "Sides": [
         "All"
-      ]
-    },
-    {
-      "BotZoneName": "",
+      ],
       "Categories": [
         "Player"
       ],
+      "Infiltration": "Common",
+      "DelayToCanSpawnSec": 4,
+      "ColliderParams": {
+        "_parent": "SpawnSphereParams",
+        "_props": {
+          "Center": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "Radius": 50
+        }
+      },
+      "BotZoneName": "",
+      "CorePointId": 0
+    },
+    {
+      "Id": "c2617f1a-b99e-4a99-a863-28b779479b0a",
+      "Position": {
+        "x": -112.146973,
+        "y": -10.4690428,
+        "z": 75.19202
+      },
+      "Rotation": 96.94,
+      "Sides": [
+        "All"
+      ],
+      "Categories": [
+        "Player"
+      ],
+      "Infiltration": "Common",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnBoxParams",
         "_props": {
@@ -5945,41 +5954,11 @@
           }
         }
       },
-      "CorePointId": 0,
-      "DelayToCanSpawnSec": 4,
-      "Id": "c2617f1a-b99e-4a99-a863-28b779479b0a",
-      "Infiltration": "Common",
-      "Position": {
-        "x": -112.146973,
-        "y": -10.4690428,
-        "z": 75.19202
-      },
-      "Rotation": 96.94,
-      "Sides": [
-        "All"
-      ]
+      "BotZoneName": "",
+      "CorePointId": 0
     },
     {
-      "BotZoneName": "",
-      "Categories": [
-        "Coop",
-        "Opposite"
-      ],
-      "ColliderParams": {
-        "_parent": "SpawnSphereParams",
-        "_props": {
-          "Center": {
-            "x": 0,
-            "y": 0,
-            "z": 0
-          },
-          "Radius": 100
-        }
-      },
-      "CorePointId": 0,
-      "DelayToCanSpawnSec": 4,
       "Id": "c32bcd20-a6db-4ffd-8888-e688431ea167",
-      "Infiltration": "Common",
       "Position": {
         "x": -151.580017,
         "y": -6.9,
@@ -5988,14 +5967,13 @@
       "Rotation": 112.108734,
       "Sides": [
         "Pmc"
-      ]
-    },
-    {
-      "BotZoneName": "",
+      ],
       "Categories": [
         "Coop",
-        "Group"
+        "Opposite"
       ],
+      "Infiltration": "Common",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -6007,10 +5985,11 @@
           "Radius": 100
         }
       },
-      "CorePointId": 0,
-      "DelayToCanSpawnSec": 4,
+      "BotZoneName": "",
+      "CorePointId": 0
+    },
+    {
       "Id": "c82f1789-7941-4205-b547-280c23a2ebd5",
-      "Infiltration": "Common",
       "Position": {
         "x": -39.9199829,
         "y": -6.5,
@@ -6019,14 +5998,44 @@
       "Rotation": 28.0800037,
       "Sides": [
         "Pmc"
-      ]
+      ],
+      "Categories": [
+        "Coop",
+        "Group"
+      ],
+      "Infiltration": "Common",
+      "DelayToCanSpawnSec": 4,
+      "ColliderParams": {
+        "_parent": "SpawnSphereParams",
+        "_props": {
+          "Center": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "Radius": 100
+        }
+      },
+      "BotZoneName": "",
+      "CorePointId": 0
     },
     {
-      "BotZoneName": "ZoneSubStorage",
+      "Id": "c981f39c-8f79-420f-b952-b9696ea0f454",
+      "Position": {
+        "x": 47.26,
+        "y": -12.2499924,
+        "z": -93.33
+      },
+      "Rotation": 186.0699,
+      "Sides": [
+        "Savage"
+      ],
       "Categories": [
         "Player",
         "Bot"
       ],
+      "Infiltration": "",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -6038,25 +6047,25 @@
           "Radius": 30
         }
       },
-      "CorePointId": 6,
-      "DelayToCanSpawnSec": 4,
-      "Id": "c981f39c-8f79-420f-b952-b9696ea0f454",
-      "Infiltration": "",
-      "Position": {
-        "x": 47.26,
-        "y": -12.076004,
-        "z": -93.33
-      },
-      "Rotation": 186.0699,
-      "Sides": [
-        "Savage"
-      ]
+      "BotZoneName": "ZoneSubStorage",
+      "CorePointId": 20
     },
     {
-      "BotZoneName": "",
+      "Id": "cd1ecd67-b353-41a3-864f-685b27d0cb96",
+      "Position": {
+        "x": 87.76599,
+        "y": -6.758,
+        "z": -30.5809937
+      },
+      "Rotation": 254.950012,
+      "Sides": [
+        "All"
+      ],
       "Categories": [
         "Player"
       ],
+      "Infiltration": "Common",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -6068,26 +6077,26 @@
           "Radius": 45
         }
       },
-      "CorePointId": 0,
-      "DelayToCanSpawnSec": 4,
-      "Id": "cd1ecd67-b353-41a3-864f-685b27d0cb96",
-      "Infiltration": "Common",
-      "Position": {
-        "x": 87.76599,
-        "y": -6.758,
-        "z": -30.5809937
-      },
-      "Rotation": 254.950012,
-      "Sides": [
-        "All"
-      ]
+      "BotZoneName": "",
+      "CorePointId": 0
     },
     {
-      "BotZoneName": "ZoneSubStorage",
+      "Id": "cebf1cdc-423a-4c67-85ec-52cc1a7fc99b",
+      "Position": {
+        "x": 30.671,
+        "y": -12.2499924,
+        "z": -153.948
+      },
+      "Rotation": 79.13992,
+      "Sides": [
+        "Savage"
+      ],
       "Categories": [
         "Player",
         "Bot"
       ],
+      "Infiltration": "",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -6099,57 +6108,26 @@
           "Radius": 20
         }
       },
-      "CorePointId": 2,
-      "DelayToCanSpawnSec": 4,
-      "Id": "cebf1cdc-423a-4c67-85ec-52cc1a7fc99b",
-      "Infiltration": "",
-      "Position": {
-        "x": 30.671,
-        "y": -12.2260056,
-        "z": -153.948
-      },
-      "Rotation": 79.13992,
-      "Sides": [
-        "Savage"
-      ]
+      "BotZoneName": "ZoneSubStorage",
+      "CorePointId": 2
     },
     {
-      "BotZoneName": "ZoneSubStorage",
-      "Categories": [
-        "Player",
-        "BotPmc"
-      ],
-      "ColliderParams": {
-        "_parent": "SpawnSphereParams",
-        "_props": {
-          "Center": {
-            "x": 0,
-            "y": 0,
-            "z": 0
-          },
-          "Radius": 90
-        }
-      },
-      "CorePointId": 2,
-      "DelayToCanSpawnSec": 4,
       "Id": "cfc00000-c450-40be-be91-5c8783266dd2",
-      "Infiltration": "",
       "Position": {
         "x": 66.2,
-        "y": -9.526001,
+        "y": -9.583237,
         "z": -176.23
       },
       "Rotation": 0,
       "Sides": [
         "Savage"
-      ]
-    },
-    {
-      "BotZoneName": "ZonePTOR2",
-      "Categories": [
-        "Bot",
-        "Boss"
       ],
+      "Categories": [
+        "Player",
+        "BotPmc"
+      ],
+      "Infiltration": "",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -6161,25 +6139,56 @@
           "Radius": 90
         }
       },
-      "CorePointId": 5,
-      "DelayToCanSpawnSec": 4,
+      "BotZoneName": "ZoneSubStorage",
+      "CorePointId": 2
+    },
+    {
       "Id": "d5697bac-710d-4ec8-93a0-864a7afdff2c",
-      "Infiltration": "",
       "Position": {
         "x": 74.39,
-        "y": -6.746002,
+        "y": -6.79999542,
         "z": -41.15
       },
       "Rotation": 0,
       "Sides": [
         "Savage"
-      ]
+      ],
+      "Categories": [
+        "Bot",
+        "Boss"
+      ],
+      "Infiltration": "",
+      "DelayToCanSpawnSec": 4,
+      "ColliderParams": {
+        "_parent": "SpawnSphereParams",
+        "_props": {
+          "Center": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "Radius": 90
+        }
+      },
+      "BotZoneName": "ZonePTOR2",
+      "CorePointId": 15
     },
     {
-      "BotZoneName": "",
+      "Id": "d74615bb-34d0-4fc5-9ab9-54f7a9634766",
+      "Position": {
+        "x": -118.280029,
+        "y": -10.4800005,
+        "z": 77.5
+      },
+      "Rotation": 96.94,
+      "Sides": [
+        "All"
+      ],
       "Categories": [
         "Player"
       ],
+      "Infiltration": "Common",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnBoxParams",
         "_props": {
@@ -6195,26 +6204,26 @@
           }
         }
       },
-      "CorePointId": 0,
-      "DelayToCanSpawnSec": 4,
-      "Id": "d74615bb-34d0-4fc5-9ab9-54f7a9634766",
-      "Infiltration": "Common",
-      "Position": {
-        "x": -118.280029,
-        "y": -10.4800005,
-        "z": 77.5
-      },
-      "Rotation": 96.94,
-      "Sides": [
-        "All"
-      ]
+      "BotZoneName": "",
+      "CorePointId": 0
     },
     {
-      "BotZoneName": "ZonePTOR1",
+      "Id": "d7bf85f2-f9d5-41db-803b-c218ea67b78e",
+      "Position": {
+        "x": -6.523,
+        "y": -6.78475952,
+        "z": -19.157
+      },
+      "Rotation": 105.6213,
+      "Sides": [
+        "Savage"
+      ],
       "Categories": [
         "Player",
         "Bot"
       ],
+      "Infiltration": "",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -6226,25 +6235,25 @@
           "Radius": 100
         }
       },
-      "CorePointId": 4,
-      "DelayToCanSpawnSec": 4,
-      "Id": "d7bf85f2-f9d5-41db-803b-c218ea67b78e",
-      "Infiltration": "",
-      "Position": {
-        "x": -6.523,
-        "y": -6.723999,
-        "z": -19.157
-      },
-      "Rotation": 105.6213,
-      "Sides": [
-        "Savage"
-      ]
+      "BotZoneName": "ZonePTOR1",
+      "CorePointId": 14
     },
     {
-      "BotZoneName": "",
+      "Id": "d91a39ba-2c87-4cc0-8203-82f91d607526",
+      "Position": {
+        "x": 89.41498,
+        "y": -6.823,
+        "z": -24.7189941
+      },
+      "Rotation": 254.950012,
+      "Sides": [
+        "All"
+      ],
       "Categories": [
         "Player"
       ],
+      "Infiltration": "Common",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -6256,27 +6265,27 @@
           "Radius": 45
         }
       },
-      "CorePointId": 0,
-      "DelayToCanSpawnSec": 4,
-      "Id": "d91a39ba-2c87-4cc0-8203-82f91d607526",
-      "Infiltration": "Common",
-      "Position": {
-        "x": 89.41498,
-        "y": -6.823,
-        "z": -24.7189941
-      },
-      "Rotation": 254.950012,
-      "Sides": [
-        "All"
-      ]
+      "BotZoneName": "",
+      "CorePointId": 0
     },
     {
-      "BotZoneName": "ZoneSubCommand",
+      "Id": "daf7983c-2f16-4c42-ad51-3c6e6b22a3cf",
+      "Position": {
+        "x": -136.37,
+        "y": -14.6500015,
+        "z": 41.582
+      },
+      "Rotation": 96.64535,
+      "Sides": [
+        "Savage"
+      ],
       "Categories": [
         "Player",
         "Bot",
         "Boss"
       ],
+      "Infiltration": "",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -6288,26 +6297,26 @@
           "Radius": 25
         }
       },
-      "CorePointId": 7,
-      "DelayToCanSpawnSec": 4,
-      "Id": "daf7983c-2f16-4c42-ad51-3c6e6b22a3cf",
-      "Infiltration": "",
-      "Position": {
-        "x": -136.37,
-        "y": -14.6259995,
-        "z": 41.582
-      },
-      "Rotation": 96.64535,
-      "Sides": [
-        "Savage"
-      ]
+      "BotZoneName": "ZoneSubCommand",
+      "CorePointId": 21
     },
     {
-      "BotZoneName": "",
+      "Id": "db36d732-053f-48be-b73c-b1a7fbe23514",
+      "Position": {
+        "x": -34.5209961,
+        "y": -6.5,
+        "z": 14.9630127
+      },
+      "Rotation": 28.0800037,
+      "Sides": [
+        "Pmc"
+      ],
       "Categories": [
         "Coop",
         "Group"
       ],
+      "Infiltration": "Common",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -6319,25 +6328,25 @@
           "Radius": 100
         }
       },
-      "CorePointId": 0,
-      "DelayToCanSpawnSec": 4,
-      "Id": "db36d732-053f-48be-b73c-b1a7fbe23514",
-      "Infiltration": "Common",
-      "Position": {
-        "x": -34.5209961,
-        "y": -6.5,
-        "z": 14.9630127
-      },
-      "Rotation": 28.0800037,
-      "Sides": [
-        "Pmc"
-      ]
+      "BotZoneName": "",
+      "CorePointId": 0
     },
     {
-      "BotZoneName": "",
+      "Id": "dba24d50-6429-4474-9787-ba7fabff23b8",
+      "Position": {
+        "x": -74.26001,
+        "y": 21.37,
+        "z": 192
+      },
+      "Rotation": 154.03,
+      "Sides": [
+        "All"
+      ],
       "Categories": [
         "Player"
       ],
+      "Infiltration": "Common",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -6349,26 +6358,26 @@
           "Radius": 50
         }
       },
-      "CorePointId": 0,
-      "DelayToCanSpawnSec": 4,
-      "Id": "dba24d50-6429-4474-9787-ba7fabff23b8",
-      "Infiltration": "Common",
-      "Position": {
-        "x": -74.26001,
-        "y": 21.37,
-        "z": 192
-      },
-      "Rotation": 154.03,
-      "Sides": [
-        "All"
-      ]
+      "BotZoneName": "",
+      "CorePointId": 0
     },
     {
-      "BotZoneName": "ZoneRailStrorage",
+      "Id": "dc7e6a80-40d9-40af-be57-ffad8ef98e56",
+      "Position": {
+        "x": 35.91,
+        "y": -0.259651184,
+        "z": -189.65
+      },
+      "Rotation": 0,
+      "Sides": [
+        "Savage"
+      ],
       "Categories": [
         "Player",
         "Bot"
       ],
+      "Infiltration": "",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -6380,26 +6389,26 @@
           "Radius": 70
         }
       },
-      "CorePointId": 2,
-      "DelayToCanSpawnSec": 4,
-      "Id": "dc7e6a80-40d9-40af-be57-ffad8ef98e56",
-      "Infiltration": "",
-      "Position": {
-        "x": 35.91,
-        "y": -0.256004333,
-        "z": -189.65
-      },
-      "Rotation": 0,
-      "Sides": [
-        "Savage"
-      ]
+      "BotZoneName": "ZoneRailStrorage",
+      "CorePointId": 2
     },
     {
-      "BotZoneName": "ZoneBarrack",
+      "Id": "dc9680db-e85d-42bf-85d2-8438df657a7e",
+      "Position": {
+        "x": -153.22,
+        "y": -7.04999542,
+        "z": 52.2
+      },
+      "Rotation": 110.272163,
+      "Sides": [
+        "Savage"
+      ],
       "Categories": [
         "Bot",
         "Boss"
       ],
+      "Infiltration": "",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -6411,41 +6420,11 @@
           "Radius": 90
         }
       },
-      "CorePointId": 7,
-      "DelayToCanSpawnSec": 4,
-      "Id": "dc9680db-e85d-42bf-85d2-8438df657a7e",
-      "Infiltration": "",
-      "Position": {
-        "x": -153.22,
-        "y": -6.93600464,
-        "z": 52.2
-      },
-      "Rotation": 110.272163,
-      "Sides": [
-        "Savage"
-      ]
+      "BotZoneName": "ZoneBarrack",
+      "CorePointId": 6
     },
     {
-      "BotZoneName": "",
-      "Categories": [
-        "Coop",
-        "Group"
-      ],
-      "ColliderParams": {
-        "_parent": "SpawnSphereParams",
-        "_props": {
-          "Center": {
-            "x": 0,
-            "y": 0,
-            "z": 0
-          },
-          "Radius": 100
-        }
-      },
-      "CorePointId": 0,
-      "DelayToCanSpawnSec": 4,
       "Id": "dcc98552-3235-46e4-bd1f-409af32b50cf",
-      "Infiltration": "Common",
       "Position": {
         "x": -38.1400146,
         "y": -6.49,
@@ -6454,14 +6433,13 @@
       "Rotation": 28.0800037,
       "Sides": [
         "Pmc"
-      ]
-    },
-    {
-      "BotZoneName": "",
+      ],
       "Categories": [
         "Coop",
         "Group"
       ],
+      "Infiltration": "Common",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -6473,10 +6451,11 @@
           "Radius": 100
         }
       },
-      "CorePointId": 0,
-      "DelayToCanSpawnSec": 4,
+      "BotZoneName": "",
+      "CorePointId": 0
+    },
+    {
       "Id": "e0048716-f08b-4594-9d5c-340d17b7f2a6",
-      "Infiltration": "Common",
       "Position": {
         "x": -43.1099854,
         "y": -6.47,
@@ -6485,13 +6464,43 @@
       "Rotation": 28.0800037,
       "Sides": [
         "Pmc"
-      ]
+      ],
+      "Categories": [
+        "Coop",
+        "Group"
+      ],
+      "Infiltration": "Common",
+      "DelayToCanSpawnSec": 4,
+      "ColliderParams": {
+        "_parent": "SpawnSphereParams",
+        "_props": {
+          "Center": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "Radius": 100
+        }
+      },
+      "BotZoneName": "",
+      "CorePointId": 0
     },
     {
-      "BotZoneName": "",
+      "Id": "e01d4b5a-76ef-4447-865f-e5edad0fbd5f",
+      "Position": {
+        "x": 67.8499756,
+        "y": -7.28543139,
+        "z": -168.15
+      },
+      "Rotation": 7.00999975,
+      "Sides": [
+        "All"
+      ],
       "Categories": [
         "Player"
       ],
+      "Infiltration": "Common",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -6503,25 +6512,25 @@
           "Radius": 45
         }
       },
-      "CorePointId": 0,
-      "DelayToCanSpawnSec": 4,
-      "Id": "e01d4b5a-76ef-4447-865f-e5edad0fbd5f",
-      "Infiltration": "Common",
-      "Position": {
-        "x": 67.8499756,
-        "y": -7.28543139,
-        "z": -168.15
-      },
-      "Rotation": 7.00999975,
-      "Sides": [
-        "All"
-      ]
+      "BotZoneName": "",
+      "CorePointId": 0
     },
     {
-      "BotZoneName": "",
+      "Id": "e17e24b8-476b-49d0-b420-d9f620a9b9b9",
+      "Position": {
+        "x": -28.26001,
+        "y": 12.61,
+        "z": 182.93
+      },
+      "Rotation": 88.80001,
+      "Sides": [
+        "All"
+      ],
       "Categories": [
         "Player"
       ],
+      "Infiltration": "Common",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -6533,26 +6542,26 @@
           "Radius": 30
         }
       },
-      "CorePointId": 0,
-      "DelayToCanSpawnSec": 4,
-      "Id": "e17e24b8-476b-49d0-b420-d9f620a9b9b9",
-      "Infiltration": "Common",
-      "Position": {
-        "x": -28.26001,
-        "y": 12.61,
-        "z": 182.93
-      },
-      "Rotation": 88.80001,
-      "Sides": [
-        "All"
-      ]
+      "BotZoneName": "",
+      "CorePointId": 0
     },
     {
-      "BotZoneName": "ZoneRailStrorage",
+      "Id": "e24a7dc3-38c4-4c42-b2d1-b842e76ff601",
+      "Position": {
+        "x": 218.029,
+        "y": -6.96990967,
+        "z": -175.682
+      },
+      "Rotation": 281.0713,
+      "Sides": [
+        "Savage"
+      ],
       "Categories": [
         "Player",
         "Bot"
       ],
+      "Infiltration": "",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -6564,25 +6573,25 @@
           "Radius": 80
         }
       },
-      "CorePointId": 8,
-      "DelayToCanSpawnSec": 4,
-      "Id": "e24a7dc3-38c4-4c42-b2d1-b842e76ff601",
-      "Infiltration": "",
-      "Position": {
-        "x": 218.029,
-        "y": -6.91000366,
-        "z": -175.682
-      },
-      "Rotation": 281.0713,
-      "Sides": [
-        "Savage"
-      ]
+      "BotZoneName": "ZoneRailStrorage",
+      "CorePointId": 17
     },
     {
-      "BotZoneName": "",
+      "Id": "e276b0b1-84ca-4731-ad13-fc7a9c91191c",
+      "Position": {
+        "x": -47.25,
+        "y": -6.49,
+        "z": 18.7000122
+      },
+      "Rotation": 45.4399948,
+      "Sides": [
+        "All"
+      ],
       "Categories": [
         "Player"
       ],
+      "Infiltration": "Common",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -6594,26 +6603,26 @@
           "Radius": 40
         }
       },
-      "CorePointId": 0,
-      "DelayToCanSpawnSec": 4,
-      "Id": "e276b0b1-84ca-4731-ad13-fc7a9c91191c",
-      "Infiltration": "Common",
-      "Position": {
-        "x": -47.25,
-        "y": -6.49,
-        "z": 18.7000122
-      },
-      "Rotation": 45.4399948,
-      "Sides": [
-        "All"
-      ]
+      "BotZoneName": "",
+      "CorePointId": 0
     },
     {
-      "BotZoneName": "ZoneBunkerStorage",
+      "Id": "e5f546cf-e9d2-42ee-89d1-b5560beeb2b5",
+      "Position": {
+        "x": 248.309982,
+        "y": -6.56763458,
+        "z": -32.87999
+      },
+      "Rotation": 248.310242,
+      "Sides": [
+        "Savage"
+      ],
       "Categories": [
         "Player",
         "Bot"
       ],
+      "Infiltration": "",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -6625,26 +6634,26 @@
           "Radius": 70
         }
       },
-      "CorePointId": 9,
-      "DelayToCanSpawnSec": 4,
-      "Id": "e5f546cf-e9d2-42ee-89d1-b5560beeb2b5",
-      "Infiltration": "",
-      "Position": {
-        "x": 248.309982,
-        "y": -6.4659977,
-        "z": -32.87999
-      },
-      "Rotation": 248.310242,
-      "Sides": [
-        "Savage"
-      ]
+      "BotZoneName": "ZoneBunkerStorage",
+      "CorePointId": 11
     },
     {
-      "BotZoneName": "ZoneBarrack",
+      "Id": "e9a9aa12-1398-4e82-9119-3602df1d3690",
+      "Position": {
+        "x": -118.6,
+        "y": -6.83711243,
+        "z": -3.04
+      },
+      "Rotation": 22.0423622,
+      "Sides": [
+        "Savage"
+      ],
       "Categories": [
         "Bot",
         "Boss"
       ],
+      "Infiltration": "",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -6656,25 +6665,25 @@
           "Radius": 90
         }
       },
-      "CorePointId": 7,
-      "DelayToCanSpawnSec": 4,
-      "Id": "e9a9aa12-1398-4e82-9119-3602df1d3690",
-      "Infiltration": "",
-      "Position": {
-        "x": -118.6,
-        "y": -6.93600464,
-        "z": -3.04
-      },
-      "Rotation": 22.0423622,
-      "Sides": [
-        "Savage"
-      ]
+      "BotZoneName": "ZoneBarrack",
+      "CorePointId": 31
     },
     {
-      "BotZoneName": "",
+      "Id": "eb080bed-b347-4820-a790-4a04f1ac83c9",
+      "Position": {
+        "x": -135.099976,
+        "y": -6.665001,
+        "z": -129.98999
+      },
+      "Rotation": 2.98000026,
+      "Sides": [
+        "All"
+      ],
       "Categories": [
         "Player"
       ],
+      "Infiltration": "Common",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -6686,26 +6695,26 @@
           "Radius": 50
         }
       },
-      "CorePointId": 0,
-      "DelayToCanSpawnSec": 4,
-      "Id": "eb080bed-b347-4820-a790-4a04f1ac83c9",
-      "Infiltration": "Common",
-      "Position": {
-        "x": -135.099976,
-        "y": -6.665001,
-        "z": -129.98999
-      },
-      "Rotation": 2.98000026,
-      "Sides": [
-        "All"
-      ]
+      "BotZoneName": "",
+      "CorePointId": 0
     },
     {
-      "BotZoneName": "ZoneBunkerStorage",
+      "Id": "eb58be74-869d-4fbb-aaa6-722439a3b713",
+      "Position": {
+        "x": 255.05,
+        "y": -6.48667336,
+        "z": -42.14
+      },
+      "Rotation": 248.310242,
+      "Sides": [
+        "Savage"
+      ],
       "Categories": [
         "Player",
         "Bot"
       ],
+      "Infiltration": "",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -6717,25 +6726,25 @@
           "Radius": 70
         }
       },
-      "CorePointId": 9,
-      "DelayToCanSpawnSec": 4,
-      "Id": "eb58be74-869d-4fbb-aaa6-722439a3b713",
-      "Infiltration": "",
-      "Position": {
-        "x": 255.05,
-        "y": -6.409996,
-        "z": -42.14
-      },
-      "Rotation": 248.310242,
-      "Sides": [
-        "Savage"
-      ]
+      "BotZoneName": "ZoneBunkerStorage",
+      "CorePointId": 11
     },
     {
-      "BotZoneName": "",
+      "Id": "eb784bd2-2b96-43f7-981d-152c3598cf93",
+      "Position": {
+        "x": -135.539978,
+        "y": -6.665001,
+        "z": -129.98999
+      },
+      "Rotation": 2.98000026,
+      "Sides": [
+        "All"
+      ],
       "Categories": [
         "Player"
       ],
+      "Infiltration": "Common",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -6747,25 +6756,25 @@
           "Radius": 50
         }
       },
-      "CorePointId": 0,
-      "DelayToCanSpawnSec": 4,
-      "Id": "eb784bd2-2b96-43f7-981d-152c3598cf93",
-      "Infiltration": "Common",
-      "Position": {
-        "x": -135.539978,
-        "y": -6.665001,
-        "z": -129.98999
-      },
-      "Rotation": 2.98000026,
-      "Sides": [
-        "All"
-      ]
+      "BotZoneName": "",
+      "CorePointId": 0
     },
     {
-      "BotZoneName": "",
+      "Id": "ed8b01cb-2827-4707-9d46-a3fb51f4a628",
+      "Position": {
+        "x": -120.780029,
+        "y": -10.459444,
+        "z": 78.1400146
+      },
+      "Rotation": 96.94,
+      "Sides": [
+        "All"
+      ],
       "Categories": [
         "Player"
       ],
+      "Infiltration": "Common",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnBoxParams",
         "_props": {
@@ -6781,26 +6790,26 @@
           }
         }
       },
-      "CorePointId": 0,
-      "DelayToCanSpawnSec": 4,
-      "Id": "ed8b01cb-2827-4707-9d46-a3fb51f4a628",
-      "Infiltration": "Common",
-      "Position": {
-        "x": -120.780029,
-        "y": -10.459444,
-        "z": 78.1400146
-      },
-      "Rotation": 96.94,
-      "Sides": [
-        "All"
-      ]
+      "BotZoneName": "",
+      "CorePointId": 0
     },
     {
-      "BotZoneName": "ZonePTOR1",
+      "Id": "edd2c103-5090-4ece-9766-d899a10c805b",
+      "Position": {
+        "x": 32.54,
+        "y": -6.906975,
+        "z": -11.45
+      },
+      "Rotation": 0,
+      "Sides": [
+        "Savage"
+      ],
       "Categories": [
         "Bot",
         "Boss"
       ],
+      "Infiltration": "",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -6812,25 +6821,25 @@
           "Radius": 90
         }
       },
-      "CorePointId": 5,
-      "DelayToCanSpawnSec": 4,
-      "Id": "edd2c103-5090-4ece-9766-d899a10c805b",
-      "Infiltration": "",
-      "Position": {
-        "x": 32.54,
-        "y": -6.774002,
-        "z": -11.45
-      },
-      "Rotation": 0,
-      "Sides": [
-        "Savage"
-      ]
+      "BotZoneName": "ZonePTOR1",
+      "CorePointId": 15
     },
     {
-      "BotZoneName": "",
+      "Id": "eef4cc76-2b20-48d3-af56-2e8442aa8b7f",
+      "Position": {
+        "x": 173.799988,
+        "y": -5.1726656,
+        "z": -169.16
+      },
+      "Rotation": 314.09,
+      "Sides": [
+        "All"
+      ],
       "Categories": [
         "Player"
       ],
+      "Infiltration": "Common",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -6842,26 +6851,26 @@
           "Radius": 55
         }
       },
-      "CorePointId": 0,
-      "DelayToCanSpawnSec": 4,
-      "Id": "eef4cc76-2b20-48d3-af56-2e8442aa8b7f",
-      "Infiltration": "Common",
-      "Position": {
-        "x": 173.799988,
-        "y": -5.1726656,
-        "z": -169.16
-      },
-      "Rotation": 314.09,
-      "Sides": [
-        "All"
-      ]
+      "BotZoneName": "",
+      "CorePointId": 0
     },
     {
-      "BotZoneName": "",
+      "Id": "f2fdf203-fc09-4a5d-b38b-e226a40d1da4",
+      "Position": {
+        "x": -148.650024,
+        "y": -6.9,
+        "z": 51.3300171
+      },
+      "Rotation": 112.108734,
+      "Sides": [
+        "Pmc"
+      ],
       "Categories": [
         "Coop",
         "Opposite"
       ],
+      "Infiltration": "Common",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -6873,26 +6882,26 @@
           "Radius": 100
         }
       },
-      "CorePointId": 0,
-      "DelayToCanSpawnSec": 4,
-      "Id": "f2fdf203-fc09-4a5d-b38b-e226a40d1da4",
-      "Infiltration": "Common",
-      "Position": {
-        "x": -148.650024,
-        "y": -6.9,
-        "z": 51.3300171
-      },
-      "Rotation": 112.108734,
-      "Sides": [
-        "Pmc"
-      ]
+      "BotZoneName": "",
+      "CorePointId": 0
     },
     {
-      "BotZoneName": "ZoneRailStrorage",
+      "Id": "f3c19155-9909-48fb-bbaf-bfb6d32534a4",
+      "Position": {
+        "x": 38.57,
+        "y": -0.5628128,
+        "z": -184.23
+      },
+      "Rotation": 0,
+      "Sides": [
+        "Savage"
+      ],
       "Categories": [
         "Player",
         "Bot"
       ],
+      "Infiltration": "",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -6904,25 +6913,25 @@
           "Radius": 70
         }
       },
-      "CorePointId": 2,
-      "DelayToCanSpawnSec": 4,
-      "Id": "f3c19155-9909-48fb-bbaf-bfb6d32534a4",
-      "Infiltration": "",
-      "Position": {
-        "x": 38.57,
-        "y": -0.5377197,
-        "z": -184.23
-      },
-      "Rotation": 0,
-      "Sides": [
-        "Savage"
-      ]
+      "BotZoneName": "ZoneRailStrorage",
+      "CorePointId": 2
     },
     {
-      "BotZoneName": "",
+      "Id": "f3fa28cb-eff0-4e05-bafd-0f428b69153d",
+      "Position": {
+        "x": -136.01001,
+        "y": -6.665001,
+        "z": -129.98999
+      },
+      "Rotation": 2.98000026,
+      "Sides": [
+        "All"
+      ],
       "Categories": [
         "Player"
       ],
+      "Infiltration": "Common",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -6934,41 +6943,11 @@
           "Radius": 50
         }
       },
-      "CorePointId": 0,
-      "DelayToCanSpawnSec": 4,
-      "Id": "f3fa28cb-eff0-4e05-bafd-0f428b69153d",
-      "Infiltration": "Common",
-      "Position": {
-        "x": -136.01001,
-        "y": -6.665001,
-        "z": -129.98999
-      },
-      "Rotation": 2.98000026,
-      "Sides": [
-        "All"
-      ]
+      "BotZoneName": "",
+      "CorePointId": 0
     },
     {
-      "BotZoneName": "",
-      "Categories": [
-        "Coop",
-        "Group"
-      ],
-      "ColliderParams": {
-        "_parent": "SpawnSphereParams",
-        "_props": {
-          "Center": {
-            "x": 0,
-            "y": 0,
-            "z": 0
-          },
-          "Radius": 100
-        }
-      },
-      "CorePointId": 0,
-      "DelayToCanSpawnSec": 4,
       "Id": "f453c38d-5bad-44d7-b71c-7c7bad6b3e70",
-      "Infiltration": "Common",
       "Position": {
         "x": -40.7969971,
         "y": -6.48,
@@ -6977,14 +6956,13 @@
       "Rotation": 28.0800037,
       "Sides": [
         "Pmc"
-      ]
-    },
-    {
-      "BotZoneName": "",
+      ],
       "Categories": [
         "Coop",
-        "Opposite"
+        "Group"
       ],
+      "Infiltration": "Common",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -6996,10 +6974,11 @@
           "Radius": 100
         }
       },
-      "CorePointId": 0,
-      "DelayToCanSpawnSec": 4,
+      "BotZoneName": "",
+      "CorePointId": 0
+    },
+    {
       "Id": "f486be10-b81a-4893-aafb-58ebbffda26a",
-      "Infiltration": "Common",
       "Position": {
         "x": -149.609985,
         "y": -6.9,
@@ -7008,14 +6987,13 @@
       "Rotation": 112.108734,
       "Sides": [
         "Pmc"
-      ]
-    },
-    {
-      "BotZoneName": "ZoneBunkerStorage",
-      "Categories": [
-        "Player",
-        "Bot"
       ],
+      "Categories": [
+        "Coop",
+        "Opposite"
+      ],
+      "Infiltration": "Common",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -7027,26 +7005,57 @@
           "Radius": 100
         }
       },
-      "CorePointId": 9,
-      "DelayToCanSpawnSec": 4,
+      "BotZoneName": "",
+      "CorePointId": 0
+    },
+    {
       "Id": "f68f7726-ebca-46f9-9880-708fb97dda0b",
-      "Infiltration": "",
       "Position": {
         "x": 176.250992,
-        "y": -5.93699646,
+        "y": -5.97893143,
         "z": 40.798996
       },
       "Rotation": 186.0699,
       "Sides": [
         "Savage"
-      ]
-    },
-    {
-      "BotZoneName": "ZoneRailStrorage",
+      ],
       "Categories": [
         "Player",
         "Bot"
       ],
+      "Infiltration": "",
+      "DelayToCanSpawnSec": 4,
+      "ColliderParams": {
+        "_parent": "SpawnSphereParams",
+        "_props": {
+          "Center": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "Radius": 100
+        }
+      },
+      "BotZoneName": "ZoneBunkerStorage",
+      "CorePointId": 13
+    },
+    {
+      "Id": "f6d1b34e-20e3-4938-a4bb-e77557fc48bc",
+      "Position": {
+        "x": 138.82,
+        "y": -6.78937531,
+        "z": -229.27
+      },
+      "Rotation": 315.001068,
+      "Sides": [
+        "Savage"
+      ],
+      "Categories": [
+        "Player",
+        "Bot"
+      ],
+      "Infiltration": "",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -7058,26 +7067,26 @@
           "Radius": 80
         }
       },
-      "CorePointId": 2,
-      "DelayToCanSpawnSec": 4,
-      "Id": "f6d1b34e-20e3-4938-a4bb-e77557fc48bc",
-      "Infiltration": "",
-      "Position": {
-        "x": 138.82,
-        "y": -6.79600525,
-        "z": -229.27
-      },
-      "Rotation": 315.001068,
-      "Sides": [
-        "Savage"
-      ]
+      "BotZoneName": "ZoneRailStrorage",
+      "CorePointId": 10
     },
     {
-      "BotZoneName": "ZoneRailStrorage",
+      "Id": "f6db9616-e242-49f7-80b8-533284b55cce",
+      "Position": {
+        "x": -39.17,
+        "y": -6.99999237,
+        "z": -174.54
+      },
+      "Rotation": 0,
+      "Sides": [
+        "Savage"
+      ],
       "Categories": [
         "Player",
         "BotPmc"
       ],
+      "Infiltration": "",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -7089,25 +7098,25 @@
           "Radius": 70
         }
       },
-      "CorePointId": 6,
-      "DelayToCanSpawnSec": 4,
-      "Id": "f6db9616-e242-49f7-80b8-533284b55cce",
-      "Infiltration": "",
-      "Position": {
-        "x": -39.17,
-        "y": -6.996002,
-        "z": -174.54
-      },
-      "Rotation": 0,
-      "Sides": [
-        "Savage"
-      ]
+      "BotZoneName": "ZoneRailStrorage",
+      "CorePointId": 20
     },
     {
-      "BotZoneName": "",
+      "Id": "f8165791-4f87-4127-8590-e684659682c5",
+      "Position": {
+        "x": -26.8499756,
+        "y": 12.61,
+        "z": 182.830017
+      },
+      "Rotation": 88.80001,
+      "Sides": [
+        "All"
+      ],
       "Categories": [
         "Player"
       ],
+      "Infiltration": "Common",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -7119,25 +7128,25 @@
           "Radius": 30
         }
       },
-      "CorePointId": 0,
-      "DelayToCanSpawnSec": 4,
-      "Id": "f8165791-4f87-4127-8590-e684659682c5",
-      "Infiltration": "Common",
-      "Position": {
-        "x": -26.8499756,
-        "y": 12.61,
-        "z": 182.830017
-      },
-      "Rotation": 88.80001,
-      "Sides": [
-        "All"
-      ]
+      "BotZoneName": "",
+      "CorePointId": 0
     },
     {
-      "BotZoneName": "",
+      "Id": "f82b1195-b8e3-4087-b5af-8bcc78ac506b",
+      "Position": {
+        "x": -47.25,
+        "y": -6.49,
+        "z": 14.269989
+      },
+      "Rotation": 12.37,
+      "Sides": [
+        "All"
+      ],
       "Categories": [
         "Player"
       ],
+      "Infiltration": "Common",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -7149,26 +7158,26 @@
           "Radius": 40
         }
       },
-      "CorePointId": 0,
-      "DelayToCanSpawnSec": 4,
-      "Id": "f82b1195-b8e3-4087-b5af-8bcc78ac506b",
-      "Infiltration": "Common",
-      "Position": {
-        "x": -47.25,
-        "y": -6.49,
-        "z": 14.269989
-      },
-      "Rotation": 12.37,
-      "Sides": [
-        "All"
-      ]
+      "BotZoneName": "",
+      "CorePointId": 0
     },
     {
-      "BotZoneName": "",
+      "Id": "fa5ad796-2cff-460c-9162-6b44dbdd0441",
+      "Position": {
+        "x": -38.8499756,
+        "y": -6.49,
+        "z": 28.8600159
+      },
+      "Rotation": 28.0800037,
+      "Sides": [
+        "Pmc"
+      ],
       "Categories": [
         "Coop",
         "Group"
       ],
+      "Infiltration": "Common",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -7180,25 +7189,25 @@
           "Radius": 100
         }
       },
-      "CorePointId": 0,
-      "DelayToCanSpawnSec": 4,
-      "Id": "fa5ad796-2cff-460c-9162-6b44dbdd0441",
-      "Infiltration": "Common",
-      "Position": {
-        "x": -38.8499756,
-        "y": -6.49,
-        "z": 28.8600159
-      },
-      "Rotation": 28.0800037,
-      "Sides": [
-        "Pmc"
-      ]
+      "BotZoneName": "",
+      "CorePointId": 0
     },
     {
-      "BotZoneName": "ZoneRailStrorage",
+      "Id": "fed28a56-906e-45d0-8f92-ed82380a1a74",
+      "Position": {
+        "x": 163.01,
+        "y": -5.1299057,
+        "z": -166.4
+      },
+      "Rotation": 281.0713,
+      "Sides": [
+        "Savage"
+      ],
       "Categories": [
         "BotPmc"
       ],
+      "Infiltration": "",
+      "DelayToCanSpawnSec": 4,
       "ColliderParams": {
         "_parent": "SpawnSphereParams",
         "_props": {
@@ -7210,19 +7219,8 @@
           "Radius": 80
         }
       },
-      "CorePointId": 1,
-      "DelayToCanSpawnSec": 4,
-      "Id": "fed28a56-906e-45d0-8f92-ed82380a1a74",
-      "Infiltration": "",
-      "Position": {
-        "x": 163.01,
-        "y": -5.106003,
-        "z": -166.4
-      },
-      "Rotation": 281.0713,
-      "Sides": [
-        "Savage"
-      ]
+      "BotZoneName": "ZoneRailStrorage",
+      "CorePointId": 17
     }
   ],
   "doors": [],
@@ -7417,6 +7415,34 @@
     {
       "TemplateId": "634959225289190e5e773b3b",
       "Value": 6
+    },
+    {
+      "TemplateId": "655c652d60d0ac437100fed7",
+      "Value": 1
+    },
+    {
+      "TemplateId": "6ad9cd192b8132e9720f993a",
+      "Value": 1
+    },
+    {
+      "TemplateId": "6ad9cce9e1f879d17605ca33",
+      "Value": 1
+    },
+    {
+      "TemplateId": "66572b8d80b1cd4b6a67847f",
+      "Value": 1
+    },
+    {
+      "TemplateId": "68f25c64b2b53abd200b954f",
+      "Value": 1
+    },
+    {
+      "TemplateId": "655c673673a43e23e857aebd",
+      "Value": 1
+    },
+    {
+      "TemplateId": "68f26124b84c6e1f8a09cfff",
+      "Value": 1
     }
   ],
   "secretExits": [
