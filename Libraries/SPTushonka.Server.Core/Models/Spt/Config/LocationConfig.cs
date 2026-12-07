@@ -28,6 +28,12 @@ public record LocationConfig : BaseConfig
     public CustomWaves? CustomWaves { get; set; }
 
     /// <summary>
+    ///     Groups of boss waves that replace each other, keyed by map. Every raid gets one wave picked at random from each group
+    /// </summary>
+    [JsonPropertyName("rolledBossWaves")]
+    public Dictionary<string, List<List<BossLocationSpawn>>> RolledBossWaves { get; set; } = [];
+
+    /// <summary>
     ///     Open zones to add to map
     /// </summary>
     [JsonPropertyName("openZones")]

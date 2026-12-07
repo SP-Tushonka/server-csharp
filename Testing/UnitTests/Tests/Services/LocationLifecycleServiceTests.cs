@@ -37,4 +37,23 @@ public class LocationLifecycleServiceTests
         Assert.IsTrue(_locationLifecycle.IsSide("SAVAGE", "savage"));
         Assert.IsTrue(_locationLifecycle.IsSide("savage", "savage"));
     }
+
+    [Test]
+    public void GenerateLocationAndLoot_Terminal_RollsOneRailStationBoss()
+    {
+        var seen = new HashSet<string>();
+        for (var i = 0; i < 100; i++)
+        {
+            var bosses = _locationLifecycle
+                .GenerateLocationAndLoot(new SPTarkov.Server.Core.Models.Common.MongoId(), "terminal", false)
+                .BossLocationSpawn.Where(wave => wave.TriggerId == "T4" && wave.BossName.StartsWith("boss"))
+                .Select(wave => wave.BossName)
+                .ToList();
+
+            Assert.That(bosses, Has.Count.EqualTo(1));
+            seen.Add(bosses[0]);
+        }
+
+        Assert.That(seen, Is.EquivalentTo(new[] { "bossGluhar", "bossBully", "bossSanitar", "bossKilla", "bossTagilla" }));
+    }
 }

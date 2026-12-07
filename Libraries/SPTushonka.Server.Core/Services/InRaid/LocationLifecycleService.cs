@@ -387,6 +387,8 @@ public class LocationLifecycleService(
             return locationBaseClone;
         }
 
+        RollBossWaves(name, locationBaseClone);
+
         // Only requested base data, not loot
         if (!generateLoot)
         {
@@ -397,6 +399,30 @@ public class LocationLifecycleService(
         locationBaseClone.Loot = locationLootGenerator.GenerateLocationLoot(name);
 
         return locationBaseClone;
+    }
+
+    /// <summary>
+    ///     Give the raid one boss wave picked at random from each group of waves that replace each other on the map
+    /// </summary>
+    /// <param name="name">Map name</param>
+    /// <param name="locationBase">Raid's copy of the map base</param>
+    protected void RollBossWaves(string name, LocationBase locationBase)
+    {
+        if (!locationConfig.RolledBossWaves.TryGetValue(name.ToLowerInvariant(), out var groups))
+        {
+            return;
+        }
+
+        foreach (var group in groups.Where(group => group.Count > 0))
+        {
+            // Map data copied from a live raid carries whichever wave that raid rolled
+            locationBase.BossLocationSpawn.RemoveAll(wave =>
+                group.Any(alternative =>
+                    alternative.BossName == wave.BossName && alternative.BossZone == wave.BossZone && alternative.TriggerId == wave.TriggerId
+                )
+            );
+            locationBase.BossLocationSpawn.Add(cloner.Clone(randomUtil.GetArrayValue(group))!);
+        }
     }
 
     private const string TutorialLocation = "sandbox_start";
