@@ -10,6 +10,7 @@ using SPTarkov.Server.Core.Models.Common;
 using SPTarkov.Server.Core.Models.Eft.Common;
 using SPTarkov.Server.Core.Models.Eft.Game;
 using SPTarkov.Server.Core.Models.Eft.Profile;
+using SPTarkov.Server.Core.Models.Eft.Seasons;
 using SPTarkov.Server.Core.Models.Enums;
 using SPTarkov.Server.Core.Models.Spt.Config;
 using SPTarkov.Server.Core.Models.Spt.Mod;
@@ -52,9 +53,12 @@ public class GameController(
     HealthConfig healthConfig,
     PmcConfig pmcConfig,
     BattlePassDocumentLimitService battlePassDocumentLimitService,
-    InitialSupportService initialSupportService
+    InitialSupportService initialSupportService,
+    SeasonTable seasonTable
 ) : IOnUpdate
 {
+    private const long SeasonExtensionSeconds = 365L * 24 * TimeUtil.OneHourAsSeconds;
+
     /// <summary>
     ///     Handle client/game/start
     /// </summary>
@@ -268,6 +272,29 @@ public class GameController(
     public SurveyResponseData GetSurvey(MongoId sessionId)
     {
         return coreConfig.Survey;
+    }
+
+    /// <summary>
+    ///     Handle client/season/active
+    /// </summary>
+    /// <returns>Active season, pushed back a year at a time while it ends within 30 days</returns>
+    public SeasonActiveResponse GetActiveSeason()
+    {
+        var season = seasonTable.Active.Season;
+        if (season?.EndTs == null)
+        {
+            return seasonTable.Active;
+        }
+
+        // The battle pass closes once the season ends and there is no live server to start the next one
+        var endTs = season.EndTs.Value;
+        var cutoff = timeUtil.GetTimeStampFromNowDays(30);
+        while (endTs < cutoff)
+        {
+            endTs += SeasonExtensionSeconds;
+        }
+
+        return seasonTable.Active with { Season = season with { EndTs = endTs } };
     }
 
     /// <summary>

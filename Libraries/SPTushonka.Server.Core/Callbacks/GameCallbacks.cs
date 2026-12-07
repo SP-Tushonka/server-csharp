@@ -111,7 +111,7 @@ public class GameCallbacks(
     /// <returns></returns>
     public ValueTask<string> GetActiveSeason(string url, EmptyRequestData info, MongoId sessionID)
     {
-        return new ValueTask<string>(httpResponseUtil.GetBody(seasonTable.Active));
+        return new ValueTask<string>(httpResponseUtil.GetBody(gameController.GetActiveSeason()));
     }
 
     /// <summary>
