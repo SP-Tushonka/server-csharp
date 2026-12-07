@@ -116,7 +116,7 @@ public sealed class RagfairHolderTests
                 cancellationTokenSource.Token,
                 token => AddManyOffersUntilCancelled(holder, AdditionalOfferCount, token)
             ),
-            CaptureErrorsAsync(errors, cancellationTokenSource.Token, token => RemoveOffersUntilCancelled(holder, seedOfferIds, token)),
+            CaptureErrorsAsync(errors, cancellationTokenSource.Token, token => RemoveAndReAddOffersUntilCancelled(holder, seedOffers, token)),
             CaptureErrorsAsync(errors, cancellationTokenSource.Token, token => ReadByIdUntilCancelled(holder, seedOfferIds, token)),
             CaptureErrorsAsync(errors, cancellationTokenSource.Token, token => ReadByTemplateUntilCancelled(holder, seedTemplates, token)),
             CaptureErrorsAsync(errors, cancellationTokenSource.Token, token => ReadByTraderUntilCancelled(holder, seedTraderIds, token)),
@@ -144,15 +144,15 @@ public sealed class RagfairHolderTests
         var errors = new ConcurrentQueue<Exception>();
         using var cancellationTokenSource = new CancellationTokenSource(TimeSpan.FromSeconds(15));
 
-        var offerIds = offers.Select(offer => offer.Id).ToArray();
+        var removerOffers = offers.Chunk((offers.Count + 2) / 3).ToArray();
         var templates = offers.Select(offer => offer.Items.First().Template).Distinct().ToArray();
         var traderIds = offers.Where(offer => offer.IsTraderOffer()).Select(offer => offer.User.Id).Distinct().ToArray();
 
         var tasks = new List<Task>
         {
-            CaptureErrorsAsync(errors, cancellationTokenSource.Token, token => RemoveOffersUntilCancelled(holder, offerIds, token)),
-            CaptureErrorsAsync(errors, cancellationTokenSource.Token, token => RemoveOffersUntilCancelled(holder, offerIds, token)),
-            CaptureErrorsAsync(errors, cancellationTokenSource.Token, token => RemoveOffersUntilCancelled(holder, offerIds, token)),
+            CaptureErrorsAsync(errors, cancellationTokenSource.Token, token => RemoveAndReAddOffersUntilCancelled(holder, removerOffers[0], token)),
+            CaptureErrorsAsync(errors, cancellationTokenSource.Token, token => RemoveAndReAddOffersUntilCancelled(holder, removerOffers[1], token)),
+            CaptureErrorsAsync(errors, cancellationTokenSource.Token, token => RemoveAndReAddOffersUntilCancelled(holder, removerOffers[2], token)),
             CaptureErrorsAsync(errors, cancellationTokenSource.Token, token => ReadByTemplateUntilCancelled(holder, templates, token)),
             CaptureErrorsAsync(errors, cancellationTokenSource.Token, token => ReadByTemplateUntilCancelled(holder, templates, token)),
             CaptureErrorsAsync(errors, cancellationTokenSource.Token, token => ReadByTraderUntilCancelled(holder, traderIds, token)),
@@ -313,9 +313,11 @@ public sealed class RagfairHolderTests
         }
     }
 
-    private static void RemoveOffersUntilCancelled(
+    // RemoveOffer logs a warning on a miss. Misses in a loop grew the test output past what vstest can send.
+    // Re-adding, with each remover on its own offers, keeps every call a hit.
+    private static void RemoveAndReAddOffersUntilCancelled(
         RagfairOfferHolder holder,
-        IReadOnlyList<MongoId> offerIds,
+        IReadOnlyList<RagfairOffer> offers,
         CancellationToken cancellationToken
     )
     {
@@ -323,7 +325,10 @@ public sealed class RagfairHolderTests
 
         while (!cancellationToken.IsCancellationRequested)
         {
-            holder.RemoveOffer(offerIds[index % offerIds.Count]);
+            var offer = offers[index % offers.Count];
+
+            holder.RemoveOffer(offer.Id);
+            holder.AddOffer(offer);
             index++;
         }
     }
