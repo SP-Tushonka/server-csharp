@@ -125,7 +125,6 @@ public class GameController(
             UpdateProfileHealthValues(pmcProfile);
         }
 
-        profileFixerService.CheckForAndRemoveInvalidTraders(fullProfile);
         profileFixerService.CheckForAndFixPmcProfileIssues(pmcProfile);
         if (fullProfile.CharacterData.ScavData is not null)
         {

@@ -13,6 +13,7 @@ using SPTarkov.Server.Core.Services.Locales;
 namespace SPTarkov.Server.Core.Helpers.Profile;
 
 [Injectable]
+[Obsolete("Disabled mod content is stored by DisabledModdedContentService when profiles load")]
 public class ProfileValidatorHelper(
     TemplateTable templateTable,
     TradersTable traderTable,

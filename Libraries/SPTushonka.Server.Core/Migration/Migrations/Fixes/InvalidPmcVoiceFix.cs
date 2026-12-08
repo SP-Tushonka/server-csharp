@@ -1,18 +1,18 @@
 ﻿using System.Text.Json.Nodes;
 using SPTarkov.DI.Annotations;
 using SPTarkov.Server.Core.Extensions;
+using SPTarkov.Server.Core.Helpers.Profile;
 using SPTarkov.Server.Core.Models.Common;
-using SPTarkov.Server.Core.Models.Eft.Common.Tables;
 using SPTarkov.Server.Core.Models.Spt.Tables;
 
 namespace SPTarkov.Server.Core.Migration.Migrations.Fixes;
 
 [Injectable]
-public sealed class InvalidPmcVoiceFix(TemplateTable templateTable, GlobalTable globalTable) : AbstractProfileMigration
+public sealed class InvalidPmcVoiceFix(TemplateTable templateTable, DefaultCustomisationHelper customisationHelper)
+    : AbstractProfileMigration
 {
     private const string BearSide = "Bear";
     private const string UsecSide = "Usec";
-    private const string VoiceParentId = "5fc100cf95572123ae738483";
 
     public override string MigrationName
     {
@@ -32,12 +32,13 @@ public sealed class InvalidPmcVoiceFix(TemplateTable templateTable, GlobalTable 
             return base.Migrate(profile);
         }
 
-        if (
-            (!customization.TryGetValue<string>(out var currentVoice, "Voice") || !IsValidVoice(currentVoice, side))
-            && TryGetDefaultVoice(side, out var defaultVoice)
-        )
+        if (!customization.TryGetValue<string>(out var currentVoice, "Voice") || !IsValidVoice(currentVoice, side))
         {
-            customization["Voice"] = defaultVoice.Id.ToString();
+            var defaultVoice = customisationHelper.GetDefaultVoice(side);
+            if (defaultVoice is not null)
+            {
+                customization["Voice"] = defaultVoice.Id.ToString();
+            }
         }
 
         return base.Migrate(profile);
@@ -55,52 +56,17 @@ public sealed class InvalidPmcVoiceFix(TemplateTable templateTable, GlobalTable 
 
     private bool IsValidVoice(string voiceId, string side)
     {
-        return voiceId.TryParseMongoId(out var parsedVoiceId)
-            && templateTable.Customization.TryGetValue(parsedVoiceId, out var voice)
-            && IsVoiceCustomization(voice)
-            && HasSide(voice.Properties.Side, side);
-    }
-
-    private bool TryGetDefaultVoice(string side, out CustomizationItem defaultVoice)
-    {
-        defaultVoice = null!;
-
-        var defaultVoiceName = globalTable
-            .Configuration.Customization.VoiceOptions.FirstOrDefault(voiceOption => HasSide(voiceOption.Side, side))
-            ?.Voice;
-
-        if (defaultVoiceName is null)
+        if (!voiceId.TryParseMongoId(out var parsedVoiceId) || parsedVoiceId.IsEmpty)
         {
             return false;
         }
 
-        defaultVoice =
-            templateTable.Customization.Values.FirstOrDefault(customization =>
-                customization.Properties.Name == defaultVoiceName
-                && IsVoiceCustomization(customization)
-                && HasSide(customization.Properties.Side, side)
-            )
-            ?? templateTable.Customization.Values.FirstOrDefault(customization =>
-                IsVoiceCustomization(customization)
-                && HasSide(customization.Properties.Side, side)
-                && customization.Properties.AvailableAsDefault
-            )!;
-
-        return defaultVoice is not null;
-    }
-
-    private static bool IsVoiceCustomization(CustomizationItem customization)
-    {
-        return customization.Parent == VoiceParentId;
+        // A voice that is not in the database belongs to a disabled mod. Its handler keeps it so it can come back with the mod
+        return !templateTable.Customization.TryGetValue(parsedVoiceId, out var voice) || customisationHelper.IsVoiceForSide(voice, side);
     }
 
     private static bool IsKnownSide(string side)
     {
         return side.Equals(BearSide, StringComparison.OrdinalIgnoreCase) || side.Equals(UsecSide, StringComparison.OrdinalIgnoreCase);
-    }
-
-    private static bool HasSide(IEnumerable<string>? sides, string side)
-    {
-        return sides?.Any(value => value.Equals(side, StringComparison.OrdinalIgnoreCase)) ?? false;
     }
 }

@@ -301,19 +301,7 @@ public class RagfairOfferService(
         offerCreatorProfile.RagfairInfo.NotSellSum ??= 0;
         offerCreatorProfile.RagfairInfo.NotSellSum += playerOffer.SummaryCost;
 
-        var firstOfferItem = playerOffer.Items.FirstOrDefault();
-        if (firstOfferItem.Upd.StackObjectsCount > firstOfferItem.Upd.OriginalStackObjectsCount)
-        {
-            firstOfferItem.Upd.StackObjectsCount = firstOfferItem.Upd.OriginalStackObjectsCount;
-        }
-
-        firstOfferItem.Upd.OriginalStackObjectsCount = null;
-
-        // Partial sales only lower the offer's quantity. Without this the player also gets back the items they already sold
-        if (!playerOffer.SellInOnePiece.GetValueOrDefault(false))
-        {
-            firstOfferItem.Upd.StackObjectsCount = playerOffer.Quantity;
-        }
+        SetUnsoldStackCount(playerOffer);
 
         // Send failed offer items to player in mail
         var unstackedItems = UnstackOfferItems(playerOffer.Items);
@@ -355,13 +343,34 @@ public class RagfairOfferService(
     }
 
     /// <summary>
+    ///     Set the stack count of a player offer's first item to the number of copies still unsold
+    /// </summary>
+    /// <param name="playerOffer">Player offer about to go back to its owner</param>
+    public void SetUnsoldStackCount(RagfairOffer playerOffer)
+    {
+        var firstOfferItem = playerOffer.Items.FirstOrDefault();
+        if (firstOfferItem.Upd.StackObjectsCount > firstOfferItem.Upd.OriginalStackObjectsCount)
+        {
+            firstOfferItem.Upd.StackObjectsCount = firstOfferItem.Upd.OriginalStackObjectsCount;
+        }
+
+        firstOfferItem.Upd.OriginalStackObjectsCount = null;
+
+        // Partial sales only lower the offer's quantity. Without this the player also gets back the items they already sold
+        if (!playerOffer.SellInOnePiece.GetValueOrDefault(false))
+        {
+            firstOfferItem.Upd.StackObjectsCount = playerOffer.Quantity;
+        }
+    }
+
+    /// <summary>
     ///     Flea offer items are stacked up often beyond the StackMaxSize limit.
     ///     Unstack the items into an array of root items and their children.
     ///     Will create new items equal to the stack.
     /// </summary>
     /// <param name="items"> Offer items to unstack </param>
     /// <returns> Unstacked array of items </returns>
-    protected List<Item> UnstackOfferItems(List<Item> items)
+    public List<Item> UnstackOfferItems(List<Item> items)
     {
         var result = new List<Item>();
         var rootItem = items[0];

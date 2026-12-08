@@ -1,6 +1,8 @@
 using System.Security.Cryptography;
 using SPTarkov.Common.Models.Logging;
 using SPTarkov.DI.Annotations;
+using SPTarkov.Server.Core.DisabledModdedContent;
+using SPTarkov.Server.Core.DisabledModdedContent.Handlers;
 using SPTarkov.Server.Core.Extensions;
 using SPTarkov.Server.Core.Generators.Bot;
 using SPTarkov.Server.Core.Helpers;
@@ -127,6 +129,8 @@ public class CreateProfileService(
         {
             profileDetails.SptData.TutorialCompleted = true;
         }
+
+        CarryOverStoredAchievements(account, profileDetails);
 
         // Set old account in-game time data on wipe, if it exists to the pmc
         if (account.CharacterData?.PmcData?.Stats?.Eft is not null)
@@ -260,6 +264,22 @@ public class CreateProfileService(
         await saveServer.SaveProfileAsync(sessionId);
 
         return pmcData.Id;
+    }
+
+    // Completed achievements survive a wipe, so the ones put away for a disabled mod do too
+    private static void CarryOverStoredAchievements(SptProfile account, SptProfile profileDetails)
+    {
+        var completed = new DisabledModdedContentContext(account, 0)
+            .GetSection<DisabledAchievementSection>(AchievementContentHandler.SectionName)
+            ?.Completed;
+        if (completed is null || completed.Count == 0)
+        {
+            return;
+        }
+
+        var context = new DisabledModdedContentContext(profileDetails, 0);
+        context.SetSection(AchievementContentHandler.SectionName, new DisabledAchievementSection { Completed = completed });
+        context.SaveTo(profileDetails);
     }
 
     /// <summary>

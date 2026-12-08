@@ -1,4 +1,5 @@
-﻿using System.Text.Json.Serialization;
+﻿using System.Text.Json.Nodes;
+using System.Text.Json.Serialization;
 using SPTarkov.Server.Core.Models.Common;
 using SPTarkov.Server.Core.Models.Eft.Common;
 using SPTarkov.Server.Core.Models.Eft.Common.Tables;
@@ -68,6 +69,12 @@ public record SptProfile
     /// </summary>
     [JsonPropertyName("purchasedShopStashRows")]
     public int? PurchasedShopStashRows { get; set; }
+
+    /// <summary>
+    ///     Data set aside while the mod it depends on is disabled, keyed by handler name
+    /// </summary>
+    [JsonPropertyName("disabledModdedContent")]
+    public Dictionary<string, JsonNode>? DisabledModdedContent { get; set; }
 }
 
 public record TraderPurchaseData

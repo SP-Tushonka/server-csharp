@@ -40,12 +40,10 @@ public sealed class InvalidPocketFix(TemplateTable templateTable) : AbstractProf
                 continue;
             }
 
-            if (itemObj.TryGetValue<string>(out var slotId, "slotId") && slotId == "Pockets")
+            // PMC pockets that are not in the database belong to a disabled mod. The inventory handler swaps them and keeps them
+            if (itemObj.TryGetValue<string>(out var slotId, "slotId") && slotId == "Pockets" && itemObj.TryGetValue<string>(out _, "_tpl"))
             {
-                if (itemObj.TryGetValue<string>(out var template, "_tpl"))
-                {
-                    return templateTable.Items.ContainsKey(template) ? PocketStatus.Valid : PocketStatus.Invalid;
-                }
+                return PocketStatus.Valid;
             }
         }
 
@@ -184,25 +182,10 @@ public sealed class InvalidPocketFix(TemplateTable templateTable) : AbstractProf
                 pmcPocketTpl = UNHEARD_POCKETS;
             }
 
-            if (pmcPocketStatus == PocketStatus.Missing)
+            if (items != null && pmcEquipment != null)
             {
-                if (items != null && pmcEquipment != null)
-                {
-                    items.Add(CreatePocketItem(pmcEquipment, pmcPocketTpl));
-                    MoveItemsToSortingTable(items, pmcSortingTable);
-                }
-            }
-            else if (pmcPocketStatus == PocketStatus.Invalid)
-            {
-                foreach (var item in items.OfType<JsonObject>())
-                {
-                    if (item.TryGetValue<string>(out var slotId, "slotId") && slotId == "Pockets")
-                    {
-                        item["_tpl"] = pmcPocketTpl;
-
-                        MoveItemsToSortingTable(items, pmcSortingTable);
-                    }
-                }
+                items.Add(CreatePocketItem(pmcEquipment, pmcPocketTpl));
+                MoveItemsToSortingTable(items, pmcSortingTable);
             }
         }
 
