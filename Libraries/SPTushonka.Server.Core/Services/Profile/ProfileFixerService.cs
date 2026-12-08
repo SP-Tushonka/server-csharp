@@ -12,7 +12,6 @@ using SPTarkov.Server.Core.Models.Eft.Hideout;
 using SPTarkov.Server.Core.Models.Eft.Profile;
 using SPTarkov.Server.Core.Models.Enums;
 using SPTarkov.Server.Core.Models.Enums.Hideout;
-using SPTarkov.Server.Core.Models.Spt.Config;
 using SPTarkov.Server.Core.Models.Spt.Tables;
 using SPTarkov.Server.Core.Services.Commerce;
 using SPTarkov.Server.Core.Services.Locales;
@@ -28,12 +27,10 @@ public partial class ProfileFixerService(
     ISptLogger<ProfileFixerService> logger,
     TemplateTable templateTable,
     GlobalTable globalTable,
-    TradersTable tradersTable,
     JsonUtil jsonUtil,
     RewardHelper rewardHelper,
     HideoutHelper hideoutHelper,
     ServerLocalisationService serverLocalisationService,
-    CoreConfig coreConfig,
     MailSendService mailSendService
 )
 {
@@ -177,38 +174,6 @@ public partial class ProfileFixerService(
                 logger.Warning($"Fixed item: {item.Id}s undefined StackObjectsCount value, now set to 1");
                 item.Upd.StackObjectsCount = 1;
             }
-        }
-
-        // Iterate over clothing
-        var customizationDb = templateTable.Customization;
-        var customizationDbArray = customizationDb.Values;
-        var playerIsUsec = string.Equals(pmcProfile.Info!.Side, "usec", StringComparison.OrdinalIgnoreCase);
-
-        // check Body
-        if (customizationDb.ContainsKey(pmcProfile.Customization?.Body ?? MongoId.Empty()))
-        {
-            var defaultBody = playerIsUsec
-                ? customizationDbArray.FirstOrDefault(x => x.Name == "DefaultUsecBody")
-                : customizationDbArray.FirstOrDefault(x => x.Name == "DefaultBearBody");
-            pmcProfile.Customization!.Body = defaultBody!.Id;
-        }
-
-        // check Hands
-        if (customizationDb.ContainsKey(pmcProfile.Customization?.Hands ?? MongoId.Empty()))
-        {
-            var defaultHands = playerIsUsec
-                ? customizationDbArray.FirstOrDefault(x => x.Name == "DefaultUsecHands")
-                : customizationDbArray.FirstOrDefault(x => x.Name == "DefaultBearHands");
-            pmcProfile.Customization!.Hands = defaultHands!.Id;
-        }
-
-        // check Feet
-        if (customizationDb.ContainsKey(pmcProfile.Customization?.Feet ?? MongoId.Empty()))
-        {
-            var defaultFeet = playerIsUsec
-                ? customizationDbArray.FirstOrDefault(x => x.Name == "DefaulUsecFeet")
-                : customizationDbArray.FirstOrDefault(x => x.Name == "DefaultBearFeet");
-            pmcProfile.Customization!.Feet = defaultFeet!.Id;
         }
     }
 
@@ -641,45 +606,9 @@ public partial class ProfileFixerService(
         };
     }
 
-    public void CheckForAndRemoveInvalidTraders(SptProfile fullProfile)
-    {
-        foreach (var (traderId, _) in fullProfile.CharacterData?.PmcData?.TradersInfo ?? [])
-        {
-            if (!tradersTable.ContainsKey(traderId))
-            {
-                if (coreConfig.Fixes.RemoveInvalidTradersFromProfile)
-                {
-                    logger.Warning(
-                        $"Non - default trader: {traderId} removed from PMC TradersInfo in: {fullProfile.ProfileInfo?.ProfileId} profile"
-                    );
-
-                    fullProfile.CharacterData?.PmcData?.TradersInfo.Remove(traderId);
-                }
-                else
-                {
-                    logger.Error(serverLocalisationService.GetText("fixer-trader_found", traderId.ToString()));
-                }
-            }
-        }
-
-        foreach (var (traderId, _) in fullProfile.CharacterData?.ScavData?.TradersInfo ?? [])
-        {
-            if (!tradersTable.ContainsKey(traderId))
-            {
-                if (coreConfig.Fixes.RemoveInvalidTradersFromProfile)
-                {
-                    logger.Warning(
-                        $"Non - default trader: {traderId} removed from Scav TradersInfo in: {fullProfile.ProfileInfo?.ProfileId} profile"
-                    );
-                    fullProfile.CharacterData?.ScavData?.TradersInfo.Remove(traderId);
-                }
-                else
-                {
-                    logger.Error(serverLocalisationService.GetText("fixer-trader_found", traderId.ToString()));
-                }
-            }
-        }
-    }
+    // Every profile passes through DisabledModdedContentService before this could run, so no missing trader is ever left
+    [Obsolete("Missing traders are stored by DisabledModdedContentService when profiles load")]
+    public void CheckForAndRemoveInvalidTraders(SptProfile fullProfile) { }
 
     /// <summary>
     ///     Detects items whose parent chain contains a circular reference and removes them from the
