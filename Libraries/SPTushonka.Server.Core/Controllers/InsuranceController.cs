@@ -129,30 +129,43 @@ public class InsuranceController(
         // Iterate over each of the insurance packages.
         foreach (var insured in insuranceDetails)
         {
-            // Create a new root parent ID for the message we'll be sending the player
-            var rootItemParentId = new MongoId();
-
-            // Update the insured items to have the new root parent ID for root/orphaned items
-            insured.Items = insured.Items.AdoptOrphanedItems(rootItemParentId);
-
-            var simulateItemsBeingTaken = insuranceConfig.SimulateItemsBeingTaken;
-            if (simulateItemsBeingTaken)
+            try
             {
-                // Find items that could be taken by another player off the players body
-                var itemsToDelete = FindItemsToDelete(rootItemParentId, insured);
-
-                // Actually remove them.
-                RemoveItemsFromInsurance(insured, itemsToDelete);
-
-                // There's a chance we've orphaned weapon attachments, so adopt any orphaned items again
-                insured.Items = insured.Items.AdoptOrphanedItems(rootItemParentId);
+                ProcessInsurancePackage(insured, sessionId);
             }
-
-            SendMail(sessionId, insured);
-
-            // Remove the fully processed insurance package from the profile.
-            RemoveInsurancePackageFromProfile(sessionId, insured);
+            catch (Exception ex)
+            {
+                // Without this one broken package stops every later package and profile from being delivered
+                logger.Error($"Unable to process insurance package from trader: {insured.TraderId} in profile: {sessionId}. {ex}");
+            }
         }
+    }
+
+    protected void ProcessInsurancePackage(Insurance insured, MongoId sessionId)
+    {
+        // Create a new root parent ID for the message we'll be sending the player
+        var rootItemParentId = new MongoId();
+
+        // Update the insured items to have the new root parent ID for root/orphaned items
+        insured.Items = insured.Items.AdoptOrphanedItems(rootItemParentId);
+
+        var simulateItemsBeingTaken = insuranceConfig.SimulateItemsBeingTaken;
+        if (simulateItemsBeingTaken)
+        {
+            // Find items that could be taken by another player off the players body
+            var itemsToDelete = FindItemsToDelete(rootItemParentId, insured);
+
+            // Actually remove them.
+            RemoveItemsFromInsurance(insured, itemsToDelete);
+
+            // There's a chance we've orphaned weapon attachments, so adopt any orphaned items again
+            insured.Items = insured.Items.AdoptOrphanedItems(rootItemParentId);
+        }
+
+        SendMail(sessionId, insured);
+
+        // Remove the fully processed insurance package from the profile.
+        RemoveInsurancePackageFromProfile(sessionId, insured);
     }
 
     /// <summary>
