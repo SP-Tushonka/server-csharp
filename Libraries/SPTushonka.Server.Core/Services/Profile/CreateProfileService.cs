@@ -211,24 +211,20 @@ public class CreateProfileService(
             prestigeHelper.GrantHeldPrestigeRewards(profileDetails);
         }
 
-        if (profileTemplateClone.Trader.SetQuestsAvailableForStart ?? false)
-        {
-            questHelper.AddAllQuestsToProfile(profileDetails.CharacterData.PmcData, [QuestStatusEnum.AvailableForStart]);
-        }
-
-        // Profile is flagged as wanting quests set to ready to hand in and collect rewards
+        // Runs before the start flag below, which adds every remaining quest and would leave nothing to mark ready
         if (profileTemplateClone.Trader.SetQuestsAvailableForFinish ?? false)
         {
-            questHelper.AddAllQuestsToProfile(
-                profileDetails.CharacterData.PmcData,
-                [QuestStatusEnum.AvailableForStart, QuestStatusEnum.Started, QuestStatusEnum.AvailableForFinish]
-            );
+            var readyQuestIds = questHelper.AddSideQuestsReadyToHandIn(profileDetails.CharacterData.PmcData);
 
             // Make unused response so applyQuestReward works
             var response = eventOutputHolder.GetOutput(sessionId);
 
-            // Add rewards for starting quests to profile
-            GivePlayerStartingQuestRewards(profileDetails, sessionId, response);
+            GivePlayerStartingQuestRewards(profileDetails, readyQuestIds, sessionId, response);
+        }
+
+        if (profileTemplateClone.Trader.SetQuestsAvailableForStart ?? false)
+        {
+            questHelper.AddAllQuestsToProfile(profileDetails.CharacterData.PmcData, [QuestStatusEnum.AvailableForStart]);
         }
 
         ResetAllTradersInProfile(sessionId);
@@ -367,23 +363,28 @@ public class CreateProfileService(
     }
 
     /// <summary>
-    ///     Iterate over all quests in player profile, inspect rewards for the quests current state (accepted/completed)
-    ///     and send rewards to them in mail
+    ///     Apply the accepted rewards of the given quests and send their items in mail
     /// </summary>
     /// <param name="profileDetails"> Player profile </param>
+    /// <param name="questIds"> Quests to give the accepted rewards of </param>
     /// <param name="sessionID"> Session ID </param>
     /// <param name="response"> Event router response </param>
-    protected void GivePlayerStartingQuestRewards(SptProfile profileDetails, MongoId sessionID, ItemEventRouterResponse response)
+    protected void GivePlayerStartingQuestRewards(
+        SptProfile profileDetails,
+        IEnumerable<MongoId> questIds,
+        MongoId sessionID,
+        ItemEventRouterResponse response
+    )
     {
-        foreach (var quest in profileDetails.CharacterData.PmcData.Quests)
+        foreach (var questId in questIds)
         {
-            var questFromDb = questHelper.GetQuestFromDb(quest.QId, profileDetails.CharacterData.PmcData);
+            var questFromDb = questHelper.GetQuestFromDb(questId, profileDetails.CharacterData.PmcData);
 
             // Get messageId of text to send to player as text message in game
             // Copy of code from QuestController.acceptQuest()
             var messageId = questMessageHelper.GetMessageIdForQuestStart(questFromDb);
             var itemRewards = questRewardHelper
-                .ApplyQuestReward(profileDetails.CharacterData.PmcData, quest.QId, QuestStatusEnum.Started, sessionID, response)
+                .ApplyQuestReward(profileDetails.CharacterData.PmcData, questId, QuestStatusEnum.Started, sessionID, response)
                 .ToList();
 
             if (!questMessageHelper.QuestMessageIsWorthSending(questFromDb, messageId, itemRewards))

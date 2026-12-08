@@ -562,6 +562,42 @@ public class QuestHelper(
     }
 
     /// <summary>
+    ///     Add every side quest the profile's side and game version can see, ready to hand in. Story quests and
+    ///     the hidden tasks the client hands in by itself stay out, so the story keeps the state the profile has
+    /// </summary>
+    /// <param name="pmcProfile">Profile to add the quests to</param>
+    /// <returns>Ids of the quests that were added</returns>
+    public List<MongoId> AddSideQuestsReadyToHandIn(PmcData pmcProfile)
+    {
+        var questIds = templateTable
+            .Quests.Values.Where(quest => IsSideQuestFor(pmcProfile, quest) && pmcProfile.Quests!.All(existing => existing.QId != quest.Id))
+            .Select(quest => quest.Id)
+            .ToList();
+
+        AddQuestsToProfile(pmcProfile, questIds, [QuestStatusEnum.AvailableForStart, QuestStatusEnum.Started, QuestStatusEnum.AvailableForFinish]);
+
+        return questIds;
+    }
+
+    /// <summary>
+    ///     Check whether a quest is a side quest a profile could be given
+    /// </summary>
+    /// <param name="pmcProfile">Profile to check against</param>
+    /// <param name="quest">Quest to check</param>
+    /// <returns>True when the quest is not part of the story and the profile can see it</returns>
+    protected bool IsSideQuestFor(PmcData pmcProfile, Models.Eft.Common.Tables.Quest quest)
+    {
+        // The client hands in an instant complete quest the moment it is ready, which would run the hidden story tasks
+        return quest.IsStoryQuest != true
+            && !quest.InstantComplete
+            && !questConfig.WithheldQuests.Contains(quest.Id)
+            && !questConfig.ProfileOnlyQuests.ContainsKey(quest.Id)
+            && !questAvailabilityHelper.QuestIsForOtherSide(pmcProfile.Info!.Side, quest.Id)
+            && !questAvailabilityHelper.QuestIsProfileBlacklisted(pmcProfile.Info.GameVersion, quest.Id)
+            && questAvailabilityHelper.QuestIsProfileWhitelisted(pmcProfile.Info.GameVersion, quest.Id);
+    }
+
+    /// <summary>
     /// Add the given quests to a profile with the provided statuses, quests already present are left alone
     /// </summary>
     public void AddQuestsToProfile(PmcData pmcProfile, IEnumerable<MongoId> questIds, IEnumerable<QuestStatusEnum> statuses)
