@@ -617,6 +617,21 @@ public class InventoryHelper(
     }
 
     /// <summary>
+    ///     Get the size of an item including attachments, taking into account whether it is folded
+    /// </summary>
+    /// <param name="itemTpl">Items template id</param>
+    /// <param name="itemId">Items id</param>
+    /// <param name="inventoryItemHash">Hashmap of the items the item belongs to</param>
+    /// <returns>Width and height of the item in grid cells</returns>
+    public ItemSize GetItemSizeFromHash(MongoId itemTpl, MongoId itemId, InventoryItemHash inventoryItemHash)
+    {
+        // Wraps the tuple version so mod patches on it still apply
+        var (width, height) = GetSizeByInventoryItemHash(itemTpl, itemId, inventoryItemHash);
+
+        return new ItemSize { Width = width, Height = height };
+    }
+
+    /// <summary>
     ///     Calculates the size of an item including attachments
     ///     takes into account if item is folded
     /// </summary>
@@ -899,7 +914,7 @@ public class InventoryHelper(
     /// </summary>
     /// <param name="pmcData">Player profile</param>
     /// <returns>2-dimensional array</returns>
-    protected int[,] GetStashSlotMap(PmcData pmcData)
+    public int[,] GetStashSlotMap(PmcData pmcData)
     {
         var (horizontal, vertical) = GetPlayerStashSize(pmcData);
         return GetContainerMap(horizontal, vertical, pmcData.Inventory.Items, pmcData.Inventory.Stash.Value);
@@ -926,9 +941,22 @@ public class InventoryHelper(
     /// </summary>
     /// <param name="pmcData">Player profile</param>
     /// <returns>two-dimensional array</returns>
-    protected int[,] GetSortingTableSlotMap(PmcData pmcData)
+    public int[,] GetSortingTableSlotMap(PmcData pmcData)
     {
         return GetContainerMap(10, 45, pmcData.Inventory.Items, pmcData.Inventory.SortingTable.Value);
+    }
+
+    /// <summary>
+    ///     Get the size of a player's stash grid, including rows added by bonuses
+    /// </summary>
+    /// <param name="pmcData">Profile to get stash size of</param>
+    /// <returns>Width and height of the stash in grid cells</returns>
+    public ItemSize GetStashSize(PmcData pmcData)
+    {
+        // Wraps the tuple version so mod patches on it still apply
+        var (width, height) = GetPlayerStashSize(pmcData);
+
+        return new ItemSize { Width = width, Height = height };
     }
 
     /// <summary>
