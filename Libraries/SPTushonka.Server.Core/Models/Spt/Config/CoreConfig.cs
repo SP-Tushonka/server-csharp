@@ -174,14 +174,22 @@ public record GameFixes
     /// <summary>
     ///     Remove items added by mods when the mod no longer exists - can fix dead profiles stuck at game load
     /// </summary>
+    [Obsolete("Replaced by PurgeDisabledModdedContent")]
     [JsonPropertyName("removeModItemsFromProfile")]
     public bool RemoveModItemsFromProfile { get; set; }
 
     /// <summary>
     ///     Remove invalid traders from profile - trader data can be leftover when player removes trader mod
     /// </summary>
+    [Obsolete("Replaced by PurgeDisabledModdedContent")]
     [JsonPropertyName("removeInvalidTradersFromProfile")]
     public bool RemoveInvalidTradersFromProfile { get; set; }
+
+    /// <summary>
+    ///     Delete modded content stored for mods that are no longer installed. Valid items held with it go into free stash space or onto the sorting table
+    /// </summary>
+    [JsonPropertyName("purgeDisabledModdedContent")]
+    public bool PurgeDisabledModdedContent { get; set; }
 
     /// <summary>
     ///     Fix issues that cause the game to not start due to inventory item issues

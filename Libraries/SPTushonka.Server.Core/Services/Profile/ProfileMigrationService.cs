@@ -4,7 +4,6 @@ using SPTarkov.Common.Models.Logging;
 using SPTarkov.DI.Annotations;
 using SPTarkov.Server.Core.Extensions;
 using SPTarkov.Server.Core.Helpers;
-using SPTarkov.Server.Core.Helpers.Profile;
 using SPTarkov.Server.Core.Migration;
 using SPTarkov.Server.Core.Models.Eft.Profile;
 using SPTarkov.Server.Core.Utils;
@@ -14,7 +13,6 @@ namespace SPTarkov.Server.Core.Services.Profile;
 [Injectable(InjectionType.Singleton)]
 public sealed class ProfileMigrationService(
     IEnumerable<IProfileMigration> profileMigrations,
-    ProfileValidatorHelper profileValidatorHelper,
     TimeUtil timeUtil,
     ISptLogger<ProfileMigrationService> logger
 )
@@ -73,8 +71,6 @@ public sealed class ProfileMigrationService(
             sptReadyProfile =
                 profile.Deserialize<SptProfile>(JsonUtil.JsonSerializerOptionsNoIndent)
                 ?? throw new InvalidOperationException($"Could not deserialize the profile.");
-
-            profileValidatorHelper.CheckForOrphanedModdedData(new Models.Common.MongoId(profileId), sptReadyProfile);
         }
         catch (Exception ex)
         {

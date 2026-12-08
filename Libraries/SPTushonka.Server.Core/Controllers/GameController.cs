@@ -123,7 +123,6 @@ public class GameController(
             SendMechanicGiftsToNewProfile(pmcProfile);
         }
 
-        profileFixerService.CheckForAndRemoveInvalidTraders(fullProfile);
         profileFixerService.CheckForAndFixPmcProfileIssues(pmcProfile);
 
         if (pmcProfile.Hideout is not null)
