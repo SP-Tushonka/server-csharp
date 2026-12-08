@@ -25,6 +25,7 @@ public class QuestHelperTests
     private static readonly MongoId KindOfSabotage = new("596a101f86f7741ddb481582");
     private static readonly MongoId SupplyPlansCase = new("5938878586f7741b797c562f");
     private static readonly MongoId FogOfWar = new("6a7637fed31fb1191903fc07");
+    private static readonly MongoId BlueFireKeep = new("67b892ba0e9aad30720bfc56");
 
     private QuestHelper _questHelper = default!;
     private SaveServer _saveServer = default!;
@@ -104,6 +105,30 @@ public class QuestHelperTests
         var quests = _questHelper.GetClientQuests(sessionId);
 
         Assert.That(quests.Any(q => q.Id == FogOfWar), Is.False);
+        Assert.That(quests.Any(q => q.Id == QuestTpl.SHOOTING_CANS), Is.True);
+    }
+
+    [TestCase(false, true)]
+    [TestCase(null, false)]
+    public void GetClientQuests_StartedStoryTask_HiddenWithoutTutorialFlag(bool? tutorialCompleted, bool expected)
+    {
+        var sessionId = AddProfileFulfillingGoodTimes(GameEditions.STANDARD);
+        var profile = _saveServer.GetProfile(sessionId);
+        profile.SptData = DI.GetInstance().GetService<ProfileHelper>().GetDefaultSptDataObject();
+        profile.SptData.TutorialCompleted = tutorialCompleted;
+        profile.CharacterData!.PmcData!.Quests!.Add(
+            new QuestStatus
+            {
+                QId = BlueFireKeep,
+                StartTime = 0,
+                Status = QuestStatusEnum.Started,
+                StatusTimers = new Dictionary<QuestStatusEnum, double> { { QuestStatusEnum.Started, 0 } },
+            }
+        );
+
+        var quests = _questHelper.GetClientQuests(sessionId);
+
+        Assert.That(quests.Any(q => q.Id == BlueFireKeep), Is.EqualTo(expected));
         Assert.That(quests.Any(q => q.Id == QuestTpl.SHOOTING_CANS), Is.True);
     }
 

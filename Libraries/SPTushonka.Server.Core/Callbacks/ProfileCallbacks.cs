@@ -205,7 +205,7 @@ public class ProfileCallbacks(
             return new ValueTask<string>(httpResponse.GetBody(new TutorGameCheckResponse { LaunchTutorGame = false }));
         }
 
-        var launch = !info.SkipTutorial && !(profile.SptData.TutorialCompleted ?? false);
+        var launch = !info.SkipTutorial && profile.SptData.TutorialCompleted == false;
 
         return new ValueTask<string>(httpResponse.GetBody(new TutorGameCheckResponse { LaunchTutorGame = launch }));
     }

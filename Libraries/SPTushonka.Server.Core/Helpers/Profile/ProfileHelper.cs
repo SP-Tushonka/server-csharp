@@ -286,6 +286,7 @@ public class ProfileHelper(
             CultistRewards = [],
             PendingPrestige = null,
             ExtraRepeatableQuests = [],
+            TutorialCompleted = false,
         };
     }
 
@@ -297,6 +298,16 @@ public class ProfileHelper(
     public SptProfile GetFullProfile(MongoId sessionId)
     {
         return saveServer.GetProfile(sessionId);
+    }
+
+    /// <summary>
+    ///     Check whether a profile is from before 1.0, so it never had the tutorial and gets no story until it wipes
+    /// </summary>
+    /// <param name="sessionId">Profile id to check</param>
+    /// <returns>True when the story stays hidden</returns>
+    public bool IsStoryLocked(MongoId sessionId)
+    {
+        return saveServer.GetProfile(sessionId).SptData?.TutorialCompleted is null;
     }
 
     /// <summary>

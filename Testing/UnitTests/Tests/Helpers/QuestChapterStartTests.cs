@@ -1040,6 +1040,7 @@ public class QuestChapterStartTests
             {
                 ProfileInfo = new SPTarkov.Server.Core.Models.Eft.Profile.Info { ProfileId = sessionId },
                 CharacterData = new Characters { PmcData = pmc },
+                SptData = new Spt { TutorialCompleted = false },
             }
         );
 

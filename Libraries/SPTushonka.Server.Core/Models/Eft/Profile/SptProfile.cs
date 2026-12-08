@@ -395,6 +395,9 @@ public record Spt
     [JsonPropertyName("freeRepeatableRefreshUsedCount")]
     public Dictionary<string, int>? FreeRepeatableRefreshUsedCount { get; set; }
 
+    /// <summary>
+    ///     Whether the tutorial is completed. Missing on profiles from before 1.0, which have no story until they wipe
+    /// </summary>
     [JsonPropertyName("tutorialCompleted")]
     public bool? TutorialCompleted { get; set; }
 

@@ -109,6 +109,8 @@ public class PostDbLoadService(
 
         RemovePraporTestMessage();
 
+        RewordStoryWipeNotice();
+
         KeepGarbageCollectorOnInRaid();
 
         ValidateQuestAssortUnlocksExist();
@@ -411,6 +413,22 @@ public class PostDbLoadService(
             lazyLoad.AddTransformer(lazyloadedData =>
             {
                 lazyloadedData["61687e2c3e526901fa76baf9"] = "";
+
+                return lazyloadedData;
+            });
+        }
+    }
+
+    // Every language sends the player to profile.tarkov.com, which has no SPT profiles to wipe
+    private void RewordStoryWipeNotice()
+    {
+        const string notice = "To access story tasks, you have to wipe your profile in the SPT launcher.";
+        foreach (var (_, lazyLoad) in localeTable.Global)
+        {
+            lazyLoad.AddTransformer(lazyloadedData =>
+            {
+                lazyloadedData["UI/MainQuests/PvEWipeRequired"] = notice;
+                lazyloadedData["UI/mainquest/pvewiperequired"] = notice;
 
                 return lazyloadedData;
             });

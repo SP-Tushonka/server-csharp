@@ -770,10 +770,11 @@ public class QuestHelper(
             return [];
         }
 
+        var storyLocked = profileHelper.IsStoryLocked(sessionId);
         var allQuests = GetQuestsFromDb();
         foreach (var quest in allQuests)
         {
-            if (questConfig.ProfileOnlyQuests.ContainsKey(quest.Id))
+            if (questConfig.ProfileOnlyQuests.ContainsKey(quest.Id) || (storyLocked && quest.IsStoryQuest == true))
             {
                 continue;
             }

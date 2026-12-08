@@ -69,7 +69,7 @@ public class TraderHelper(
             if (
                 pmcData.TradersInfo != null
                 && !pmcData.TradersInfo.ContainsKey(traderId)
-                && !Models.Enums.Traders.WipeOnly.Contains(traderId)
+                && !(Models.Enums.Traders.WipeOnly.Contains(traderId) && profileHelper.IsStoryLocked(sessionId.Value))
             )
             {
                 // Add trader values to profile

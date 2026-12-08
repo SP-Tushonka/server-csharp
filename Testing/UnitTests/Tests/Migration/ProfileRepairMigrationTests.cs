@@ -5,6 +5,7 @@ using SPTarkov.Server.Core.Migration;
 using SPTarkov.Server.Core.Migration.Migrations._5._0;
 using SPTarkov.Server.Core.Models.Eft.Common;
 using SPTarkov.Server.Core.Models.Eft.Profile;
+using SPTarkov.Server.Core.Models.Enums;
 using SPTarkov.Server.Core.Models.Spt.Config;
 using SPTarkov.Server.Core.Models.Spt.Tables;
 using SPTarkov.Server.Core.Utils;
@@ -181,6 +182,49 @@ public class ProfileRepairMigrationTests
         migration.PostMigrate(new SptProfile { CharacterData = new Characters { PmcData = pmc } });
 
         Assert.That(pmc.Inventory!.Items, Is.Empty);
+    }
+
+    [TestCase(true, null, true)]
+    [TestCase(true, true, false)]
+    [TestCase(false, null, false)]
+    public void AddMissingTutorialFlag_FlagMissing_IsAddedOnlyToProfilesMadeBy50(bool hasStorylineTrader, bool? tutorialCompleted, bool expected)
+    {
+        var migration = new AddMissingTutorialFlag();
+        var profile = Profile();
+        profile["characters"]!["pmc"]!["TradersInfo"] = hasStorylineTrader
+            ? new JsonObject { [Traders.STORYLINE.ToString()] = new JsonObject() }
+            : new JsonObject();
+        profile["spt"] = new JsonObject { ["version"] = "5.0.0 (Migrated from 3.11)", ["tutorialCompleted"] = tutorialCompleted };
+
+        Assert.That(CanMigrate(migration, profile), Is.EqualTo(expected));
+        if (!expected)
+        {
+            return;
+        }
+
+        migration.Migrate(profile);
+
+        Assert.That(profile["spt"]!["tutorialCompleted"]!.GetValue<bool>(), Is.False);
+        Assert.That(CanMigrate(migration, profile), Is.False);
+    }
+
+    [Test]
+    public void AddMissingProfileFields_ProfileFromBefore10_GetsTheNewFieldsAndKeepsItsOwn()
+    {
+        var migration = new AddMissingProfileFields();
+        var profile = Profile();
+        profile["characters"]!["pmc"]!["Info"] = new JsonObject { ["PrestigeLevel"] = 2 };
+        profile["characters"]!["pmc"]!["Hideout"] = new JsonObject();
+
+        Assert.That(CanMigrate(migration, profile), Is.True);
+        migration.Migrate(profile);
+
+        var pmc = profile["characters"]!["pmc"]!;
+        Assert.That(pmc["Ending"]!["current"]!.GetValue<string>(), Is.Empty);
+        Assert.That(pmc["UnlockedLocations"]!.AsArray(), Is.Empty);
+        Assert.That(pmc["Hideout"]!["MannequinPoses"], Is.Not.Null);
+        Assert.That(pmc["Info"]!["PrestigeLevel"]!.GetValue<int>(), Is.EqualTo(2));
+        Assert.That(CanMigrate(migration, profile), Is.False);
     }
 
     private static bool CanMigrate(IProfileMigration migration, JsonObject profile)
