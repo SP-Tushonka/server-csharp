@@ -1,18 +1,18 @@
 ﻿using System.Text.Json.Nodes;
 using SPTarkov.DI.Annotations;
 using SPTarkov.Server.Core.Extensions;
+using SPTarkov.Server.Core.Helpers.Profile;
 using SPTarkov.Server.Core.Models.Common;
-using SPTarkov.Server.Core.Models.Eft.Common.Tables;
 using SPTarkov.Server.Core.Models.Spt.Tables;
 
 namespace SPTarkov.Server.Core.Migration.Migrations.Fixes;
 
 [Injectable]
-public sealed class InvalidPmcHeadFix(TemplateTable templateTable) : AbstractProfileMigration
+public sealed class InvalidPmcHeadFix(TemplateTable templateTable, DefaultCustomisationHelper customisationHelper)
+    : AbstractProfileMigration
 {
     private const string BearSide = "Bear";
     private const string UsecSide = "Usec";
-    private const string HeadBodyPart = "Head";
 
     public override string MigrationName
     {
@@ -32,12 +32,13 @@ public sealed class InvalidPmcHeadFix(TemplateTable templateTable) : AbstractPro
             return base.Migrate(profile);
         }
 
-        if (
-            (!customization.TryGetValue<string>(out var currentHead, "Head") || !IsValidHead(currentHead, side))
-            && TryGetDefaultHead(side, out var defaultHead)
-        )
+        if (!customization.TryGetValue<string>(out var currentHead, "Head") || !IsValidHead(currentHead, side))
         {
-            customization["Head"] = defaultHead.Id.ToString();
+            var defaultHead = customisationHelper.GetDefaultHead(side);
+            if (defaultHead is not null)
+            {
+                customization["Head"] = defaultHead.Id.ToString();
+            }
         }
 
         return base.Migrate(profile);
@@ -55,34 +56,17 @@ public sealed class InvalidPmcHeadFix(TemplateTable templateTable) : AbstractPro
 
     private bool IsValidHead(string headId, string side)
     {
-        return headId.TryParseMongoId(out var parsedHeadId)
-            && templateTable.Customization.TryGetValue(parsedHeadId, out var head)
-            && IsHeadCustomization(head)
-            && HasSide(head.Properties.Side, side);
-    }
+        if (!headId.TryParseMongoId(out var parsedHeadId) || parsedHeadId.IsEmpty)
+        {
+            return false;
+        }
 
-    private bool TryGetDefaultHead(string side, out CustomizationItem defaultHead)
-    {
-        var defaultHeadName = side.Equals(UsecSide, StringComparison.OrdinalIgnoreCase) ? "DefaultUsecHead" : "DefaultBearHead";
-
-        defaultHead = templateTable.Customization.Values.FirstOrDefault(customization =>
-            customization.Name == defaultHeadName && IsHeadCustomization(customization) && HasSide(customization.Properties.Side, side)
-        )!;
-        return defaultHead is not null;
-    }
-
-    private static bool IsHeadCustomization(CustomizationItem customization)
-    {
-        return customization.Properties.BodyPart == HeadBodyPart;
+        // A head that is not in the database belongs to a disabled mod. Its handler keeps it so it can come back with the mod
+        return !templateTable.Customization.TryGetValue(parsedHeadId, out var head) || customisationHelper.IsHeadForSide(head, side);
     }
 
     private static bool IsKnownSide(string side)
     {
         return side.Equals(BearSide, StringComparison.OrdinalIgnoreCase) || side.Equals(UsecSide, StringComparison.OrdinalIgnoreCase);
-    }
-
-    private static bool HasSide(IEnumerable<string>? sides, string side)
-    {
-        return sides?.Any(value => value.Equals(side, StringComparison.OrdinalIgnoreCase)) ?? false;
     }
 }
