@@ -1,5 +1,7 @@
 ﻿using SPTarkov.Common.Models.Logging;
 using SPTarkov.DI.Annotations;
+using SPTarkov.Server.Core.DisabledModdedContent;
+using SPTarkov.Server.Core.DisabledModdedContent.Handlers;
 using SPTarkov.Server.Core.Extensions;
 using SPTarkov.Server.Core.Helpers.Commerce;
 using SPTarkov.Server.Core.Models.Common;
@@ -169,8 +171,42 @@ public class PrestigeHelper(
             newProfile.CustomisationUnlocks.Add(oldUnlock);
         }
 
+        CarryOverStoredContent(oldProfile, newProfile, masteringProgressCopyAmount);
+
         // Set prestige level on new profile
         newProfile.CharacterData!.PmcData!.Info!.PrestigeLevel = prestige.PrestigeLevel;
+    }
+
+    // Unlocks and mastering put away for a disabled mod carry over like active ones, so they still come back with the mod.
+    // Prestige without a wipe keeps the profile, so its stored outfit and other sections have to stay
+    private static void CarryOverStoredContent(SptProfile oldProfile, SptProfile newProfile, float masteringProgressCopyAmount)
+    {
+        var oldContext = new DisabledModdedContentContext(oldProfile, 0);
+        var newContext = new DisabledModdedContentContext(newProfile, 0);
+
+        var storedUnlocks = oldContext.GetSection<DisabledCustomisationSection>(CustomisationContentHandler.SectionName)?.Unlocks ?? [];
+        if (storedUnlocks.Count > 0)
+        {
+            var customisation =
+                newContext.GetSection<DisabledCustomisationSection>(CustomisationContentHandler.SectionName) ?? new DisabledCustomisationSection();
+            customisation.Unlocks = customisation.Unlocks.UnionBy(storedUnlocks, unlock => unlock.Id).ToList();
+            newContext.SetSection(CustomisationContentHandler.SectionName, customisation);
+        }
+
+        var storedMastering = oldContext.GetSection<DisabledMasteringSection>(MasteringContentHandler.SectionName)?.Pmc ?? [];
+        if (storedMastering.Count > 0)
+        {
+            foreach (var mastery in storedMastering)
+            {
+                mastery.Progress *= masteringProgressCopyAmount;
+            }
+
+            var mastering = newContext.GetSection<DisabledMasteringSection>(MasteringContentHandler.SectionName) ?? new DisabledMasteringSection();
+            mastering.Pmc = storedMastering;
+            newContext.SetSection(MasteringContentHandler.SectionName, mastering);
+        }
+
+        newContext.SaveTo(newProfile);
     }
 
     /// <summary>
