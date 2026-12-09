@@ -1,14 +1,18 @@
 using System.Text.Json.Nodes;
 using NUnit.Framework;
+using SPTarkov.Server.Core.Extensions;
 using SPTarkov.Server.Core.Helpers.Quest;
 using SPTarkov.Server.Core.Migration;
 using SPTarkov.Server.Core.Migration.Migrations._5._0;
+using SPTarkov.Server.Core.Models.Common;
 using SPTarkov.Server.Core.Models.Eft.Common;
+using SPTarkov.Server.Core.Models.Eft.Common.Tables;
 using SPTarkov.Server.Core.Models.Eft.Profile;
 using SPTarkov.Server.Core.Models.Enums;
 using SPTarkov.Server.Core.Models.Spt.Config;
 using SPTarkov.Server.Core.Models.Spt.Tables;
 using SPTarkov.Server.Core.Utils;
+using CharacterInfo = SPTarkov.Server.Core.Models.Eft.Common.Tables.Info;
 
 namespace UnitTests.Tests.Migration;
 
@@ -24,6 +28,9 @@ public class ProfileRepairMigrationTests
     private const string LabyrinthResearchNote = "68d2fdbbf8817df4690db3d5";
     private const string LabyrinthResearchNoteTask = "68e3a3e51edf1ca810009a99";
     private const string QuestStash = "5fe4977574f15b4ad31b66b8";
+    private const string AShooterBornInHeaven = "5c0bde0986f77479cf22c2f8";
+    private const string ChemicalPart4 = "597a0f5686f774273b74f676";
+    private const string QuestAddedIn1X = "68ee1c18b4e5bc9a68018cd7";
 
     [Test]
     public void RemoveDuplicateQuests_RepeatedEntry_KeepsTheFirst()
@@ -225,6 +232,102 @@ public class ProfileRepairMigrationTests
         Assert.That(pmc["Hideout"]!["MannequinPoses"], Is.Not.Null);
         Assert.That(pmc["Info"]!["PrestigeLevel"]!.GetValue<int>(), Is.EqualTo(2));
         Assert.That(CanMigrate(migration, profile), Is.False);
+    }
+
+    [TestCase(false, null, false, true)]
+    [TestCase(true, null, false, false)]
+    [TestCase(false, false, false, false)]
+    [TestCase(false, null, true, false)]
+    public void ConvertLegacyProgress_RunsOnceOnProfilesFromBefore10(bool hasStorylineTrader, bool? tutorialCompleted, bool converted, bool expected)
+    {
+        var migration = DI.GetInstance().GetService<ConvertLegacyProgress>();
+        var profile = Profile();
+        profile["characters"]!["pmc"]!["TradersInfo"] = hasStorylineTrader
+            ? new JsonObject { [Traders.STORYLINE.ToString()] = new JsonObject() }
+            : new JsonObject { [Traders.PRAPOR.ToString()] = new JsonObject() };
+        profile["spt"] = new JsonObject
+        {
+            ["tutorialCompleted"] = tutorialCompleted,
+            ["migrations"] = converted ? new JsonObject { [migration.MigrationName] = 1 } : new JsonObject(),
+        };
+
+        Assert.That(CanMigrate(migration, profile), Is.EqualTo(expected));
+    }
+
+    // 0.16 needs 7,280,825 experience for level 55 and 472,435 more for 56, 1.x needs 12,874,041 and 893,877 more
+    [TestCase(7_280_825 + 94_487, 12_874_041 + 178_775, 55)]
+    [TestCase(7_280_825, 12_874_041, 55)]
+    [TestCase(500, 500, 1)]
+    public void ConvertLegacyProgress_Experience_KeepsTheLevelAndTheProgressIntoIt(int legacyExperience, int expectedExperience, int expectedLevel)
+    {
+        var migration = DI.GetInstance().GetService<ConvertLegacyProgress>();
+        var expTable = DI.GetInstance().GetService<GlobalTable>().Configuration.Exp.Level.ExperienceTable;
+        var pmc = new PmcData { Info = new CharacterInfo { Experience = legacyExperience } };
+
+        migration.ConvertExperience(pmc);
+
+        Assert.That(pmc.Info.Experience, Is.EqualTo(expectedExperience).Within(1));
+        Assert.That(pmc.CalculateLevel(expTable), Is.EqualTo(expectedLevel));
+    }
+
+    [Test]
+    public void ConvertLegacyProgress_ExperiencePastTheTopLevel_ScalesWithTheTable()
+    {
+        var migration = DI.GetInstance().GetService<ConvertLegacyProgress>();
+        var expTable = DI.GetInstance().GetService<GlobalTable>().Configuration.Exp.Level.ExperienceTable;
+        var pmc = new PmcData { Info = new CharacterInfo { Experience = 100_000_000 } };
+
+        migration.ConvertExperience(pmc);
+
+        Assert.That(pmc.Info.Experience, Is.GreaterThan(expTable.Sum(level => level.Experience)));
+        Assert.That(pmc.CalculateLevel(expTable), Is.EqualTo(expTable.Length));
+    }
+
+    [Test]
+    public void ConvertLegacyProgress_ProfileFromBefore10_SwapsQuestStandingForTheNewRewards()
+    {
+        var migration = DI.GetInstance().GetService<ConvertLegacyProgress>();
+        var quests = DI.GetInstance().GetService<TemplateTable>().Quests;
+        var pmc = new PmcData
+        {
+            Info = new CharacterInfo { Experience = 100_000_000 },
+            TradersInfo = new Dictionary<MongoId, TraderInfo>
+            {
+                [Traders.MECHANIC] = new() { Standing = 1, LoyaltyLevel = 4, SalesSum = 0 },
+                [Traders.SKIER] = new() { Standing = 0.5, LoyaltyLevel = 2, SalesSum = 0 },
+                [Traders.PRAPOR] = new() { Standing = 2, LoyaltyLevel = 2, SalesSum = 0 },
+            },
+            Quests =
+            [
+                TypedQuest(AShooterBornInHeaven, QuestStatusEnum.Success),
+                TypedQuest(ChemicalPart4, QuestStatusEnum.Fail),
+                TypedQuest(QuestAddedIn1X, QuestStatusEnum.Success),
+            ],
+        };
+        var mechanicReward = quests[AShooterBornInHeaven]
+            .Rewards!["Success"]
+            .Where(reward => reward.Type == RewardType.TraderStanding && reward.Target == Traders.MECHANIC.ToString())
+            .Sum(reward => reward.Value ?? 0);
+
+        migration.ConvertStanding(pmc);
+
+        var mechanic = pmc.TradersInfo[Traders.MECHANIC];
+        var mechanicLevels = DI.GetInstance().GetService<TradersTable>().GetTrader(Traders.MECHANIC)!.Base.LoyaltyLevels!;
+        Assert.That(mechanic.Standing, Is.EqualTo(1 - 0.03 + mechanicReward).Within(0.001));
+        Assert.That(mechanic.LoyaltyLevel, Is.EqualTo(Math.Min(4, mechanicLevels.Count(level => level.MinStanding <= mechanic.Standing))));
+        Assert.That(pmc.TradersInfo[Traders.SKIER].Standing, Is.EqualTo(0.75).Within(0.001));
+        Assert.That(pmc.TradersInfo[Traders.PRAPOR].Standing, Is.EqualTo(2));
+    }
+
+    private static QuestStatus TypedQuest(string questId, QuestStatusEnum status)
+    {
+        return new QuestStatus
+        {
+            QId = questId,
+            StartTime = 0,
+            Status = status,
+            StatusTimers = [],
+        };
     }
 
     private static bool CanMigrate(IProfileMigration migration, JsonObject profile)
