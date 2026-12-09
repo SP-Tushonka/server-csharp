@@ -41992,6 +41992,23 @@
             "id": "64f5b9e5fa34f11b380756c6",
             "templateId": "5811ce772459770e9e5f9532",
             "type": "StashSize"
+          },
+          {
+            "filter": [
+              "64d0b40fbe2eed70e254e2d4"
+            ],
+            "id": "669f9fbaddfe0dab8d0f359b",
+            "passive": true,
+            "production": false,
+            "type": "AdditionalSlots",
+            "value": 1,
+            "visible": false
+          },
+          {
+            "icon": "/files/Hideout/Icon_Cultist Zone_Small.png",
+            "id": "669fa357d562926a0e01fd65",
+            "type": "TextBonus",
+            "value": 0
           }
         ],
         "Customization": {
@@ -41999,7 +42016,7 @@
           "Feet": "5cc085bb14c02e000e67a5c5",
           "Hands": "5cc0876314c02e000c6bea6b",
           "Head": "000000000000000000000000",
-          "DogTag": "6746fd09bafff85008048838",
+          "DogTag": "67471928d17d6431550563b5",
           "Voice": "000000000000000000000000"
         },
         "Encyclopedia": {
@@ -44631,15 +44648,15 @@
           "BannedUntil": 0,
           "Bans": [],
           "Experience": 37953544,
-          "GameVersion": "edge_of_darkness",
+          "GameVersion": "unheard_edition",
           "IsStreamerModeAvailable": true,
           "LastTimePlayedAsSavage": 0,
           "Level": 69,
           "LowerNickname": "__REPLACEME__",
-          "MemberCategory": 3,
+          "MemberCategory": 1026,
           "PrestigeLevel": 0,
           "isMigratedSkills": false,
-          "SelectedMemberCategory": 1,
+          "SelectedMemberCategory": 1024,
           "NeedWipeOptions": [],
           "Nickname": "__REPLACEME__",
           "NicknameChangeDate": 0,
@@ -44713,19 +44730,19 @@
             },
             {
               "_id": "66f499ba4b0ffac20007a0fb",
-              "_tpl": "627a4e6b255f7527fb05a0f6",
+              "_tpl": "65e080be269cbd5c5005e529",
               "parentId": "66c8f2c0584b8fef8201d0e8",
               "slotId": "Pockets"
             },
             {
               "_id": "6a634362f02dd8de9bdbdb18",
-              "_tpl": "627a4e6b255f7527fb05a0f6",
+              "_tpl": "65e080be269cbd5c5005e529",
               "parentId": "6a634362f02dd8de9bdbdb1a",
               "slotId": "Pockets"
             },
             {
               "_id": "6a634362f02dd8de9bdbdb17",
-              "_tpl": "627a4e6b255f7527fb05a0f6",
+              "_tpl": "65e080be269cbd5c5005e529",
               "parentId": "6a634362f02dd8de9bdbdb1b",
               "slotId": "Pockets"
             },
@@ -44741,13 +44758,91 @@
             },
             {
               "_id": "01e9d751f10e4e9aebdd94d5",
-              "_tpl": "627a4e6b255f7527fb05a0f6",
+              "_tpl": "65e080be269cbd5c5005e529",
               "parentId": "5fe49444ae6628187a2e77b8",
               "slotId": "Pockets"
             },
             {
               "_id": "5fe49444ae6628187a2e78b8",
-              "_tpl": "5811ce772459770e9e5f9532"
+              "_tpl": "6602bcf19cc643f44a04274b"
+            },
+            {
+              "_id": "6a7d1c0e5f3b2a9d8c4e1f01",
+              "_tpl": "65ddcc9cfa85b9f17d0dfb07",
+              "parentId": "5fe49444ae6628187a2e78b8",
+              "slotId": "hideout",
+              "location": {
+                "x": 0,
+                "y": 68,
+                "r": 0,
+                "isSearched": true
+              }
+            },
+            {
+              "_id": "6a7d1c0e5f3b2a9d8c4e1f02",
+              "_tpl": "660312cc4d6cdfa6f500c703",
+              "parentId": "5fe49444ae6628187a2e78b8",
+              "slotId": "hideout",
+              "location": {
+                "x": 1,
+                "y": 68,
+                "r": 0,
+                "isSearched": true
+              }
+            },
+            {
+              "_id": "6a7d1c0e5f3b2a9d8c4e1f03",
+              "_tpl": "65ca457b4aafb5d7fc0dcb5d",
+              "parentId": "5fe49444ae6628187a2e78b8",
+              "slotId": "hideout",
+              "location": {
+                "x": 2,
+                "y": 68,
+                "r": 0,
+                "isSearched": true
+              }
+            },
+            {
+              "_id": "6a7d1c0e5f3b2a9d8c4e1f04",
+              "_tpl": "68f8ccbc4c78615ba6079b20",
+              "parentId": "5fe49444ae6628187a2e78b8",
+              "slotId": "hideout",
+              "location": {
+                "x": 4,
+                "y": 68,
+                "r": 0
+              },
+              "upd": {
+                "StackObjectsCount": 1
+              }
+            },
+            {
+              "_id": "6a7d1c0e5f3b2a9d8c4e1f05",
+              "_tpl": "68f8ccb11cc53ada67036e27",
+              "parentId": "5fe49444ae6628187a2e78b8",
+              "slotId": "hideout",
+              "location": {
+                "x": 5,
+                "y": 68,
+                "r": 0
+              },
+              "upd": {
+                "StackObjectsCount": 1
+              }
+            },
+            {
+              "_id": "6a7d1c0e5f3b2a9d8c4e1f06",
+              "_tpl": "68f8ccf06a6869fe97026c3b",
+              "parentId": "5fe49444ae6628187a2e78b8",
+              "slotId": "hideout",
+              "location": {
+                "x": 6,
+                "y": 68,
+                "r": 0
+              },
+              "upd": {
+                "StackObjectsCount": 1
+              }
             },
             {
               "_id": "5fe49444ae6628187a2e78ba",
@@ -49753,6 +49848,23 @@
             "id": "64f5b9e5fa34f11b380756c6",
             "templateId": "5811ce772459770e9e5f9532",
             "type": "StashSize"
+          },
+          {
+            "filter": [
+              "64d0b40fbe2eed70e254e2d4"
+            ],
+            "id": "669f9fbaddfe0dab8d0f359b",
+            "passive": true,
+            "production": false,
+            "type": "AdditionalSlots",
+            "value": 1,
+            "visible": false
+          },
+          {
+            "icon": "/files/Hideout/Icon_Cultist Zone_Small.png",
+            "id": "669fa357d562926a0e01fd65",
+            "type": "TextBonus",
+            "value": 0
           }
         ],
         "Customization": {
@@ -49760,7 +49872,7 @@
           "Feet": "5cde95ef7d6c8b04713c4f2d",
           "Hands": "5cde95fa7d6c8b04737c2d13",
           "Head": "000000000000000000000000",
-          "DogTag": "67471938bafff850080488b7",
+          "DogTag": "6747193f170146228c0d2226",
           "Voice": "000000000000000000000000"
         },
         "Encyclopedia": {
@@ -52392,15 +52504,15 @@
           "BannedUntil": 0,
           "Bans": [],
           "Experience": 37953544,
-          "GameVersion": "edge_of_darkness",
+          "GameVersion": "unheard_edition",
           "IsStreamerModeAvailable": true,
           "LastTimePlayedAsSavage": 0,
           "Level": 69,
           "LowerNickname": "__REPLACEME__",
-          "MemberCategory": 3,
+          "MemberCategory": 1026,
           "PrestigeLevel": 0,
           "isMigratedSkills": false,
-          "SelectedMemberCategory": 1,
+          "SelectedMemberCategory": 1024,
           "NeedWipeOptions": [],
           "Nickname": "__REPLACEME__",
           "NicknameChangeDate": 0,
@@ -52484,31 +52596,109 @@
             },
             {
               "_id": "6a634e04f02dd8de9bdbdb50",
-              "_tpl": "627a4e6b255f7527fb05a0f6",
+              "_tpl": "65e080be269cbd5c5005e529",
               "parentId": "6a634e04f02dd8de9bdbdb42",
               "slotId": "Pockets"
             },
             {
               "_id": "6a634e04f02dd8de9bdbdb4f",
-              "_tpl": "627a4e6b255f7527fb05a0f6",
+              "_tpl": "65e080be269cbd5c5005e529",
               "parentId": "6a634e04f02dd8de9bdbdb43",
               "slotId": "Pockets"
             },
             {
               "_id": "6a634e04f02dd8de9bdbdb4e",
-              "_tpl": "627a4e6b255f7527fb05a0f6",
+              "_tpl": "65e080be269cbd5c5005e529",
               "parentId": "6a634e04f02dd8de9bdbdb44",
               "slotId": "Pockets"
             },
             {
               "_id": "01e9d751f10e4e9aebdd94d5",
-              "_tpl": "627a4e6b255f7527fb05a0f6",
+              "_tpl": "65e080be269cbd5c5005e529",
               "parentId": "5fe49444ae6628187a2e77b8",
               "slotId": "Pockets"
             },
             {
               "_id": "5fe49444ae6628187a2e78b8",
-              "_tpl": "5811ce772459770e9e5f9532"
+              "_tpl": "6602bcf19cc643f44a04274b"
+            },
+            {
+              "_id": "6a7d1c0e5f3b2a9d8c4e1f01",
+              "_tpl": "65ddcc9cfa85b9f17d0dfb07",
+              "parentId": "5fe49444ae6628187a2e78b8",
+              "slotId": "hideout",
+              "location": {
+                "x": 0,
+                "y": 68,
+                "r": 0,
+                "isSearched": true
+              }
+            },
+            {
+              "_id": "6a7d1c0e5f3b2a9d8c4e1f02",
+              "_tpl": "660312cc4d6cdfa6f500c703",
+              "parentId": "5fe49444ae6628187a2e78b8",
+              "slotId": "hideout",
+              "location": {
+                "x": 1,
+                "y": 68,
+                "r": 0,
+                "isSearched": true
+              }
+            },
+            {
+              "_id": "6a7d1c0e5f3b2a9d8c4e1f03",
+              "_tpl": "65ca457b4aafb5d7fc0dcb5d",
+              "parentId": "5fe49444ae6628187a2e78b8",
+              "slotId": "hideout",
+              "location": {
+                "x": 2,
+                "y": 68,
+                "r": 0,
+                "isSearched": true
+              }
+            },
+            {
+              "_id": "6a7d1c0e5f3b2a9d8c4e1f04",
+              "_tpl": "68f8ccbc4c78615ba6079b20",
+              "parentId": "5fe49444ae6628187a2e78b8",
+              "slotId": "hideout",
+              "location": {
+                "x": 4,
+                "y": 68,
+                "r": 0
+              },
+              "upd": {
+                "StackObjectsCount": 1
+              }
+            },
+            {
+              "_id": "6a7d1c0e5f3b2a9d8c4e1f05",
+              "_tpl": "68f8ccb11cc53ada67036e27",
+              "parentId": "5fe49444ae6628187a2e78b8",
+              "slotId": "hideout",
+              "location": {
+                "x": 5,
+                "y": 68,
+                "r": 0
+              },
+              "upd": {
+                "StackObjectsCount": 1
+              }
+            },
+            {
+              "_id": "6a7d1c0e5f3b2a9d8c4e1f06",
+              "_tpl": "68f8ccf06a6869fe97026c3b",
+              "parentId": "5fe49444ae6628187a2e78b8",
+              "slotId": "hideout",
+              "location": {
+                "x": 6,
+                "y": 68,
+                "r": 0
+              },
+              "upd": {
+                "StackObjectsCount": 1
+              }
             },
             {
               "_id": "5fe49444ae6628187a2e78ba",

@@ -65,12 +65,13 @@ public class DeveloperProfileTests
 
     [TestCase("Bear")]
     [TestCase("Usec")]
-    public async Task CreateProfile_Developer_IsDeveloperMember(string side)
+    public async Task CreateProfile_Developer_IsUnheardMember(string side)
     {
         var info = GetPmc(await DeveloperProfile.Create(side)).Info!;
 
-        Assert.That(info.MemberCategory!.Value.HasFlag(MemberCategory.Developer), Is.True);
-        Assert.That(info.SelectedMemberCategory, Is.EqualTo(MemberCategory.Developer));
+        Assert.That(info.GameVersion, Is.EqualTo(GameEditions.UNHEARD));
+        Assert.That(info.MemberCategory!.Value.HasFlag(MemberCategory.Unheard), Is.True);
+        Assert.That(info.SelectedMemberCategory, Is.EqualTo(MemberCategory.Unheard));
     }
 
     [Test]
