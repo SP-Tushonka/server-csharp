@@ -16,7 +16,7 @@ public class AssortHelper(
     ISptLogger<AssortHelper> logger,
     ServerLocalisationService serverLocalisationService,
     SeasonalEventService seasonalEventService,
-    QuestConfig questConfig
+    SharedAssortUnlockHelper sharedAssortUnlockHelper
 )
 {
     /// <summary>
@@ -69,16 +69,24 @@ public class AssortHelper(
             }
 
             var (questId, unlockingStatuses) = unlockValues.Value;
-            if (seasonalEventService.IsQuestOutOfSeason(questId))
-            {
-                strippedTraderAssorts = traderAssorts.RemoveItemFromAssort(assortId, isFlea);
-                continue;
-            }
 
-            // An offer is linked to one quest, a quest sharing its unlocks counts the same
-            var sharingQuests = questConfig.SharedAssortUnlocks.GetValueOrDefault(questId, []);
-            var unlocked = unlockingStatuses.Contains(pmcProfile.GetQuestStatus(questId))
-                || sharingQuests.Any(sharing => unlockingStatuses.Contains(pmcProfile.GetQuestStatus(sharing)));
+            // An offer is linked to one quest. Other quests can reward it too, with the same status or their own
+            var unlocked =
+                (
+                    !seasonalEventService.IsQuestOutOfSeason(questId)
+                    && (
+                        unlockingStatuses.Contains(pmcProfile.GetQuestStatus(questId))
+                        || sharedAssortUnlockHelper
+                            .GetSharingQuests(questId)
+                            .Any(sharing => unlockingStatuses.Contains(pmcProfile.GetQuestStatus(sharing)))
+                    )
+                )
+                || sharedAssortUnlockHelper
+                    .GetOfferUnlocks(assortId)
+                    .Any(unlock =>
+                        !seasonalEventService.IsQuestOutOfSeason(unlock.QuestId)
+                        && unlock.Statuses.Contains(pmcProfile.GetQuestStatus(unlock.QuestId))
+                    );
             if (!unlocked)
             {
                 strippedTraderAssorts = traderAssorts.RemoveItemFromAssort(assortId, isFlea);

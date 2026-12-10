@@ -63,4 +63,37 @@ public class TraderAssortHelperTests
         Assert.That(item, Is.Not.SameAs(dbItem));
         Assert.That(dbItem.Upd.StackObjectsCount, Is.EqualTo(dbStackCount));
     }
+
+    [Test]
+    public void GetAssort_LuckyScavJunkBoxForRoubles_IsSoldWithoutQuests()
+    {
+        var roubleBoxOffer = new MongoId("6b09ba98deec90b71400d8f7");
+        var sessionId = new MongoId();
+        _saveServer.AddProfile(
+            new SptProfile
+            {
+                ProfileInfo = new SPTarkov.Server.Core.Models.Eft.Profile.Info { ProfileId = sessionId },
+                CharacterData = new Characters
+                {
+                    PmcData = new PmcData
+                    {
+                        Info = new SPTarkov.Server.Core.Models.Eft.Common.Tables.Info { Side = "Usec", Level = 1 },
+                        Quests = [],
+                        TradersInfo = new Dictionary<MongoId, TraderInfo>
+                        {
+                            {
+                                Traders.THERAPIST,
+                                new TraderInfo { LoyaltyLevel = 1, Unlocked = true }
+                            },
+                        },
+                    },
+                },
+                SptData = new Spt(),
+            }
+        );
+
+        var assort = _traderAssortHelper.GetAssort(sessionId, Traders.THERAPIST);
+
+        Assert.That(assort.Items.Select(item => item.Id), Does.Contain(roubleBoxOffer));
+    }
 }
