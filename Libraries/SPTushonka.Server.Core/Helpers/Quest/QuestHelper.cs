@@ -574,7 +574,11 @@ public class QuestHelper(
             .Select(quest => quest.Id)
             .ToList();
 
-        AddQuestsToProfile(pmcProfile, questIds, [QuestStatusEnum.AvailableForStart, QuestStatusEnum.Started, QuestStatusEnum.AvailableForFinish]);
+        AddQuestsToProfile(
+            pmcProfile,
+            questIds,
+            [QuestStatusEnum.AvailableForStart, QuestStatusEnum.Started, QuestStatusEnum.AvailableForFinish]
+        );
 
         return questIds;
     }
@@ -900,6 +904,13 @@ public class QuestHelper(
                     logger.Debug($"Unable to show quest: {quest.Name} as its for a trader: {quest.TraderId} that no longer exists.");
                 }
 
+                continue;
+            }
+
+            // A trader hands out a quest once the loyalty level of the quest's tier is reached. A profile saved
+            // with an older flag map can hold a tier's flags early, which would open its quests below that level
+            if (quest.TierAccessory > 1 && (profile.TradersInfo[quest.TraderId].LoyaltyLevel ?? 1) < quest.TierAccessory)
+            {
                 continue;
             }
 
