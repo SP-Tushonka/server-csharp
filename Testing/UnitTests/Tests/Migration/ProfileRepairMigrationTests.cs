@@ -31,6 +31,14 @@ public class ProfileRepairMigrationTests
     private const string AShooterBornInHeaven = "5c0bde0986f77479cf22c2f8";
     private const string ChemicalPart4 = "597a0f5686f774273b74f676";
     private const string QuestAddedIn1X = "68ee1c18b4e5bc9a68018cd7";
+    private const string HealthCarePrivacy = "5a68661a86f774500f48afb0";
+    private const string Colleagues = "5edab736cc183c769d778bc2";
+    private const string ColleaguesFlag = "6a4e3d7f6924652dbfcc73e7";
+    private const string AllIsRevealed = "669fa39ee749756c920d02c8";
+    private const string AllIsRevealedFlag = "6a4e3d161eda9109d96a17d9";
+    private const string PopulationCensusFlag = "6a4e3d3047471da054435437";
+    private const string GloryToCpsuRewardFlag = "6a268897701df7f8a201d613";
+    private const string DialogueFlag = "69169afcfeab301abf23af6e";
 
     [Test]
     public void RemoveDuplicateQuests_RepeatedEntry_KeepsTheFirst()
@@ -96,7 +104,10 @@ public class ProfileRepairMigrationTests
 
         migration.Migrate(profile);
 
-        Assert.That(profile["characters"]!["pmc"]!["UnlockedLocations"]!.AsArray().Select(location => location!.GetValue<string>()), Is.EqualTo(new[] { "Icebreaker" }));
+        Assert.That(
+            profile["characters"]!["pmc"]!["UnlockedLocations"]!.AsArray().Select(location => location!.GetValue<string>()),
+            Is.EqualTo(new[] { "Icebreaker" })
+        );
         Assert.That(CanMigrate(migration, profile), Is.False);
     }
 
@@ -194,7 +205,11 @@ public class ProfileRepairMigrationTests
     [TestCase(true, null, true)]
     [TestCase(true, true, false)]
     [TestCase(false, null, false)]
-    public void AddMissingTutorialFlag_FlagMissing_IsAddedOnlyToProfilesMadeBy50(bool hasStorylineTrader, bool? tutorialCompleted, bool expected)
+    public void AddMissingTutorialFlag_FlagMissing_IsAddedOnlyToProfilesMadeBy50(
+        bool hasStorylineTrader,
+        bool? tutorialCompleted,
+        bool expected
+    )
     {
         var migration = new AddMissingTutorialFlag();
         var profile = Profile();
@@ -238,7 +253,12 @@ public class ProfileRepairMigrationTests
     [TestCase(true, null, false, false)]
     [TestCase(false, false, false, false)]
     [TestCase(false, null, true, false)]
-    public void ConvertLegacyProgress_RunsOnceOnProfilesFromBefore10(bool hasStorylineTrader, bool? tutorialCompleted, bool converted, bool expected)
+    public void ConvertLegacyProgress_RunsOnceOnProfilesFromBefore10(
+        bool hasStorylineTrader,
+        bool? tutorialCompleted,
+        bool converted,
+        bool expected
+    )
     {
         var migration = DI.GetInstance().GetService<ConvertLegacyProgress>();
         var profile = Profile();
@@ -258,7 +278,11 @@ public class ProfileRepairMigrationTests
     [TestCase(7_280_825 + 94_487, 12_874_041 + 178_775, 55)]
     [TestCase(7_280_825, 12_874_041, 55)]
     [TestCase(500, 500, 1)]
-    public void ConvertLegacyProgress_Experience_KeepsTheLevelAndTheProgressIntoIt(int legacyExperience, int expectedExperience, int expectedLevel)
+    public void ConvertLegacyProgress_Experience_KeepsTheLevelAndTheProgressIntoIt(
+        int legacyExperience,
+        int expectedExperience,
+        int expectedLevel
+    )
     {
         var migration = DI.GetInstance().GetService<ConvertLegacyProgress>();
         var expTable = DI.GetInstance().GetService<GlobalTable>().Configuration.Exp.Level.ExperienceTable;
@@ -293,9 +317,24 @@ public class ProfileRepairMigrationTests
             Info = new CharacterInfo { Experience = 100_000_000 },
             TradersInfo = new Dictionary<MongoId, TraderInfo>
             {
-                [Traders.MECHANIC] = new() { Standing = 1, LoyaltyLevel = 4, SalesSum = 0 },
-                [Traders.SKIER] = new() { Standing = 0.5, LoyaltyLevel = 2, SalesSum = 0 },
-                [Traders.PRAPOR] = new() { Standing = 2, LoyaltyLevel = 2, SalesSum = 0 },
+                [Traders.MECHANIC] = new()
+                {
+                    Standing = 1,
+                    LoyaltyLevel = 4,
+                    SalesSum = 0,
+                },
+                [Traders.SKIER] = new()
+                {
+                    Standing = 0.5,
+                    LoyaltyLevel = 2,
+                    SalesSum = 0,
+                },
+                [Traders.PRAPOR] = new()
+                {
+                    Standing = 2,
+                    LoyaltyLevel = 2,
+                    SalesSum = 0,
+                },
             },
             Quests =
             [
@@ -317,6 +356,58 @@ public class ProfileRepairMigrationTests
         Assert.That(mechanic.LoyaltyLevel, Is.EqualTo(Math.Min(4, mechanicLevels.Count(level => level.MinStanding <= mechanic.Standing))));
         Assert.That(pmc.TradersInfo[Traders.SKIER].Standing, Is.EqualTo(0.75).Within(0.001));
         Assert.That(pmc.TradersInfo[Traders.PRAPOR].Standing, Is.EqualTo(2));
+    }
+
+    [TestCase(HealthCarePrivacy, ColleaguesFlag, true)]
+    [TestCase(Colleagues, ColleaguesFlag, false)]
+    [TestCase(HealthCarePrivacy, GloryToCpsuRewardFlag, false)]
+    [TestCase(HealthCarePrivacy, DialogueFlag, false)]
+    public void ClearUnearnedQuestFlags_TraderFlagSet_IsPickedUpWhenNoCompletedQuestOwnsIt(string completed, string flag, bool expected)
+    {
+        var profile = Profile(Quest(completed, 4));
+        profile["characters"]!["pmc"]!["Variables"] = new JsonObject { [flag] = 1 };
+
+        Assert.That(CanMigrate(ClearUnearnedFlags(), profile), Is.EqualTo(expected));
+    }
+
+    [TestCase("Standard", true)]
+    [TestCase("SPT Developer", false)]
+    public void ClearUnearnedQuestFlags_FlagFromTheProfileTemplate_IsKept(string edition, bool expected)
+    {
+        var profile = Profile(Quest(HealthCarePrivacy, 4));
+        profile["info"] = new JsonObject { ["edition"] = edition };
+        profile["characters"]!["pmc"]!["Info"] = new JsonObject { ["Side"] = "Bear" };
+        profile["characters"]!["pmc"]!["Variables"] = new JsonObject { [ColleaguesFlag] = 1 };
+
+        Assert.That(CanMigrate(ClearUnearnedFlags(), profile), Is.EqualTo(expected));
+    }
+
+    [Test]
+    public void ClearUnearnedQuestFlags_FlagOfAnotherQuestInTheGroup_IsSwappedForTheQuestsOwn()
+    {
+        var pmc = new PmcData
+        {
+            Quests = [TypedQuest(AllIsRevealed, QuestStatusEnum.Success), TypedQuest(HealthCarePrivacy, QuestStatusEnum.Success)],
+            Variables = new Dictionary<MongoId, int>
+            {
+                { PopulationCensusFlag, 1 },
+                { ColleaguesFlag, 1 },
+                { DialogueFlag, 1 },
+            },
+        };
+
+        ClearUnearnedFlags().Clear(pmc, "Standard", "Bear");
+
+        Assert.That(pmc.Variables.Keys.Select(key => key.ToString()), Is.EquivalentTo(new[] { AllIsRevealedFlag, DialogueFlag }));
+    }
+
+    private static ClearUnearnedQuestFlags ClearUnearnedFlags()
+    {
+        return new ClearUnearnedQuestFlags(
+            DI.GetInstance().GetService<QuestVariableHelper>(),
+            DI.GetInstance().GetService<TemplateTable>(),
+            DI.GetInstance().GetService<JsonUtil>()
+        );
     }
 
     private static QuestStatus TypedQuest(string questId, QuestStatusEnum status)

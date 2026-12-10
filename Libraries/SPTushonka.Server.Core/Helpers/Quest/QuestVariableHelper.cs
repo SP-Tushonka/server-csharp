@@ -39,6 +39,62 @@ public class QuestVariableHelper(TemplateTable templateTable)
     }
 
     /// <summary>
+    ///     Get the set flags of trader loyalty groups that no completed quest of the profile accounts for
+    /// </summary>
+    /// <param name="pmcData">Player profile</param>
+    /// <returns>Ids of the flags the profile should not have</returns>
+    public List<MongoId> GetUnearnedMembers(PmcData pmcData)
+    {
+        var completed =
+            pmcData.Quests?.Where(quest => quest.Status == QuestStatusEnum.Success).Select(quest => quest.QId).ToHashSet() ?? [];
+        var variables = pmcData.Variables ?? [];
+
+        // A quest reward sets these directly, the quest map says nothing about them
+        var rewarded = templateTable
+            .Quests.Values.SelectMany(quest => quest.Rewards?.Values.SelectMany(rewards => rewards) ?? [])
+            .Where(reward => reward.Type == RewardType.GlobalVariable && reward.Target is not null)
+            .Select(reward => reward.Target!)
+            .ToHashSet();
+
+        var traderGroups = TraderGroups();
+        List<MongoId> unearned = [];
+        foreach (var group in templateTable.QuestVariables.Values.Where(group => traderGroups.Contains(group.Id)))
+        {
+            var members = templateTable.VariableGroups.FirstOrDefault(entry => entry.Id == group.Id)?.Variables ?? [];
+            var set = members.Where(member => variables.GetValueOrDefault(member) != 0 && !rewarded.Contains(member.ToString())).ToList();
+            var owners = group.Quests.ToLookup(pair => pair.Value, pair => pair.Key);
+
+            unearned.AddRange(set.Where(member => owners.Contains(member) && !owners[member].Any(completed.Contains)));
+            unearned.AddRange(
+                set.Where(member => !owners.Contains(member)).Skip(group.Fillers.Sum(fillers => FilledMembers(fillers, completed)))
+            );
+        }
+
+        return unearned;
+    }
+
+    // Story groups also hold flags that dialogue lines set, which the quest map cannot account for
+    private HashSet<MongoId> TraderGroups()
+    {
+        return templateTable
+            .Quests.Values.SelectMany(quest =>
+                (quest.Conditions?.AvailableForStart ?? [])
+                    .Where(condition => condition.ConditionType == "GlobalVariableValue" && condition.Target?.Item is not null)
+                    .Select(condition => new
+                    {
+                        Group = condition.Target!.Item!,
+                        quest.TraderId,
+                        quest.TierAccessory,
+                    })
+            )
+            .GroupBy(gate => gate.Group)
+            .Where(gates => gates.Select(gate => gate.TraderId).Distinct().Count() == 1 && gates.Any(gate => gate.TierAccessory > 0))
+            .Where(gates => MongoId.IsValidMongoId(gates.Key))
+            .Select(gates => new MongoId(gates.Key))
+            .ToHashSet();
+    }
+
+    /// <summary>
     ///     Sets the group's flags for the quests the profile has completed. A quest with a known flag sets that
     ///     flag, the other quests share a pool of leftover flags and set one each, so the group's total matches live.
     /// </summary>
