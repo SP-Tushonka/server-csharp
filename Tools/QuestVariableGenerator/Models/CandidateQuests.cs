@@ -13,4 +13,7 @@ public record CandidateQuests
 
     /// <summary>All other quests, ordered by quest creation timestamp.</summary>
     public required List<MongoId> Others { get; init; }
+
+    /// <summary>Loyalty tier of the quests gated on the group, null when the group belongs to no single trader.</summary>
+    public int? Tier { get; init; }
 }

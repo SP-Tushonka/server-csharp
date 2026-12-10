@@ -16,6 +16,7 @@ public class QuestVariableHelperTests
     private static readonly MongoId RagmanGroup = new("6a4b339f18db62e03b4f7ded");
     private static readonly MongoId Pathfinder = new("5ae449c386f7744bde357697");
     private static readonly MongoId PathfinderMember = new("6a4b32a22253e683e17702d8");
+    private static readonly MongoId TherapistThirdTierGroup = new("6a4e4b28629dc64c4001967c");
 
     private QuestVariableHelper _helper = default!;
     private TemplateTable _templates = default!;
@@ -42,9 +43,10 @@ public class QuestVariableHelperTests
     [Test]
     public void RecordCompletion_Filler_TakesOneFreeMemberOnly()
     {
-        var group = _templates.QuestVariables.Values.First(entry => entry.Fillers.Count > 0);
+        // A class with fewer quests than flags sets them all at once, so take one with a quest per flag
+        var group = _templates.QuestVariables.Values.First(entry => entry.Fillers.Any(fillers => fillers.Quests.Count >= fillers.Members));
         var members = _templates.VariableGroups.First(entry => entry.Id == group.Id).Variables;
-        var filler = group.Fillers[0].Quests[0];
+        var filler = group.Fillers.First(fillers => fillers.Quests.Count >= fillers.Members).Quests[0];
         var pmc = ProfileWithCompleted(filler);
 
         _helper.RecordCompletion(pmc, filler, null);
@@ -52,6 +54,59 @@ public class QuestVariableHelperTests
         var set = members.Where(member => pmc.Variables!.GetValueOrDefault(member) != 0).ToList();
         Assert.That(set, Has.Count.EqualTo(1));
         Assert.That(group.Quests.Values, Does.Not.Contain(set[0]), "a filler must not take a member an exact pair owns");
+    }
+
+    [Test]
+    public void RecordCompletion_QuestBelowTheGroupsTier_SetsNoMember()
+    {
+        var healthCarePrivacy = new MongoId("5a68661a86f774500f48afb0");
+        var colleagues = new MongoId("5edab736cc183c769d778bc2");
+        var members = _templates.VariableGroups.First(entry => entry.Id == TherapistThirdTierGroup).Variables;
+        var pmc = ProfileWithCompleted(healthCarePrivacy);
+
+        _helper.RecordCompletion(pmc, healthCarePrivacy, null);
+
+        Assert.That(members.Sum(member => pmc.Variables!.GetValueOrDefault(member)), Is.EqualTo(0));
+
+        pmc = ProfileWithCompleted(healthCarePrivacy, colleagues);
+        _helper.RecordCompletion(pmc, colleagues, null);
+
+        Assert.That(members.Sum(member => pmc.Variables!.GetValueOrDefault(member)), Is.EqualTo(1));
+    }
+
+    [Test]
+    public void QuestVariables_TraderGroupMembers_BelongToQuestsOfTheGroupsTier()
+    {
+        var misplaced = new List<string>();
+        foreach (var (groupId, group) in _templates.QuestVariables)
+        {
+            var gated = _templates
+                .Quests.Values.Where(quest =>
+                    (quest.Conditions?.AvailableForStart ?? []).Any(condition =>
+                        condition.ConditionType == "GlobalVariableValue" && condition.Target?.Item == groupId.ToString()
+                    )
+                )
+                .ToList();
+            var tiers = gated
+                .Where(quest => quest.TierAccessory > 0)
+                .GroupBy(quest => quest.TierAccessory)
+                .OrderByDescending(tier => tier.Count());
+            if (gated.Select(quest => quest.TraderId).Distinct().Count() != 1 || !tiers.Any())
+            {
+                continue;
+            }
+
+            var trader = gated[0].TraderId;
+            var tier = tiers.First().Key;
+            misplaced.AddRange(
+                group
+                    .Quests.Keys.Select(questId => _templates.Quests[questId])
+                    .Where(quest => quest.TraderId != trader || quest.TierAccessory != tier)
+                    .Select(quest => $"{quest.Id} tier {quest.TierAccessory} in group {groupId}")
+            );
+        }
+
+        Assert.That(misplaced, Is.Empty);
     }
 
     [Test]

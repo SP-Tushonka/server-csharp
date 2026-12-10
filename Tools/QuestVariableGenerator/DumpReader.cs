@@ -20,11 +20,14 @@ public class DumpReader(ServerData data)
     public DumpData Read(string input)
     {
         var livePairs = new Dictionary<MongoId, MongoId>();
+        var noMember = new HashSet<MongoId>();
 
         foreach (var requestPath in Directory.GetFiles(input, "req.client.game.profile.items.moving_*.json"))
         {
-            ReadExchange(requestPath, livePairs);
+            ReadExchange(requestPath, livePairs, noMember);
         }
+
+        noMember.ExceptWith(livePairs.Values);
 
         var snapshots = Directory
             .GetFiles(input, "resp.client.game.profile.list_*.json")
@@ -32,7 +35,12 @@ public class DumpReader(ServerData data)
             .SelectMany(ReadProfileList)
             .ToList();
 
-        return new DumpData { LivePairs = livePairs, Snapshots = snapshots };
+        return new DumpData
+        {
+            LivePairs = livePairs,
+            NoMember = noMember,
+            Snapshots = snapshots,
+        };
     }
 
     public static JsonDocument ParseFile(string path)
@@ -44,7 +52,7 @@ public class DumpReader(ServerData data)
     ///     Associates group members in profileChanges.variableValues with the request's single QuestComplete action.
     ///     Excludes members already handled by dialogue actions or quest rewards.
     /// </summary>
-    private void ReadExchange(string requestPath, Dictionary<MongoId, MongoId> livePairs)
+    private void ReadExchange(string requestPath, Dictionary<MongoId, MongoId> livePairs, HashSet<MongoId> noMember)
     {
         var responsePath = Path.Combine(Path.GetDirectoryName(requestPath)!, Path.GetFileName(requestPath).Replace("req.", "resp."));
         if (!File.Exists(responsePath))
@@ -83,6 +91,12 @@ public class DumpReader(ServerData data)
                 return;
             }
 
+            // A refused turn-in sets nothing and says nothing about the quest
+            var refused =
+                response.RootElement.TryGetProperty("warnings", out var warnings)
+                && warnings.ValueKind == JsonValueKind.Array
+                && warnings.GetArrayLength() > 0;
+            var setMember = false;
             foreach (var change in changes.EnumerateObject())
             {
                 if (!change.Value.TryGetProperty("variableValues", out var variables) || variables.ValueKind != JsonValueKind.Object)
@@ -98,6 +112,7 @@ public class DumpReader(ServerData data)
                         continue;
                     }
 
+                    setMember = true;
                     if (completed.Count != 1)
                     {
                         Console.WriteLine(
@@ -108,6 +123,11 @@ public class DumpReader(ServerData data)
 
                     livePairs[member] = completed[0];
                 }
+            }
+
+            if (completed.Count == 1 && !setMember && !refused)
+            {
+                noMember.Add(completed[0]);
             }
         }
     }

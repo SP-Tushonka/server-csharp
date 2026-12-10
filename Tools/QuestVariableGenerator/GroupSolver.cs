@@ -17,7 +17,7 @@ public class GroupSolver(ServerData data, DumpData dumps)
     );
 
     /// <summary>Quests excluded from further inference because they already have an observed or inferred pair.</summary>
-    private readonly HashSet<MongoId> _assigned = [.. dumps.LivePairs.Values];
+    private readonly HashSet<MongoId> _assigned = [.. dumps.LivePairs.Values, .. dumps.NoMember];
 
     public Dictionary<MongoId, QuestVariableGroup> Solve()
     {
@@ -41,7 +41,14 @@ public class GroupSolver(ServerData data, DumpData dumps)
             var expected = candidates.Expected.Where(quest => Fits(quest, patternClass.Key)).ToList();
             var fitting = expected.Concat(candidates.SameTrader.Where(quest => Fits(quest, patternClass.Key))).ToList();
 
-            if (fitting.Count < classMembers.Count && patternClass.Key.Contains('1'))
+            // A trader group holds the flags of that trader's quests of one loyalty tier. A quest of another tier
+            // that happens to share the pattern would open the tier's quests from the wrong loyalty level
+            if (candidates.Tier is not null)
+            {
+                fitting = fitting.Where(quest => data.Quests[quest].TierAccessory == candidates.Tier).ToList();
+                expected = expected.Where(fitting.Contains).ToList();
+            }
+            else if (fitting.Count < classMembers.Count && patternClass.Key.Contains('1'))
             {
                 fitting.AddRange(candidates.Others.Where(quest => Fits(quest, patternClass.Key)));
             }
@@ -82,7 +89,8 @@ public class GroupSolver(ServerData data, DumpData dumps)
             data.GatedOnGroup.GetValueOrDefault(group, [])
                 .Select(gate => gate.Quest)
                 .Where(quest =>
-                    !result.Quests.ContainsKey(quest) && !_assigned.Contains(quest) && !memberPatterns.Contains(_questPatterns[quest])
+                    !result.Quests.ContainsKey(quest)
+                    && (dumps.NoMember.Contains(quest) || (!_assigned.Contains(quest) && !memberPatterns.Contains(_questPatterns[quest])))
                 )
         );
 
@@ -141,11 +149,20 @@ public class GroupSolver(ServerData data, DumpData dumps)
             .OrderBy(ServerData.Created)
             .ToList();
 
+        var tiers = gated
+            .Select(gate => data.Quests[gate.Quest].TierAccessory ?? 0)
+            .Where(tier => tier > 0)
+            .GroupBy(tier => tier)
+            .OrderByDescending(tier => tier.Count())
+            .Select(tier => tier.Key)
+            .ToList();
+
         return new CandidateQuests
         {
             Expected = expected,
             SameTrader = sameTrader,
             Others = others,
+            Tier = traders.Count == 1 && tiers.Count > 0 ? tiers[0] : null,
         };
     }
 
