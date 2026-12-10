@@ -749,6 +749,14 @@ public record HiddenVariableGate
     [JsonPropertyName("started")]
     public List<MongoId>? Started { get; set; }
 
+    /// <summary>Gates of which at least one must be open, for a quest live hands out by either of two routes</summary>
+    [JsonPropertyName("anyOf")]
+    public List<HiddenVariableGate>? AnyOf { get; set; }
+
+    /// <summary>Quests that must have been accepted, whether still running or completed</summary>
+    [JsonPropertyName("accepted")]
+    public List<MongoId>? Accepted { get; set; }
+
     /// <summary>Quests of which at least one must be completed, for a quest reached by an old and a new route</summary>
     [JsonPropertyName("anyQuests")]
     public List<MongoId>? AnyQuests { get; set; }

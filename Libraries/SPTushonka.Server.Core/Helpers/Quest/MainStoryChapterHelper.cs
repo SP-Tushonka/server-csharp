@@ -166,7 +166,9 @@ public class MainStoryChapterHelper(TemplateTable templateTable, TimeUtil timeUt
         }
 
         var conditions = task.Conditions?.AvailableForStart ?? [];
-        var prerequisites = conditions.Where(condition => condition.ConditionType == "Quest" && condition.Target?.Item is not null).ToList();
+        var prerequisites = conditions
+            .Where(condition => condition.ConditionType == "Quest" && condition.Target?.Item is not null)
+            .ToList();
         if (prerequisites.Count == 0)
         {
             return false;
@@ -312,7 +314,12 @@ public class MainStoryChapterHelper(TemplateTable templateTable, TimeUtil timeUt
             return true;
         }
 
-        if (profile is null)
+        return profile is not null && GateMet(gate, profile);
+    }
+
+    private bool GateMet(HiddenVariableGate gate, PmcData profile)
+    {
+        if (gate.AnyOf is not null && !gate.AnyOf.Any(alternative => GateMet(alternative, profile)))
         {
             return false;
         }
@@ -358,7 +365,12 @@ public class MainStoryChapterHelper(TemplateTable templateTable, TimeUtil timeUt
         var prerequisites = gate.Quests ?? [];
         if (
             !prerequisites.All(prerequisite => profile.GetQuestStatus(prerequisite) == QuestStatusEnum.Success)
-            || !(gate.Started ?? []).All(quest => profile.GetQuestStatus(quest) is QuestStatusEnum.Started or QuestStatusEnum.AvailableForFinish)
+            || !(gate.Started ?? []).All(quest =>
+                profile.GetQuestStatus(quest) is QuestStatusEnum.Started or QuestStatusEnum.AvailableForFinish
+            )
+            || !(gate.Accepted ?? []).All(quest =>
+                profile.GetQuestStatus(quest) is QuestStatusEnum.Started or QuestStatusEnum.AvailableForFinish or QuestStatusEnum.Success
+            )
             || (gate.AnyQuests is not null && !gate.AnyQuests.Any(quest => profile.GetQuestStatus(quest) == QuestStatusEnum.Success))
             || !(gate.Failed ?? []).All(quest => profile.GetQuestStatus(quest) == QuestStatusEnum.Fail)
             || !(gate.NotFailed ?? []).All(quest => profile.GetQuestStatus(quest) != QuestStatusEnum.Fail)

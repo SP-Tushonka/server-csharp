@@ -474,56 +474,153 @@ public class QuestChapterStartTests
     [Test]
     public void GetClientQuests_HiddenGate_OpensAtTheGroupValue()
     {
-        // Big Game ships without start conditions, live offers it once four Jaeger LL1 flags are set
-        var bigGame = new MongoId("64e7b971f9d6fa49d6769b44");
-        var jaegerMembers = new[]
+        // Health Care Privacy - Part 1 ships without start conditions, live offers it after three Therapist LL1 quests
+        var healthCarePrivacy = new MongoId("5a68661a86f774500f48afb0");
+        var firstTier = DI.GetInstance()
+            .GetService<SPTarkov.Server.Core.Models.Spt.Tables.TemplateTable>()
+            .VariableGroups.First(entry => entry.Id == "6a4e4ab3ecd1145894d00990")
+            .Variables;
+        var sessionId = AddProfile();
+        var variables = _saveServer.GetProfile(sessionId).CharacterData!.PmcData!.Variables!;
+        foreach (var member in firstTier.Take(2))
         {
-            "6a42a5bb96edcaff82c441c4",
-            "6a42a5d2898c034ebfa35d07",
-            "6a42a5e6c375b2db1ac867a5",
-            "6a42a6075ed52695759e8e66",
-        };
+            variables[member] = 1;
+        }
+
+        Assert.That(_questHelper.GetClientQuests(sessionId).Any(q => q.Id == healthCarePrivacy), Is.False, "two quests");
+
+        variables[firstTier[2]] = 1;
+
+        Assert.That(_questHelper.GetClientQuests(sessionId).Any(q => q.Id == healthCarePrivacy), Is.True, "three quests");
+    }
+
+    [TestCase(1, 0, 2.0, false)]
+    [TestCase(2, 0, 1.0, false)]
+    [TestCase(2, 0, 1.05, true)]
+    [TestCase(2, 1, 0.7, true)]
+    public void GetClientQuests_HiddenGate_OpensPraporsSecondSetByEitherRoute(
+        int loyaltyLevel,
+        int secondTierQuests,
+        double standing,
+        bool listed
+    )
+    {
+        // The Punisher - Part 1 and four more ship without start conditions. Live hands them out at Prapor loyalty 2
+        // after the first loyalty 2 quest, or once his standing has passed 1.0 on loyalty 1 quests alone
+        MongoId[] secondSet =
+        [
+            "59c512ad86f7741f0d09de9b",
+            "669fa399033a3ce9870338a8",
+            "6391359b9444fb141f4e6ee6",
+            "60e71b9bbd90872cb85440f3",
+            "64e7b9bffd30422ed03dad38",
+        ];
         var sessionId = AddProfile();
         var pmc = _saveServer.GetProfile(sessionId).CharacterData!.PmcData!;
-        pmc.TradersInfo![Traders.JAEGER] = new TraderInfo
+        pmc.TradersInfo![Traders.PRAPOR].LoyaltyLevel = loyaltyLevel;
+        pmc.TradersInfo[Traders.PRAPOR].Standing = standing;
+        var secondTier = DI.GetInstance()
+            .GetService<SPTarkov.Server.Core.Models.Spt.Tables.TemplateTable>()
+            .VariableGroups.First(entry => entry.Id == "6a2688488bba18e0b0187a04")
+            .Variables;
+        foreach (var member in secondTier.Take(secondTierQuests))
+        {
+            pmc.Variables![member] = 1;
+        }
+
+        var quests = _questHelper.GetClientQuests(sessionId).Select(q => q.Id).ToHashSet();
+
+        Assert.That(secondSet.Count(quests.Contains), Is.EqualTo(listed ? secondSet.Length : 0));
+    }
+
+    [TestCase(1, false)]
+    [TestCase(2, true)]
+    public void GetClientQuests_HiddenGate_OpensBigGameWithJaegersSecondLevel(int loyaltyLevel, bool listed)
+    {
+        // Big Game ships without start conditions, live hands it out with the rest of Jaeger's loyalty 2 quests
+        var bigGame = new MongoId("64e7b971f9d6fa49d6769b44");
+        var sessionId = AddProfile();
+        _saveServer.GetProfile(sessionId).CharacterData!.PmcData!.TradersInfo![Traders.JAEGER] = new TraderInfo
+        {
+            LoyaltyLevel = loyaltyLevel,
+            Standing = 0,
+            Unlocked = true,
+        };
+
+        Assert.That(_questHelper.GetClientQuests(sessionId).Any(q => q.Id == bigGame), Is.EqualTo(listed));
+    }
+
+    [Test]
+    public void GetClientQuests_HiddenGate_OpensPraporsFirstQuestsOnTheFirstVisit()
+    {
+        // Debut, Search Mission and Shooting Cans ship without start conditions, live offers them with Prapor's greeting
+        MongoId[] firstQuests = ["5936d90786f7742b1420ba5b", "5fd9fad9c1ce6b1a3b486d00", "657315df034d76585f032e01"];
+        var sessionId = AddProfile();
+        var pmc = _saveServer.GetProfile(sessionId).CharacterData!.PmcData!;
+
+        Assert.That(_questHelper.GetClientQuests(sessionId).Count(q => firstQuests.Contains(q.Id)), Is.EqualTo(0), "not visited");
+
+        pmc.Variables![new MongoId("691dd30b70f5b6b0de266a14")] = 1;
+
+        Assert.That(_questHelper.GetClientQuests(sessionId).Count(q => firstQuests.Contains(q.Id)), Is.EqualTo(3), "visited");
+    }
+
+    [TestCase(null, false)]
+    [TestCase(QuestStatusEnum.AvailableForStart, false)]
+    [TestCase(QuestStatusEnum.Started, true)]
+    [TestCase(QuestStatusEnum.Success, true)]
+    public void GetClientQuests_HiddenGate_OpensOnceTheOtherQuestIsAccepted(QuestStatusEnum? easyMoneyStatus, bool listed)
+    {
+        // Provide Viewership ships without start conditions, live offers it when Easy Money - Part 2 is accepted
+        var provideViewership = new MongoId("675c15fbf7da9792a4059871");
+        var sessionId = AddProfile();
+        var pmc = _saveServer.GetProfile(sessionId).CharacterData!.PmcData!;
+        pmc.TradersInfo![Traders.REF] = new TraderInfo
         {
             LoyaltyLevel = 1,
             Standing = 0,
             Unlocked = true,
         };
-        var variables = pmc.Variables!;
-        foreach (var member in jaegerMembers.Take(3))
+        if (easyMoneyStatus is not null)
         {
-            variables[new MongoId(member)] = 1;
+            pmc.Quests!.Add(
+                new QuestStatus
+                {
+                    QId = "6834158f2f0e2a7eb90b62c8",
+                    StartTime = 0,
+                    Status = easyMoneyStatus.Value,
+                    StatusTimers = [],
+                }
+            );
         }
 
-        Assert.That(_questHelper.GetClientQuests(sessionId).Any(q => q.Id == bigGame), Is.False, "three flags");
-
-        variables[new MongoId(jaegerMembers[3])] = 1;
-
-        Assert.That(_questHelper.GetClientQuests(sessionId).Any(q => q.Id == bigGame), Is.True, "four flags");
+        Assert.That(_questHelper.GetClientQuests(sessionId).Any(q => q.Id == provideViewership), Is.EqualTo(listed));
     }
 
-    [Test]
-    public void GetClientQuests_HiddenGate_OpensAtTheTraderStanding()
+    [TestCase(false)]
+    [TestCase(true)]
+    public void GetClientQuests_QuestStartedWithAChapter_IsStartedOnceTheChapterRuns(bool boreasRunning)
     {
-        // Health Care Privacy - Part 1 ships without start conditions, live offers it at Therapist standing 0.5
-        var healthCarePrivacy = new MongoId("5a68661a86f774500f48afb0");
-        var therapist = new MongoId("54cb57776803fa99248b456e");
+        // The hidden tracker of Boreas side tasks has no start conditions, live starts it together with the chapter
+        var tracker = new MongoId("6a0447bccc5a801e9d03825e");
         var sessionId = AddProfile();
-        var traders = _saveServer.GetProfile(sessionId).CharacterData!.PmcData!.TradersInfo!;
-        if (!traders.ContainsKey(therapist))
+        var pmc = _saveServer.GetProfile(sessionId).CharacterData!.PmcData!;
+        if (boreasRunning)
         {
-            traders[therapist] = new TraderInfo { Unlocked = true };
+            pmc.Quests!.Add(
+                new QuestStatus
+                {
+                    QId = "69d38381cea4b428690ea1d9",
+                    StartTime = 0,
+                    Status = QuestStatusEnum.Started,
+                    StatusTimers = [],
+                }
+            );
         }
 
-        traders[therapist].Standing = 0.4;
+        var listed = _questHelper.GetClientQuests(sessionId).FirstOrDefault(q => q.Id == tracker);
 
-        Assert.That(_questHelper.GetClientQuests(sessionId).Any(q => q.Id == healthCarePrivacy), Is.False, "standing 0.4");
-
-        traders[therapist].Standing = 0.5;
-
-        Assert.That(_questHelper.GetClientQuests(sessionId).Any(q => q.Id == healthCarePrivacy), Is.True, "standing 0.5");
+        Assert.That(listed?.SptStatus, Is.EqualTo(boreasRunning ? QuestStatusEnum.Started : (QuestStatusEnum?)null));
     }
 
     [Test]
@@ -555,13 +652,21 @@ public class QuestChapterStartTests
 
         AddQuest(sessionId, mechanicQuest, QuestStatusEnum.Started);
 
-        Assert.That(_questHelper.GetClientQuests(sessionId).Single(q => q.Id == craftQuest).SptStatus, Is.EqualTo(QuestStatusEnum.AvailableForStart));
+        Assert.That(
+            _questHelper.GetClientQuests(sessionId).Single(q => q.Id == craftQuest).SptStatus,
+            Is.EqualTo(QuestStatusEnum.AvailableForStart)
+        );
     }
 
     [TestCase("656f0f98d80a697f855d34b1", "69c26c07683c9831020018c7", "69c27158e350f01390049e77", QuestStatusEnum.Started)]
     [TestCase("5a7c2eca46aef81a7ca2145d", "6a880f5d9438980c42076efe", "6a88270efbd24b6243010e6d", QuestStatusEnum.Started)]
     [TestCase("5a7c2eca46aef81a7ca2145d", "6a88270efbd24b6243010e6d", "6a8814d20d25ca7b2908e13e", QuestStatusEnum.AvailableForStart)]
-    public void GetClientQuests_UnlockedQuest_StartsOnlyWhenConfigured(string trader, string prerequisite, string quest, QuestStatusEnum expected)
+    public void GetClientQuests_UnlockedQuest_StartsOnlyWhenConfigured(
+        string trader,
+        string prerequisite,
+        string quest,
+        QuestStatusEnum expected
+    )
     {
         var sessionId = AddProfile(new MongoId(prerequisite));
         var pmc = _saveServer.GetProfile(sessionId).CharacterData!.PmcData!;
@@ -586,6 +691,36 @@ public class QuestChapterStartTests
         Assert.That(_questHelper.GetClientQuests(AddProfile(friendFromNorvinsk5)).Any(q => q.Id == breathingRoom), Is.True, "with");
     }
 
+    [TestCase("Bear", true)]
+    [TestCase("Usec", false)]
+    public void GetClientQuests_Insomnia_IsOfferedToBearsOnly(string side, bool listed)
+    {
+        // Insomnia and Counteraction are one quest slot, Peacekeeper gives Bears the first and Usecs the second
+        var insomnia = new MongoId("5c0bd01e86f7747cdd799e56");
+        var counteraction = new MongoId("6179b5eabca27a099552e052");
+        var sessionId = AddProfile();
+        var pmc = _saveServer.GetProfile(sessionId).CharacterData!.PmcData!;
+        pmc.Info!.Side = side;
+        pmc.TradersInfo![Traders.PEACEKEEPER] = new TraderInfo
+        {
+            LoyaltyLevel = 4,
+            Standing = 0,
+            Unlocked = true,
+        };
+        var group = DI.GetInstance()
+            .GetService<SPTarkov.Server.Core.Models.Spt.Tables.TemplateTable>()
+            .VariableGroups.First(entry => entry.Id == "6a5ba4c57cbb93b629051591");
+        foreach (var member in group.Variables.Take(3))
+        {
+            pmc.Variables![member] = 1;
+        }
+
+        var quests = _questHelper.GetClientQuests(sessionId).Select(q => q.Id).ToHashSet();
+
+        Assert.That(quests.Contains(insomnia), Is.EqualTo(listed));
+        Assert.That(quests.Contains(counteraction), Is.EqualTo(!listed));
+    }
+
     [TestCase("6ac4c42976842fabb501d5b8", "6ac4c726a3ea5ab42a074d3a")]
     [TestCase("6752f6d83038f7df520c83e8", "673f348dd3346c21670217e7")]
     [TestCase("5edab4b1218d181e29451435", "5edac34d0bb72a50635c2bfa")]
@@ -603,7 +738,12 @@ public class QuestChapterStartTests
         Assert.That(started.Single().Id, Is.EqualTo(new MongoId(expected)));
         Assert.That(started.Single().Status, Is.EqualTo(QuestStatusEnum.Started));
         Assert.That(pmc.GetQuestStatus(new MongoId(expected)), Is.EqualTo(QuestStatusEnum.Started));
-        Assert.That(_questHelper.GetNewlyAccessibleQuestsWhenStartingQuest(new MongoId(accepted), sessionId).Any(q => q.Id == new MongoId(expected)), Is.False);
+        Assert.That(
+            _questHelper
+                .GetNewlyAccessibleQuestsWhenStartingQuest(new MongoId(accepted), sessionId)
+                .Any(q => q.Id == new MongoId(expected)),
+            Is.False
+        );
     }
 
     [Test]
@@ -813,9 +953,18 @@ public class QuestChapterStartTests
         "6903d779fdfc4078740a4bd0",
         new[]
         {
-            "68e79a92aded99fd1a06023c", "68588ec88b0cb7b6f80f9339", "68588eca1d2ea426e9085c29", "68588ecc10ea119db4095de7",
-            "68588ed156fb54c7e00e4318", "68588ed2b2a45312020df028", "68588ed4257202ddee073e07", "68588ed5c7a9b3b530005ec8",
-            "68588ed9f981006b1e0a7718", "690413d50750895a590a3bbd", "68588edb1dbd9790be0f5ee9", "6914d59b1bd36f988e0d95bc",
+            "68e79a92aded99fd1a06023c",
+            "68588ec88b0cb7b6f80f9339",
+            "68588eca1d2ea426e9085c29",
+            "68588ecc10ea119db4095de7",
+            "68588ed156fb54c7e00e4318",
+            "68588ed2b2a45312020df028",
+            "68588ed4257202ddee073e07",
+            "68588ed5c7a9b3b530005ec8",
+            "68588ed9f981006b1e0a7718",
+            "690413d50750895a590a3bbd",
+            "68588edb1dbd9790be0f5ee9",
+            "6914d59b1bd36f988e0d95bc",
             "68588edc157cc3165608f2b7",
         },
         null
@@ -824,8 +973,14 @@ public class QuestChapterStartTests
         "6900927ab7d28358f80b9421",
         new[]
         {
-            "67ced00eceefc356a10fd405", "67ced00fd47d32692302aca6", "67ced012152372f12708b7b6", "68ec64b49012da9779025825",
-            "67ced014c43709665f0fbe46", "67ced0157844ea90d80fd6a5", "67ced017029b9dbe190f3c77", "67ced018d1e611aa410235e5",
+            "67ced00eceefc356a10fd405",
+            "67ced00fd47d32692302aca6",
+            "67ced012152372f12708b7b6",
+            "68ec64b49012da9779025825",
+            "67ced014c43709665f0fbe46",
+            "67ced0157844ea90d80fd6a5",
+            "67ced017029b9dbe190f3c77",
+            "67ced018d1e611aa410235e5",
         },
         "68ee523e54da3fa9aa01af75"
     )]
@@ -833,8 +988,14 @@ public class QuestChapterStartTests
         "69d38381cea4b428690ea1d9",
         new[]
         {
-            "69a05d3ae6778aebac085ca5", "69a9bc08babf5c053607fef7", "69aaecdf174ff467ef0acc38", "69aafbfa47e01d12cc087d0f",
-            "69b04c7ff4183ed66406e50c", "69b052349776545e5a02076a", "69f051ae0a5238af8b00e11c", "69b2c6beb8ae58006c084f73",
+            "69a05d3ae6778aebac085ca5",
+            "69a9bc08babf5c053607fef7",
+            "69aaecdf174ff467ef0acc38",
+            "69aafbfa47e01d12cc087d0f",
+            "69b04c7ff4183ed66406e50c",
+            "69b052349776545e5a02076a",
+            "69f051ae0a5238af8b00e11c",
+            "69b2c6beb8ae58006c084f73",
         },
         "69b04f2f4ec955a5f40828a3"
     )]
@@ -947,7 +1108,12 @@ public class QuestChapterStartTests
         var sessionId = AddProfile(new MongoId("68ea9b0b8bfb4ae0aa04ddf9"));
         AddQuest(sessionId, TicketChapter, QuestStatusEnum.Started);
         var pmc = _saveServer.GetProfile(sessionId).CharacterData!.PmcData!;
-        pmc.TradersInfo![Traders.FENCE] = new TraderInfo { LoyaltyLevel = 1, Standing = standing, Unlocked = true };
+        pmc.TradersInfo![Traders.FENCE] = new TraderInfo
+        {
+            LoyaltyLevel = 1,
+            Standing = standing,
+            Unlocked = true,
+        };
 
         _questHelper.GetClientQuests(sessionId);
 
@@ -963,7 +1129,12 @@ public class QuestChapterStartTests
         var sessionId = AddProfile(new MongoId("68cbcdc4c964ab83cc0c928e"), new MongoId("679cdee4ce3a208fee0ad657"));
         AddQuest(sessionId, TicketChapter, QuestStatusEnum.Started);
         var pmc = _saveServer.GetProfile(sessionId).CharacterData!.PmcData!;
-        pmc.TradersInfo![Traders.KERMAN] = new TraderInfo { LoyaltyLevel = 1, Standing = 0, Unlocked = true };
+        pmc.TradersInfo![Traders.KERMAN] = new TraderInfo
+        {
+            LoyaltyLevel = 1,
+            Standing = 0,
+            Unlocked = true,
+        };
         pmc.Hideout = new Hideout { Areas = [new BotHideoutArea { Type = HideoutAreas.IntelligenceCenter, Level = built ? 1 : 0 }] };
 
         _questHelper.GetClientQuests(sessionId);
