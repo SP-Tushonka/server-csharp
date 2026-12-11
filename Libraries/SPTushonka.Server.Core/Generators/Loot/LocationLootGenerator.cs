@@ -342,7 +342,8 @@ public class LocationLootGenerator(
             containerDistribution.Add(new ProbabilityObject<string, double>(containerId, value, value));
         }
 
-        chosenContainerIds.AddRange(containerDistribution.Draw((int)containerData.ChosenCount));
+        // A container left in the pool can be drawn again, which spawns fewer containers than the group asked for
+        chosenContainerIds.AddRange(containerDistribution.DrawAndRemove((int)containerData.ChosenCount));
 
         return chosenContainerIds;
     }

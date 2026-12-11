@@ -128,6 +128,24 @@ public class LocationLootGeneratorTests
         Assert.That(containers.Sum(container => container.Items!.Count()), Is.GreaterThan(0));
     }
 
+    [Test]
+    public void GenerateStaticContainers_RandomisedGroups_SpawnEachContainerOnce()
+    {
+        var woods = _locations.GetLocation("woods")!;
+
+        for (var raid = 0; raid < 20; raid++)
+        {
+            var containers = _generator.GenerateStaticContainers("woods", _cloner.Clone(woods.StaticAmmo)!);
+            var repeated = containers
+                .Where(container => container.IsContainer == true)
+                .GroupBy(container => container.Id)
+                .Where(group => group.Count() > 1)
+                .Select(group => group.Key);
+
+            Assert.That(repeated, Is.Empty);
+        }
+    }
+
     private HashSet<(double, double, double)> LoosePositions(string locationId)
     {
         var looseLoot = _locations.GetLocation(locationId)!.LooseLoot!.Value!;
