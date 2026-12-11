@@ -71,14 +71,14 @@
                                 <button class="s-tab-view__tab @TabState(contents.Count, !showingLinked)" @onclick="() => _linkedTab = false">
                                     <span class="s-tab-view__tab-content">
                                         <div class="textures-icon textures-icon--tinted s-tab-view__tab-icon" style="@TintedIcon("ExpansionsHub_Offers_Icon.png")"></div>
-                                        <span class="s-tab-view__tab-header">Edition contents</span>
+                                        <span class="s-tab-view__tab-header">@TarcoinStoreService.Localise("widgets.catalogItemDetails.tabs.composition", Language)</span>
                                         <span class="s-tab-view__tab-badge">(@contents.Count)</span>
                                     </span>
                                 </button>
                                 <button class="s-tab-view__tab @TabState(linked.Count, showingLinked)" @onclick="() => _linkedTab = true">
                                     <span class="s-tab-view__tab-content">
                                         <div class="textures-icon textures-icon--tinted s-tab-view__tab-icon" style="@TintedIcon("ExpansionsHub_Offers_Icon.png")"></div>
-                                        <span class="s-tab-view__tab-header">Linked bundles</span>
+                                        <span class="s-tab-view__tab-header">@TarcoinStoreService.Localise("widgets.catalogItemDetails.tabs.linkedComposition", Language)</span>
                                         <span class="s-tab-view__tab-badge">(@linked.Count)</span>
                                     </span>
                                 </button>
@@ -122,7 +122,7 @@
                                                             <div class="product-horizontal-carousel__cta">
                                                                 <div class="textures-icon textures-icon--tinted product-horizontal-carousel__cta-icon"
                                                                      style="@TintedIcon("ExpansionsHub_Links_MoveTo_Icon.png")"></div>
-                                                                <span>Visit</span>
+                                                                <span>@TarcoinStoreService.Localise("entities.product.carousel.goTo", Language)</span>
                                                             </div>
                                                         </div>
                                                     </a>

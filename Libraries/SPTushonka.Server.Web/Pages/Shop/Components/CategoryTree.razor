@@ -1,7 +1,10 @@
 ﻿@using SPTarkov.Server.Core.Models.Eft.Game
+@using SPTarkov.Server.Core.Services.Commerce
+
+@inject TarcoinStoreService TarcoinStoreService
 
 <aside class="catalog-shell__sidebar">
-    <div class="catalog-shell__sidebar-header">Categories</div>
+    <div class="catalog-shell__sidebar-header">@TarcoinStoreService.Localise("common.categories", Language)</div>
 
     <div class="category-tree relative main-drop-shadow">
         <div class="category-tree__roots">
@@ -61,4 +64,7 @@
 
     [Parameter]
     public EventCallback<ShopMenuItem> OnSelect { get; set; }
+
+    [CascadingParameter(Name = "ShopLanguage")]
+    public string Language { get; set; } = "en";
 }

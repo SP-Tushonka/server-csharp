@@ -64,7 +64,7 @@
                 <div class="product-card__price-row">
                     @if (Purchased)
                     {
-                        <span class="product-card__received">Received</span>
+                        <span class="product-card__received">@TarcoinStoreService.Localise("common.status.received", Language)</span>
                     }
                     else if (!ShopFormat.IsTarcoinPriced(Block))
                     {

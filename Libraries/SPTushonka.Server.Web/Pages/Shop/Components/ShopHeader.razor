@@ -1,4 +1,5 @@
 ﻿@using Microsoft.JSInterop
+@using SPTarkov.Server.Core.Services.Commerce
 <div class="main-header the-header__global-header main-layout__global-header">
     <div class="main-header__left">
         <button class="tab btn-grid-overlay tab--active">
@@ -6,12 +7,12 @@
                 <span class="tab__icon-container">
                     <img class="textures-icon tab__icon" src="/files/shop/ExpansionsHub_MainTab_Store_Icon_2.png" alt=""/>
                 </span>
-                <span class="tab__label">Store</span>
+                <span class="tab__label">@TarcoinStoreService.Localise("layout.header.tabs.shop", Language)</span>
             </span>
         </button>
     </div>
 
-    <div class="main-header__title">Expansion Hub</div>
+    <div class="main-header__title">@TarcoinStoreService.Localise("layout.header.shopName", Language)</div>
 
     <div class="main-header__actions">
         <div class="the-header__balance">
@@ -30,7 +31,7 @@
 
         <div class="main-header__logout">
             <button class="btn btn--secondary btn--size--med main-header__exit" @onclick="Exit">
-                <span class="btn-text">Exit</span>
+                <span class="btn-text">@TarcoinStoreService.Localise("common.actions.exit", Language)</span>
                 <div class="texture btn-texture" style="background-image: url(/files/shop/ExpansionsHub_MainButton_172_Background_1.png);"></div>
             </button>
         </div>
@@ -38,6 +39,7 @@
 </div>
 
 @inject IJSRuntime JS
+@inject TarcoinStoreService TarcoinStoreService
 
 @code {
     private async Task Exit()
@@ -47,4 +49,7 @@
 
     [Parameter]
     public int Balance { get; set; }
+
+    [CascadingParameter(Name = "ShopLanguage")]
+    public string Language { get; set; } = "en";
 }

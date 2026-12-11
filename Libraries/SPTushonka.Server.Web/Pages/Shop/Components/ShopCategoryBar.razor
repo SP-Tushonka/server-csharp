@@ -1,4 +1,8 @@
-﻿<div class="main-layout__item-nav">
+﻿@using SPTarkov.Server.Core.Services.Commerce
+
+@inject TarcoinStoreService TarcoinStoreService
+
+<div class="main-layout__item-nav">
     <div class="main-layout__item-nav__block main-layout__item-nav__block-1">
         <div class="s-category-header">
             @* An invisible copy of the title reserves this line, so the header keeps its height
@@ -24,7 +28,7 @@
         @if (!string.IsNullOrEmpty(BackUrl))
         {
             <a class="btn btn--secondary btn--size--med catalog-item-nav__back-btn" href="@BackUrl">
-                <span class="btn-text">Back</span>
+                <span class="btn-text">@TarcoinStoreService.Localise("common.actions.back", Language)</span>
                 <div class="texture btn-texture" style="background-image: url(/files/shop/ExpansionsHub_MainButton_172_Background_1.png);"></div>
             </a>
         }
@@ -40,4 +44,7 @@
 
     [Parameter]
     public string? BackUrl { get; set; }
+
+    [CascadingParameter(Name = "ShopLanguage")]
+    public string Language { get; set; } = "en";
 }
