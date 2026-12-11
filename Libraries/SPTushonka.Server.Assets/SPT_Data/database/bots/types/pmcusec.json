@@ -616,7 +616,6 @@
         "RecoilYMax": 1
       },
       "Shoot": {
-        "MAX_SUCCESS_GRENADE_LAUNCHER_SHOOT_ATTEMPTS": 0,
         "RECOIL_TIME_NORMALIZE": 1,
         "RECOIL_PER_METER": 0.02,
         "MAX_RECOIL_PER_METER": 0.04,
@@ -1148,7 +1147,6 @@
         "RecoilYMax": 1
       },
       "Shoot": {
-        "MAX_SUCCESS_GRENADE_LAUNCHER_SHOOT_ATTEMPTS": 0,
         "RECOIL_TIME_NORMALIZE": 1,
         "RECOIL_PER_METER": 0.02,
         "MAX_RECOIL_PER_METER": 0.04,
@@ -1681,7 +1679,6 @@
         "RecoilYMax": 1
       },
       "Shoot": {
-        "MAX_SUCCESS_GRENADE_LAUNCHER_SHOOT_ATTEMPTS": 0,
         "RECOIL_TIME_NORMALIZE": 1,
         "RECOIL_PER_METER": 0.02,
         "MAX_RECOIL_PER_METER": 0.04,
@@ -1867,8 +1864,7 @@
         "ShotgunFireDistancePref": 50.0,
         "RifleFireDistancePref": 100.0,
         "AccuratySpeed": 0.2,
-        "WaitInCoverBetweenShotsSec": 0.3,
-        "GainSightCoef": 1.2
+        "WaitInCoverBetweenShotsSec": 0.3
       },
       "Cover": {
         "RETURN_TO_ATTACK_AFTER_AMBUSH_MIN": 20.0,
@@ -1977,8 +1973,7 @@
         "RESET_TIMER_DIST": 17.0,
         "HEAR_DELAY_WHEN_PEACE": 0.0,
         "HEAR_DELAY_WHEN_HAVE_SMT": 0.0,
-        "LOOK_ONLY_DANGER_DELTA": 9.0,
-        "GUNSHOT_HEARING_COEF": 0.7
+        "LOOK_ONLY_DANGER_DELTA": 9.0
       },
       "Lay": {
         "CHECK_SHOOT_WHEN_LAYING": false,
@@ -2121,9 +2116,7 @@
         "HOW_WORK_OVER_DEAD_BODY": 2,
         "ACTIVE_FOLLOW_PLAYER_EVENTS": false,
         "SDIST_TO_DELIVER_INFO_WHEN_ENEMY": 2500.0,
-        "AGGRESSOR_LOYALTY_BONUS": 0.0,
-        "HEARD_HOLD_SEC": 7.0,
-        "HEARD_IGNORE_SEC": 2.5
+        "AGGRESSOR_LOYALTY_BONUS": 0.0
       },
       "Move": {
         "BASE_ROTATE_SPEED": 270.0,
@@ -2211,7 +2204,6 @@
         "RecoilYMax": 1.0
       },
       "Shoot": {
-        "MAX_SUCCESS_GRENADE_LAUNCHER_SHOOT_ATTEMPTS": 0,
         "RECOIL_TIME_NORMALIZE": 1.0,
         "RECOIL_PER_METER": 0.02,
         "MAX_RECOIL_PER_METER": 0.04,
@@ -2247,10 +2239,7 @@
         "REPAIR_MALFUNCTION_IMMEDIATE_CHANCE": 25,
         "DELAY_BEFORE_EXAMINE_MALFUNCTION": 0.5,
         "DELAY_BEFORE_FIX_MALFUNCTION": 0.5,
-        "DITANCE_TO_OFF_AUTO_FIRE": 95.0,
-        "MISS_AFTER_SPRINT": true,
-        "MISS_TO_HEAD": true,
-        "MISS_ON_TRANSITION": true
+        "DITANCE_TO_OFF_AUTO_FIRE": 95.0
       }
     }
   },
