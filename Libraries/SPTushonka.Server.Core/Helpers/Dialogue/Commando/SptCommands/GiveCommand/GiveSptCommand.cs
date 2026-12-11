@@ -26,6 +26,7 @@ public class GiveSptCommand(
     ItemFilterService itemFilterService,
     MailSendService mailSendService,
     LocaleService localeService,
+    TarcoinStoreService tarcoinStoreService,
     ICloner cloner
 ) : ISptCommand
 {
@@ -248,6 +249,12 @@ public class GiveSptCommand(
             return new ValueTask<string>(request.DialogId);
         }
 
+        // Coins sent as items would sit in the stash and only reach the balance when the next raid ends
+        if (checkedItem.Value.Id == ItemTpl.MONEY_TARCOIN)
+        {
+            return CreditTarcoins(commandHandler, sessionId, request, quantity);
+        }
+
         List<Item> itemsToSend = [];
         var preset = presetHelper.GetDefaultPreset(checkedItem.Value.Id);
         if (preset is not null && !_excludedPresetItems.Contains(checkedItem.Value.Id))
@@ -322,6 +329,27 @@ public class GiveSptCommand(
         mailSendService.SendSystemMessageToPlayer(sessionId, $"SPT GIVE DELIVERY: {item}", itemsToSend);
 
         return new ValueTask<string>(request.DialogId);
+    }
+
+    /// <summary>
+    ///     Add TarCoins to the player's Expansions balance
+    /// </summary>
+    /// <param name="commandHandler">Bot that answers the player</param>
+    /// <param name="sessionId">Session of the player</param>
+    /// <param name="request">Chat message that held the command</param>
+    /// <param name="quantity">Coins to add</param>
+    /// <returns>Dialog id of the request</returns>
+    protected async ValueTask<string> CreditTarcoins(
+        UserDialogInfo commandHandler,
+        MongoId sessionId,
+        SendMessageRequest request,
+        int quantity
+    )
+    {
+        await tarcoinStoreService.CreditAsync(sessionId, quantity);
+        mailSendService.SendUserMessageToPlayer(sessionId, commandHandler, $"Added {quantity} TarCoins to your balance.");
+
+        return request.DialogId;
     }
 
     /// <summary>

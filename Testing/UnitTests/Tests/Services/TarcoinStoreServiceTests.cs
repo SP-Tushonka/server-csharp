@@ -1,7 +1,10 @@
 using NUnit.Framework;
+using SPTarkov.Server.Core.Helpers.Dialogue;
+using SPTarkov.Server.Core.Helpers.Dialogue.Commando.SptCommands.GiveCommand;
 using SPTarkov.Server.Core.Models.Common;
 using SPTarkov.Server.Core.Models.Eft.Common;
 using SPTarkov.Server.Core.Models.Eft.Common.Tables;
+using SPTarkov.Server.Core.Models.Eft.Dialog;
 using SPTarkov.Server.Core.Models.Eft.Game;
 using SPTarkov.Server.Core.Models.Eft.Profile;
 using SPTarkov.Server.Core.Models.Enums;
@@ -286,5 +289,35 @@ public class TarcoinStoreServiceTests
         Assert.That(deposited, Is.EqualTo(8));
         Assert.That(_service.GetBalance(sessionId), Is.EqualTo(18));
         Assert.That(scav.Inventory.Items, Is.EqualTo(new[] { roubles }));
+    }
+
+    [Test]
+    public async Task GiveCommand_Tarcoins_AddsThemToTheBalance()
+    {
+        var sessionId = await DeveloperProfile.Create("Bear");
+        var balance = _service.GetBalance(sessionId);
+        var commando = DI.GetInstance().GetService<CommandoDialogChatBot>().GetChatBot();
+
+        await DI.GetInstance()
+            .GetService<GiveSptCommand>()
+            .PerformAction(
+                commando,
+                sessionId,
+                new SendMessageRequest
+                {
+                    DialogId = commando.Id.ToString(),
+                    Type = MessageType.UserMessage,
+                    Text = $"spt give {ItemTpl.MONEY_TARCOIN} 1000",
+                    ReplyTo = "",
+                }
+            );
+
+        var mailedItems = DI.GetInstance()
+            .GetService<SaveServer>()
+            .GetProfile(sessionId)
+            .DialogueRecords!.Values.SelectMany(dialogue => dialogue.Messages ?? [])
+            .SelectMany(message => message.Items?.Data ?? []);
+        Assert.That(_service.GetBalance(sessionId), Is.EqualTo(balance + 1000));
+        Assert.That(mailedItems.Select(item => item.Template), Has.No.Member(ItemTpl.MONEY_TARCOIN));
     }
 }
