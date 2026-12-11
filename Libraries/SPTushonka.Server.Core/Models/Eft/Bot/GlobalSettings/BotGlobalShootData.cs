@@ -26,7 +26,7 @@ public record BotGlobalShootData
     public float? MaxTimeSeenToSwitchToGrenadeLauncher { get; set; }
 
     [JsonPropertyName("MAX_SUCCESS_GRENADE_LAUNCHER_SHOOT_ATTEMPTS")]
-    public uint MaxSuccessGrenadeLauncherShootAttempts { get; set; }
+    public uint? MaxSuccessGrenadeLauncherShootAttempts { get; set; }
 
     [JsonPropertyName("SHOOT_PROBABILITY_GRENADE_LAUNCHER")]
     public float? ShootProbabilityGrenadeLauncher { get; set; }
