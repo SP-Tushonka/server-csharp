@@ -90,13 +90,7 @@ public class CreateProfileService(
             pmcData.Achievements.TryAdd(achievementId, unlockedAt);
         }
 
-        if (account.CharacterData.PmcData.Prestige is not null)
-        {
-            pmcData.Prestige = account.CharacterData.PmcData.Prestige;
-            pmcData.Info.PrestigeLevels = account.CharacterData.PmcData.Info.PrestigeLevels;
-            pmcData.Info.SelectedPrestigeGameMode = account.CharacterData.PmcData.Info.SelectedPrestigeGameMode;
-            pmcData.Info.UpdateShownPrestige();
-        }
+        PrestigeHelper.CarryOverPrestige(account.CharacterData.PmcData, pmcData);
 
         UpdateInventoryEquipmentId(pmcData);
 

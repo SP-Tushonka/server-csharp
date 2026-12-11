@@ -9,6 +9,7 @@ using SPTarkov.Server.Core.Models.Eft.Profile;
 using SPTarkov.Server.Core.Models.Enums;
 using SPTarkov.Server.Core.Models.Spt.Tables;
 using SPTarkov.Server.Core.Servers;
+using CharacterInfo = SPTarkov.Server.Core.Models.Eft.Common.Tables.Info;
 
 namespace UnitTests.Tests.Helpers;
 
@@ -65,6 +66,49 @@ public class PrestigeHelperTests
         Assert.That(migrated["PrestigeLevels"]!["regular"]!.GetValue<int>(), Is.EqualTo(0));
         Assert.That(migrated["SelectedPrestigeGameMode"]!.GetValue<string>(), Is.EqualTo("pve"));
         Assert.That(migration.CanMigrate(profile, []), Is.False);
+    }
+
+    [Test]
+    public void CarryOverPrestige_ProfileSavedBeforeModes_KeepsItsLevelAsPve()
+    {
+        var levels = DI.GetInstance().GetService<TemplateTable>().Prestige.Elements!;
+        var oldPmc = new PmcData
+        {
+            Info = new CharacterInfo { PrestigeLevel = 1 },
+            Prestige = new Dictionary<string, long> { ["672df12f97f0469cea52f55e"] = 5 },
+        };
+        var newPmc = new PmcData { Info = new CharacterInfo() };
+
+        PrestigeHelper.CarryOverPrestige(oldPmc, newPmc);
+
+        Assert.That(newPmc.Prestige, Is.EqualTo(new Dictionary<string, long> { [levels[0].Id] = 5 }));
+        Assert.That(newPmc.Info.PrestigeLevels![PrestigeGameModes.Pve], Is.EqualTo(1));
+        Assert.That(newPmc.Info.PrestigeLevels[PrestigeGameModes.Regular], Is.EqualTo(0));
+        Assert.That(newPmc.Info.SelectedPrestigeGameMode, Is.EqualTo(PrestigeGameModes.Pve));
+        Assert.That(newPmc.Info.PrestigeLevel, Is.EqualTo(1));
+    }
+
+    [Test]
+    public void CarryOverPrestige_ProfileWithLevelsPerMode_CopiesThem()
+    {
+        var levels = DI.GetInstance().GetService<TemplateTable>().Prestige.Elements!;
+        var oldPmc = new PmcData
+        {
+            Info = new CharacterInfo
+            {
+                PrestigeLevel = 2,
+                PrestigeLevels = new Dictionary<string, int> { [PrestigeGameModes.Regular] = 0, [PrestigeGameModes.Pve] = 2 },
+                SelectedPrestigeGameMode = PrestigeGameModes.Pve,
+            },
+            Prestige = new Dictionary<string, long> { [levels[0].Id] = 5, [levels[1].Id] = 6 },
+        };
+        var newPmc = new PmcData { Info = new CharacterInfo() };
+
+        PrestigeHelper.CarryOverPrestige(oldPmc, newPmc);
+
+        Assert.That(newPmc.Prestige, Is.EqualTo(oldPmc.Prestige));
+        Assert.That(newPmc.Info.PrestigeLevels![PrestigeGameModes.Pve], Is.EqualTo(2));
+        Assert.That(newPmc.Info.PrestigeLevel, Is.EqualTo(2));
     }
 
     [Test]

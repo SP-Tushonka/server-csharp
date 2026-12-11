@@ -4,7 +4,9 @@ using SPTarkov.Server.Core.DisabledModdedContent;
 using SPTarkov.Server.Core.DisabledModdedContent.Handlers;
 using SPTarkov.Server.Core.Extensions;
 using SPTarkov.Server.Core.Helpers.Commerce;
+using SPTarkov.Server.Core.Migration.Migrations._5._0;
 using SPTarkov.Server.Core.Models.Common;
+using SPTarkov.Server.Core.Models.Eft.Common;
 using SPTarkov.Server.Core.Models.Eft.Common.Tables;
 using SPTarkov.Server.Core.Models.Eft.Profile;
 using SPTarkov.Server.Core.Models.Enums;
@@ -37,6 +39,38 @@ public class PrestigeHelper(
         new("68d3fe84757f8967ec09099b"),
         new("68d3ff840531ed76e808866c"),
     ];
+
+    /// <summary>
+    ///     Copy the prestige a profile holds onto the profile that replaces it in a wipe. A profile flagged for a wipe
+    ///     loads without its migrations, so it can still hold one level for all modes and the prestige ids of 4.1
+    /// </summary>
+    /// <param name="oldPmc">Pmc of the profile being wiped</param>
+    /// <param name="newPmc">Pmc of the profile replacing it</param>
+    public static void CarryOverPrestige(PmcData oldPmc, PmcData newPmc)
+    {
+        if (oldPmc.Prestige is null || oldPmc.Info is null || newPmc.Info is null)
+        {
+            return;
+        }
+
+        newPmc.Prestige = [];
+        foreach (var (prestigeId, claimedAt) in oldPmc.Prestige)
+        {
+            newPmc.Prestige.TryAdd(RekeyPrestigeLevels.NewPrestigeIds.GetValueOrDefault(prestigeId, prestigeId), claimedAt);
+        }
+
+        var singleLevel = oldPmc.Info.PrestigeLevel ?? 0;
+        if (oldPmc.Info.PrestigeLevels is null && singleLevel > 0)
+        {
+            newPmc.Info.SelectedPrestigeGameMode = PrestigeGameModes.Pve;
+            newPmc.Info.SetPrestigeLevel(PrestigeGameModes.Pve, singleLevel);
+            return;
+        }
+
+        newPmc.Info.PrestigeLevels = oldPmc.Info.PrestigeLevels;
+        newPmc.Info.SelectedPrestigeGameMode = oldPmc.Info.SelectedPrestigeGameMode;
+        newPmc.Info.UpdateShownPrestige();
+    }
 
     public void ProcessPendingPrestige(SptProfile oldProfile, SptProfile newProfile, PendingPrestige prestige)
     {
