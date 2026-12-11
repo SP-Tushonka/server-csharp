@@ -228,8 +228,8 @@ public record GenerationWeightingItems
     public GenerationData? SecureLoot { get; set; }
 
     /// <summary>
-    ///     Full ammo stacks the secure container holds for each weapon, keyed by weapon slot.
-    ///     A slot without an entry uses the bot config stack count
+    ///     Full ammo stacks the secure container holds for each weapon, keyed by weapon template or weapon slot.
+    ///     A weapon without an entry uses its slot's, a slot without an entry uses the bot config stack count
     /// </summary>
     [JsonPropertyName("secureAmmoStacks")]
     public Dictionary<string, GenerationData>? SecureAmmoStacks { get; set; }
@@ -242,8 +242,8 @@ public record GenerationWeightingItems
     public Dictionary<string, GenerationData>? ChamberedRounds { get; set; }
 
     /// <summary>
-    ///     Loose stacks of spare rounds for a weapon without a detachable magazine, keyed by weapon slot.
-    ///     A slot without an entry gets rounds from the magazine weights
+    ///     Loose stacks of spare rounds for a weapon without a detachable magazine, keyed by weapon template or weapon slot.
+    ///     A weapon without an entry uses its slot's, a slot without an entry gets rounds from the magazine weights
     /// </summary>
     [JsonPropertyName("looseAmmoStacks")]
     public Dictionary<string, GenerationData>? LooseAmmoStacks { get; set; }

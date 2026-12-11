@@ -97,6 +97,8 @@ public static class GenerationCountHelpers
             var fullStack = Math.Max(ammo.Properties?.StackMaxSize ?? 1, 1);
             var stacks = items.Where(item => item._tpl == ammoTpl && item.parentId is not null && containers.ContainsKey(item.parentId)).ToList();
             Increment(bot, $"looseAmmo/{slot}", stacks.Count);
+            // One slot can hold a shotgun with a stack or two and a grenade launcher with a dozen
+            Increment(bot, $"looseAmmo/{weapon!._tpl}", stacks.Count);
             foreach (var stack in stacks)
             {
                 Place(bot, $"looseAmmo/{slot}", containers[stack.parentId!]);
@@ -203,6 +205,7 @@ public static class GenerationCountHelpers
             if (ammoTpl is not null)
             {
                 Increment(bot, $"secureAmmo/{slot}", secureItems.Count(item => item._tpl == ammoTpl));
+                Increment(bot, $"secureAmmo/{weapon!._tpl}", secureItems.Count(item => item._tpl == ammoTpl));
             }
         }
     }
@@ -244,6 +247,12 @@ public static class GenerationCountHelpers
 
         foreach (var (category, histogram) in bot.GenerationCounts)
         {
+            // A weapon seen on too few bots falls back to the weights of its slot
+            if (IsWeaponKey(category) && histogram.Values.Sum() < MinimumSamples)
+            {
+                continue;
+            }
+
             var learned = histogram.OrderBy(entry => entry.Key).ToDictionary(entry => (double)entry.Key, entry => (double)entry.Value);
             if (category.StartsWith("secureAmmo/"))
             {
@@ -288,6 +297,13 @@ public static class GenerationCountHelpers
                 default: weights.BackpackLoot = Learned(weights.BackpackLoot, learned); break;
             }
         }
+    }
+
+    private static bool IsWeaponKey(string category)
+    {
+        var slash = category.IndexOf('/');
+
+        return slash > 0 && MongoId.IsValidMongoId(category[(slash + 1)..]);
     }
 
     // A few bots carry a stray stack outside the usual range, so the outer percent on each side is left out

@@ -805,7 +805,10 @@ public class BotInventoryGenerator(
         RemoveChamberedRound(generatedWeapon.Weapon, itemGenerationWeights.Items.ChamberedRounds?.GetValueOrDefault(weaponSlot.Slot.ToString()));
         botInventory.Items.AddRange(generatedWeapon.Weapon);
 
-        var secureAmmoWeights = itemGenerationWeights.Items.SecureAmmoStacks?.GetValueOrDefault(weaponSlot.Slot.ToString());
+        var weaponTpl = generatedWeapon.Weapon[0].Template.ToString();
+        var secureAmmoWeights =
+            itemGenerationWeights.Items.SecureAmmoStacks?.GetValueOrDefault(weaponTpl)
+            ?? itemGenerationWeights.Items.SecureAmmoStacks?.GetValueOrDefault(weaponSlot.Slot.ToString());
         int? secureAmmoStacks = secureAmmoWeights?.Weights is null ? null : (int)weightedRandomHelper.GetWeightedValue(secureAmmoWeights.Weights);
 
         botWeaponGenerator.AddExtraMagazinesToInventory(
@@ -820,7 +823,7 @@ public class BotInventoryGenerator(
                 [EquipmentSlots.TacticalVest, EquipmentSlots.Pockets],
                 weightedRandomHelper
             ),
-            GetLooseAmmo(itemGenerationWeights.Items, weaponSlot.Slot.ToString())
+            GetLooseAmmo(itemGenerationWeights.Items, weaponSlot.Slot.ToString(), weaponTpl)
         );
     }
 
@@ -832,7 +835,21 @@ public class BotInventoryGenerator(
     /// <returns>Loose ammo to add, null when the bot type has no weights for the slot</returns>
     protected LooseAmmoGeneration? GetLooseAmmo(GenerationWeightingItems weights, string weaponSlot)
     {
-        var stackWeights = weights.LooseAmmoStacks?.GetValueOrDefault(weaponSlot);
+        return GetLooseAmmo(weights, weaponSlot, null);
+    }
+
+    /// <summary>
+    ///     Draw the loose stacks of spare rounds a weapon carries, from its own weights or those of its slot
+    /// </summary>
+    /// <param name="weights">Generation weights of the bot</param>
+    /// <param name="weaponSlot">Slot the weapon is in</param>
+    /// <param name="weaponTpl">Template of the weapon</param>
+    /// <returns>Loose ammo to add, null when the bot type has no weights for the weapon or its slot</returns>
+    protected LooseAmmoGeneration? GetLooseAmmo(GenerationWeightingItems weights, string weaponSlot, string? weaponTpl)
+    {
+        var stackWeights =
+            (weaponTpl is null ? null : weights.LooseAmmoStacks?.GetValueOrDefault(weaponTpl))
+            ?? weights.LooseAmmoStacks?.GetValueOrDefault(weaponSlot);
         if (stackWeights?.Weights is null)
         {
             return null;
