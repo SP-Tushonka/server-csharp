@@ -1,4 +1,9 @@
 using NUnit.Framework;
+using SPTarkov.Server.Core.Models.Common;
+using SPTarkov.Server.Core.Models.Eft.Common;
+using SPTarkov.Server.Core.Models.Eft.Common.Tables;
+using SPTarkov.Server.Core.Models.Enums;
+using SPTarkov.Server.Core.Models.Spt.Tables;
 using SPTarkov.Server.Core.Services;
 using SPTarkov.Server.Core.Services.InRaid;
 
@@ -36,6 +41,34 @@ public class LocationLifecycleServiceTests
         // In code, scav side string used for extracts is "savage"
         Assert.IsTrue(_locationLifecycle.IsSide("SAVAGE", "savage"));
         Assert.IsTrue(_locationLifecycle.IsSide("savage", "savage"));
+    }
+
+    [Test]
+    public void CompleteTutorialQuestConditions_StartedTutorialQuest_RecordsItsObjective()
+    {
+        var questId = new MongoId(DI.GetInstance().GetService<GlobalTable>().Configuration.Tutorial.TutorAutoStartQuestId);
+        var quest = DI.GetInstance().GetService<TemplateTable>().Quests[questId];
+        var pmc = new PmcData
+        {
+            Quests =
+            [
+                new QuestStatus
+                {
+                    QId = questId,
+                    StartTime = 1,
+                    Status = QuestStatusEnum.Started,
+                    StatusTimers = [],
+                },
+            ],
+        };
+
+        _locationLifecycle.CompleteTutorialQuestConditions(pmc);
+        _locationLifecycle.CompleteTutorialQuestConditions(pmc);
+
+        Assert.That(
+            pmc.Quests[0].CompletedConditions,
+            Is.EqualTo(quest.Conditions.AvailableForFinish.Select(condition => condition.Id.ToString()))
+        );
     }
 
     [Test]

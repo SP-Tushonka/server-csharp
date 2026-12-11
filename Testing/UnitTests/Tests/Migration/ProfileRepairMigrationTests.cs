@@ -55,6 +55,34 @@ public class ProfileRepairMigrationTests
         Assert.That(CanMigrate(migration, profile), Is.False);
     }
 
+    [TestCase(4, true)]
+    [TestCase(2, false)]
+    public void RestoreTutorialObjective_TutorialQuestWithoutItsObjective_RecordsItOnlyWhenCompleted(int status, bool expected)
+    {
+        var tutorialQuest = DI.GetInstance().GetService<GlobalTable>().Configuration.Tutorial.TutorAutoStartQuestId;
+        var objectives = DI.GetInstance()
+            .GetService<TemplateTable>()
+            .Quests[new MongoId(tutorialQuest)]
+            .Conditions.AvailableForFinish.Select(condition => condition.Id.ToString());
+        var migration = new RestoreTutorialObjective(
+            DI.GetInstance().GetService<GlobalTable>(),
+            DI.GetInstance().GetService<TemplateTable>()
+        );
+        var profile = Profile(Quest(tutorialQuest, status));
+
+        Assert.That(CanMigrate(migration, profile), Is.EqualTo(expected));
+        if (!expected)
+        {
+            return;
+        }
+
+        migration.Migrate(profile);
+
+        var completed = profile["characters"]!["pmc"]!["Quests"]![0]!["completedConditions"]!.AsArray();
+        Assert.That(completed.Select(condition => condition!.GetValue<string>()), Is.EqualTo(objectives));
+        Assert.That(CanMigrate(migration, profile), Is.False);
+    }
+
     [TestCase(2, true)]
     [TestCase(4, true)]
     [TestCase(5, false)]

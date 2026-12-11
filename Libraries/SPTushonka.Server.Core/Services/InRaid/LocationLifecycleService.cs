@@ -471,6 +471,8 @@ public class LocationLifecycleService(
             pmcProfile.Info.Experience = (pmcProfile.Info.Experience ?? 0) + inRaidConfig.TutorialExperience;
             pmcProfile.Info.Level = profileHelper.GetLevelFromExperience(pmcProfile.Info.Experience.Value);
 
+            CompleteTutorialQuestConditions(pmcProfile);
+
             logger.Debug($"Tutorial finished for {sessionId}");
 
             return;
@@ -541,6 +543,31 @@ public class LocationLifecycleService(
         // Save and backup the profile on raid end
         await saveServer.SaveProfileAsync(sessionId, cancellationToken);
         await backupService.InitializeAsync(cancellationToken);
+    }
+
+    /// <summary>
+    ///     Mark the objectives of the tutorial quest as done. The raid's own profile is thrown away, and the client
+    ///     shows an objective the profile never recorded as failed once the quest is completed
+    /// </summary>
+    /// <param name="pmcProfile">Pmc profile that finished the tutorial</param>
+    public void CompleteTutorialQuestConditions(PmcData pmcProfile)
+    {
+        var questId = new MongoId(globalTable.Configuration.Tutorial.TutorAutoStartQuestId);
+        var profileQuest = pmcProfile.Quests?.FirstOrDefault(quest => quest.QId == questId);
+        if (profileQuest is null || !templateTable.Quests.TryGetValue(questId, out var quest))
+        {
+            return;
+        }
+
+        profileQuest.CompletedConditions ??= [];
+        foreach (var condition in quest.Conditions.AvailableForFinish)
+        {
+            var conditionId = condition.Id.ToString();
+            if (!profileQuest.CompletedConditions.Contains(conditionId))
+            {
+                profileQuest.CompletedConditions.Add(conditionId);
+            }
+        }
     }
 
     /// <summary>
