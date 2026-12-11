@@ -128,15 +128,20 @@ public class NotificationSendHelper(
 
         // Get all dialogs with pmcs/traders player has
         var dialogueData = saveServer.GetProfile(sessionId).DialogueRecords;
-
-        // Ensure empty dialog exists based on sender details passed in
-        if (dialogueData?.TryAdd(dialogKey, GetEmptyDialogTemplate(dialogKey, messageType, senderDetails)) ?? false)
+        if (dialogueData is null)
         {
-            return dialogueData[dialogKey];
+            logger.Error($"Could not get dialog for player Id: {sessionId}. DialogueRecords is null.");
+            return null;
         }
 
-        logger.Error($"Could not add dialog key: {dialogKey.ToString()} to dialogueData for player Id: {sessionId.ToString()}.");
-        return null;
+        // Ensure empty dialog exists based on sender details passed in
+        if (!dialogueData.TryGetValue(dialogKey, out var dialog))
+        {
+            dialog = GetEmptyDialogTemplate(dialogKey, messageType, senderDetails);
+            dialogueData[dialogKey] = dialog;
+        }
+
+        return dialog;
     }
 
     /// <summary>
