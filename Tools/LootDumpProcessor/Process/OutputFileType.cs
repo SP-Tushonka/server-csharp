@@ -6,4 +6,5 @@ public enum OutputFileType
     StaticContainer,
     StaticLoot,
     StaticAmmo,
+    Statics,
 }

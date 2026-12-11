@@ -8,6 +8,12 @@ public class Config
     [JsonPropertyName("serverItemsJsonLocation")]
     public string? ServerItemsJsonLocation { get; set; }
 
+    /// <summary>
+    ///     SPT_Data folder of the server, read for container groups and their randomisation settings
+    /// </summary>
+    [JsonPropertyName("serverDataLocation")]
+    public string? ServerDataLocation { get; set; }
+
     [JsonPropertyName("threads")]
     public int Threads { get; set; } = 6;
 

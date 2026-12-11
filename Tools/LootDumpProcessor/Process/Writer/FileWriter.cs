@@ -73,6 +73,16 @@ public class FileWriter : IWriter
                 }
 
                 break;
+            case OutputFileType.Statics:
+                var statics = (Dictionary<string, string>)data;
+                foreach (var (key, value) in statics)
+                {
+                    if (!Directory.Exists($@"{_outputPath}\locations\{key}"))
+                        Directory.CreateDirectory($@"{_outputPath}\locations\{key}");
+                    File.WriteAllText($@"{_outputPath}\locations\{key}\statics.json", value);
+                }
+
+                break;
             default:
                 throw new ArgumentOutOfRangeException(nameof(type), type, null);
         }

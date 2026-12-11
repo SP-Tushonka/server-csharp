@@ -39,6 +39,7 @@ public class MultithreadSteppedDumpProcessor : IDumpProcessor
         // dictionary of maps, that has a dictionary of template and hit count
         var mapStaticContainersAggregated = new Dictionary<string, Dictionary<SpawnpointTemplate, int>>();
         var mapStaticContainersAggregatedLock = new object();
+        var mapContainersPerRaid = new Dictionary<string, List<HashSet<string>>>();
 
         Runners.Clear();
         // BSG changed the map data so static containers are now dynamic, so we need to scan all dumps for the static containers.
@@ -126,6 +127,7 @@ public class MultithreadSteppedDumpProcessor : IDumpProcessor
                     var containerIgnoreListExists = LootDumpProcessorContext
                         .GetConfig()
                         .ContainerIgnoreList.TryGetValue(mapId, out string[]? ignoreListForMap);
+                    var spawnedThisRaid = new HashSet<string>();
                     foreach (var dynamicStaticContainer in StaticLootProcessor.CreateDynamicStaticContainers(dataDump))
                     {
                         lock (mapStaticContainersAggregatedLock)
@@ -141,7 +143,20 @@ public class MultithreadSteppedDumpProcessor : IDumpProcessor
                             {
                                 mapAggregatedDataDict[dynamicStaticContainer] += 1;
                             }
+
+                            spawnedThisRaid.Add(dynamicStaticContainer.Id);
                         }
+                    }
+
+                    lock (mapStaticContainersAggregatedLock)
+                    {
+                        if (!mapContainersPerRaid.TryGetValue(mapId, out var raids))
+                        {
+                            raids = [];
+                            mapContainersPerRaid.Add(mapId, raids);
+                        }
+
+                        raids.Add(spawnedThisRaid);
                     }
 
                     GCHandler.Collect();
@@ -163,6 +178,9 @@ public class MultithreadSteppedDumpProcessor : IDumpProcessor
 
         // Static containers
         output.Add(OutputFileType.StaticContainer, staticContainers);
+        if (LoggerFactory.GetInstance().CanBeLogged(LogLevel.Info))
+            LoggerFactory.GetInstance().Log("Sizing container groups", LogLevel.Info);
+        output.Add(OutputFileType.Statics, ContainerGroupProcessor.CreateContainerGroups(mapContainersPerRaid, staticContainers));
         if (LoggerFactory.GetInstance().CanBeLogged(LogLevel.Info))
             LoggerFactory.GetInstance().Log("Processing ammo distribution", LogLevel.Info);
         // Ammo distribution
