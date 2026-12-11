@@ -22,4 +22,18 @@ public class AirdropLootConfigTests
             Assert.That(loot.ItemBlacklist, Does.Contain(ItemTpl.MONEY_TARCOIN), type);
         }
     }
+
+    [Test]
+    public void ItemPools_LeaveOutTarcoin()
+    {
+        var pooled = DI.GetInstance()
+            .GetService<AirdropConfig>()
+            .Loot.Values.Where(loot => loot.ItemPools is not null)
+            .SelectMany(loot => loot.ItemPools!.Values)
+            .SelectMany(pool => pool.Items.Keys)
+            .ToList();
+
+        Assert.That(pooled, Is.Not.Empty);
+        Assert.That(pooled, Does.Not.Contain(ItemTpl.MONEY_TARCOIN));
+    }
 }

@@ -143,6 +143,116 @@ public class LootGenerator(
     }
 
     /// <summary>
+    ///     Create loot from per class item pools. Each class draws its own item count and no item repeats
+    /// </summary>
+    /// <param name="itemPools">Pools keyed by item class</param>
+    /// <param name="itemBlacklist">Items to leave out</param>
+    /// <param name="blockSeasonalItemsOutOfSeason">Leave out seasonal items outside their season</param>
+    /// <returns>Items with their children in a random order</returns>
+    public List<List<Item>> CreateItemPoolLoot(
+        Dictionary<MongoId, AirdropItemPool> itemPools,
+        HashSet<MongoId> itemBlacklist,
+        bool blockSeasonalItemsOutOfSeason
+    )
+    {
+        var blacklist = new HashSet<MongoId>(itemBlacklist);
+        blacklist.UnionWith(itemFilterService.GetBlacklistedItems());
+        if (blockSeasonalItemsOutOfSeason)
+        {
+            blacklist.UnionWith(seasonalEventService.GetInactiveSeasonalEventItems());
+        }
+
+        var result = new List<List<Item>>();
+        foreach (var pool in itemPools.Values)
+        {
+            var candidates = pool
+                .Items.Where(entry => !blacklist.Contains(entry.Key) && templateTable.Items.ContainsKey(entry.Key))
+                .ToDictionary(entry => entry.Key, entry => entry.Value);
+            var count = weightedRandomHelper.GetWeightedValue(pool.Counts);
+            for (var index = 0; index < count && candidates.Count > 0; index++)
+            {
+                var tpl = weightedRandomHelper.GetWeightedValue(candidates);
+                candidates.Remove(tpl);
+                var item = CreateItemPoolItem(tpl);
+                if (item is not null)
+                {
+                    result.Add(item);
+                }
+            }
+        }
+
+        // The crate is filled in this order. Shuffled, a full crate turns away whatever comes last instead of every small item
+        return randomUtil.Shuffle(result);
+    }
+
+    /// <summary>
+    ///     Create one crate item. Weapons come as their default preset, ammo boxes full
+    /// </summary>
+    /// <param name="tpl">Template of the item</param>
+    /// <returns>Item with its children, null when a weapon has no default preset</returns>
+    protected List<Item>? CreateItemPoolItem(MongoId tpl)
+    {
+        var template = templateTable.Items[tpl];
+        List<Item> item;
+        if (itemHelper.IsOfBaseclass(tpl, BaseClasses.WEAPON))
+        {
+            var preset = presetHelper.GetDefaultPreset(tpl);
+            if (preset is null)
+            {
+                return null;
+            }
+
+            item = cloner.Clone(preset.Items)!.ReplaceIDs().ToList();
+            item.RemapRootItemId();
+            LoadWeaponMagazine(item, template);
+        }
+        else
+        {
+            var upd = new Upd { StackObjectsCount = 1 };
+            item = [new Item { Id = new MongoId(), Template = tpl, Upd = upd }];
+            if (itemHelper.IsOfBaseclass(tpl, BaseClasses.AMMO_BOX))
+            {
+                itemHelper.AddCartridgesToAmmoBox(item, template);
+            }
+            else if (template.Properties.StackMaxSize > 1)
+            {
+                upd.StackObjectsCount = randomUtil.GetInt(
+                    template.Properties.StackMinRandom ?? 1,
+                    template.Properties.StackMaxRandom ?? template.Properties.StackMaxSize
+                );
+            }
+        }
+
+        // Every part of a crate item is found in raid, cartridges included
+        foreach (var part in item)
+        {
+            part.Upd ??= new Upd();
+            part.Upd.SpawnedInSession = true;
+        }
+
+        return item;
+    }
+
+    /// <summary>
+    ///     Load a weapon's magazine with its default cartridge, a third to full
+    /// </summary>
+    /// <param name="weapon">Weapon with its parts</param>
+    /// <param name="weaponTemplate">Db template of the weapon</param>
+    protected void LoadWeaponMagazine(List<Item> weapon, TemplateItem weaponTemplate)
+    {
+        var magazine = weapon.FirstOrDefault(part => part.SlotId == "mod_magazine");
+        var cartridge = weaponTemplate.Properties?.DefAmmo;
+        if (magazine is null || cartridge is null)
+        {
+            return;
+        }
+
+        var loaded = new List<Item> { magazine };
+        itemHelper.FillMagazineWithCartridge(loaded, itemHelper.GetItem(magazine.Template).Value!, cartridge.Value, 1d / 3);
+        weapon.AddRange(loaded.Skip(1));
+    }
+
+    /// <summary>
     ///     Generate An array of items
     ///     TODO - handle ammo packs
     /// </summary>

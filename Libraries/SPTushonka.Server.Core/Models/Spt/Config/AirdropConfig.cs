@@ -102,4 +102,28 @@ public record AirdropLoot
 
     [JsonPropertyName("blockSeasonalItemsOutOfSeason")]
     public bool BlockSeasonalItemsOutOfSeason { get; set; }
+
+    /// <summary>
+    ///     Loot learned from live crates, keyed by item class. When set it replaces the counts and whitelists above
+    /// </summary>
+    [JsonPropertyName("itemPools")]
+    public Dictionary<MongoId, AirdropItemPool>? ItemPools { get; set; }
+}
+
+/// <summary>
+///     Items of one class a crate can hold
+/// </summary>
+public record AirdropItemPool
+{
+    /// <summary>
+    ///     How many items of the class a crate holds, keyed by count with the weight of each
+    /// </summary>
+    [JsonPropertyName("counts")]
+    public required Dictionary<int, double> Counts { get; set; }
+
+    /// <summary>
+    ///     Templates of the class with the weight of each
+    /// </summary>
+    [JsonPropertyName("items")]
+    public required Dictionary<MongoId, double> Items { get; set; }
 }

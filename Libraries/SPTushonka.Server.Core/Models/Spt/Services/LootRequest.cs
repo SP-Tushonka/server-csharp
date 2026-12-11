@@ -1,6 +1,7 @@
 using System.Text.Json.Serialization;
 using SPTarkov.Server.Core.Models.Common;
 using SPTarkov.Server.Core.Models.Enums;
+using SPTarkov.Server.Core.Models.Spt.Config;
 
 namespace SPTarkov.Server.Core.Models.Spt.Services;
 
@@ -95,4 +96,10 @@ public record AirdropLootRequest : LootRequest
     /// </summary>
     [JsonPropertyName("icon")]
     public AirdropTypeEnum? Icon { get; set; }
+
+    /// <summary>
+    ///     Loot learned from live crates, keyed by item class. Replaces the counts and whitelists when set
+    /// </summary>
+    [JsonPropertyName("itemPools")]
+    public Dictionary<MongoId, AirdropItemPool>? ItemPools { get; set; }
 }

@@ -61,15 +61,30 @@ public class AirdropService(
         var airdropConfig = GetAirdropLootConfigByType(airdropType);
 
         // generate loot to put into airdrop crate
-        var crateLootPool = airdropConfig.UseForcedLoot.GetValueOrDefault(false)
-            ? lootGenerator.CreateForcedLoot(airdropConfig.ForcedLoot!)
-            : lootGenerator.CreateRandomLoot(airdropConfig);
+        IEnumerable<List<Item>> crateLootPool;
+        var usesItemPools = airdropConfig.ItemPools is not null && airdropConfig.ItemPools.Count > 0;
+        if (airdropConfig.UseForcedLoot.GetValueOrDefault(false))
+        {
+            crateLootPool = lootGenerator.CreateForcedLoot(airdropConfig.ForcedLoot!);
+        }
+        else if (usesItemPools)
+        {
+            crateLootPool = lootGenerator.CreateItemPoolLoot(
+                airdropConfig.ItemPools!,
+                airdropConfig.ItemBlacklist,
+                airdropConfig.BlockSeasonalItemsOutOfSeason.GetValueOrDefault(false)
+            );
+        }
+        else
+        {
+            crateLootPool = lootGenerator.CreateRandomLoot(airdropConfig);
+        }
 
         // Create airdrop crate and add to result in first spot
         var airdropCrateItem = GetAirdropCrateItem(airdropType);
 
-        // Filter loot pool to just items that fit crate
-        var crateLoot = GetLootThatFitsContainer(airdropCrateItem, crateLootPool);
+        // Filter loot pool to just items that fit crate. Learned pools fill the crate like live, small items go into the gaps left
+        var crateLoot = GetLootThatFitsContainer(airdropCrateItem, crateLootPool, usesItemPools ? int.MaxValue : 3);
 
         // Create new array with crate at front + loot behind
         var containerWithLoot = Enumerable.Empty<Item>().Append(airdropCrateItem);
@@ -103,6 +118,18 @@ public class AirdropService(
     /// <returns>Items that will fit container</returns>
     protected IEnumerable<List<Item>> GetLootThatFitsContainer(Item container, IEnumerable<List<Item>> crateLootPool)
     {
+        return GetLootThatFitsContainer(container, crateLootPool, 3);
+    }
+
+    /// <summary>
+    /// Check if the items provided fit into the passed in container
+    /// </summary>
+    /// <param name="container">Crate item to fit items into</param>
+    /// <param name="crateLootPool">Item pool to try and fit into container</param>
+    /// <param name="missesBeforeStop">Items that may fail to fit before the rest are skipped</param>
+    /// <returns>Items that will fit container</returns>
+    protected IEnumerable<List<Item>> GetLootThatFitsContainer(Item container, IEnumerable<List<Item>> crateLootPool, int missesBeforeStop)
+    {
         // list of root item + children in list
         var lootResult = new List<List<Item>>();
 
@@ -135,8 +162,8 @@ public class AirdropService(
                 continue;
             }
 
-            if (failedToFitAttemptCount > 3)
-            // 3 attempts to fit an item, container is probably full, stop trying to add more
+            if (failedToFitAttemptCount > missesBeforeStop)
+            // The allowed misses ran out, the container is probably full
             {
                 logger.Debug(
                     $"Airdrop is too full of loot to add: {itemAndChildren[0].Template} after {failedToFitAttemptCount} attempts, stopped adding more"
@@ -247,6 +274,7 @@ public class AirdropService(
             ForcedLoot = lootSettingsByType.ForcedLoot,
             UseRewardItemBlacklist = lootSettingsByType.UseRewardItemBlacklist,
             BlockSeasonalItemsOutOfSeason = lootSettingsByType.BlockSeasonalItemsOutOfSeason,
+            ItemPools = lootSettingsByType.ItemPools,
         };
     }
 }
