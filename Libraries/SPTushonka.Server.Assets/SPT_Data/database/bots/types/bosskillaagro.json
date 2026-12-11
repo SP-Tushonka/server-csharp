@@ -37,7 +37,7 @@
       "mod_launcher": 0,
       "mod_muzzle": 100,
       "mod_reciever": 100,
-      "mod_sight_rear": 29,
+      "mod_sight_rear": 28,
       "mod_stock_akms": 100,
       "mod_magazine": 100,
       "mod_charge": 100,
@@ -2133,79 +2133,79 @@
     "items": {
       "grenades": {
         "weights": {
-          "2": 144,
-          "3": 359,
-          "4": 550,
-          "5": 119,
+          "2": 150,
+          "3": 362,
+          "4": 552,
+          "5": 121,
           "6": 8
         },
         "whitelist": {}
       },
       "healing": {
         "weights": {
-          "1": 1180
+          "1": 1193
         },
         "whitelist": {}
       },
       "drugs": {
         "weights": {
-          "0": 1074,
-          "1": 106
+          "0": 1085,
+          "1": 108
         },
         "whitelist": {}
       },
       "food": {
         "weights": {
-          "0": 1180
+          "0": 1193
         },
         "whitelist": {}
       },
       "drink": {
         "weights": {
-          "0": 974,
-          "1": 206
+          "0": 986,
+          "1": 207
         },
         "whitelist": {}
       },
       "currency": {
         "weights": {
-          "0": 1180
+          "0": 1193
         },
         "whitelist": {}
       },
       "stims": {
         "weights": {
-          "0": 22,
-          "1": 247,
-          "2": 614,
-          "3": 297
+          "0": 23,
+          "1": 250,
+          "2": 619,
+          "3": 301
         },
         "whitelist": {}
       },
       "backpackLoot": {
         "weights": {
-          "0": 1180
+          "0": 1193
         },
         "whitelist": {}
       },
       "pocketLoot": {
         "weights": {
           "0": 97,
-          "1": 1039,
-          "2": 42,
+          "1": 1051,
+          "2": 43,
           "3": 2
         },
         "whitelist": {}
       },
       "vestLoot": {
         "weights": {
-          "0": 1180
+          "0": 1193
         },
         "whitelist": {}
       },
       "magazines": {
         "weights": {
-          "3": 1180
+          "3": 1193
         },
         "whitelist": {}
       },
@@ -2218,20 +2218,38 @@
       },
       "secureLoot": {
         "weights": {
-          "0": 1180
+          "0": 1193
         },
         "whitelist": {}
       },
       "secureAmmoStacks": {
         "FirstPrimaryWeapon": {
           "weights": {
-            "25": 1180
+            "25": 1193
+          },
+          "whitelist": {}
+        },
+        "59ff346386f77477562ff5e2": {
+          "weights": {
+            "25": 486
           },
           "whitelist": {}
         },
         "Holster": {
           "weights": {
-            "5": 1180
+            "5": 1193
+          },
+          "whitelist": {}
+        },
+        "571a12c42459771f627b58a0": {
+          "weights": {
+            "5": 1193
+          },
+          "whitelist": {}
+        },
+        "5beed0f50db834001c062b12": {
+          "weights": {
+            "25": 707
           },
           "whitelist": {}
         }
@@ -2239,38 +2257,38 @@
       "chamberedRounds": {
         "FirstPrimaryWeapon": {
           "weights": {
-            "0": 1180
+            "0": 1193
           },
           "whitelist": {}
         },
         "Holster": {
           "weights": {
-            "0": 1180
+            "0": 1193
           },
           "whitelist": {}
         }
       },
       "placement": {
         "drinks": {
-          "Pockets": 206
+          "Pockets": 207
         },
         "drugs": {
-          "Pockets": 106
+          "Pockets": 108
         },
         "FirstPrimaryWeapon": {
-          "TacticalVest": 3540
+          "TacticalVest": 3579
         },
         "grenades": {
-          "Pockets": 4208
+          "Pockets": 4247
         },
         "healing": {
-          "TacticalVest": 1180
+          "TacticalVest": 1193
         },
         "Holster": {
-          "Pockets": 3540
+          "Pockets": 3579
         },
         "stims": {
-          "Pockets": 2366
+          "Pockets": 2391
         }
       }
     }
@@ -2338,8 +2356,8 @@
       },
       "Backpack": {},
       "FirstPrimaryWeapon": {
-        "59ff346386f77477562ff5e2": 241,
-        "5beed0f50db834001c062b12": 349
+        "59ff346386f77477562ff5e2": 486,
+        "5beed0f50db834001c062b12": 707
       },
       "SecondPrimaryWeapon": {},
       "Holster": {
@@ -2357,30 +2375,30 @@
     },
     "Ammo": {
       "Caliber762x39": {
-        "601aa3d2b2bcb34913271e6d": 243,
-        "59e0d99486f7744a32234762": 239
+        "601aa3d2b2bcb34913271e6d": 1,
+        "59e0d99486f7744a32234762": 1
       },
       "Caliber762x25TT": {
         "5736026a245977644601dc61": 1
       },
       "Caliber545x39": {
-        "56dff026d2720bb8668b4567": 157,
-        "61962b617c6c7b169525f168": 142,
-        "5c0d5e4486f77478390952fe": 49
+        "56dff026d2720bb8668b4567": 318,
+        "61962b617c6c7b169525f168": 290,
+        "5c0d5e4486f77478390952fe": 99
       }
     },
     "items": {
       "Backpack": {},
       "Pockets": {
-        "571a29dc2459771fb2755a6a": 3531,
-        "5710c24ad2720bc3458b45a3": 3513,
-        "67e183377c6c2011970f3149": 1068,
-        "5fca138c2a7b221b2852a5c6": 1078,
-        "544fb3f34bdc2d03748b456a": 1282,
-        "5448be9a4bdc2dfd2f8b456a": 683,
-        "57514643245977207f2c2d09": 206,
-        "5755383e24597772cb798966": 102,
-        "679b992329acd1f2f60985a5": 13,
+        "571a29dc2459771fb2755a6a": 3570,
+        "5710c24ad2720bc3458b45a3": 3548,
+        "67e183377c6c2011970f3149": 1080,
+        "5fca138c2a7b221b2852a5c6": 1088,
+        "544fb3f34bdc2d03748b456a": 1297,
+        "5448be9a4bdc2dfd2f8b456a": 687,
+        "57514643245977207f2c2d09": 207,
+        "5755383e24597772cb798966": 104,
+        "679b992329acd1f2f60985a5": 14,
         "5780cf9e2459777df90dcb73": 1,
         "591afe0186f77431bd616a11": 1,
         "5d8e3ecc86f774414c78d05e": 1,
@@ -2390,7 +2408,7 @@
         "5a0eeb8e86f77461257ed71a": 1,
         "5a13f46386f7741dd7384b04": 1,
         "5a0eb6ac86f7743124037a28": 1,
-        "679b9819a2f2dd4da9023512": 12,
+        "679b9819a2f2dd4da9023512": 13,
         "5913915886f774123603c392": 1,
         "61aa5aed32a4743c3453d319": 1,
         "63a39c7964283b5e9c56b280": 1,
@@ -2413,18 +2431,18 @@
         "593aa4be86f77457f56379f8": 1
       },
       "SecuredContainer": {
-        "601aa3d2b2bcb34913271e6d": 170,
-        "5736026a245977644601dc61": 169,
-        "56dff026d2720bb8668b4567": 225,
-        "61962b617c6c7b169525f168": 250,
+        "601aa3d2b2bcb34913271e6d": 85,
+        "5736026a245977644601dc61": 142,
+        "56dff026d2720bb8668b4567": 175,
+        "61962b617c6c7b169525f168": 225,
         "5c0d5e4486f77478390952fe": 50,
-        "59e0d99486f7744a32234762": 150
+        "59e0d99486f7744a32234762": 175
       },
       "SpecialLoot": {},
       "TacticalVest": {
-        "5cfe8010d7ad1a59283b14c6": 4,
-        "60098ad7c2240c0fe85c570a": 11,
-        "55d482194bdc2d1d4e8b456b": 29
+        "5cfe8010d7ad1a59283b14c6": 1,
+        "60098ad7c2240c0fe85c570a": 3,
+        "55d482194bdc2d1d4e8b456b": 8
       }
     },
     "mods": {
@@ -2610,7 +2628,7 @@
     "weaponBuilds": {
       "571a12c42459771f627b58a0": [
         {
-          "weight": 1180,
+          "weight": 1193,
           "items": [
             {
               "_id": "6ac63c798fedda5fe61ea242",
@@ -2651,7 +2669,7 @@
       ],
       "59ff346386f77477562ff5e2": [
         {
-          "weight": 482,
+          "weight": 486,
           "items": [
             {
               "_id": "6ac63c798fedda5fe61ea22f",
@@ -2758,7 +2776,7 @@
       ],
       "5beed0f50db834001c062b12": [
         {
-          "weight": 698,
+          "weight": 707,
           "items": [
             {
               "_id": "6ac63c798fedda5fe61ea294",
@@ -2861,7 +2879,7 @@
     "equipmentBuilds": {
       "5c0e541586f7747fa54205c9": [
         {
-          "weight": 1180,
+          "weight": 1193,
           "items": [
             {
               "_id": "6ac63c798fedda5fe61ea251",
@@ -2920,7 +2938,7 @@
       ],
       "5c0e874186f7745dc7616606": [
         {
-          "weight": 1180,
+          "weight": 1193,
           "items": [
             {
               "_id": "6ac63c798fedda5fe61ea24c",
@@ -2959,57 +2977,57 @@
         "mod_gas_block": {
           "empty": 0,
           "items": {
-            "59d64ec286f774171d1e0a42": 482
+            "59d64ec286f774171d1e0a42": 486
           }
         },
         "mod_launcher": {
-          "empty": 482,
+          "empty": 486,
           "items": {}
         },
         "mod_muzzle": {
           "empty": 0,
           "items": {
-            "615d8e9867085e45ef1409c6": 482
+            "615d8e9867085e45ef1409c6": 486
           }
         },
         "mod_pistol_grip_akms": {
           "empty": 0,
           "items": {
-            "5f6341043ada5942720e2dc5": 482
+            "5f6341043ada5942720e2dc5": 486
           }
         },
         "mod_reciever": {
           "empty": 0,
           "items": {
-            "5d2c770c48f0354b4a07c100": 482
+            "5d2c770c48f0354b4a07c100": 486
           }
         },
         "mod_sight_rear": {
           "empty": 0,
           "items": {
-            "59d650cf86f7741b846413a4": 482
+            "59d650cf86f7741b846413a4": 486
           }
         },
         "mod_stock_akms": {
           "empty": 0,
           "items": {
-            "6761763448fa5c377e06fc39": 482
+            "6761763448fa5c377e06fc39": 486
           }
         },
         "mod_magazine": {
           "empty": 0,
           "items": {
-            "5cfe8010d7ad1a59283b14c6": 482
+            "5cfe8010d7ad1a59283b14c6": 486
           }
         },
         "mod_charge": {
           "empty": 0,
           "items": {
-            "6130ca3fd92c473c77020dbd": 482
+            "6130ca3fd92c473c77020dbd": 486
           }
         },
         "mod_sight_front": {
-          "empty": 482,
+          "empty": 486,
           "items": {}
         }
       },
@@ -3017,7 +3035,7 @@
         "mod_handguard": {
           "empty": 0,
           "items": {
-            "5c17664f2e2216398b5a7e3c": 482
+            "5c17664f2e2216398b5a7e3c": 486
           }
         }
       },
@@ -3025,19 +3043,19 @@
         "mod_mount_000": {
           "empty": 0,
           "items": {
-            "5a9d6d13a2750c00164f6b03": 482
+            "5a9d6d13a2750c00164f6b03": 486
           }
         },
         "mod_mount_001": {
-          "empty": 482,
+          "empty": 486,
           "items": {}
         },
         "mod_mount_002": {
-          "empty": 482,
+          "empty": 486,
           "items": {}
         },
         "mod_mount_003": {
-          "empty": 482,
+          "empty": 486,
           "items": {}
         }
       },
@@ -3045,7 +3063,7 @@
         "mod_foregrip": {
           "empty": 0,
           "items": {
-            "5b057b4f5acfc4771e1bd3e9": 482
+            "5b057b4f5acfc4771e1bd3e9": 486
           }
         }
       },
@@ -3053,7 +3071,7 @@
         "mod_muzzle": {
           "empty": 0,
           "items": {
-            "5cf78496d7f00c065703d6ca": 482
+            "5cf78496d7f00c065703d6ca": 486
           }
         }
       },
@@ -3061,13 +3079,13 @@
         "mod_muzzle_000": {
           "empty": 0,
           "items": {
-            "5c878e9d2e2216000f201903": 482
+            "5c878e9d2e2216000f201903": 486
           }
         },
         "mod_muzzle_001": {
           "empty": 0,
           "items": {
-            "5cf78720d7f00c06595bc93e": 482
+            "5cf78720d7f00c06595bc93e": 486
           }
         }
       },
@@ -3075,13 +3093,13 @@
         "mod_scope": {
           "empty": 0,
           "items": {
-            "655f13e0a246670fb0373245": 482
+            "655f13e0a246670fb0373245": 486
           }
         }
       },
       "59d650cf86f7741b846413a4": {
         "mod_sight_rear": {
-          "empty": 482,
+          "empty": 486,
           "items": {}
         }
       },
@@ -3089,11 +3107,11 @@
         "mod_stock": {
           "empty": 0,
           "items": {
-            "602e620f9b513876d4338d9a": 482
+            "602e620f9b513876d4338d9a": 486
           }
         },
         "mod_stock_001": {
-          "empty": 482,
+          "empty": 486,
           "items": {}
         }
       },
@@ -3101,31 +3119,31 @@
         "mod_barrel": {
           "empty": 0,
           "items": {
-            "571a26d524597720680fbe8a": 1180
+            "571a26d524597720680fbe8a": 1193
           }
         },
         "mod_pistol_grip": {
           "empty": 0,
           "items": {
-            "5c079ec50db834001966a706": 1180
+            "5c079ec50db834001966a706": 1193
           }
         },
         "mod_magazine": {
           "empty": 0,
           "items": {
-            "571a29dc2459771fb2755a6a": 1180
+            "571a29dc2459771fb2755a6a": 1193
           }
         },
         "mod_muzzle": {
           "empty": 0,
           "items": {
-            "5bffd7ed0db834001d23ebf9": 1180
+            "5bffd7ed0db834001d23ebf9": 1193
           }
         },
         "mod_tactical": {
           "empty": 0,
           "items": {
-            "5c079ed60db834001a66b372": 1180
+            "5c079ed60db834001a66b372": 1193
           }
         }
       },
@@ -3133,43 +3151,43 @@
         "mod_pistol_grip": {
           "empty": 0,
           "items": {
-            "5649ae4a4bdc2d1b2b8b4588": 698
+            "5649ae4a4bdc2d1b2b8b4588": 707
           }
         },
         "mod_reciever": {
           "empty": 0,
           "items": {
-            "5beec91a0db834001961942d": 698
+            "5beec91a0db834001961942d": 707
           }
         },
         "mod_magazine": {
           "empty": 0,
           "items": {
-            "5bed625c0db834001c062946": 698
+            "5bed625c0db834001c062946": 707
           }
         },
         "mod_charge": {
           "empty": 0,
           "items": {
-            "6130ca3fd92c473c77020dbd": 698
+            "6130ca3fd92c473c77020dbd": 707
           }
         },
         "mod_stock_001": {
           "empty": 0,
           "items": {
-            "6761779c48fa5c377e06fc3f": 698
+            "6761779c48fa5c377e06fc3f": 707
           }
         },
         "mod_handguard": {
           "empty": 0,
           "items": {
-            "5beec3e30db8340019619424": 698
+            "5beec3e30db8340019619424": 707
           }
         },
         "mod_barrel": {
           "empty": 0,
           "items": {
-            "5beec1bd0db834001e6006f3": 698
+            "5beec1bd0db834001e6006f3": 707
           }
         }
       },
@@ -3177,7 +3195,7 @@
         "mod_muzzle": {
           "empty": 0,
           "items": {
-            "5943eeeb86f77412d6384f6b": 698
+            "5943eeeb86f77412d6384f6b": 707
           }
         }
       },
@@ -3185,37 +3203,37 @@
         "mod_mount_000": {
           "empty": 0,
           "items": {
-            "5beecbb80db834001d2c465e": 698
+            "5beecbb80db834001d2c465e": 707
           }
         },
         "mod_mount_001": {
           "empty": 0,
           "items": {
-            "5beecbb80db834001d2c465e": 698
+            "5beecbb80db834001d2c465e": 707
           }
         },
         "mod_scope": {
-          "empty": 698,
+          "empty": 707,
           "items": {}
         },
         "mod_foregrip": {
           "empty": 0,
           "items": {
-            "5c1bc5af2e221602b412949b": 698
+            "5c1bc5af2e221602b412949b": 707
           }
         },
         "mod_tactical_000": {
           "empty": 0,
           "items": {
-            "5c5952732e2216398b5abda2": 698
+            "5c5952732e2216398b5abda2": 707
           }
         }
       },
       "5beecbb80db834001d2c465e": {
         "mod_tactical_000": {
-          "empty": 698,
+          "empty": 707,
           "items": {
-            "57d17e212459775a1179a0f5": 698
+            "57d17e212459775a1179a0f5": 707
           }
         }
       },
@@ -3223,7 +3241,7 @@
         "mod_flashlight": {
           "empty": 0,
           "items": {
-            "57d17c5e2459775a5c57d17d": 698
+            "57d17c5e2459775a5c57d17d": 707
           }
         }
       },
@@ -3231,11 +3249,11 @@
         "mod_scope": {
           "empty": 0,
           "items": {
-            "5c0505e00db834001b735073": 698
+            "5c0505e00db834001b735073": 707
           }
         },
         "mod_sight_rear": {
-          "empty": 698,
+          "empty": 707,
           "items": {}
         }
       }
