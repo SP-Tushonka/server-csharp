@@ -72,6 +72,36 @@ public class LocationLifecycleServiceTests
     }
 
     [Test]
+    public void MergeRaidVariables_ServerSetVariableDuringRaid_KeepsItAndTakesClientValues()
+    {
+        var shared = new MongoId();
+        var setByServer = new MongoId();
+        var setByClient = new MongoId();
+        var server = new PmcData
+        {
+            Variables = new Dictionary<MongoId, int> { [shared] = 1, [setByServer] = 1 },
+        };
+        var postRaid = new PmcData
+        {
+            Variables = new Dictionary<MongoId, int> { [shared] = 2, [setByClient] = 3 },
+        };
+
+        LocationLifecycleService.MergeRaidVariables(server, postRaid);
+
+        Assert.That(
+            server.Variables,
+            Is.EquivalentTo(
+                new Dictionary<MongoId, int>
+                {
+                    [shared] = 2,
+                    [setByServer] = 1,
+                    [setByClient] = 3,
+                }
+            )
+        );
+    }
+
+    [Test]
     public void GenerateLocationAndLoot_Terminal_RollsOneRailStationBoss()
     {
         var seen = new HashSet<string>();

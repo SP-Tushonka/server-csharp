@@ -979,7 +979,7 @@ public class LocationLifecycleService(
         );
 
         // Before any quest rewards below, which may set variables of their own
-        serverPmcProfile.Variables = postRaidProfile.Variables;
+        MergeRaidVariables(serverPmcProfile, postRaidProfile);
 
         // MUST occur AFTER processPostRaidQuests()
         CompleteQuestsFinishedInRaid(sessionId, postRaidProfile.Quests, preRaidProfileQuestDataClone, serverPmcProfile);
@@ -1087,6 +1087,28 @@ public class LocationLifecycleService(
                 serverPmcProfile.ReadQuestData.Add(questDataId);
             }
         }
+    }
+
+    /// <summary>
+    ///     Take the story variables from the post-raid profile and keep the ones only the server profile holds.
+    ///     A quest completed or started during the raid sets its variables on the server profile alone
+    /// </summary>
+    /// <param name="serverPmcProfile">Profile to update</param>
+    /// <param name="postRaidProfile">Profile sent by the client at the end of the raid</param>
+    public static void MergeRaidVariables(PmcData serverPmcProfile, PmcData postRaidProfile)
+    {
+        if (postRaidProfile.Variables is null)
+        {
+            return;
+        }
+
+        Dictionary<MongoId, int> merged = new(postRaidProfile.Variables);
+        foreach (var (variableId, value) in serverPmcProfile.Variables ?? [])
+        {
+            merged.TryAdd(variableId, value);
+        }
+
+        serverPmcProfile.Variables = merged;
     }
 
     /// <summary>
