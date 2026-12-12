@@ -407,6 +407,8 @@ public class HideoutController(
             return httpResponseUtil.AppendErrorToOutput(output);
         }
 
+        hideoutHelper.UpdateAreaSlots(pmcData, hideoutArea);
+
         foreach (var item in itemsToAdd)
         {
             if (item.inventoryItem is null)

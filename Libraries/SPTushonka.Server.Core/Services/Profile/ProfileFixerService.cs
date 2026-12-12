@@ -27,12 +27,10 @@ namespace SPTarkov.Server.Core.Services.Profile;
 public partial class ProfileFixerService(
     ISptLogger<ProfileFixerService> logger,
     TemplateTable templateTable,
-    GlobalTable globalTable,
     JsonUtil jsonUtil,
     RewardHelper rewardHelper,
     QuestVariableHelper questVariableHelper,
     HideoutHelper hideoutHelper,
-    HideoutTable hideoutTable,
     ServerLocalisationService serverLocalisationService,
     SeasonTable seasonTable,
     TimeUtil timeUtil,
@@ -522,90 +520,15 @@ public partial class ProfileFixerService(
     }
 
     /// <summary>
-    ///     Make sure each area has its base slots, plus the extra slots from globals when the profile has
-    ///     elite Hideout Management. The client sizes its slot arrays by that skill, so extra slots on a
-    ///     profile without it overflow the client when it rebuilds the hideout.
+    ///     Match the item slots of every hideout area to its level
     /// </summary>
-    /// <param name="pmcProfile">profile to add slots to</param>
-    // The client sizes an area's resource slots from the AdditionalSlots bonuses of the stages it has
-    // reached, then copies the profile's slot list into that array. Any extra entry throws in the hideout.
+    /// <param name="pmcProfile">Profile to update</param>
     protected void FixHideoutAreaSlots(PmcData pmcProfile)
     {
-        if (pmcProfile.Hideout?.Areas is null)
+        foreach (var area in pmcProfile.Hideout?.Areas ?? [])
         {
-            return;
+            hideoutHelper.UpdateAreaSlots(pmcProfile, area);
         }
-
-        var hideoutManagement = pmcProfile.Skills?.Common?.FirstOrDefault(skill => skill.Id == SkillTypes.HideoutManagement);
-        var elite = hideoutManagement?.Progress >= 5100;
-        var eliteSlots = globalTable.Configuration.SkillsSettings.HideoutManagement.EliteSlots;
-
-        foreach (var area in pmcProfile.Hideout.Areas)
-        {
-            var template = hideoutTable.Areas.FirstOrDefault(x => x.Type == area.Type);
-            if (template?.Stages is null)
-            {
-                continue;
-            }
-
-            var allowed = template
-                .Stages.Where(stage => int.Parse(stage.Key) <= (area.Level ?? 0))
-                .SelectMany(stage => stage.Value.Bonuses ?? [])
-                .Where(bonus => bonus.Type == BonusType.AdditionalSlots)
-                .Sum(bonus => bonus.Value ?? 0);
-
-            if (elite && allowed > 0)
-            {
-                allowed += area.Type switch
-                {
-                    HideoutAreas.Generator => eliteSlots.Generator.Slots,
-                    HideoutAreas.WaterCollector => eliteSlots.WaterCollector.Slots,
-                    HideoutAreas.AirFilteringUnit => eliteSlots.AirFilteringUnit.Slots,
-                    HideoutAreas.BitcoinFarm => eliteSlots.BitcoinFarm.Slots,
-                    _ => 0,
-                };
-            }
-
-            area.Slots ??= [];
-            var removed = area.Slots.RemoveAll(slot => slot.LocationIndex >= (int)allowed && (slot.Items is null || slot.Items.Count == 0));
-            if (removed > 0 && logger.IsLogEnabled(LogLevel.Debug))
-            {
-                logger.Debug($"Removed {removed} empty {area.Type} slots past the {allowed} the client allows at level {area.Level}");
-            }
-
-            area.Slots = AddObjectsToList((int)allowed, area.Slots);
-        }
-    }
-
-    /// <summary>
-    ///     add in objects equal to the number of slots
-    /// </summary>
-    /// <param name="areaType">area to check</param>
-    /// <param name="emptyItemCount">area to update</param>
-    /// <param name="pmcProfile">profile to update</param>
-    protected void AddEmptyObjectsToHideoutAreaSlots(HideoutAreas areaType, int emptyItemCount, PmcData pmcProfile)
-    {
-        if (pmcProfile.Hideout?.Areas is null)
-        {
-            return;
-        }
-
-        var area = pmcProfile.Hideout.Areas.FirstOrDefault(x => x.Type == areaType);
-        area?.Slots = AddObjectsToList(emptyItemCount, area.Slots);
-    }
-
-    protected List<HideoutSlot> AddObjectsToList(int count, List<HideoutSlot>? slots)
-    {
-        for (var i = 0; i < count; i++)
-        {
-            // No slots have this location index
-            if (slots?.All(x => x.LocationIndex != i) ?? false)
-            {
-                slots.Add(new HideoutSlot { LocationIndex = i });
-            }
-        }
-
-        return slots;
     }
 
     /// <summary>

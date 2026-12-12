@@ -587,6 +587,56 @@ public class HideoutHelper(
     }
 
     /// <summary>
+    ///     Match the item slots of a hideout area to its level, plus the extra slots from elite Hideout Management
+    /// </summary>
+    /// <param name="pmcData">Profile that owns the area</param>
+    /// <param name="area">Hideout area to update</param>
+    public void UpdateAreaSlots(PmcData pmcData, BotHideoutArea area)
+    {
+        var template = hideoutTable.Areas.FirstOrDefault(x => x.Type == area.Type);
+        if (template?.Stages is null)
+        {
+            return;
+        }
+
+        var allowed = template
+            .Stages.Where(stage => int.Parse(stage.Key) <= (area.Level ?? 0))
+            .SelectMany(stage => stage.Value.Bonuses ?? [])
+            .Where(bonus => bonus.Type == BonusType.AdditionalSlots)
+            .Sum(bonus => bonus.Value ?? 0);
+
+        var hideoutManagement = pmcData.Skills?.Common?.FirstOrDefault(skill => skill.Id == SkillTypes.HideoutManagement);
+        if (hideoutManagement?.Progress >= 5100 && allowed > 0)
+        {
+            var eliteSlots = globalTable.Configuration.SkillsSettings.HideoutManagement.EliteSlots;
+            allowed += area.Type switch
+            {
+                HideoutAreas.Generator => eliteSlots.Generator.Slots,
+                HideoutAreas.WaterCollector => eliteSlots.WaterCollector.Slots,
+                HideoutAreas.AirFilteringUnit => eliteSlots.AirFilteringUnit.Slots,
+                HideoutAreas.BitcoinFarm => eliteSlots.BitcoinFarm.Slots,
+                _ => 0,
+            };
+        }
+
+        // The client throws in the hideout when the profile has more slots than the area allows
+        area.Slots ??= [];
+        var removed = area.Slots.RemoveAll(slot => slot.LocationIndex >= (int)allowed && (slot.Items is null || slot.Items.Count == 0));
+        if (removed > 0 && logger.IsLogEnabled(LogLevel.Debug))
+        {
+            logger.Debug($"Removed {removed} empty {area.Type} slots past the {allowed} the client allows at level {area.Level}");
+        }
+
+        for (var i = 0; i < (int)allowed; i++)
+        {
+            if (area.Slots.All(slot => slot.LocationIndex != i))
+            {
+                area.Slots.Add(new HideoutSlot { LocationIndex = i });
+            }
+        }
+    }
+
+    /// <summary>
     ///     Iterate over hideout areas that use resources (fuel/filters etc) and update associated values
     /// </summary>
     /// <param name="sessionId">Session id</param>
