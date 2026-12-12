@@ -87,6 +87,70 @@ public class ProfileHelperTests
         Assert.That(_sut.MarkHeldCompletableItemsFound(pmc), Is.Empty);
     }
 
+    [Test]
+    public void RemoveFoundCompletableItems_TaskItems_KeepsOnlyQuestItemsAndUnlistedNotes()
+    {
+        var foundNote = new MongoId("68d2f1318c12620073059930");
+        var unlistedNote = new MongoId("68d2f09fb350a6169f04bea9");
+        var questItemNote = new MongoId("68dbc04cd700686fbf0d77bd");
+        var carried = new MongoId();
+        var stashed = new MongoId();
+        var stash = new MongoId();
+        var pmc = new PmcData
+        {
+            CompletableItems = new Dictionary<MongoId, bool> { [foundNote] = false, [questItemNote] = true },
+            Inventory = new BotBaseInventory
+            {
+                QuestRaidItems = carried,
+                QuestStashItems = stashed,
+                Items =
+                [
+                    new Item { Id = carried, Template = ItemTpl.MONEY_ROUBLES },
+                    new Item
+                    {
+                        Id = new MongoId(),
+                        Template = foundNote,
+                        ParentId = carried,
+                    },
+                    new Item
+                    {
+                        Id = new MongoId(),
+                        Template = unlistedNote,
+                        ParentId = carried,
+                    },
+                    new Item
+                    {
+                        Id = new MongoId(),
+                        Template = questItemNote,
+                        ParentId = carried,
+                    },
+                    new Item
+                    {
+                        Id = new MongoId(),
+                        Template = foundNote,
+                        ParentId = stashed,
+                    },
+                    new Item
+                    {
+                        Id = new MongoId(),
+                        Template = foundNote,
+                        ParentId = stash,
+                    },
+                ],
+            },
+        };
+
+        var removed = _sut.RemoveFoundCompletableItems(pmc);
+
+        Assert.That(removed, Is.EqualTo(2));
+        Assert.That(pmc.Inventory.Items.Count(item => item.ParentId == stashed), Is.EqualTo(0));
+        Assert.That(
+            pmc.Inventory.Items.Where(item => item.ParentId == carried).Select(item => item.Template),
+            Is.EquivalentTo(new[] { unlistedNote, questItemNote })
+        );
+        Assert.That(pmc.Inventory.Items.Count(item => item.ParentId == stash), Is.EqualTo(1));
+    }
+
     private static IEnumerable<double[]> GetAdjustSkillExpForLowLevelsTestData()
     {
         // tests for levels 1-10 with +1.0 progress added

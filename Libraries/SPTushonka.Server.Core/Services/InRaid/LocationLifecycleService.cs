@@ -955,6 +955,11 @@ public class LocationLifecycleService(
         }
         serverPmcProfile.TaskConditionCounters = postRaidProfile.TaskConditionCounters;
         serverPmcProfile.CompletableItems = postRaidProfile.CompletableItems;
+        if (saveItems)
+        {
+            profileHelper.RemoveFoundCompletableItems(serverPmcProfile);
+        }
+
         MergeQuestNotes(serverPmcProfile, postRaidProfile);
         serverPmcProfile.SurvivorClass = postRaidProfile.SurvivorClass;
 

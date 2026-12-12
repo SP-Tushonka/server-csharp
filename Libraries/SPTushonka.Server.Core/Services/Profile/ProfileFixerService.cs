@@ -162,6 +162,7 @@ public partial class ProfileFixerService(
         AddMissingModeFields(pmcProfile, true);
         RecordCompletableItemsFromFinishedQuests(pmcProfile);
         profileHelper.MarkHeldCompletableItemsFound(pmcProfile);
+        profileHelper.RemoveFoundCompletableItems(pmcProfile);
         questVariableHelper.SyncAll(pmcProfile);
         CheckForAndFixCircularParentReferences(pmcProfile);
         FixCartridgePositions(pmcProfile);

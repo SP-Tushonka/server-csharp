@@ -1131,6 +1131,32 @@ public class ProfileHelper(
     }
 
     /// <summary>
+    ///     Remove the found notes and tapes among the player's task items, both carried and stashed. They live on in
+    ///     the handbook only. A quest item stays, since a quest can ask for it to be handed in
+    /// </summary>
+    /// <param name="pmcData">Profile to update</param>
+    /// <returns>Number of items removed</returns>
+    public int RemoveFoundCompletableItems(PmcData pmcData)
+    {
+        var items = pmcData.Inventory?.Items;
+        if (items is null || pmcData.CompletableItems is null)
+        {
+            return 0;
+        }
+
+        var carried = pmcData.Inventory!.QuestRaidItems?.ToString();
+        var stashed = pmcData.Inventory.QuestStashItems?.ToString();
+
+        return items.RemoveAll(item =>
+            item.ParentId is not null
+            && (item.ParentId == carried || item.ParentId == stashed)
+            && pmcData.CompletableItems.ContainsKey(item.Template)
+            && IsCompletableItem(item.Template)
+            && !templateTable.Items[item.Template].Properties!.QuestItem
+        );
+    }
+
+    /// <summary>
     ///     Check whether an item is a note or tape the player can collect
     /// </summary>
     /// <param name="templateId">Item template to check</param>
