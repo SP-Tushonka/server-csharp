@@ -770,9 +770,6 @@ public class LocationLifecycleService(
 
         scavProfile.Info.Experience = postRaidProfile.Info.Experience;
 
-        // Must occur after experience is set and stats copied over
-        scavProfile.Stats.Eft.TotalSessionExperience = 0;
-
         ApplyTraderStandingAdjustments(scavProfile.TradersInfo, postRaidProfile.TradersInfo);
 
         // Clamp fence standing within -7 to 15 range
