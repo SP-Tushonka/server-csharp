@@ -134,6 +134,7 @@ public class PlayerScavGenerator(
         // Player scavs don't have a secure
         scavData = profileHelper.RemoveSecureContainer(scavData);
         RemovePmcOnlyContainers(scavData.Inventory);
+        MarkLoadoutFoundInRaid(scavData.Inventory);
 
         // Set cooldown timer
         SetScavCooldownTimer(scavData, pmcDataClone);
@@ -155,6 +156,19 @@ public class PlayerScavGenerator(
         inventory.Stash = null;
         inventory.QuestStashItems = null;
         inventory.HideoutCustomizationStashId = null;
+    }
+
+    /// <summary>
+    ///     Flag every item of a player scav's loadout as found in raid, ammo and containers included
+    /// </summary>
+    /// <param name="inventory">Player scav inventory</param>
+    public static void MarkLoadoutFoundInRaid(BotBaseInventory inventory)
+    {
+        foreach (var item in inventory.Items ?? [])
+        {
+            item.Upd ??= new Upd();
+            item.Upd.SpawnedInSession = true;
+        }
     }
 
     /// <summary>
