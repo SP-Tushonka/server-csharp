@@ -654,6 +654,8 @@ public class RagfairOfferGenerator(
 
         if (offerCreator is OfferCreator.FakePlayer)
         {
+            ClearOldWear(itemWithMods);
+
             var parentId = GetDynamicConditionIdForTpl(itemDetails.Id);
             if (parentId == null)
             // No condition details found, don't proceed with modifying item conditions
@@ -670,20 +672,44 @@ public class RagfairOfferGenerator(
     }
 
     /// <summary>
-    ///     Get the relevant condition id if item tpl matches in ragfair.json/condition
+    ///     Remove visor hits, used fuel and the wear of child items
+    /// </summary>
+    /// <param name="itemWithMods"> Item and its mods, root item first </param>
+    protected void ClearOldWear(IEnumerable<Item> itemWithMods)
+    {
+        var isRoot = true;
+        foreach (var item in itemWithMods)
+        {
+            if (item.Upd is not null)
+            {
+                item.Upd.FaceShield = null;
+                item.Upd.Resource = null;
+                if (!isRoot)
+                {
+                    item.Upd.Repairable = null;
+                }
+            }
+
+            isRoot = false;
+        }
+    }
+
+    /// <summary>
+    ///     Get the closest item class with condition settings in ragfair.json/condition
     /// </summary>
     /// <param name="tpl"> Item to look for matching condition object</param>
     /// <returns> Condition ID </returns>
     protected MongoId? GetDynamicConditionIdForTpl(MongoId tpl)
     {
-        // Get keys from condition config dictionary
-        var configConditions = ragfairConfig.Dynamic.Condition.Keys;
-        foreach (var baseClass in configConditions)
+        var template = itemHelper.GetItem(tpl).Value;
+        while (template is not null)
         {
-            if (itemHelper.IsOfBaseclass(tpl, baseClass))
+            if (ragfairConfig.Dynamic.Condition.ContainsKey(template.Id))
             {
-                return baseClass;
+                return template.Id;
             }
+
+            template = itemHelper.GetItem(template.Parent).Value;
         }
 
         return null;
@@ -700,7 +726,8 @@ public class RagfairOfferGenerator(
         var rootItem = itemWithMods.First();
 
         var itemConditionValues = ragfairConfig.Dynamic.Condition[conditionSettingsId];
-        var maxMultiplier = randomUtil.GetDouble(itemConditionValues.Max.Min, itemConditionValues.Max.Min);
+        var lowestMaxMultiplier = itemConditionValues.Max.Min;
+        var resourceMultiplier = randomUtil.GetDouble(itemConditionValues.Max.Min, itemConditionValues.Max.Max);
         var currentMultiplier = randomUtil.GetDouble(itemConditionValues.Current.Min, itemConditionValues.Current.Max);
 
         // Randomise armor + plates + armor related things
@@ -709,17 +736,17 @@ public class RagfairOfferGenerator(
             || itemHelper.IsOfBaseclasses(rootItem.Template, [BaseClasses.ARMOR_PLATE, BaseClasses.ARMORED_EQUIPMENT])
         )
         {
-            RandomiseArmorDurabilityValues(itemWithMods, currentMultiplier, maxMultiplier);
+            RandomiseArmorDurabilityValues(itemWithMods, currentMultiplier, lowestMaxMultiplier);
 
             // Add hits to visor
-            var visorMod = itemWithMods.FirstOrDefault(item =>
-                item.ParentId == BaseClasses.ARMORED_EQUIPMENT.ToString() && item.SlotId == "mod_equipment_000"
+            var visor = itemWithMods.FirstOrDefault(item =>
+                itemHelper.GetItem(item.Template).Value?.Properties?.FaceShieldComponent ?? false
             );
-            if (visorMod != null && randomUtil.GetChance100(25))
+            if (visor != null && randomUtil.GetChance100(25))
             {
-                visorMod.AddUpd();
+                visor.AddUpd();
 
-                visorMod.Upd.FaceShield = new UpdFaceShield { Hits = randomUtil.GetInt(1, 3) };
+                visor.Upd.FaceShield = new UpdFaceShield { Hits = randomUtil.GetInt(1, 3) };
             }
 
             return;
@@ -728,7 +755,7 @@ public class RagfairOfferGenerator(
         // Randomise Weapons
         if (itemHelper.IsOfBaseclass(itemDetails.Id, BaseClasses.WEAPON))
         {
-            RandomiseWeaponDurability(itemWithMods.First(), itemDetails, maxMultiplier, currentMultiplier);
+            RandomiseWeaponDurability(itemWithMods.First(), itemDetails, lowestMaxMultiplier, currentMultiplier);
 
             return;
         }
@@ -736,7 +763,7 @@ public class RagfairOfferGenerator(
         if (rootItem.Upd?.MedKit != null)
         {
             // Randomize health
-            var hpResource = Math.Round((double)rootItem.Upd.MedKit.HpResource * maxMultiplier);
+            var hpResource = Math.Round((double)rootItem.Upd.MedKit.HpResource * resourceMultiplier);
             rootItem.Upd.MedKit.HpResource = hpResource == 0D ? 1D : hpResource;
             return;
         }
@@ -744,14 +771,15 @@ public class RagfairOfferGenerator(
         if (rootItem.Upd?.Key != null && itemDetails.Properties.MaximumNumberOfUsage > 1)
         {
             // Randomize key uses
-            rootItem.Upd.Key.NumberOfUsages = (int?)Math.Round(itemDetails.Properties.MaximumNumberOfUsage.Value * (1 - maxMultiplier));
+            rootItem.Upd.Key.NumberOfUsages = (int?)
+                Math.Round(itemDetails.Properties.MaximumNumberOfUsage.Value * (1 - resourceMultiplier));
             return;
         }
 
         if (rootItem.Upd?.FoodDrink != null)
         {
             // randomize food/drink value
-            var hpPercent = Math.Round((double)itemDetails.Properties.MaxResource * maxMultiplier);
+            var hpPercent = Math.Round((double)itemDetails.Properties.MaxResource * resourceMultiplier);
             rootItem.Upd.FoodDrink.HpPercent = hpPercent == 0D ? 1D : hpPercent;
 
             return;
@@ -760,7 +788,7 @@ public class RagfairOfferGenerator(
         if (rootItem.Upd?.RepairKit != null)
         {
             // randomize repair kit (armor/weapon) uses
-            var resource = Math.Round((double)itemDetails.Properties.MaxRepairResource * maxMultiplier);
+            var resource = Math.Round((double)itemDetails.Properties.MaxRepairResource * resourceMultiplier);
             rootItem.Upd.RepairKit.Resource = resource == 0D ? 1D : resource;
 
             return;
@@ -771,7 +799,7 @@ public class RagfairOfferGenerator(
             var totalCapacity = itemDetails.Properties.MaxResource;
 
             // Randomise multi between value in config and 1 (100%)
-            var randomisedMulti = randomUtil.GetDouble(maxMultiplier, 1);
+            var randomisedMulti = randomUtil.GetDouble(lowestMaxMultiplier, 1);
             var remainingFuel = Math.Round((double)totalCapacity * randomisedMulti);
             rootItem.Upd.Resource = new UpdResource { UnitsConsumed = totalCapacity - remainingFuel, Value = remainingFuel };
         }
