@@ -19,17 +19,25 @@ public class RagfairLevelService(TemplateTable templateTable, GlobalTable global
         get { return globalTable.Configuration.RagFair.RagfairMinUserLevelByCategory; }
     }
 
+    /// <summary>
+    ///     Check whether a player's level is too low to trade items with other players
+    /// </summary>
+    /// <param name="items">Items of the offer with their children</param>
+    /// <param name="playerLevel">Level of the player</param>
+    /// <param name="requiredLevel">Level the player needs, -1 when the items can never be traded and 0 when nothing is locked</param>
+    /// <returns>True when the player cannot trade the items</returns>
     public bool IsLocked(IEnumerable<Item> items, int playerLevel, out int requiredLevel)
     {
-        requiredLevel = 0;
+        var minimumLevel = (int)globalTable.Configuration.RagFair.MinUserLevel;
+        var locked = playerLevel < minimumLevel;
+        requiredLevel = locked ? minimumLevel : 0;
 
         if (!Enabled)
         {
-            return false;
+            return locked;
         }
 
         var byId = items.ToDictionary(item => item.Id.ToString());
-        var locked = false;
 
         foreach (var item in byId.Values)
         {

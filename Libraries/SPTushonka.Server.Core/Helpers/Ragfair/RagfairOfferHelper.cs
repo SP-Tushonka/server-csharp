@@ -22,7 +22,6 @@ using SPTarkov.Server.Core.Services.Commerce;
 using SPTarkov.Server.Core.Services.Locales;
 using SPTarkov.Server.Core.Services.Ragfair;
 using SPTarkov.Server.Core.Utils;
-using SPTarkov.Server.Core.Utils.Cloners;
 
 namespace SPTarkov.Server.Core.Helpers.Ragfair;
 
@@ -49,8 +48,7 @@ public class RagfairOfferHelper(
     ProfileHelper profileHelper,
     EventOutputHolder eventOutputHolder,
     BotConfig botConfig,
-    RagfairConfig ragfairConfig,
-    ICloner cloner
+    RagfairConfig ragfairConfig
 )
 {
     protected const string GoodSoldTemplate = "5bdabfb886f7743e152e867e 0"; // Your {soldItem} {itemCount} items were bought by {buyerNickname}.
@@ -85,27 +83,10 @@ public class RagfairOfferHelper(
                 continue;
             }
 
-            result.Add(LockWhenBelowLevel(cachedOffer, pmcData));
+            result.Add(cachedOffer);
         }
 
         return result;
-    }
-
-    /// <summary>
-    ///     The client locks flea categories by RagfairLevelToTrade. An offer the player cannot buy yet is
-    ///     handed over flagged as locked, on a copy so the cached offer stays untouched.
-    /// </summary>
-    protected RagfairOffer LockWhenBelowLevel(RagfairOffer offer, PmcData pmcData)
-    {
-        if (!IsLockedByLevel(offer, pmcData))
-        {
-            return offer;
-        }
-
-        var locked = cloner.Clone(offer)!;
-        locked.Locked = true;
-
-        return locked;
     }
 
     protected bool IsLockedByLevel(RagfairOffer offer, PmcData pmcData)
@@ -114,15 +95,13 @@ public class RagfairOfferHelper(
     }
 
     /// <summary>
-    ///     Get matching offers that require the desired item and filter out offers from non traders if player is below ragfair
-    ///     unlock level
+    ///     Get matching offers that require the desired item
     /// </summary>
     /// <param name="searchRequest">Search request from client</param>
     /// <param name="pmcData">Player profile</param>
     /// <returns>Matching RagfairOffer objects</returns>
     public List<RagfairOffer> GetOffersThatRequireItem(SearchRequestData searchRequest, PmcData pmcData)
     {
-        // Get all offers that require the desired item and filter out offers from non traders if player below ragfair unlock
         var offerIDsForItem = ragfairRequiredItemsService.GetRequiredOffersById(searchRequest.NeededSearchId.Value);
 
         var result = new List<RagfairOffer>();
@@ -132,7 +111,7 @@ public class RagfairOfferHelper(
                 .Where(offer => PassesSearchFilterCriteria(searchRequest, offer, offer.Items.FirstOrDefault(), pmcData))
         )
         {
-            result.Add(LockWhenBelowLevel(offer, pmcData));
+            result.Add(offer);
         }
 
         return result;
@@ -758,13 +737,6 @@ public class RagfairOfferHelper(
     /// <returns>True if offer passes criteria</returns>
     protected bool PassesSearchFilterCriteria(SearchRequestData searchRequest, RagfairOffer offer, Item offerRootItem, PmcData pmcData)
     {
-        var isDefaultUserOffer = offer.User.MemberType == MemberCategory.Default;
-        if (pmcData.Info.Level < globalTable.Configuration.RagFair.MinUserLevel && isDefaultUserOffer)
-        // Skip item if player is < global unlock level (default is 15) and item is from a dynamically generated source
-        {
-            return false;
-        }
-
         var isTraderOffer = offer.IsTraderOffer();
         if (searchRequest.OfferOwnerType == OfferOwnerType.TraderOwnerType && !isTraderOffer)
         // don't include player offers

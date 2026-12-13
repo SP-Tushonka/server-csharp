@@ -259,7 +259,6 @@ public class RagfairController(
     protected Dictionary<MongoId, int> GetSpecificCategories(PmcData pmcProfile, SearchRequestData searchRequest, List<RagfairOffer> offers)
     {
         // Linked/required search categories
-        var playerHasFleaUnlocked = pmcProfile.Info.Level >= globalTable.Configuration.RagFair.MinUserLevel;
         List<RagfairOffer> offerPool;
         if (IsLinkedSearch(searchRequest) || IsRequiredSearch(searchRequest))
         {
@@ -281,7 +280,7 @@ public class RagfairController(
             return [];
         }
 
-        return ragfairCategoriesService.GetCategoriesFromOffers(offerPool, searchRequest, playerHasFleaUnlocked);
+        return ragfairCategoriesService.GetCategoriesFromOffers(offerPool, searchRequest);
     }
 
     /// <summary>

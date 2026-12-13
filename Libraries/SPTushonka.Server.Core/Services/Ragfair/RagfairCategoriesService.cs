@@ -14,25 +14,14 @@ public class RagfairCategoriesService(PaymentHelper paymentHelper)
     /// </summary>
     /// <param name="offers">All offers in flea</param>
     /// <param name="searchRequestData">Search criteria requested</param>
-    /// <param name="fleaUnlocked">Can player see full flea yet (level 15 by default)</param>
     /// <returns>KVP of item tpls + count of offers</returns>
-    public Dictionary<MongoId, int> GetCategoriesFromOffers(
-        IEnumerable<RagfairOffer> offers,
-        SearchRequestData searchRequestData,
-        bool fleaUnlocked
-    )
+    public Dictionary<MongoId, int> GetCategoriesFromOffers(IEnumerable<RagfairOffer> offers, SearchRequestData searchRequestData)
     {
         // Get offers valid for search request, then reduce them down to just the counts
         return offers
             .Where(offer =>
             {
                 var isTraderOffer = offer.IsTraderOffer();
-
-                // Not level 15 and offer is from player, skip
-                if (!fleaUnlocked && !isTraderOffer)
-                {
-                    return false;
-                }
 
                 // Skip when:
                 // Not a 'required' search
