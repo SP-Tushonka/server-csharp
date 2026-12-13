@@ -880,19 +880,26 @@ public class RagfairOfferHelper(
             return false;
         }
 
-        if (searchRequest.OneHourExpiration.GetValueOrDefault(false) && offer.EndTime - timeUtil.GetTimeStamp() > TimeUtil.OneHourAsSeconds)
+        var currentTimestamp = timeUtil.GetTimeStamp();
+        if (!isTraderOffer && offer.EndTime <= currentTimestamp)
+        {
+            return false;
+        }
+
+        if (searchRequest.OneHourExpiration.GetValueOrDefault(false) && offer.EndTime - currentTimestamp > TimeUtil.OneHourAsSeconds)
         // offer expires within an hour
         {
             return false;
         }
 
-        if (searchRequest.QuantityFrom > 0 && offerRootItem.Upd.StackObjectsCount < searchRequest.QuantityFrom)
+        var itemCount = isTraderOffer ? offerRootItem.Upd.StackObjectsCount : offer.Quantity;
+        if (searchRequest.QuantityFrom > 0 && itemCount < searchRequest.QuantityFrom)
         // Too few items to offer
         {
             return false;
         }
 
-        if (searchRequest.QuantityTo > 0 && offerRootItem.Upd.StackObjectsCount > searchRequest.QuantityTo)
+        if (searchRequest.QuantityTo > 0 && itemCount > searchRequest.QuantityTo)
         // Too many items to offer
         {
             return false;
