@@ -578,7 +578,7 @@ public class BotGenerator(
             },
             Temperature = new CurrentMinMax
             {
-                Current = randomUtil.GetDouble(healthObj.Temperature.Min, healthObj.Temperature.Max),
+                Current = playerScav ? 36.6 : randomUtil.GetDouble(healthObj.Temperature.Min, healthObj.Temperature.Max),
                 Maximum = healthObj.Temperature.Max,
             },
             BodyParts = new Dictionary<string, BodyPartHealth>
