@@ -1168,17 +1168,6 @@ public class FenceService(
             // Apply the new durability
             modItemToAdjust.Upd.Repairable.Durability = durabilityValues.Durability;
             modItemToAdjust.Upd.Repairable.MaxDurability = durabilityValues.MaxDurability;
-
-            // 25% chance to add shots to visor items when it's below max durability
-            if (
-                randomUtil.GetChance100(25)
-                && modItemToAdjust.ParentId == BaseClasses.ARMORED_EQUIPMENT
-                && modItemToAdjust.SlotId == "mod_equipment_000"
-                && modItemToAdjust.Upd.Repairable.Durability < modItemDbDetails.Properties.MaxDurability
-            )
-            {
-                modItemToAdjust.Upd.FaceShield = new UpdFaceShield { Hits = randomUtil.GetInt(1, 3) };
-            }
         }
     }
 
@@ -1370,6 +1359,16 @@ public class FenceService(
         {
             var values = GetRandomisedArmorDurabilityValues(itemDetails, traderConfig.Fence.ArmorMaxDurabilityPercentMinMax);
             itemToAdjust.Upd.Repairable = new UpdRepairable { Durability = values.Durability, MaxDurability = values.MaxDurability };
+
+            // 25% chance to add shots to visor items when it's below max durability
+            if (
+                itemDetails.Properties.FaceShieldComponent.GetValueOrDefault(false)
+                && values.Durability < itemDetails.Properties.MaxDurability
+                && randomUtil.GetChance100(25)
+            )
+            {
+                itemToAdjust.Upd.FaceShield = new UpdFaceShield { Hits = randomUtil.GetInt(1, 3) };
+            }
 
             return;
         }
