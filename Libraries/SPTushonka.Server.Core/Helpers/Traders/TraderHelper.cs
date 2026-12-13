@@ -4,6 +4,7 @@ using SPTarkov.Common.Models.Logging;
 using SPTarkov.DI.Annotations;
 using SPTarkov.Server.Core.Extensions;
 using SPTarkov.Server.Core.Helpers.Commerce;
+using SPTarkov.Server.Core.Helpers.Items;
 using SPTarkov.Server.Core.Helpers.Profile;
 using SPTarkov.Server.Core.Models.Common;
 using SPTarkov.Server.Core.Models.Eft.Common;
@@ -24,6 +25,7 @@ public class TraderHelper(
     GlobalTable globalTable,
     TradersTable traderTable,
     ProfileHelper profileHelper,
+    ItemHelper itemHelper,
     HandbookHelper handbookHelper,
     ServerLocalisationService serverLocalisationService,
     FenceService fenceService,
@@ -532,32 +534,8 @@ public class TraderHelper(
             }
         }
 
-        var highestPrice = 1d; // Default price
-        var itemHandbookPrice = handbookHelper.GetTemplatePrice(tpl);
-
-        foreach (var (_, trader) in traderTable)
-        {
-            // Get trader and check buy category allows tpl
-            var traderBase = trader.Base;
-
-            if (traderBase.ItemsBuy is null || (traderBase.ItemsBuy.Category.Count == 0 && traderBase.ItemsBuy.IdList.Count == 0))
-            {
-                continue;
-            }
-
-            // Get loyalty level details player has achieved with this trader
-            // Uses lowest loyalty level as this function is used before a player has logged into server
-            // We have no idea what player loyalty is with traders
-            var traderBuyBackPricePercent = 100 - traderBase.LoyaltyLevels?.FirstOrDefault()?.BuyPriceCoefficient;
-
-            var priceTraderBuysItemAt = randomUtil.GetPercentOfValue(traderBuyBackPricePercent ?? 0, itemHandbookPrice, 0);
-
-            // Price from this trader is higher than highest found, update
-            if (priceTraderBuysItemAt > highestPrice)
-            {
-                highestPrice = priceTraderBuysItemAt;
-            }
-        }
+        var traderPrice = randomUtil.GetPercentOfValue(GetHighestTraderBuyPercent(tpl), handbookHelper.GetTemplatePrice(tpl), 0);
+        var highestPrice = Math.Max(traderPrice, 1);
 
         lock (HighestPriceLock)
         {
@@ -565,6 +543,52 @@ public class TraderHelper(
         }
 
         return highestPrice;
+    }
+
+    /// <summary>
+    ///     Get the share of the handbook price the best paying trader gives for an item at their best loyalty level
+    /// </summary>
+    /// <param name="tpl">Item to sell</param>
+    /// <returns>Percentage of the handbook price, 0 when no trader buys the item</returns>
+    public double GetHighestTraderBuyPercent(MongoId tpl)
+    {
+        var highestPercent = 0d;
+        foreach (var (_, trader) in traderTable)
+        {
+            if (!TraderBuysItem(trader.Base, tpl))
+            {
+                continue;
+            }
+
+            foreach (var loyaltyLevel in trader.Base.LoyaltyLevels ?? [])
+            {
+                highestPercent = Math.Max(highestPercent, 100 - loyaltyLevel.BuyPriceCoefficient);
+            }
+        }
+
+        return highestPercent;
+    }
+
+    /// <summary>
+    ///     Check whether a trader buys an item from players
+    /// </summary>
+    /// <param name="trader">Trader to sell to</param>
+    /// <param name="tpl">Item to sell</param>
+    /// <returns>True when the item is bought and not prohibited</returns>
+    public bool TraderBuysItem(TraderBase trader, MongoId tpl)
+    {
+        return !MatchesBuyData(tpl, trader.ItemsBuyProhibited) && MatchesBuyData(tpl, trader.ItemsBuy);
+    }
+
+    /// <summary>
+    ///     Check whether an item is listed in a trader's buy data by id or category
+    /// </summary>
+    /// <param name="tpl">Item to look for</param>
+    /// <param name="buyData">Trader buy or prohibited buy data</param>
+    /// <returns>True when listed</returns>
+    protected bool MatchesBuyData(MongoId tpl, ItemBuyData? buyData)
+    {
+        return buyData is not null && (buyData.IdList.Contains(tpl) || itemHelper.IsOfBaseclasses(tpl, buyData.Category));
     }
 
     /// <summary>

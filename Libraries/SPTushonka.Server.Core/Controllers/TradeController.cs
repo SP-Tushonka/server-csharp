@@ -336,7 +336,7 @@ public class TradeController(
             }
 
             var itemPrice = GetScavSellBasePrice(item, prices);
-            if (!FenceBuysItem(item.Template, fence))
+            if (!traderHelper.TraderBuysItem(fence, item.Template))
             {
                 itemPrice *= (fence.ProhibitedItemsSellModifier ?? 0) / 100f;
             }
@@ -347,28 +347,6 @@ public class TradeController(
         price = Math.Floor(Math.Floor(price * sellModifier) / fenceModifier);
 
         return (int)Math.Floor(price + roubles);
-    }
-
-    /// <summary>
-    ///     Check whether Fence buys an item template outright
-    /// </summary>
-    /// <param name="template">Item template</param>
-    /// <param name="fence">Fence's trader base</param>
-    /// <returns>True when the template is bought and not prohibited</returns>
-    protected bool FenceBuysItem(MongoId template, TraderBase fence)
-    {
-        return !MatchesBuyData(template, fence.ItemsBuyProhibited) && MatchesBuyData(template, fence.ItemsBuy);
-    }
-
-    /// <summary>
-    ///     Check whether an item template is listed in a trader's buy data by id or category
-    /// </summary>
-    /// <param name="template">Item template</param>
-    /// <param name="buyData">Trader buy or prohibited buy data</param>
-    /// <returns>True when listed</returns>
-    protected bool MatchesBuyData(MongoId template, ItemBuyData? buyData)
-    {
-        return buyData is not null && (buyData.IdList.Contains(template) || itemHelper.IsOfBaseclasses(template, buyData.Category));
     }
 
     /// <summary>

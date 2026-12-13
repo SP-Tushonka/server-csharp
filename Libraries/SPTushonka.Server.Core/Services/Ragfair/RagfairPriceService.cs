@@ -312,7 +312,44 @@ public class RagfairPriceService(
             }
         }
 
-        return Math.Round(price);
+        price = Math.Round(price);
+        if (ragfairConfig.Dynamic.UseTraderPriceForOffersIfHigher)
+        {
+            var traderPrice = GetHighestTraderPriceForOffer(offerItems);
+            if (desiredCurrency != Money.ROUBLES)
+            {
+                traderPrice = handbookHelper.FromRoubles(traderPrice, desiredCurrency);
+            }
+
+            if (price < traderPrice)
+            {
+                price = Math.Ceiling(traderPrice * randomUtil.GetDouble(1, 1.1));
+            }
+        }
+
+        return price;
+    }
+
+    /// <summary>
+    ///     Get what the best paying trader gives for an item and everything attached to it
+    /// </summary>
+    /// <param name="offerItems">Item with mods, root item first</param>
+    /// <returns>Price in roubles</returns>
+    protected double GetHighestTraderPriceForOffer(IEnumerable<Item> offerItems)
+    {
+        var handbookPrice = 0d;
+        foreach (var item in offerItems)
+        {
+            if (item.SlotId == "cartridges")
+            {
+                continue;
+            }
+
+            var itemPrice = handbookHelper.GetTemplatePrice(item.Template) + GetAmmoBoxContentsPrice(item.Template);
+            handbookPrice += itemPrice * itemHelper.GetItemQualityModifier(item);
+        }
+
+        return handbookPrice * traderHelper.GetHighestTraderBuyPercent(offerItems.First().Template) / 100;
     }
 
     /// <summary>
