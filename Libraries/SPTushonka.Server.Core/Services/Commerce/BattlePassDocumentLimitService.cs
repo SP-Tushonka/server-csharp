@@ -61,15 +61,19 @@ public class BattlePassDocumentLimitService(SaveServer saveServer, SeasonTable s
 
     /// <summary>
     ///     Charge the season documents a raid added to the player's equipment against each pass's allowance.
+    ///     The pmc and the scav share one allowance.
     /// </summary>
-    public void ConsumeRaidDocuments(PmcData serverProfile, PmcData postRaidProfile)
+    /// <param name="pmcProfile">Pmc profile that holds the allowance</param>
+    /// <param name="serverProfile">Pmc or scav profile as it was before the raid</param>
+    /// <param name="postRaidProfile">Profile the client sent at the end of the raid</param>
+    public void ConsumeRaidDocuments(PmcData pmcProfile, PmcData serverProfile, PmcData postRaidProfile)
     {
-        if (serverProfile.BattlePassDocumentLimitData is null)
+        if (pmcProfile.BattlePassDocumentLimitData is null)
         {
             return;
         }
 
-        foreach (var (battlePassId, limit) in serverProfile.BattlePassDocumentLimitData)
+        foreach (var (battlePassId, limit) in pmcProfile.BattlePassDocumentLimitData)
         {
             var documents = seasonTable
                 .BattlePass?.BattlePasses?.FirstOrDefault(pass => pass.Id == battlePassId)

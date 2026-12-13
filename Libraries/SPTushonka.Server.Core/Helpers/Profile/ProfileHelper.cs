@@ -133,6 +133,10 @@ public class ProfileHelper(
         if (clonedProfile.CharacterData?.ScavData is not null)
         {
             clonedProfile.CharacterData.ScavData.Hideout ??= CreateEmptyHideout();
+            clonedProfile.CharacterData.ScavData.BattlePassDocumentLimitData = clonedProfile
+                .CharacterData
+                .PmcData
+                ?.BattlePassDocumentLimitData;
         }
 
         if (clonedProfile.CharacterData?.PmcData?.TradersInfo?.Values is null)

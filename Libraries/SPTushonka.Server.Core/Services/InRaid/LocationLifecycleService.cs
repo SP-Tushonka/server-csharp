@@ -737,6 +737,8 @@ public class LocationLifecycleService(
     {
         var postRaidProfile = request.Results.Profile;
 
+        battlePassDocumentLimitService.ConsumeRaidDocuments(pmcProfile, scavProfile, postRaidProfile);
+
         if (isTransfer || request.Results.Result == ExitStatus.RUNNER)
         {
             // Transfer over hp and effects - not necessary for runthroughs, but it causes no issues
@@ -922,7 +924,7 @@ public class LocationLifecycleService(
         // Player died, get quest items they lost for use later
         var lostQuestItems = postRaidProfile.GetQuestItemsInProfile();
 
-        battlePassDocumentLimitService.ConsumeRaidDocuments(serverPmcProfile, postRaidProfile);
+        battlePassDocumentLimitService.ConsumeRaidDocuments(serverPmcProfile, serverPmcProfile, postRaidProfile);
 
         // Some locations (e.g. Terminal) limit what is saved from the raid
         var options = profileProgressService.GetOptions(locationName);
