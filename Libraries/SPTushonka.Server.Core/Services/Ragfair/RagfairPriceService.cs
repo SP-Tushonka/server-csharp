@@ -75,6 +75,11 @@ public class RagfairPriceService(
 
         foreach (var (itemTpl, handbookPrice) in StaticPrices)
         {
+            if (ragfairConfig.Dynamic.ItemPriceOverrideRouble.ContainsKey(itemTpl))
+            {
+                continue;
+            }
+
             // Get new price to use, an ammo box's handbook price is the empty box so add the cartridges it comes with
             var newBasePrice =
                 (handbookPrice + GetAmmoBoxContentsPrice(itemTpl))
@@ -286,6 +291,11 @@ public class RagfairPriceService(
                 !ragfairConfig.Dynamic.GenerateBaseFleaPrices.UseHandbookPrice
                 && itemHelper.IsOfBaseclass(item.Template, BaseClasses.BUILT_IN_INSERTS)
             )
+            {
+                continue;
+            }
+
+            if (item.SlotId == "cartridges")
             {
                 continue;
             }

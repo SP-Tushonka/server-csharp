@@ -353,13 +353,15 @@ public class RagfairController(
 
             // Get the average offer price, excluding barter offers
             var average = GetAveragePriceFromOffers(offers, minMax, ignoreTraderOffers);
-
-            return new GetItemPriceResult
+            if (average >= 0)
             {
-                Avg = Math.Round(average),
-                Min = minMax.Min,
-                Max = minMax.Max,
-            };
+                return new GetItemPriceResult
+                {
+                    Avg = Math.Round(average),
+                    Min = minMax.Min,
+                    Max = minMax.Max,
+                };
+            }
         }
 
         // No offers listed, get price from live ragfair price list prices.json
@@ -368,6 +370,12 @@ public class RagfairController(
         if (!fleaPrices.TryGetValue(getPriceRequest.TemplateId, out var tplPrice))
         {
             tplPrice = handbookHelper.GetTemplatePrice(getPriceRequest.TemplateId);
+        }
+
+        // Check for and apply item price modifer if it exists in config
+        if (ragfairConfig.Dynamic.ItemPriceMultiplier.TryGetValue(getPriceRequest.TemplateId, out var itemPriceModifer))
+        {
+            tplPrice *= itemPriceModifer;
         }
 
         return new GetItemPriceResult
@@ -396,21 +404,12 @@ public class RagfairController(
                 continue;
             }
 
-            // Figure out how many items the requirementsCost is applying to, and what the per-item price is
-            var offerItemCount = offer.SellInOnePiece.GetValueOrDefault(false) ? offer.Items.First().Upd?.StackObjectsCount ?? 1 : 1;
-            var perItemPrice = offer.RequirementsCost / offerItemCount;
-
             // Handle min/max calculations based on the per-item price
-            if (perItemPrice < minMax.Min)
-            {
-                minMax.Min = perItemPrice.Value;
-            }
-            else if (perItemPrice > minMax.Max)
-            {
-                minMax.Max = perItemPrice.Value;
-            }
+            var perItemPrice = offer.RequirementsCost.Value;
+            minMax.Min = Math.Min(minMax.Min, perItemPrice);
+            minMax.Max = Math.Max(minMax.Max, perItemPrice);
 
-            sum += perItemPrice.Value;
+            sum += perItemPrice;
             totalOfferCount++;
         }
 
@@ -554,7 +553,7 @@ public class RagfairController(
         var result = GetItemsToListOnFleaFromInventory(pmcData, offerRequest.Items);
         if (result.Items is null || !string.IsNullOrEmpty(result.ErrorMessage))
         {
-            httpResponseUtil.AppendErrorToOutput(output, result.ErrorMessage);
+            return httpResponseUtil.AppendErrorToOutput(output, result.ErrorMessage);
         }
 
         // Total count of items summed using their individual stack counts
@@ -564,6 +563,7 @@ public class RagfairController(
         // e.g. 2 ammo items each with stackObjectCount = 3, will result in 1 stack of 6
         var firstInventoryItem = inventoryItems.FirstOrDefault();
         firstInventoryItem.Upd ??= new Upd();
+        var originalStackCount = firstInventoryItem.Upd.StackObjectsCount;
         firstInventoryItem.Upd.StackObjectsCount = stackCountTotal;
 
         // Average offer price for single item (or whole weapon)
@@ -576,18 +576,11 @@ public class RagfairController(
         // This is the item that will be listed on flea, has merged stackObjectCount
         var rootOfferItem = offer.Items.First(x => x.Id == firstOfferItemId);
 
-        // Check for and apply item price modifer if it exists in config
-        var averageOfferPrice = averages.Avg;
-        if (ragfairConfig.Dynamic.ItemPriceMultiplier.TryGetValue(rootOfferItem.Template, out var itemPriceModifer))
-        {
-            averageOfferPrice *= itemPriceModifer;
-        }
-
         // Get average of item+children quality
         var qualityMultiplier = itemHelper.GetItemQualityModifierForItems(offer.Items, true);
 
         // Multiply single item price by quality
-        averageOfferPrice *= qualityMultiplier;
+        var averageOfferPrice = averages.Avg * qualityMultiplier;
 
         // Get price player listed items for in roubles
         var playerListedPriceInRub = CalculateRequirementsPriceInRub(offerRequest.Requirements);
@@ -612,6 +605,9 @@ public class RagfairController(
             );
             if (taxFeeChargeFailed)
             {
+                ragfairOfferService.RemoveOfferById(offer.Id);
+                firstInventoryItem.Upd.StackObjectsCount = originalStackCount;
+
                 return output;
             }
         }
@@ -657,7 +653,7 @@ public class RagfairController(
         var result = GetItemsToListOnFleaFromInventory(pmcData, offerRequest.Items);
         if (result.Items is null || !string.IsNullOrEmpty(result.ErrorMessage))
         {
-            httpResponseUtil.AppendErrorToOutput(output, result.ErrorMessage);
+            return httpResponseUtil.AppendErrorToOutput(output, result.ErrorMessage);
         }
 
         // Total count of items summed using their stack counts
@@ -667,6 +663,7 @@ public class RagfairController(
         // e.g. 2 ammo items, stackObjectCount = 3 for each, will result in 1 stack of 6
         var firstInventoryItem = firstInventoryItemAndChildren.FirstOrDefault();
         firstInventoryItem.Upd ??= new Upd();
+        var originalStackCount = firstInventoryItem.Upd.StackObjectsCount;
         firstInventoryItem.Upd.StackObjectsCount = stackCountTotal;
 
         // Single price for an item
@@ -679,12 +676,6 @@ public class RagfairController(
 
         // This is the item that will be listed on flea, has merged stackObjectCount
         var newRootOfferItem = offer.Items[0]; // TODO: add logic like single/multi offers to find root item
-
-        // Check for and apply item price modifer if it exists in config
-        if (ragfairConfig.Dynamic.ItemPriceMultiplier.TryGetValue(newRootOfferItem.Template, out var itemPriceModifer))
-        {
-            singleItemPrice *= itemPriceModifer;
-        }
 
         // Get average of item+children quality
         var qualityMultiplier = itemHelper.GetItemQualityModifierForItems(offer.Items, true);
@@ -719,6 +710,9 @@ public class RagfairController(
             );
             if (taxFeeChargeFailed)
             {
+                ragfairOfferService.RemoveOfferById(offer.Id);
+                firstInventoryItem.Upd.StackObjectsCount = originalStackCount;
+
                 return output;
             }
         }
@@ -791,14 +785,6 @@ public class RagfairController(
         {
             averageOfferPriceSingleItem = ragfairPriceService.GetPresetPriceByChildren(offer.Items);
         }
-        else
-        {
-            // Check for and apply item price modifer if it exists in config
-            if (ragfairConfig.Dynamic.ItemPriceMultiplier.TryGetValue(offerRootItem.Template, out var itemPriceModifer))
-            {
-                averageOfferPriceSingleItem *= itemPriceModifer;
-            }
-        }
 
         // Multiply single item price by quality
         // Target price is adjusted to match quality of player item to create better comparison
@@ -827,6 +813,8 @@ public class RagfairController(
             );
             if (taxFeeChargeFailed)
             {
+                ragfairOfferService.RemoveOfferById(offer.Id);
+
                 return output;
             }
         }

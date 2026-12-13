@@ -540,6 +540,11 @@ public class TraderHelper(
             // Get trader and check buy category allows tpl
             var traderBase = trader.Base;
 
+            if (traderBase.ItemsBuy is null || (traderBase.ItemsBuy.Category.Count == 0 && traderBase.ItemsBuy.IdList.Count == 0))
+            {
+                continue;
+            }
+
             // Get loyalty level details player has achieved with this trader
             // Uses lowest loyalty level as this function is used before a player has logged into server
             // We have no idea what player loyalty is with traders

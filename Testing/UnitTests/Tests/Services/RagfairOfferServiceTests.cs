@@ -120,6 +120,70 @@ public class RagfairOfferServiceTests
     }
 
     [Test]
+    public async Task ProcessOffersOnProfile_PartOfAStackSold_CountsEverySoldItem()
+    {
+        var sessionId = await CreateUsec();
+        var pmc = _saveServer.GetProfile(sessionId).CharacterData!.PmcData!;
+        var now = _timeUtil.GetTimeStamp();
+        var offer = CreateOffer(pmc.Id!.Value, now + 3600, 10);
+        offer.SellResults = [new SellResult { SellTime = now - 5, Amount = 4 }, new SellResult { SellTime = now + 600, Amount = 6 }];
+        pmc.RagfairInfo!.Offers!.Add(offer);
+        _offerService.AddOffer(offer);
+        var sellSum = pmc.RagfairInfo.SellSum ?? 0;
+        var rating = pmc.RagfairInfo.Rating ?? 0;
+
+        DI.GetInstance().GetService<RagfairOfferHelper>().ProcessOffersOnProfile(sessionId);
+
+        _offerHolder.RemoveOffer(offer.Id);
+        Assert.That(offer.Quantity, Is.EqualTo(6));
+        Assert.That(offer.SellResults, Has.Count.EqualTo(1));
+        Assert.That(pmc.RagfairInfo.SellSum - sellSum, Is.EqualTo(4000));
+        Assert.That(pmc.RagfairInfo.Rating - rating, Is.EqualTo(0.0008).Within(0.0000001));
+    }
+
+    [Test]
+    public async Task Update_SalesDueBeforeTheOfferEnded_ArePaidAndTheRestIsReturned()
+    {
+        var sessionId = await CreateUsec();
+        var pmc = _saveServer.GetProfile(sessionId).CharacterData!.PmcData!;
+        var endTime = _timeUtil.GetTimeStamp() - 60;
+        var offer = CreateOffer(pmc.Id!.Value, endTime, 10);
+        offer.SellResults =
+        [
+            new SellResult { SellTime = endTime - 30, Amount = 4 },
+            new SellResult { SellTime = endTime - 20, Amount = 3 },
+            new SellResult { SellTime = endTime + 10, Amount = 3 },
+        ];
+        pmc.RagfairInfo!.Offers!.Add(offer);
+        _offerService.AddOffer(offer);
+        var sellSum = pmc.RagfairInfo.SellSum ?? 0;
+
+        DI.GetInstance().GetService<RagfairOfferHelper>().ProcessOffersOnProfile(sessionId);
+        _ragfairServer.Update();
+
+        var returnedItems = ReturnedMessages(sessionId).SelectMany(message => message.Items!.Data!);
+        Assert.That(returnedItems.Sum(item => item.Upd?.StackObjectsCount ?? 1), Is.EqualTo(3));
+        Assert.That(pmc.RagfairInfo.SellSum - sellSum, Is.EqualTo(7000));
+    }
+
+    [Test]
+    public async Task Update_OfferEndedUnsold_LowersTheRatingByTheUnsoldValue()
+    {
+        var sessionId = await CreateUsec();
+        var pmc = _saveServer.GetProfile(sessionId).CharacterData!.PmcData!;
+        var offer = CreateOffer(pmc.Id!.Value, _timeUtil.GetTimeStamp() - 10, 10);
+        pmc.RagfairInfo!.Offers!.Add(offer);
+        _offerService.AddOffer(offer);
+        var notSellSum = pmc.RagfairInfo.NotSellSum ?? 0;
+        var rating = pmc.RagfairInfo.Rating ?? 0;
+
+        _ragfairServer.Update();
+
+        Assert.That(pmc.RagfairInfo.NotSellSum - notSellSum, Is.EqualTo(10000));
+        Assert.That(rating - pmc.RagfairInfo.Rating, Is.EqualTo(0.003).Within(0.0000001));
+    }
+
+    [Test]
     public void Update_ExpiredOfferOfMissingProfile_IsDropped()
     {
         var offer = CreateOffer(new MongoId(), _timeUtil.GetTimeStamp() - 10);
