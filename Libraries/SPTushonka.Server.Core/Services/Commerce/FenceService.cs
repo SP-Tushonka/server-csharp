@@ -297,13 +297,13 @@ public class FenceService(
         DeleteRandomAssorts(discountItemCountToReplace, fenceDiscountAssort);
 
         var normalItemCountsToGenerate = GetItemCountsToGenerate(fenceAssort.Items, desiredAssortCounts.Normal);
-        var newItems = CreateAssorts(normalItemCountsToGenerate, 1);
+        var newItems = CreateAssorts(normalItemCountsToGenerate, 1, fenceAssort);
 
         // Push newly generated assorts into existing data
         UpdateFenceAssorts(newItems, fenceAssort);
 
         var discountItemCountsToGenerate = GetItemCountsToGenerate(fenceDiscountAssort.Items, desiredAssortCounts.Discount);
-        var newDiscountItems = CreateAssorts(discountItemCountsToGenerate, 2);
+        var newDiscountItems = CreateAssorts(discountItemCountsToGenerate, 2, fenceDiscountAssort);
 
         // Push newly generated discount assorts into existing data
         UpdateFenceAssorts(newDiscountItems, fenceDiscountAssort);
@@ -642,6 +642,18 @@ public class FenceService(
     /// <returns> CreateFenceAssortResult object </returns>
     protected CreateFenceAssortsResult CreateAssorts(GenerationAssortValues itemCounts, int loyaltyLevel)
     {
+        return CreateAssorts(itemCounts, loyaltyLevel, null);
+    }
+
+    /// <summary>
+    ///     Hydrate assorts parameter object with generated assorts
+    /// </summary>
+    /// <param name="itemCounts"> Number of items to generate per type (Item, WeaponPreset, EquipmentPreset) </param>
+    /// <param name="loyaltyLevel"> Loyalty level to set new item to </param>
+    /// <param name="existingAssort"> Assort the new items get added to, its items count towards the item limits </param>
+    /// <returns> CreateFenceAssortResult object </returns>
+    protected CreateFenceAssortsResult CreateAssorts(GenerationAssortValues itemCounts, int loyaltyLevel, TraderAssort? existingAssort)
+    {
         var result = new CreateFenceAssortsResult
         {
             SptItems = [],
@@ -651,6 +663,13 @@ public class FenceService(
 
         var baseFenceAssortClone = _cloner.Clone(traderTable.GetTrader(Traders.FENCE).Assort);
         var itemTypeLimitCounts = InitItemLimitCounter(traderConfig.Fence.ItemTypeLimits);
+        foreach (var existingItem in existingAssort?.Items ?? [])
+        {
+            if (existingItem.SlotId == "hideout" && existingItem.Upd?.SptPresetId is null)
+            {
+                IncrementItemLimit(itemTypeLimitCounts, existingItem.Template);
+            }
+        }
 
         if (itemCounts.Item > 0)
         {
@@ -750,8 +769,7 @@ public class FenceService(
             // Increment count as item is being added
             if (itemLimitCount.HasValue)
             {
-                var value = itemLimitCount.Value;
-                value.current += 1;
+                IncrementItemLimit(itemTypeLimits, chosenBaseAssortRoot.Template);
             }
 
             // Only 1 root item + all children
@@ -953,6 +971,24 @@ public class FenceService(
         }
 
         return null;
+    }
+
+    /// <summary>
+    ///     Count an item towards the limit of the first type it matches
+    /// </summary>
+    /// <param name="itemTypeLimits"> Item limits per base class </param>
+    /// <param name="itemTpl"> Item being added to the assort </param>
+    protected void IncrementItemLimit(Dictionary<MongoId, (int current, int max)> itemTypeLimits, MongoId itemTpl)
+    {
+        foreach (var (baseTypeKey, limit) in itemTypeLimits)
+        {
+            if (itemHelper.IsOfBaseclass(itemTpl, baseTypeKey))
+            {
+                itemTypeLimits[baseTypeKey] = (limit.current + 1, limit.max);
+
+                return;
+            }
+        }
     }
 
     /// <summary>
