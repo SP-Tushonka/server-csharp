@@ -65,4 +65,15 @@ public class RagfairPriceServiceTests
 
         Assert.That(box, Is.GreaterThan(100 * cartridge), "the box holds 100 rounds");
     }
+
+    [Test]
+    public void GetFleaPriceForItem_ItemWithAnOverride_UsesTheOverride()
+    {
+        Assume.That(_ragfairConfig.Dynamic.ItemPriceOverrideRouble, Is.Not.Empty);
+
+        foreach (var (itemTpl, price) in _ragfairConfig.Dynamic.ItemPriceOverrideRouble)
+        {
+            Assert.That(_priceService.GetFleaPriceForItem(itemTpl), Is.EqualTo(price), itemTpl.ToString());
+        }
+    }
 }
