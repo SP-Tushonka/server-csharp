@@ -94,6 +94,18 @@ public record FenceConfig
     public required Dictionary<MongoId, int> ItemTypeLimits { get; set; }
 
     /// <summary>
+    ///     How often an item is picked compared to the others, keyed by item tpl
+    /// </summary>
+    [JsonPropertyName("itemWeights")]
+    public Dictionary<MongoId, double> ItemWeights { get; set; } = [];
+
+    /// <summary>
+    ///     Weight of items that are not in <see cref="ItemWeights"/>
+    /// </summary>
+    [JsonPropertyName("defaultItemWeight")]
+    public double DefaultItemWeight { get; set; } = 1;
+
+    /// <summary>
     ///     Prevent duplicate offers of items of specific categories by parentId
     /// </summary>
     [JsonPropertyName("preventDuplicateOffersOfCategory")]

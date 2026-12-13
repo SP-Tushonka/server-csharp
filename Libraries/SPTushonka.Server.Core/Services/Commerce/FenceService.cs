@@ -725,12 +725,7 @@ public class FenceService(
                 break;
             }
 
-            var chosenBaseAssortRoot = randomUtil.GetArrayValue(assortRootItems);
-            if (chosenBaseAssortRoot == null)
-            {
-                logger.Error(localisationService.GetText("fence-unable_to_find_assort_by_id"));
-                continue;
-            }
+            var chosenBaseAssortRoot = GetWeightedRootItem(assortRootItems);
 
             var itemLimitCount = GetMatchingItemLimit(itemTypeLimits, chosenBaseAssortRoot.Template);
             if (itemLimitCount?.current >= itemLimitCount?.max)
@@ -799,6 +794,8 @@ public class FenceService(
                 // Decrement loop counter so another items gets added
                 i--;
                 existingItemThatMatches.Upd.StackObjectsCount++;
+
+                assortRootItems.Remove(chosenBaseAssortRoot);
 
                 continue;
             }
@@ -992,6 +989,37 @@ public class FenceService(
     }
 
     /// <summary>
+    ///     Pick a root item, favouring the ones with a higher weight in the config
+    /// </summary>
+    /// <param name="rootItems"> Root items to pick from </param>
+    /// <returns> Chosen root item </returns>
+    protected Item GetWeightedRootItem(List<Item> rootItems)
+    {
+        var totalWeight = 0d;
+        foreach (var rootItem in rootItems)
+        {
+            totalWeight += GetItemWeight(rootItem.Template);
+        }
+
+        var roll = randomUtil.GetDouble(0, totalWeight);
+        foreach (var rootItem in rootItems)
+        {
+            roll -= GetItemWeight(rootItem.Template);
+            if (roll < 0)
+            {
+                return rootItem;
+            }
+        }
+
+        return rootItems[^1];
+    }
+
+    protected double GetItemWeight(MongoId itemTpl)
+    {
+        return traderConfig.Fence.ItemWeights.GetValueOrDefault(itemTpl, traderConfig.Fence.DefaultItemWeight);
+    }
+
+    /// <summary>
     ///     Find presets in base fence assort and add desired number to 'assorts' parameter
     /// </summary>
     /// <param name="desiredWeaponPresetsCount"> How many WeaponPresets to add </param>
@@ -1013,14 +1041,16 @@ public class FenceService(
         var weaponPresetsAddedCount = 0;
         if (desiredWeaponPresetsCount > 0)
         {
-            var weaponPresetRootItems = baseFenceAssort.Items.Where(item =>
-                item.Upd?.SptPresetId is not null
-                && itemHelper.IsOfBaseclass(item.Template, BaseClasses.WEAPON)
-                && !traderConfig.Fence.Blacklist.Contains(item.Template)
-            );
+            var weaponPresetRootItems = baseFenceAssort
+                .Items.Where(item =>
+                    item.Upd?.SptPresetId is not null
+                    && itemHelper.IsOfBaseclass(item.Template, BaseClasses.WEAPON)
+                    && !traderConfig.Fence.Blacklist.Contains(item.Template)
+                )
+                .ToList();
             while (weaponPresetsAddedCount < desiredWeaponPresetsCount)
             {
-                var randomPresetRoot = randomUtil.GetArrayValue(weaponPresetRootItems);
+                var randomPresetRoot = GetWeightedRootItem(weaponPresetRootItems);
                 var rootItemDb = itemHelper.GetItem(randomPresetRoot.Template).Value;
 
                 var presetWithChildrenClone = _cloner.Clone(randomPresetRoot.GetItemWithChildren(childrenByParent));
@@ -1079,12 +1109,12 @@ public class FenceService(
             return;
         }
 
-        var equipmentPresetRootItems = baseFenceAssort.Items.Where(item =>
-            item.Upd?.SptPresetId != null && itemHelper.ArmorItemCanHoldMods(item.Template)
-        );
+        var equipmentPresetRootItems = baseFenceAssort
+            .Items.Where(item => item.Upd?.SptPresetId != null && itemHelper.ArmorItemCanHoldMods(item.Template))
+            .ToList();
         while (equipmentPresetsAddedCount < desiredEquipmentPresetsCount)
         {
-            var randomPresetRoot = randomUtil.GetArrayValue(equipmentPresetRootItems);
+            var randomPresetRoot = GetWeightedRootItem(equipmentPresetRootItems);
             var rootItemDb = itemHelper.GetItem(randomPresetRoot.Template).Value;
 
             var presetWithChildrenClone = _cloner.Clone(randomPresetRoot.GetItemWithChildren(childrenByParent));
@@ -1384,11 +1414,7 @@ public class FenceService(
 
         // Randomise armor durability
         if (
-            (
-                itemDetails.Parent == BaseClasses.ARMORED_EQUIPMENT
-                || itemDetails.Parent == BaseClasses.FACE_COVER
-                || itemDetails.Parent == BaseClasses.ARMOR_PLATE
-            )
+            itemHelper.IsOfBaseclass(itemDetails.Id, BaseClasses.ARMORED_EQUIPMENT)
             && itemDetails.Properties.MaxDurability.GetValueOrDefault(0) > 0
         )
         {

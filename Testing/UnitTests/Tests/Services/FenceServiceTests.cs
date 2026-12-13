@@ -3,6 +3,7 @@ using SPTarkov.Server.Core.Helpers.Items;
 using SPTarkov.Server.Core.Models.Common;
 using SPTarkov.Server.Core.Models.Eft.Common;
 using SPTarkov.Server.Core.Models.Eft.Common.Tables;
+using SPTarkov.Server.Core.Models.Enums;
 using SPTarkov.Server.Core.Models.Spt.Config;
 using SPTarkov.Server.Core.Models.Spt.Tables;
 using SPTarkov.Server.Core.Services.Commerce;
@@ -64,6 +65,32 @@ public class FenceServiceTests
         foreach (var (type, count) in counts)
         {
             Assert.That(count, Is.LessThanOrEqualTo(limits[type]), type.ToString());
+        }
+    }
+
+    [Test]
+    public void GenerateFenceAssorts_ItemWithAHighWeight_IsAlwaysSold()
+    {
+        var fenceService = DI.GetInstance().GetService<FenceService>();
+        var fenceConfig = DI.GetInstance().GetService<TraderConfig>().Fence;
+        var originalWeights = fenceConfig.ItemWeights;
+        var originalDefault = fenceConfig.DefaultItemWeight;
+        fenceConfig.ItemWeights = new Dictionary<MongoId, double> { [ItemTpl.BARTER_BOLTS] = 1 };
+        fenceConfig.DefaultItemWeight = 0.000001;
+        try
+        {
+            for (var i = 0; i < 5; i++)
+            {
+                fenceService.GenerateFenceAssorts();
+
+                Assert.That(fenceService.GetMainFenceAssort()!.Items.Any(item => item.Template == ItemTpl.BARTER_BOLTS), Is.True);
+            }
+        }
+        finally
+        {
+            fenceConfig.ItemWeights = originalWeights;
+            fenceConfig.DefaultItemWeight = originalDefault;
+            fenceService.GenerateFenceAssorts();
         }
     }
 }
