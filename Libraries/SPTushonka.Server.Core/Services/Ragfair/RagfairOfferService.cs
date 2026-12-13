@@ -293,13 +293,20 @@ public class RagfairOfferService(
             return;
         }
 
+        var unsoldCost = playerOffer.SummaryCost ?? 0;
+        if (!playerOffer.SellInOnePiece.GetValueOrDefault(false))
+        {
+            unsoldCost *= playerOffer.Quantity;
+        }
+
         // Reduce player ragfair rep
-        offerCreatorProfile.RagfairInfo.Rating -= globalTable.Configuration.RagFair.RatingDecreaseCount;
+        var ragfairGlobals = globalTable.Configuration.RagFair;
+        offerCreatorProfile.RagfairInfo.Rating -= ragfairGlobals.RatingDecreaseCount / ragfairGlobals.RatingSumForDecrease * unsoldCost;
         offerCreatorProfile.RagfairInfo.IsRatingGrowing = false;
 
         // Increment players 'notSellSum' value
         offerCreatorProfile.RagfairInfo.NotSellSum ??= 0;
-        offerCreatorProfile.RagfairInfo.NotSellSum += playerOffer.SummaryCost;
+        offerCreatorProfile.RagfairInfo.NotSellSum += unsoldCost;
 
         SetUnsoldStackCount(playerOffer);
 
