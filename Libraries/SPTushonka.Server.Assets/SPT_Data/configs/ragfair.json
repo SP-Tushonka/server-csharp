@@ -44,10 +44,10 @@
         "5c1127d0d174af29be75cf68",
         "5af056f186f7746da511291f"
       ],
-      "customItemCategoryList": ["5485a8684bdc2da71d8b4567"],
+      "customItemCategoryList": [],
       "damagedAmmoPacks": true,
       "enableBsgList": true,
-      "enableCustomItemCategoryList": true,
+      "enableCustomItemCategoryList": false,
       "enableQuestList": true,
       "traderItems": false
     },
@@ -234,9 +234,9 @@
       }
     },
     "offerCurrencyChancePercent": {
-      "5449016a4bdc2d6f028b456f": 78,
-      "5696686a4bdc2da3298b456a": 14,
-      "569668774bdc2da2298b4568": 8
+      "5449016a4bdc2d6f028b456f": 98,
+      "5696686a4bdc2da3298b456a": 1.5,
+      "569668774bdc2da2298b4568": 0.5
     },
     "endTimeSeconds": {
       "max": 3600,
@@ -248,10 +248,7 @@
       "5d02797c86f774203f38e30a",
       "5ab8e79e86f7742d8b372e78"
     ],
-    "itemPriceMultiplier": {
-      "57372ac324597767001bc261": 5,
-      "5c110624d174af029e69734c": 1.2
-    },
+    "itemPriceMultiplier": {},
     "itemPriceOverrideRouble": {
       "63a8970d7108f713591149f5": 50000,
       "63a897c6b1ff6e29734fcc95": 200000,
@@ -275,8 +272,12 @@
         "min": 7
       },
       "543be5cb4bdc2deb348b4568": {
-        "max": 3,
-        "min": 0
+        "max": 20,
+        "min": 5
+      },
+      "5485a8684bdc2da71d8b4567": {
+        "max": 14,
+        "min": 3
       }
     },
     "pack": {
@@ -337,13 +338,13 @@
     },
     "unreasonableModPrices": {
       "5448fe124bdc2da5018b4567": {
-        "enabled": true,
+        "enabled": false,
         "handbookPriceOverMultiplier": 6,
         "itemType": "Weapon Mod",
         "newPriceHandbookMultiplier": 6
       },
       "57864a66245977548f04a81f": {
-        "enabled": true,
+        "enabled": false,
         "handbookPriceOverMultiplier": 11,
         "itemType": "Electronics",
         "newPriceHandbookMultiplier": 11
@@ -351,14 +352,14 @@
     },
     "useTraderPriceForOffersIfHigher": true,
     "generateBaseFleaPrices": {
-      "useHandbookPrice": true,
+      "useHandbookPrice": false,
       "generatePresetPriceByChildren": true,
       "priceMultiplier": 1.5,
       "itemTplMultiplierOverride": {
         "5780cf7f2459777de4559322": 1.8
       },
       "itemTypeMultiplierOverride": {
-        "5c164d2286f774194c5e69fa": 2.5,
+        "5c164d2286f774194c5e69fa": 1,
         "543be5dd4bdc2deb348b4569": 1
       },
       "preventPriceBeingBelowTraderBuyPrice": true,

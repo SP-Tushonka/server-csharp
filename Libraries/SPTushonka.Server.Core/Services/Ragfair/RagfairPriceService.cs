@@ -411,8 +411,7 @@ public class RagfairPriceService(
         // The quality of the item affects the price + not on the ignore list
         if (item is not null && !ragfairConfig.Dynamic.IgnoreQualityPriceVarianceBlacklist.Contains(itemTemplateId))
         {
-            var qualityModifier = itemHelper.GetItemQualityModifier(item);
-            price *= qualityModifier;
+            price *= GetItemQualityForPrice(item, offerItems);
         }
 
         // Make adjustments for unreasonably priced items.
@@ -442,6 +441,34 @@ public class RagfairPriceService(
         }
 
         return price;
+    }
+
+    /// <summary>
+    ///     Get the quality of an item. Armor priced together with its built-in inserts gets the average quality of those inserts
+    /// </summary>
+    /// <param name="item">Item to check</param>
+    /// <param name="offerItems">Items the item is sold with</param>
+    /// <returns>Number between 0 and 1</returns>
+    protected double GetItemQualityForPrice(Item item, IEnumerable<Item>? offerItems)
+    {
+        List<Item> inserts = [];
+        if (
+            !ragfairConfig.Dynamic.GenerateBaseFleaPrices.UseHandbookPrice
+            && offerItems is not null
+            && itemHelper.ArmorItemCanHoldMods(item.Template)
+        )
+        {
+            var itemId = item.Id.ToString();
+            foreach (var offerItem in offerItems)
+            {
+                if (offerItem.ParentId == itemId && itemHelper.IsOfBaseclass(offerItem.Template, BaseClasses.BUILT_IN_INSERTS))
+                {
+                    inserts.Add(offerItem);
+                }
+            }
+        }
+
+        return inserts.Count > 0 ? itemHelper.GetItemQualityModifierForItems(inserts) : itemHelper.GetItemQualityModifier(item);
     }
 
     /// <summary>
@@ -606,6 +633,43 @@ public class RagfairPriceService(
         }
 
         return priceTotal;
+    }
+
+    /// <summary>
+    ///     Get the flea price of a weapon based on the mods it has on it
+    /// </summary>
+    /// <param name="weaponWithChildren">Weapon plus mods</param>
+    /// <returns>Price of the weapon in roubles</returns>
+    public double GetWeaponPriceWithMods(List<Item> weaponWithChildren)
+    {
+        var weaponTpl = weaponWithChildren[0].Template;
+        var defaultPreset = presetHelper.GetDefaultPreset(weaponTpl);
+        if (ragfairConfig.Dynamic.GenerateBaseFleaPrices.UseHandbookPrice || defaultPreset is null)
+        {
+            return GetPresetPriceByChildren(weaponWithChildren);
+        }
+
+        var missingMods = new List<MongoId>();
+        for (var i = 1; i < defaultPreset.Items.Count; i++)
+        {
+            missingMods.Add(defaultPreset.Items[i].Template);
+        }
+
+        var price = GetFleaPriceForItem(weaponTpl);
+        for (var i = 1; i < weaponWithChildren.Count; i++)
+        {
+            if (!missingMods.Remove(weaponWithChildren[i].Template))
+            {
+                price += GetFleaPriceForItem(weaponWithChildren[i].Template);
+            }
+        }
+
+        foreach (var missingMod in missingMods)
+        {
+            price -= GetFleaPriceForItem(missingMod);
+        }
+
+        return Math.Max(price, GetStaticPriceForItem(weaponTpl) ?? 1);
     }
 
     /// <summary>

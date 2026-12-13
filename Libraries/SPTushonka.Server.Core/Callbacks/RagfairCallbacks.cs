@@ -123,7 +123,7 @@ public class RagfairCallbacks(
     /// <returns></returns>
     public ValueTask<string> GetFleaPrices(string url, EmptyRequestData _, MongoId sessionID)
     {
-        return new ValueTask<string>(httpResponseUtil.GetBody(ragfairController.GetAllFleaPrices()));
+        return new ValueTask<string>(httpResponseUtil.GetBody(ragfairController.GetStaticPrices()));
     }
 
     /// <summary>

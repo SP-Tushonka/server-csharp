@@ -134,7 +134,7 @@ public class RagfairTaxService(
     /// <returns></returns>
     protected double CalculateItemWorth(Item item, TemplateItem itemTemplate, int itemCount, PmcData pmcData, bool isRootItem = true)
     {
-        var worth = ragfairPriceService.GetFleaPriceForItem(item.Template);
+        var worth = Math.Max(1, ragfairPriceService.GetStaticPriceForItem(item.Template) ?? 1);
 
         // In client, all item slots are traversed and any items contained within have their values added
         if (isRootItem)

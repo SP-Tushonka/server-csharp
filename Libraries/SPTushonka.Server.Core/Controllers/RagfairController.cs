@@ -783,7 +783,7 @@ public class RagfairController(
         // Player may be listing a custom weapon with non-standard mods, calculate the average price of the listed weapons' mods
         if (itemHelper.IsOfBaseclass(offerRootItem.Template, BaseClasses.WEAPON))
         {
-            averageOfferPriceSingleItem = ragfairPriceService.GetPresetPriceByChildren(offer.Items);
+            averageOfferPriceSingleItem = ragfairPriceService.GetWeaponPriceWithMods(offer.Items);
         }
 
         // Multiply single item price by quality
