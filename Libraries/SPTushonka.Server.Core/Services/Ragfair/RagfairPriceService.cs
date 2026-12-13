@@ -290,6 +290,11 @@ public class RagfairPriceService(
                 continue;
             }
 
+            if (item.SlotId == "cartridges")
+            {
+                continue;
+            }
+
             price += GetDynamicItemPrice(item.Template, desiredCurrency, item, offerItems, isPackOffer) ?? 0;
 
             // Check if the item is a weapon preset.
