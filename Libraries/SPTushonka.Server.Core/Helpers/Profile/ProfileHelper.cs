@@ -137,6 +137,7 @@ public class ProfileHelper(
                 .CharacterData
                 .PmcData
                 ?.BattlePassDocumentLimitData;
+            CopyMemberCategoryToScav(clonedProfile.CharacterData.PmcData, clonedProfile.CharacterData.ScavData);
         }
 
         if (clonedProfile.CharacterData?.PmcData?.TradersInfo?.Values is null)
@@ -150,6 +151,22 @@ public class ProfileHelper(
         {
             trader.LoyaltyLevel = null;
         }
+    }
+
+    /// <summary>
+    ///     Show the account category the player chose on their PMC on the player scav too
+    /// </summary>
+    /// <param name="pmcData">PMC to copy the category from</param>
+    /// <param name="scavData">Player scav to copy the category to</param>
+    protected static void CopyMemberCategoryToScav(PmcData? pmcData, PmcData scavData)
+    {
+        if (pmcData?.Info is null || scavData.Info is null)
+        {
+            return;
+        }
+
+        scavData.Info.MemberCategory = pmcData.Info.MemberCategory;
+        scavData.Info.SelectedMemberCategory = pmcData.Info.SelectedMemberCategory;
     }
 
     /// <summary>
