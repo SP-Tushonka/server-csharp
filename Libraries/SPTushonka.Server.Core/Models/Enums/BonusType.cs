@@ -34,6 +34,7 @@ public enum BonusType
     SkillGroupLevelingBoost,
     StashRows,
     Customization,
+    SelfGameEditionExpBonus,
     TeamGameEditionExpBonus,
     PveMode,
     PerkExperienceRate,

@@ -140,6 +140,11 @@ public class ProfileHelper(
             CopyMemberCategoryToScav(clonedProfile.CharacterData.PmcData, clonedProfile.CharacterData.ScavData);
         }
 
+        if (clonedProfile.CharacterData?.PmcData is not null)
+        {
+            AddGameEditionExperienceBonuses(clonedProfile.CharacterData.PmcData);
+        }
+
         if (clonedProfile.CharacterData?.PmcData?.TradersInfo?.Values is null)
         {
             return;
@@ -167,6 +172,48 @@ public class ProfileHelper(
 
         scavData.Info.MemberCategory = pmcData.Info.MemberCategory;
         scavData.Info.SelectedMemberCategory = pmcData.Info.SelectedMemberCategory;
+    }
+
+    /// <summary>
+    ///     Add the raid experience bonuses of the player's game edition to a PMC
+    /// </summary>
+    /// <param name="pmcData">PMC to add the bonuses to</param>
+    protected void AddGameEditionExperienceBonuses(PmcData pmcData)
+    {
+        if (pmcData.Bonuses is null)
+        {
+            return;
+        }
+
+        foreach (var edition in globalTable.Configuration.Exp.ExperienceByGameEditionMultiplier)
+        {
+            if (edition.GameEdition != pmcData.Info?.GameVersion)
+            {
+                continue;
+            }
+
+            pmcData.Bonuses.Add(CreateExperienceBonus(BonusType.SelfGameEditionExpBonus, edition.SelfExpMultiplier));
+            pmcData.Bonuses.Add(CreateExperienceBonus(BonusType.TeamGameEditionExpBonus, edition.TeamExpMultiplier));
+        }
+    }
+
+    /// <summary>
+    ///     Create a raid experience bonus for a profile
+    /// </summary>
+    /// <param name="type">Whether the bonus applies to the player or their group</param>
+    /// <param name="percent">Extra experience in percent</param>
+    /// <returns>Bonus with the percentage converted to a fraction</returns>
+    protected static Bonus CreateExperienceBonus(BonusType type, double percent)
+    {
+        return new Bonus
+        {
+            Id = new MongoId(),
+            Value = percent / 100,
+            Type = type,
+            IsPassive = true,
+            IsVisible = true,
+            IsProduction = false,
+        };
     }
 
     /// <summary>
