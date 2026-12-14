@@ -291328,6 +291328,908 @@
       }
     },
     {
+      "Id": "68ec0315c20fa82fb06a3ea9",
+      "IsStart": false,
+      "MainVariable": "68ec0315c20fa82fb06a3ea9",
+      "Trader": "54cb50c76803fa8b248b4571",
+      "SubTraders": [],
+      "Lines": [
+        {
+          "Id": "68ec034cd00c162851c53e0c",
+          "DialogSide": "Player",
+          "IconType": "DialogBubble",
+          "ConfirmationKey": null,
+          "AnimationData": {
+            "animations": [],
+            "secondaryAnimations": [],
+            "lipSyncs": [],
+            "subtitles": [
+              {
+                "id": "68ec034d269f8ff1d73fc12a",
+                "start": 0.0,
+                "end": 1.0
+              }
+            ],
+            "media": {
+              "image": null,
+              "music": null,
+              "sound": null
+            }
+          },
+          "Actions": [
+            {
+              "variableId": "691106cca1a596472ac96cee",
+              "value": 1,
+              "saveScope": "Profile",
+              "type": "SetVariable",
+              "id": "691e63fd332f528f8e59ed52"
+            },
+            {
+              "variableId": "68ec0315c20fa82fb06a3ea9",
+              "value": 5,
+              "saveScope": "Dialogue",
+              "type": "SetVariable",
+              "id": "31d4f173d533cc38b437e0b5"
+            }
+          ],
+          "Trigger": {
+            "type": "MainLogicalGroup",
+            "Conditions": [
+              {
+                "type": "LogicalSubGroup",
+                "Conditions": [
+                  {
+                    "variableId": "68ec0315c20fa82fb06a3ea9",
+                    "value": 3,
+                    "operator": "==",
+                    "type": "VariableValue"
+                  }
+                ]
+              }
+            ]
+          },
+          "TraderId": null
+        },
+        {
+          "Id": "68f69f2c84cfdd3b9749543b",
+          "DialogSide": "Player",
+          "IconType": "DialogBubble",
+          "ConfirmationKey": null,
+          "AnimationData": {
+            "animations": [],
+            "secondaryAnimations": [],
+            "lipSyncs": [],
+            "subtitles": [
+              {
+                "id": "68f69f2c6fdf1def9b2f14d6",
+                "start": 0.0,
+                "end": 1.0
+              }
+            ],
+            "media": {
+              "image": null,
+              "music": null,
+              "sound": null
+            }
+          },
+          "Actions": [
+            {
+              "variableId": "68ec0315c20fa82fb06a3ea9",
+              "value": 1,
+              "saveScope": "Dialogue",
+              "type": "SetVariable",
+              "id": "f52f25c93a871abef79c8b61"
+            }
+          ],
+          "Trigger": {
+            "type": "MainLogicalGroup",
+            "Conditions": [
+              {
+                "type": "LogicalSubGroup",
+                "Conditions": [
+                  {
+                    "variableId": "68ec0315c20fa82fb06a3ea9",
+                    "value": 0,
+                    "operator": "==",
+                    "type": "VariableValue"
+                  },
+                  {
+                    "QuestId": "68ec01b3a97b336a99013e24",
+                    "Status": [
+                      "Started"
+                    ],
+                    "type": "QuestStatus"
+                  }
+                ]
+              }
+            ]
+          },
+          "TraderId": null
+        },
+        {
+          "Id": "68ec033047fd22b8ac032db6",
+          "DialogSide": "Player",
+          "IconType": "DialogBubble",
+          "ConfirmationKey": null,
+          "AnimationData": {
+            "animations": [],
+            "secondaryAnimations": [],
+            "lipSyncs": [],
+            "subtitles": [
+              {
+                "id": "68ec0331fdcd231694594238",
+                "start": 0.0,
+                "end": 1.0
+              }
+            ],
+            "media": {
+              "image": null,
+              "music": null,
+              "sound": null
+            }
+          },
+          "Actions": [
+            {
+              "type": "AcceptQuest",
+              "questId": "68ec01b3a97b336a99013e24",
+              "needNotification": true,
+              "id": "68ec039a4c7002209dbc3d88"
+            },
+            {
+              "variableId": "68ec0315c20fa82fb06a3ea9",
+              "value": 1,
+              "saveScope": "Dialogue",
+              "type": "SetVariable",
+              "id": "0d725f18d1c4e8ebb2fc80f7"
+            }
+          ],
+          "Trigger": {
+            "type": "MainLogicalGroup",
+            "Conditions": [
+              {
+                "type": "LogicalSubGroup",
+                "Conditions": [
+                  {
+                    "variableId": "68ec0315c20fa82fb06a3ea9",
+                    "value": 0,
+                    "operator": "==",
+                    "type": "VariableValue"
+                  },
+                  {
+                    "QuestId": "68ec01b3a97b336a99013e24",
+                    "Status": [
+                      1
+                    ],
+                    "type": "QuestStatus"
+                  }
+                ]
+              }
+            ]
+          },
+          "TraderId": null
+        },
+        {
+          "Id": "68ec033255d9d9d56a49c03f",
+          "DialogSide": "Npc",
+          "IconType": "DialogBubble",
+          "ConfirmationKey": null,
+          "AnimationData": {
+            "animations": [
+              {
+                "animationId": "Yes2",
+                "start": 0.0,
+                "end": 4.9,
+                "speed": 1.0
+              }
+            ],
+            "secondaryAnimations": [],
+            "lipSyncs": [
+              {
+                "lipSyncId": "FITDBI8",
+                "start": 0.0,
+                "end": 5.5,
+                "volume": 0.8
+              }
+            ],
+            "subtitles": [
+              {
+                "id": "68ec03371a2607c1b1191a81",
+                "start": 0.0,
+                "end": 5.5
+              }
+            ],
+            "media": {
+              "image": null,
+              "music": null,
+              "sound": null
+            }
+          },
+          "Actions": [
+            {
+              "variableId": "68ec0315c20fa82fb06a3ea9",
+              "value": 2,
+              "saveScope": "Dialogue",
+              "type": "SetVariable",
+              "id": "6d364abff8343727a20e0ddb"
+            }
+          ],
+          "Trigger": {
+            "type": "MainLogicalGroup",
+            "Conditions": [
+              {
+                "type": "LogicalSubGroup",
+                "Conditions": [
+                  {
+                    "variableId": "68ec0315c20fa82fb06a3ea9",
+                    "value": 1,
+                    "operator": "==",
+                    "type": "VariableValue"
+                  }
+                ]
+              }
+            ]
+          },
+          "TraderId": "54cb50c76803fa8b248b4571"
+        },
+        {
+          "Id": "68ec033b738e061197c24c62",
+          "DialogSide": "Npc",
+          "IconType": "DialogBubble",
+          "ConfirmationKey": null,
+          "AnimationData": {
+            "animations": [
+              {
+                "animationId": "SmallYes2",
+                "start": 0.0,
+                "end": 3.5417,
+                "speed": 0.96
+              }
+            ],
+            "secondaryAnimations": [
+              {
+                "animationId": "WhatTheFuck5",
+                "start": 3.43,
+                "end": 6.8628,
+                "speed": 0.67
+              }
+            ],
+            "lipSyncs": [
+              {
+                "lipSyncId": "FITDBI6",
+                "start": 0.0,
+                "end": 7.0,
+                "volume": 0.8
+              }
+            ],
+            "subtitles": [
+              {
+                "id": "68ec033cc3ef2b05a46f09cd",
+                "start": 0.0,
+                "end": 7.0
+              }
+            ],
+            "media": {
+              "image": null,
+              "music": null,
+              "sound": null
+            }
+          },
+          "Actions": [
+            {
+              "variableId": "68ec0315c20fa82fb06a3ea9",
+              "value": 3,
+              "saveScope": "Dialogue",
+              "type": "SetVariable",
+              "id": "08930fd0edc032d6f7ac6553"
+            }
+          ],
+          "Trigger": {
+            "type": "MainLogicalGroup",
+            "Conditions": [
+              {
+                "type": "LogicalSubGroup",
+                "Conditions": [
+                  {
+                    "variableId": "68ec0315c20fa82fb06a3ea9",
+                    "value": 2,
+                    "operator": "==",
+                    "type": "VariableValue"
+                  }
+                ]
+              }
+            ]
+          },
+          "TraderId": "54cb50c76803fa8b248b4571"
+        },
+        {
+          "Id": "68ec0340bea91eba6f76a292",
+          "DialogSide": "Player",
+          "IconType": "DialogBubble",
+          "ConfirmationKey": null,
+          "AnimationData": {
+            "animations": [],
+            "secondaryAnimations": [],
+            "lipSyncs": [],
+            "subtitles": [
+              {
+                "id": "68ec0341289821ee33b51f32",
+                "start": 0.0,
+                "end": 1.0
+              }
+            ],
+            "media": {
+              "image": null,
+              "music": null,
+              "sound": null
+            }
+          },
+          "Actions": [
+            {
+              "variableId": "691106cca1a596472ac96cee",
+              "value": 1,
+              "saveScope": "Profile",
+              "type": "SetVariable",
+              "id": "691e64084826137c666812e7"
+            },
+            {
+              "variableId": "68ec0315c20fa82fb06a3ea9",
+              "value": 4,
+              "saveScope": "Dialogue",
+              "type": "SetVariable",
+              "id": "993144c217d2823a98b5f23f"
+            }
+          ],
+          "Trigger": {
+            "type": "MainLogicalGroup",
+            "Conditions": [
+              {
+                "type": "LogicalSubGroup",
+                "Conditions": [
+                  {
+                    "variableId": "68ec0315c20fa82fb06a3ea9",
+                    "value": 3,
+                    "operator": "==",
+                    "type": "VariableValue"
+                  }
+                ]
+              }
+            ]
+          },
+          "TraderId": null
+        },
+        {
+          "Id": "68ec0345d5bb891499ec3ad8",
+          "DialogSide": "Npc",
+          "IconType": "DialogBubble",
+          "ConfirmationKey": null,
+          "AnimationData": {
+            "animations": [
+              {
+                "animationId": "No4",
+                "start": 0.0,
+                "end": 3.4,
+                "speed": 1.0
+              }
+            ],
+            "secondaryAnimations": [],
+            "lipSyncs": [
+              {
+                "lipSyncId": "FITDBI7",
+                "start": 0.0,
+                "end": 3.0,
+                "volume": 0.8
+              }
+            ],
+            "subtitles": [
+              {
+                "id": "68ec034659567c46ad38324b",
+                "start": 0.0,
+                "end": 3.0
+              }
+            ],
+            "media": {
+              "image": null,
+              "music": null,
+              "sound": null
+            }
+          },
+          "Actions": [
+            {
+              "variableId": "68f543cbcd074292501d62ae",
+              "value": 1,
+              "saveScope": "Profile",
+              "type": "SetVariable",
+              "id": "6913c5f656e10d9879f8283a"
+            },
+            {
+              "variableId": "68ec0315c20fa82fb06a3ea9",
+              "value": 6,
+              "saveScope": "Dialogue",
+              "type": "SetVariable",
+              "id": "2ce14f9fa55690d6a4befa8c"
+            }
+          ],
+          "Trigger": {
+            "type": "MainLogicalGroup",
+            "Conditions": [
+              {
+                "type": "LogicalSubGroup",
+                "Conditions": [
+                  {
+                    "variableId": "68ec0315c20fa82fb06a3ea9",
+                    "value": 4,
+                    "operator": "==",
+                    "type": "VariableValue"
+                  }
+                ]
+              }
+            ]
+          },
+          "TraderId": "54cb50c76803fa8b248b4571"
+        },
+        {
+          "Id": "68ec03530b39ff6bc33d741f",
+          "DialogSide": "Npc",
+          "IconType": "DialogBubble",
+          "ConfirmationKey": null,
+          "AnimationData": {
+            "animations": [
+              {
+                "animationId": "WhatTheFuck2",
+                "start": 0.0,
+                "end": 3.0488,
+                "speed": 0.82
+              }
+            ],
+            "secondaryAnimations": [
+              {
+                "animationId": "Dunno13",
+                "start": 2.89,
+                "end": 5.5431,
+                "speed": 0.98
+              }
+            ],
+            "lipSyncs": [
+              {
+                "lipSyncId": "FITDBI1",
+                "start": 0.0,
+                "end": 5.5,
+                "volume": 0.8
+              }
+            ],
+            "subtitles": [
+              {
+                "id": "68ec035642c113622019778e",
+                "start": 0.0,
+                "end": 5.5
+              }
+            ],
+            "media": {
+              "image": null,
+              "music": null,
+              "sound": null
+            }
+          },
+          "Actions": [
+            {
+              "variableId": "68f543cbcd074292501d62ae",
+              "value": 1,
+              "saveScope": "Profile",
+              "type": "SetVariable",
+              "id": "6913c5e617bf0afbe805b847"
+            },
+            {
+              "variableId": "68ec0315c20fa82fb06a3ea9",
+              "value": 6,
+              "saveScope": "Dialogue",
+              "type": "SetVariable",
+              "id": "714947249665320500c97d34"
+            }
+          ],
+          "Trigger": {
+            "type": "MainLogicalGroup",
+            "Conditions": [
+              {
+                "type": "LogicalSubGroup",
+                "Conditions": [
+                  {
+                    "variableId": "68ec0315c20fa82fb06a3ea9",
+                    "value": 5,
+                    "operator": "==",
+                    "type": "VariableValue"
+                  }
+                ]
+              }
+            ]
+          },
+          "TraderId": "54cb50c76803fa8b248b4571"
+        },
+        {
+          "Id": "68ec035ff51c0419461cc605",
+          "DialogSide": "Npc",
+          "IconType": "DialogBubble",
+          "ConfirmationKey": null,
+          "AnimationData": {
+            "animations": [
+              {
+                "animationId": "No4",
+                "start": 0.0,
+                "end": 3.6957,
+                "speed": 0.92
+              },
+              {
+                "animationId": "WhatTheFuck1",
+                "start": 5.4657,
+                "end": 7.7384,
+                "speed": 0.88
+              }
+            ],
+            "secondaryAnimations": [
+              {
+                "animationId": "Dunno7",
+                "start": 3.61,
+                "end": 6.31,
+                "speed": 1.0
+              }
+            ],
+            "lipSyncs": [
+              {
+                "lipSyncId": "FITDBI9",
+                "start": 0.0,
+                "end": 7.0,
+                "volume": 0.8
+              }
+            ],
+            "subtitles": [
+              {
+                "id": "68ec0362d669ede0b23cd60d",
+                "start": 0.0,
+                "end": 7.00000048
+              }
+            ],
+            "media": {
+              "image": null,
+              "music": null,
+              "sound": null
+            }
+          },
+          "Actions": [
+            {
+              "variableId": "68ec0315c20fa82fb06a3ea9",
+              "value": 8,
+              "saveScope": "Dialogue",
+              "type": "SetVariable",
+              "id": "721fdd3e70ec41c010c5c476"
+            }
+          ],
+          "Trigger": {
+            "type": "MainLogicalGroup",
+            "Conditions": [
+              {
+                "type": "LogicalSubGroup",
+                "Conditions": [
+                  {
+                    "variableId": "68ec0315c20fa82fb06a3ea9",
+                    "value": 6,
+                    "operator": "==",
+                    "type": "VariableValue"
+                  }
+                ]
+              }
+            ]
+          },
+          "TraderId": "54cb50c76803fa8b248b4571"
+        },
+        {
+          "Id": "6917e73c63a77c1dfb507411",
+          "DialogSide": "Player",
+          "IconType": "QuitIcon",
+          "ConfirmationKey": null,
+          "AnimationData": {
+            "animations": [],
+            "secondaryAnimations": [],
+            "lipSyncs": [],
+            "subtitles": [
+              {
+                "id": "6917e74540c904dc416087ae",
+                "start": 0.0,
+                "end": 1.0
+              }
+            ],
+            "media": {
+              "image": null,
+              "music": null,
+              "sound": null
+            }
+          },
+          "Actions": [
+            {
+              "type": "QuitAction",
+              "needNotification": false,
+              "id": "68ec036b54fcfbeecec11919"
+            },
+            {
+              "variableId": "68ec0315c20fa82fb06a3ea9",
+              "value": 7,
+              "saveScope": "Dialogue",
+              "type": "SetVariable",
+              "id": "10190824ea81c5e28b6d0651"
+            }
+          ],
+          "Trigger": {
+            "type": "MainLogicalGroup",
+            "Conditions": [
+              {
+                "type": "LogicalSubGroup",
+                "Conditions": [
+                  {
+                    "variableId": "68ec0315c20fa82fb06a3ea9",
+                    "value": 8,
+                    "operator": "==",
+                    "type": "VariableValue"
+                  }
+                ]
+              }
+            ]
+          },
+          "TraderId": null
+        }
+      ],
+      "StartPoints": {
+        "68ec031c9313a45cfcab51a8": 0,
+        "68ec0332194f2533098211cd": 1,
+        "68ec033bf31fb8b2adfc7586": 2,
+        "68ec0340cb465c1565fc285c": 3,
+        "68ec0345a0dcf3d7785bb432": 4,
+        "68ec03538dd0a672700088e9": 5,
+        "68ec035cb6ee30e3130366a1": 6,
+        "68ec0364fcd7aad57d81fe11": 7,
+        "6917e73ce675423d7f4cba41": 8
+      },
+      "localization": {
+        "ch": {
+          "68ec0331fdcd231694594238": "你说过我能拿到我的东西的！",
+          "68ec03371a2607c1b1191a81": "你倒是来得真快。显然是想赶紧离开这里。",
+          "68ec033cc3ef2b05a46f09cd": "好，我就直说了。我手头有你要的那个哈希码，就在 U 盘里。",
+          "68ec0341289821ee33b51f32": "那操作指南呢？",
+          "68ec034659567c46ad38324b": "没有，那种东西你自己想办法，又不是我赶着要。",
+          "68ec034d269f8ff1d73fc12a": "我该怎么激活这张卡？",
+          "68ec035642c113622019778e": "为什么我该关心这种问题？你自己要的东西，那就自己负责。",
+          "68ec0362d669ede0b23cd60d": "就是这样了，战士。我们大概不会再见面了。只是回到本土之后，有时间记得给你的 Prapor 同志写几封信就好。",
+          "68f69f2c6fdf1def9b2f14d6": "你说过我能拿到我的东西。",
+          "6917e74540c904dc416087ae": "(离开)"
+        },
+        "cz": {
+          "68ec0331fdcd231694594238": "Říkal jsi, že si můžu vzít svoje věci.",
+          "68ec03371a2607c1b1191a81": "Ty jsi ale rychlík. Chceš se odsud asi rychle vypařit, co?",
+          "68ec033cc3ef2b05a46f09cd": "Dobře, nebudu chodit kolem horký kaše. Mám ten flash disk s kódama, co potřebuješ.",
+          "68ec0341289821ee33b51f32": "Poslali k tomu i instrukce?",
+          "68ec034659567c46ad38324b": "Ne, na to si přijď sám. Potřebuješ to víc než já.",
+          "68ec034d269f8ff1d73fc12a": "Jak to mám celý aktivovat?",
+          "68ec035642c113622019778e": "Proč by mě to kurva mělo zajímat? Potřebuješ to, tak se s tím vypořádej.",
+          "68ec0362d669ede0b23cd60d": "Tak to je všechno, bojovníku. Už se asi nepotkáme. Napiš někdy dopis soudruhovi Praporovi.",
+          "68f69f2c6fdf1def9b2f14d6": "Říkal jsi, že si můžu vzít svoje věci.",
+          "6917e74540c904dc416087ae": "(Odejít)"
+        },
+        "en": {
+          "68ec0331fdcd231694594238": "You said I could get my stuff.",
+          "68ec03371a2607c1b1191a81": "You sure came quickly. You clearly wanna get out of here fast.",
+          "68ec033cc3ef2b05a46f09cd": "Fine, won’t beat around the bush. I got the flash drive with the codes you need.",
+          "68ec0341289821ee33b51f32": "Did they send instructions too?",
+          "68ec034659567c46ad38324b": "No, figure it out yourself. You need it more than me.",
+          "68ec034d269f8ff1d73fc12a": "How do I activate all this?",
+          "68ec035642c113622019778e": "Why the hell should I care? You need it, you deal with it.",
+          "68ec0362d669ede0b23cd60d": "That’s it, warrior. We probably won’t meet again. Write a letter to comrade Prapor sometime.",
+          "68f69f2c6fdf1def9b2f14d6": "You said I could get my stuff.",
+          "6917e74540c904dc416087ae": "(Leave)"
+        },
+        "fr": {
+          "68ec0331fdcd231694594238": "Vous aviez dit que je pouvais récupérer mes affaires.",
+          "68ec03371a2607c1b1191a81": "T’es arrivé vite. T’as clairement envie de te barrer d’ici au plus vite.",
+          "68ec033cc3ef2b05a46f09cd": "Très bien, je ne vais pas tourner autour du pot. J’ai la clé USB avec les codes dont tu as besoin.",
+          "68ec0341289821ee33b51f32": "Ils ont aussi envoyé des instructions ?",
+          "68ec034659567c46ad38324b": "Non, débrouille-toi tout seul. Tu en as plus besoin que moi.",
+          "68ec034d269f8ff1d73fc12a": "Comment j’active tout ça ?",
+          "68ec035642c113622019778e": "Pourquoi je m’en soucierais ? Tu en as besoin, tu te débrouilles.",
+          "68ec0362d669ede0b23cd60d": "C’est tout, guerrier. On ne se reverra probablement pas. Écris donc une lettre au camarade Prapor un de ces jours.",
+          "68f69f2c6fdf1def9b2f14d6": "Vous aviez dit que je pouvais récupérer mes affaires.",
+          "6917e74540c904dc416087ae": "(Partir)"
+        },
+        "ge": {
+          "68ec0331fdcd231694594238": "You said I could get my stuff.",
+          "68ec03371a2607c1b1191a81": "You sure came quickly. You clearly wanna get out of here fast.",
+          "68ec033cc3ef2b05a46f09cd": "Fine, won’t beat around the bush. I got the flash drive with the codes you need.",
+          "68ec0341289821ee33b51f32": "Did they send instructions too?",
+          "68ec034659567c46ad38324b": "No, figure it out yourself. You need it more than me.",
+          "68ec034d269f8ff1d73fc12a": "How do I activate all this?",
+          "68ec035642c113622019778e": "Why the hell should I care? You need it, you deal with it.",
+          "68ec0362d669ede0b23cd60d": "That’s it, warrior. We probably won’t meet again. Write a letter to comrade Prapor sometime.",
+          "68f69f2c6fdf1def9b2f14d6": "You said I could get my stuff.",
+          "6917e74540c904dc416087ae": "(Leave)"
+        },
+        "hu": {
+          "68ec0331fdcd231694594238": "You said I could get my stuff.",
+          "68ec03371a2607c1b1191a81": "You sure came quickly. You clearly wanna get out of here fast.",
+          "68ec033cc3ef2b05a46f09cd": "Fine, won’t beat around the bush. I got the flash drive with the codes you need.",
+          "68ec0341289821ee33b51f32": "Did they send instructions too?",
+          "68ec034659567c46ad38324b": "No, figure it out yourself. You need it more than me.",
+          "68ec034d269f8ff1d73fc12a": "How do I activate all this?",
+          "68ec035642c113622019778e": "Why the hell should I care? You need it, you deal with it.",
+          "68ec0362d669ede0b23cd60d": "That’s it, warrior. We probably won’t meet again. Write a letter to comrade Prapor sometime.",
+          "68f69f2c6fdf1def9b2f14d6": "You said I could get my stuff.",
+          "6917e74540c904dc416087ae": "(Leave)"
+        },
+        "it": {
+          "68ec0331fdcd231694594238": "Hai detto che potevo prendere le mie cose.",
+          "68ec03371a2607c1b1191a81": "Sei arrivato davvero in fretta. È chiaro che vuoi andartene da qui il prima possibile.",
+          "68ec033cc3ef2b05a46f09cd": "Va bene, non girerò intorno alla questione. Ho la chiavetta USB con i codici che ti servono.",
+          "68ec0341289821ee33b51f32": "Hanno inviato anche delle istruzioni?",
+          "68ec034659567c46ad38324b": "No, scoprilo da solo. Ne hai bisogno più di me.",
+          "68ec034d269f8ff1d73fc12a": "Come faccio ad attivare tutto questo?",
+          "68ec035642c113622019778e": "Perché diavolo dovrebbe interessarmi? Se ti serve, occupatene tu.",
+          "68ec0362d669ede0b23cd60d": "È finita, guerriero. Probabilmente non ci rivedremo più. Scrivi una lettera al compagno Prapor, qualche volta.",
+          "68f69f2c6fdf1def9b2f14d6": "Hai detto che potevo prendere le mie cose.",
+          "6917e74540c904dc416087ae": "(Esci)"
+        },
+        "jp": {
+          "68ec0331fdcd231694594238": "お前が俺自身で手に入れられると言ったんだ。",
+          "68ec03371a2607c1b1191a81": "たしかにお前は急いできたようだな。早く出たいということは明らかだな。",
+          "68ec033cc3ef2b05a46f09cd": "よし、遠回しはやめだ。お前が求めているコードが入ったフラッシュドライブを手に入れた。",
+          "68ec0341289821ee33b51f32": "指示も送られたのか？",
+          "68ec034659567c46ad38324b": "いや、お前自身でなんとかしろ、俺以上にお前は要るんだろ。",
+          "68ec034d269f8ff1d73fc12a": "これをどうやってアクティベートするんだ？",
+          "68ec035642c113622019778e": "何故俺がそんな事気にしないといけないんだ？お前自身で対処しろ。",
+          "68ec0362d669ede0b23cd60d": "以上だ、戦士よ。今後会うことはないだろう。いつか同士 Prapor に手紙を書いてくれよ。",
+          "68f69f2c6fdf1def9b2f14d6": "お前が俺自身で手に入れられると言ったんだ。",
+          "6917e74540c904dc416087ae": "(離れる)"
+        },
+        "kr": {
+          "68ec0331fdcd231694594238": "내 물건을 돌려준다고 했잖아.",
+          "68ec03371a2607c1b1191a81": "꽤 빨리도 왔군. 여기에 빨리 나가고 싶은 게 분명해 보이네.",
+          "68ec033cc3ef2b05a46f09cd": "그래, 단도직입적으로 얘기하겠네. 자네가 필요한 코드가 담긴 USB가 나한테 있네.",
+          "68ec0341289821ee33b51f32": "지침서도 같이 보내줬던가?",
+          "68ec034659567c46ad38324b": "아니, 그건 자네가 알아내야 할 문제일세. 자네한테 더 급한 문제니 말일세.",
+          "68ec034d269f8ff1d73fc12a": "이걸 다 어떻게 활성화하지?",
+          "68ec035642c113622019778e": "내가 신경이나 쓸 것 같나? 자네가 필요하니까 자네가 알아서 해결하게.",
+          "68ec0362d669ede0b23cd60d": "이게 끝일세. 아마 다신 볼 일 은 없을 걸세. 언젠가 이 프라퍼 동지에게 편지 한 장이라도 보내던가 하게.",
+          "68f69f2c6fdf1def9b2f14d6": "내 물건을 돌려준다고 했잖아.",
+          "6917e74540c904dc416087ae": "(떠나기)"
+        },
+        "pl": {
+          "68ec0331fdcd231694594238": "You said I could get my stuff.",
+          "68ec03371a2607c1b1191a81": "You sure came quickly. You clearly wanna get out of here fast.",
+          "68ec033cc3ef2b05a46f09cd": "Fine, won’t beat around the bush. I got the flash drive with the codes you need.",
+          "68ec0341289821ee33b51f32": "Did they send instructions too?",
+          "68ec034659567c46ad38324b": "No, figure it out yourself. You need it more than me.",
+          "68ec034d269f8ff1d73fc12a": "How do I activate all this?",
+          "68ec035642c113622019778e": "Why the hell should I care? You need it, you deal with it.",
+          "68ec0362d669ede0b23cd60d": "That’s it, warrior. We probably won’t meet again. Write a letter to comrade Prapor sometime.",
+          "68f69f2c6fdf1def9b2f14d6": "You said I could get my stuff.",
+          "6917e74540c904dc416087ae": "(Leave)"
+        },
+        "po": {
+          "68ec0331fdcd231694594238": "Você disse que eu poderia pegar minhas coisas.",
+          "68ec03371a2607c1b1191a81": "Você chegou rápido. Claramente quer sair daqui logo.",
+          "68ec033cc3ef2b05a46f09cd": "Tudo bem, vou direto ao ponto. Tenho o pendrive com os códigos que você precisa.",
+          "68ec0341289821ee33b51f32": "Mandaram instruções também?",
+          "68ec034659567c46ad38324b": "Não, descobre sozinho. Você precisa mais do que eu.",
+          "68ec034d269f8ff1d73fc12a": "Como eu ativo tudo isso?",
+          "68ec035642c113622019778e": "Por que diabos eu me importaria? É você que precisa, você resolve.",
+          "68ec0362d669ede0b23cd60d": "É isso, guerreiro. Provavelmente não nos veremos de novo. Escreva uma carta para o camarada Prapor às vezes.",
+          "68f69f2c6fdf1def9b2f14d6": "Você disse que eu poderia pegar minhas coisas.",
+          "6917e74540c904dc416087ae": "(Sair)"
+        },
+        "sk": {
+          "68ec0331fdcd231694594238": "You said I could get my stuff.",
+          "68ec03371a2607c1b1191a81": "You sure came quickly. You clearly wanna get out of here fast.",
+          "68ec033cc3ef2b05a46f09cd": "Fine, won’t beat around the bush. I got the flash drive with the codes you need.",
+          "68ec0341289821ee33b51f32": "Did they send instructions too?",
+          "68ec034659567c46ad38324b": "No, figure it out yourself. You need it more than me.",
+          "68ec034d269f8ff1d73fc12a": "How do I activate all this?",
+          "68ec035642c113622019778e": "Why the hell should I care? You need it, you deal with it.",
+          "68ec0362d669ede0b23cd60d": "That’s it, warrior. We probably won’t meet again. Write a letter to comrade Prapor sometime.",
+          "68f69f2c6fdf1def9b2f14d6": "You said I could get my stuff.",
+          "6917e74540c904dc416087ae": "(Leave)"
+        },
+        "es": {
+          "68ec0331fdcd231694594238": "Has dicho que podía recoger mis cosas.",
+          "68ec03371a2607c1b1191a81": "Has venido muy rápido. Es evidente que quieres marcharte de aquí cuanto antes.",
+          "68ec033cc3ef2b05a46f09cd": "Está bien, no voy a darle más vueltas al asunto. Tengo la memoria USB con los códigos que necesitas.",
+          "68ec0341289821ee33b51f32": "¿También enviaron instrucciones?",
+          "68ec034659567c46ad38324b": "No, averígualo por ti mismo. Tú lo necesitas más que yo.",
+          "68ec034d269f8ff1d73fc12a": "¿Cómo activo todo esto?",
+          "68ec035642c113622019778e": "¿Y a mí qué coño me importa? Tú lo necesitas; tú encárgate de eso.",
+          "68ec0362d669ede0b23cd60d": "Eso es todo, guerrero. Probablemente no volvamos a vernos. Escríbele una carta al camarada Prapor de vez en cuando, ¿quieres?",
+          "68f69f2c6fdf1def9b2f14d6": "Has dicho que podía recoger mis cosas.",
+          "6917e74540c904dc416087ae": "(Salir)"
+        },
+        "es-mx": {
+          "68ec0331fdcd231694594238": "Dijiste que podía recoger mis cosas.",
+          "68ec03371a2607c1b1191a81": "Qué rápido viniste. Se nota que quieres salir de aquí lo antes posible.",
+          "68ec033cc3ef2b05a46f09cd": "Está bien, no voy a darle más vueltas al asunto. Tengo la memoria USB con los códigos que necesitas.",
+          "68ec0341289821ee33b51f32": "¿También te enviaron las instrucciones?",
+          "68ec034659567c46ad38324b": "No, averígualo tú mismo. Tú lo necesitas más que yo.",
+          "68ec034d269f8ff1d73fc12a": "¿Cómo activo todo esto?",
+          "68ec035642c113622019778e": "¿Y a mí qué demonios me importa? Tú lo necesitas, tú encárgate de eso.",
+          "68ec0362d669ede0b23cd60d": "Eso es todo, guerrero. Probablemente no nos volvamos a ver. Escríbele una carta al camarada Prapor de vez en cuando, ¿quieres?",
+          "68f69f2c6fdf1def9b2f14d6": "Dijiste que podía recoger mis cosas.",
+          "6917e74540c904dc416087ae": "(Salir)"
+        },
+        "tu": {
+          "68ec0331fdcd231694594238": "Eşyalarımı alabileceğimi söylemiştin.",
+          "68ec03371a2607c1b1191a81": "Çabuk gelmişsin. Belli ki buradan hızlıca çıkmak istiyorsun.",
+          "68ec033cc3ef2b05a46f09cd": "Pekâlâ, lafı dolandırmayacağım. İhtiyacın olan kodların olduğu flaş belleği aldım.",
+          "68ec0341289821ee33b51f32": "Talimatlar da göndermişler mi?",
+          "68ec034659567c46ad38324b": "Hayır, kendin çöz. Buna benden daha çok ihtiyacın var.",
+          "68ec034d269f8ff1d73fc12a": "Bunların hepsini nasıl etkinleştireceğim?",
+          "68ec035642c113622019778e": "Neden umursayayım ki? İhtiyacı olan sensin, uğraşacaksın.",
+          "68ec0362d669ede0b23cd60d": "Hepsi bu, savaşçı. Muhtemelen bir daha karşılaşmayacağız. Yoldaş Prapor’a bir mektup yazarsın artık.",
+          "68f69f2c6fdf1def9b2f14d6": "Eşyalarımı alabileceğimi söylemiştin.",
+          "6917e74540c904dc416087ae": "(Leave)"
+        },
+        "ru": {
+          "68ec0331fdcd231694594238": "Ты писал, что могу забрать своё.",
+          "68ec03371a2607c1b1191a81": "Оперативно ко мне явился. Явно поскорее хочешь отсюда свалить.",
+          "68ec033cc3ef2b05a46f09cd": "Ладно, не буду тянуть кота за яйца. Мне передали флешку с нужными тебе кодами.",
+          "68ec0341289821ee33b51f32": "Инструкцию тоже передали?",
+          "68ec034659567c46ad38324b": "Нет, сам разбирайся. Тебе это нужнее.",
+          "68ec034d269f8ff1d73fc12a": "А как мне активировать-то это всё?",
+          "68ec035642c113622019778e": "А с хера ли меня это должно волновать? Тебе надо – ты и разбирайся.",
+          "68ec0362d669ede0b23cd60d": "Всё, боец. Дальше мы вряд ли ещё встретимся. Пиши письма на деревню Прапору.",
+          "68f69f2c6fdf1def9b2f14d6": "Ты писал, что могу забрать своё.",
+          "6917e74540c904dc416087ae": "(Уйти)"
+        },
+        "ro": {
+          "68ec0331fdcd231694594238": "You said I could get my stuff.",
+          "68ec03371a2607c1b1191a81": "You sure came quickly. You clearly wanna get out of here fast.",
+          "68ec033cc3ef2b05a46f09cd": "Fine, won’t beat around the bush. I got the flash drive with the codes you need.",
+          "68ec0341289821ee33b51f32": "Did they send instructions too?",
+          "68ec034659567c46ad38324b": "No, figure it out yourself. You need it more than me.",
+          "68ec034d269f8ff1d73fc12a": "How do I activate all this?",
+          "68ec035642c113622019778e": "Why the hell should I care? You need it, you deal with it.",
+          "68ec0362d669ede0b23cd60d": "That’s it, warrior. We probably won’t meet again. Write a letter to comrade Prapor sometime.",
+          "68f69f2c6fdf1def9b2f14d6": "You said I could get my stuff.",
+          "6917e74540c904dc416087ae": "(Leave)"
+        },
+        "vi": {
+          "68ec0331fdcd231694594238": "You said I could get my stuff.",
+          "68ec03371a2607c1b1191a81": "You sure came quickly. You clearly wanna get out of here fast.",
+          "68ec033cc3ef2b05a46f09cd": "Fine, won’t beat around the bush. I got the flash drive with the codes you need.",
+          "68ec0341289821ee33b51f32": "Did they send instructions too?",
+          "68ec034659567c46ad38324b": "No, figure it out yourself. You need it more than me.",
+          "68ec034d269f8ff1d73fc12a": "How do I activate all this?",
+          "68ec035642c113622019778e": "Why the hell should I care? You need it, you deal with it.",
+          "68ec0362d669ede0b23cd60d": "That’s it, warrior. We probably won’t meet again. Write a letter to comrade Prapor sometime.",
+          "68f69f2c6fdf1def9b2f14d6": "You said I could get my stuff.",
+          "6917e74540c904dc416087ae": "(Leave)"
+        },
+        "in": {
+          "68ec0331fdcd231694594238": "You said I could get my stuff.",
+          "68ec03371a2607c1b1191a81": "You sure came quickly. You clearly wanna get out of here fast.",
+          "68ec033cc3ef2b05a46f09cd": "Fine, won’t beat around the bush. I got the flash drive with the codes you need.",
+          "68ec0341289821ee33b51f32": "Did they send instructions too?",
+          "68ec034659567c46ad38324b": "No, figure it out yourself. You need it more than me.",
+          "68ec034d269f8ff1d73fc12a": "How do I activate all this?",
+          "68ec035642c113622019778e": "Why the hell should I care? You need it, you deal with it.",
+          "68ec0362d669ede0b23cd60d": "That’s it, warrior. We probably won’t meet again. Write a letter to comrade Prapor sometime.",
+          "68f69f2c6fdf1def9b2f14d6": "You said I could get my stuff.",
+          "6917e74540c904dc416087ae": "(Leave)"
+        },
+        "th": {
+          "68ec0331fdcd231694594238": "You said I could get my stuff.",
+          "68ec03371a2607c1b1191a81": "You sure came quickly. You clearly wanna get out of here fast.",
+          "68ec033cc3ef2b05a46f09cd": "Fine, won’t beat around the bush. I got the flash drive with the codes you need.",
+          "68ec0341289821ee33b51f32": "Did they send instructions too?",
+          "68ec034659567c46ad38324b": "No, figure it out yourself. You need it more than me.",
+          "68ec034d269f8ff1d73fc12a": "How do I activate all this?",
+          "68ec035642c113622019778e": "Why the hell should I care? You need it, you deal with it.",
+          "68ec0362d669ede0b23cd60d": "That’s it, warrior. We probably won’t meet again. Write a letter to comrade Prapor sometime.",
+          "68f69f2c6fdf1def9b2f14d6": "You said I could get my stuff.",
+          "6917e74540c904dc416087ae": "(Leave)"
+        }
+      }
+    },
+    {
       "Id": "68ecfca705cf51fca3a4f8fa",
       "IsStart": false,
       "MainVariable": "68ecfca705cf51fca3a4f8fa",
@@ -320458,6 +321360,538 @@
           "690de45067691ea4d051c95b": "Shame you were so weak willed. For once I backed the wrong horse. But you are not the only one trying to escape.",
           "690de56cb73ddec86502a323": "Safe travels out of Tarkov.",
           "690de57f820552df69e1cb57": "And here I was hoping you’d finally left me alone. Go fuck yourself and your moral lessons. (Leave)"
+        }
+      }
+    },
+    {
+      "Id": "690dc8bf66c50a42b8334734",
+      "IsStart": false,
+      "MainVariable": "690dc8bf66c50a42b8334734",
+      "Trader": "688246518448b05efd61d461",
+      "SubTraders": [],
+      "Lines": [
+        {
+          "Id": "690dc8bf4f0fcfe61c01ad3c",
+          "DialogSide": "Npc",
+          "IconType": "DialogBubble",
+          "ConfirmationKey": null,
+          "AnimationData": {
+            "animations": [],
+            "secondaryAnimations": [],
+            "lipSyncs": [
+              {
+                "lipSyncId": "GBTFITD_znachit",
+                "start": 0.0,
+                "end": 2.0,
+                "volume": 1.0
+              },
+              {
+                "lipSyncId": "GBTFITD_ya_nadeyalsya",
+                "start": 2.05,
+                "end": 6.55,
+                "volume": 1.0
+              }
+            ],
+            "subtitles": [
+              {
+                "id": "690dc8bf5ecb135c1daa5ad6",
+                "start": 0.0,
+                "end": 6.55
+              }
+            ],
+            "media": {
+              "image": null,
+              "music": null,
+              "sound": null
+            }
+          },
+          "Actions": [
+            {
+              "variableId": "690dc8bf66c50a42b8334734",
+              "value": 3,
+              "saveScope": "Dialogue",
+              "type": "SetVariable",
+              "id": "b7edc119ca2915f39a36f2d7"
+            }
+          ],
+          "Trigger": {
+            "type": "MainLogicalGroup",
+            "Conditions": [
+              {
+                "type": "LogicalSubGroup",
+                "Conditions": [
+                  {
+                    "variableId": "690dc8bf66c50a42b8334734",
+                    "value": 2,
+                    "operator": "==",
+                    "type": "VariableValue"
+                  }
+                ]
+              }
+            ]
+          },
+          "TraderId": "688246518448b05efd61d461"
+        },
+        {
+          "Id": "690dc8bf7d05e9f4c435c282",
+          "DialogSide": "Player",
+          "IconType": "DialogBubble",
+          "ConfirmationKey": null,
+          "AnimationData": {
+            "animations": [],
+            "secondaryAnimations": [],
+            "lipSyncs": [],
+            "subtitles": [
+              {
+                "id": "690dc8bfebe6efcc72f7244a",
+                "start": 0.0,
+                "end": 1.0
+              }
+            ],
+            "media": {
+              "image": null,
+              "music": null,
+              "sound": null
+            }
+          },
+          "Actions": [
+            {
+              "variableId": "690dc8bf66c50a42b8334734",
+              "value": 2,
+              "saveScope": "Dialogue",
+              "type": "SetVariable",
+              "id": "51d788e21a3a9a4be9c102b8"
+            }
+          ],
+          "Trigger": {
+            "type": "MainLogicalGroup",
+            "Conditions": [
+              {
+                "type": "LogicalSubGroup",
+                "Conditions": [
+                  {
+                    "variableId": "690dc8bf66c50a42b8334734",
+                    "value": 0,
+                    "operator": "==",
+                    "type": "VariableValue"
+                  },
+                  {
+                    "QuestId": "690df094d2eed825dd08b832",
+                    "Status": [
+                      1
+                    ],
+                    "type": "QuestStatus"
+                  }
+                ]
+              }
+            ]
+          },
+          "TraderId": null
+        },
+        {
+          "Id": "690de33a09fccb4cf35903c9",
+          "DialogSide": "Npc",
+          "IconType": "DialogBubble",
+          "ConfirmationKey": null,
+          "AnimationData": {
+            "animations": [],
+            "secondaryAnimations": [],
+            "lipSyncs": [
+              {
+                "lipSyncId": "GBTFITD_znaesh",
+                "start": 0.0,
+                "end": 3.5,
+                "volume": 1.0
+              },
+              {
+                "lipSyncId": "GBTFITD_osobenno",
+                "start": 3.55,
+                "end": 6.05,
+                "volume": 1.0
+              }
+            ],
+            "subtitles": [
+              {
+                "id": "690de388070ebe722a406e85",
+                "start": 0.0,
+                "end": 6.05
+              }
+            ],
+            "media": {
+              "image": null,
+              "music": null,
+              "sound": null
+            }
+          },
+          "Actions": [
+            {
+              "variableId": "690dc8bf66c50a42b8334734",
+              "value": 4,
+              "saveScope": "Dialogue",
+              "type": "SetVariable",
+              "id": "e724e57b2f8113a95d411f24"
+            }
+          ],
+          "Trigger": {
+            "type": "MainLogicalGroup",
+            "Conditions": [
+              {
+                "type": "LogicalSubGroup",
+                "Conditions": [
+                  {
+                    "variableId": "690dc8bf66c50a42b8334734",
+                    "value": 3,
+                    "operator": "==",
+                    "type": "VariableValue"
+                  }
+                ]
+              }
+            ]
+          },
+          "TraderId": "688246518448b05efd61d461"
+        },
+        {
+          "Id": "690de33c786a31146a755ceb",
+          "DialogSide": "Npc",
+          "IconType": "DialogBubble",
+          "ConfirmationKey": null,
+          "AnimationData": {
+            "animations": [],
+            "secondaryAnimations": [],
+            "lipSyncs": [
+              {
+                "lipSyncId": "GBTFITD_s_drugoi_storony",
+                "start": 0.0,
+                "end": 7.0,
+                "volume": 1.0
+              }
+            ],
+            "subtitles": [
+              {
+                "id": "690de3916eefa428bce82381",
+                "start": 0.0,
+                "end": 7.0
+              }
+            ],
+            "media": {
+              "image": null,
+              "music": null,
+              "sound": null
+            }
+          },
+          "Actions": [
+            {
+              "variableId": "690dc8bf66c50a42b8334734",
+              "value": 6,
+              "saveScope": "Dialogue",
+              "type": "SetVariable",
+              "id": "83382152cfcc735aee5819a1"
+            }
+          ],
+          "Trigger": {
+            "type": "MainLogicalGroup",
+            "Conditions": [
+              {
+                "type": "LogicalSubGroup",
+                "Conditions": [
+                  {
+                    "variableId": "690dc8bf66c50a42b8334734",
+                    "value": 4,
+                    "operator": "==",
+                    "type": "VariableValue"
+                  }
+                ]
+              }
+            ]
+          },
+          "TraderId": "688246518448b05efd61d461"
+        },
+        {
+          "Id": "690de4bc4622c5459450bbe9",
+          "DialogSide": "Player",
+          "IconType": "QuitIcon",
+          "ConfirmationKey": null,
+          "AnimationData": {
+            "animations": [],
+            "secondaryAnimations": [],
+            "lipSyncs": [],
+            "subtitles": [
+              {
+                "id": "690de4bf6a671b04d5ada9e3",
+                "start": 0.0,
+                "end": 1.0
+              }
+            ],
+            "media": {
+              "image": null,
+              "music": null,
+              "sound": null
+            }
+          },
+          "Actions": [
+            {
+              "type": "QuitAction",
+              "needNotification": false,
+              "id": "690de4dffe3046ec728f2f40"
+            },
+            {
+              "variableId": "690dc8bf66c50a42b8334734",
+              "value": 1,
+              "saveScope": "Dialogue",
+              "type": "SetVariable",
+              "id": "263752006e156f4bfd373f15"
+            }
+          ],
+          "Trigger": {
+            "type": "MainLogicalGroup",
+            "Conditions": [
+              {
+                "type": "LogicalSubGroup",
+                "Conditions": [
+                  {
+                    "variableId": "690dc8bf66c50a42b8334734",
+                    "value": 5,
+                    "operator": "==",
+                    "type": "VariableValue"
+                  }
+                ]
+              }
+            ]
+          },
+          "TraderId": null
+        },
+        {
+          "Id": "690de4f29160bcf91733e650",
+          "DialogSide": "Npc",
+          "IconType": "DialogBubble",
+          "ConfirmationKey": null,
+          "AnimationData": {
+            "animations": [],
+            "secondaryAnimations": [],
+            "lipSyncs": [
+              {
+                "lipSyncId": "GBTFITD_vsego_plohogo",
+                "start": 0.0,
+                "end": 1.0,
+                "volume": 1.0
+              }
+            ],
+            "subtitles": [
+              {
+                "id": "690de504d034cdc43d2ebb47",
+                "start": 0.0,
+                "end": 1.0
+              }
+            ],
+            "media": {
+              "image": null,
+              "music": null,
+              "sound": null
+            }
+          },
+          "Actions": [
+            {
+              "type": "AcceptQuest",
+              "questId": "690df094d2eed825dd08b832",
+              "needNotification": true,
+              "id": "690df2b2bee6f2e5f9ec5ee5"
+            },
+            {
+              "variableId": "690dc8bf66c50a42b8334734",
+              "value": 5,
+              "saveScope": "Dialogue",
+              "type": "SetVariable",
+              "id": "68bb1a94e8844c8acb058b01"
+            }
+          ],
+          "Trigger": {
+            "type": "MainLogicalGroup",
+            "Conditions": [
+              {
+                "type": "LogicalSubGroup",
+                "Conditions": [
+                  {
+                    "variableId": "690dc8bf66c50a42b8334734",
+                    "value": 6,
+                    "operator": "==",
+                    "type": "VariableValue"
+                  }
+                ]
+              }
+            ]
+          },
+          "TraderId": "688246518448b05efd61d461"
+        }
+      ],
+      "StartPoints": {
+        "690dc8bf581561230440993c": 0,
+        "690dc8bf8b318cdc1b6dd0d9": 1,
+        "690dc8bf93f2b6e61c5c2839": 2,
+        "690de33a001184469c34cff2": 3,
+        "690de33c4bd3f470723af09b": 4,
+        "690de4bca2b3cb14fcaa3db3": 5,
+        "690de4f2cb1fb425f9fa51fd": 6
+      },
+      "localization": {
+        "ch": {
+          "690dc8bf5ecb135c1daa5ad6": "看来你就要走了。我本希望你会在最终挑战面前败下阵来而不是走到这一步。",
+          "690dc8bfebe6efcc72f7244a": "现在又重新想起来有我这个人了？又打算摇尾乞怜了？太晚了。",
+          "690de388070ebe722a406e85": "你知道吗，我觉得你根本没有离开塔科夫继续正常生活的资格，尤其是在你把那个东西交给 Prapor 之后这种感觉更是强烈。",
+          "690de3916eefa428bce82381": "另一方面，我怀疑你活不了多久。可悲的是，你干出来的蠢事会把我们所有人都拖下水。",
+          "690de4bf6a671b04d5ada9e3": "是啊，说的好像你不是一样 (离开)",
+          "690de504d034cdc43d2ebb47": "一切都糟透了，"
+        },
+        "cz": {
+          "690dc8bf5ecb135c1daa5ad6": "Takže ty se chystáš pryč. Doufal jsem, že neporazíš finálního bosse a nedostaneš se takhle daleko.",
+          "690dc8bfebe6efcc72f7244a": "Proč jsi mě přestal ignorovat? Zase potřebuješ pomoc? Už je pozdě.",
+          "690de388070ebe722a406e85": "Víš, myslím, že si nezasloužíš žít mimo Tarkov, zvlášť po tom, CO jsi předal Praporovi.",
+          "690de3916eefa428bce82381": "Na druhou stranu pochybuju, že budeš žít dlouho. Je smutný, že to s sebou vezme nás všechny.",
+          "690de4bf6a671b04d5ada9e3": "Jo, to platí i pro tebe. (Odejít)",
+          "690de504d034cdc43d2ebb47": "Všechno nejhorší."
+        },
+        "en": {
+          "690dc8bf5ecb135c1daa5ad6": "So you are on your way out. I hoped you would not beat the final boss and get this far.",
+          "690dc8bfebe6efcc72f7244a": "Why'd you stop ignoring me now? Need help again? Too late.",
+          "690de388070ebe722a406e85": "You know, I think you do not deserve to live outside Tarkov, especially after WHAT you handed to Prapor.",
+          "690de3916eefa428bce82381": "On the other hand, I doubt you will live long. Shame that you’ve dragged the rest of us into the same end.",
+          "690de4bf6a671b04d5ada9e3": "Yup, right back at you. (Leave)",
+          "690de504d034cdc43d2ebb47": "All the worst."
+        },
+        "fr": {
+          "690dc8bf5ecb135c1daa5ad6": "Alors comme ça, tu es sur le point de partir. J’espérais que tu ne battrais pas le boss final et que tu n’arriverais pas jusque-là.",
+          "690dc8bfebe6efcc72f7244a": "Pourquoi tu as arrêté de m’ignorer maintenant ? Besoin d’aide encore ? Trop tard.",
+          "690de388070ebe722a406e85": "Tu sais, je pense que tu ne mérites pas de vivre en dehors de Tarkov, surtout après CE que tu as remis à Prapor.",
+          "690de3916eefa428bce82381": "D’un autre côté, je doute que tu survives longtemps. Dommage que tu nous aies entraînés tous vers la même fin.",
+          "690de4bf6a671b04d5ada9e3": "Ouais, pareil pour vous. (Partir)",
+          "690de504d034cdc43d2ebb47": "Tout le pire."
+        },
+        "ge": {
+          "690dc8bf5ecb135c1daa5ad6": "So you are on your way out. I hoped you would not beat the final boss and get this far.",
+          "690dc8bfebe6efcc72f7244a": "Why'd you stop ignoring me now? Need help again? Too late.",
+          "690de388070ebe722a406e85": "You know, I think you do not deserve to live outside Tarkov, especially after WHAT you handed to Prapor.",
+          "690de3916eefa428bce82381": "On the other hand, I doubt you will live long. Shame that you’ve dragged the rest of us into the same end.",
+          "690de4bf6a671b04d5ada9e3": "Yup, right back at you. (Leave)",
+          "690de504d034cdc43d2ebb47": "All the worst."
+        },
+        "hu": {
+          "690dc8bf5ecb135c1daa5ad6": "So you are on your way out. I hoped you would not beat the final boss and get this far.",
+          "690dc8bfebe6efcc72f7244a": "Why'd you stop ignoring me now? Need help again? Too late.",
+          "690de388070ebe722a406e85": "You know, I think you do not deserve to live outside Tarkov, especially after WHAT you handed to Prapor.",
+          "690de3916eefa428bce82381": "On the other hand, I doubt you will live long. Shame that you’ve dragged the rest of us into the same end.",
+          "690de4bf6a671b04d5ada9e3": "Yup, right back at you. (Leave)",
+          "690de504d034cdc43d2ebb47": "All the worst."
+        },
+        "it": {
+          "690dc8bf5ecb135c1daa5ad6": "Quindi stai per andartene. Speravo che non avresti sconfitto il boss finale e non saresti arrivato fin qui.",
+          "690dc8bfebe6efcc72f7244a": "Perché ora hai smesso di ignorarmi? Hai di nuovo bisogno di aiuto? Troppo tardi.",
+          "690de388070ebe722a406e85": "Sai, penso che tu non meriti di vivere fuori da Tarkov, specialmente dopo QUELLO che hai consegnato a Prapor.",
+          "690de3916eefa428bce82381": "D'altra parte, dubito che vivrai a lungo. È triste che questo ci porterà tutti alla rovina.",
+          "690de4bf6a671b04d5ada9e3": "Sì, anche a te. (Esci)",
+          "690de504d034cdc43d2ebb47": "Tutto il peggio."
+        },
+        "jp": {
+          "690dc8bf5ecb135c1daa5ad6": "それでお前はここから出ようとしているのか。最後のボスを倒さずにここまで来るとは思いもしなかった。",
+          "690dc8bfebe6efcc72f7244a": "どうして今になって俺の無視をやめたんだ？もう一度助けてほしい？遅すぎる。",
+          "690de388070ebe722a406e85": "お前はタルコフの外で生きるに値しないと思う、特に、Prapor に渡したあれを考えるとな。",
+          "690de3916eefa428bce82381": "一方で、お前は長生きできないだろうな。それが私達全員を破滅させることになるんだ、残念だ。",
+          "690de4bf6a671b04d5ada9e3": "ああ、お前もな (離れる)",
+          "690de504d034cdc43d2ebb47": "最悪だ。"
+        },
+        "kr": {
+          "690dc8bf5ecb135c1daa5ad6": "그래, 이제 여기서 나갈 참인가 보군. 난 네가 최종 보스를 이기고 여기까지 오길 바라진 않았는데.",
+          "690dc8bfebe6efcc72f7244a": "이제와서 날 무시하는 걸 왜 멈춘 거지? 내 도움이 필요하신가? 늦어도 한참 늦었어.",
+          "690de388070ebe722a406e85": "솔직히 말해가지고, 너는 타르코프에서 나갈 자격이 없다고 생각해. 특히 네가 프라퍼한테 뭘 넘긴 후라면.",
+          "690de3916eefa428bce82381": "근데, 난 너가 오래 살 수 있을 거라곤 생각하지 않아. 네가 우리 모두를 같은 결말로 끌어내렸기 때문이니까.",
+          "690de4bf6a671b04d5ada9e3": "어, 그건 네 얘기겠지. (떠나기)",
+          "690de504d034cdc43d2ebb47": "최악을 빌지."
+        },
+        "pl": {
+          "690dc8bf5ecb135c1daa5ad6": "So you are on your way out. I hoped you would not beat the final boss and get this far.",
+          "690dc8bfebe6efcc72f7244a": "Why'd you stop ignoring me now? Need help again? Too late.",
+          "690de388070ebe722a406e85": "You know, I think you do not deserve to live outside Tarkov, especially after WHAT you handed to Prapor.",
+          "690de3916eefa428bce82381": "On the other hand, I doubt you will live long. Shame that you’ve dragged the rest of us into the same end.",
+          "690de4bf6a671b04d5ada9e3": "Yup, right back at you. (Leave)",
+          "690de504d034cdc43d2ebb47": "All the worst."
+        },
+        "po": {
+          "690dc8bf5ecb135c1daa5ad6": "Então você está saindo. Esperava que você não fosse derrotar o chefe final e chegar tão longe.",
+          "690dc8bfebe6efcc72f7244a": "Por que parou de me ignorar agora? Precisa de ajuda de novo? Tarde demais.",
+          "690de388070ebe722a406e85": "Sabe, acho que você não merece viver fora de Tarkov, especialmente depois do que entregou ao Prapor.",
+          "690de3916eefa428bce82381": "Por outro lado, duvido que você viva muito. Que pena que arrastou o resto de nós para o mesmo fim.",
+          "690de4bf6a671b04d5ada9e3": "É, igualmente pra você. (Sair)",
+          "690de504d034cdc43d2ebb47": "Tudo de pior."
+        },
+        "sk": {
+          "690dc8bf5ecb135c1daa5ad6": "So you are on your way out. I hoped you would not beat the final boss and get this far.",
+          "690dc8bfebe6efcc72f7244a": "Why'd you stop ignoring me now? Need help again? Too late.",
+          "690de388070ebe722a406e85": "You know, I think you do not deserve to live outside Tarkov, especially after WHAT you handed to Prapor.",
+          "690de3916eefa428bce82381": "On the other hand, I doubt you will live long. Shame that you’ve dragged the rest of us into the same end.",
+          "690de4bf6a671b04d5ada9e3": "Yup, right back at you. (Leave)",
+          "690de504d034cdc43d2ebb47": "All the worst."
+        },
+        "es": {
+          "690dc8bf5ecb135c1daa5ad6": "Así que ya te vas. Esperaba que no vencieras al jefe final y llegar hasta este punto.",
+          "690dc8bfebe6efcc72f7244a": "¿Por qué ahora dejas de ignorarme? ¿Necesitas ayuda otra vez? Demasiado tarde.",
+          "690de388070ebe722a406e85": "Sabes, creo que no mereces vivir fuera de Tarkov, sobre todo después de saber QUE le has entregado a Prapor.",
+          "690de3916eefa428bce82381": "Por otro lado, dudo que vivas por mucho tiempo. Es una pena que nos hayas arrastrado a todos hacia el mismo final.",
+          "690de4bf6a671b04d5ada9e3": "Sip, te deseo lo mismo. (Salir)",
+          "690de504d034cdc43d2ebb47": "De lo peor."
+        },
+        "es-mx": {
+          "690dc8bf5ecb135c1daa5ad6": "Así que vas de salida. Esperaba que no lograras vencer al jefe final y llegar así de lejos.",
+          "690dc8bfebe6efcc72f7244a": "¿Por qué de repente dejaste de ignorarme? ¿Necesitas ayuda otra vez? Demasiado tarde.",
+          "690de388070ebe722a406e85": "Sabes, creo que no mereces vivir fuera de Tarkov, sobre todo sabiendo QUE le entregaste a Prapor.",
+          "690de3916eefa428bce82381": "Por otro lado, dudo que vivas por mucho tiempo. Es una pena que nos hayas arrastrado a todos hacia el mismo final.",
+          "690de4bf6a671b04d5ada9e3": "Sip, lo mismo te digo. (Salir)",
+          "690de504d034cdc43d2ebb47": "De lo peor."
+        },
+        "tu": {
+          "690dc8bf5ecb135c1daa5ad6": "Demek çıkış yolundasın. Final boss’u yenip buraya kadar gelmeni istemezdim aslında.",
+          "690dc8bfebe6efcc72f7244a": "Neden artık beni görmezden gelmiyorsun? Yine mi yardım lazım? Çok geç.",
+          "690de388070ebe722a406e85": "Biliyor musun, bence Tarkov’un dışını yaşamayı hak etmiyorsun. Özellikle Prapor’a VERDİKLERİNDEN sonra.",
+          "690de3916eefa428bce82381": "Öte yandan, uzun yaşayacağını da sanmıyorum. Üzücü olan, bunun hepimizi beraber aşağı çekecek olması.",
+          "690de4bf6a671b04d5ada9e3": "Aynen, sana da. (Ayrıl)",
+          "690de504d034cdc43d2ebb47": "En kötüsü."
+        },
+        "ru": {
+          "690dc8bf5ecb135c1daa5ad6": "Значит, ты на пути наружу. Я надеялся, что ты не сможешь победить финального босса и продвинуться так далеко.",
+          "690dc8bfebe6efcc72f7244a": "С чего вдруг решил перестать меня игнорить? Нужна моя помощь? Теперь уже поздно.",
+          "690de388070ebe722a406e85": "Знаешь, мне кажется, ты не заслужил жить вне Таркова. Особенно с учетом того, ЧТО ты отдал Прапору.",
+          "690de3916eefa428bce82381": "С другой стороны, не думаю, что ты проживёшь долго. Жаль только, что теперь это ждёт и всех нас.",
+          "690de4bf6a671b04d5ada9e3": "Ага-ага, тебе того же. (Уйти)",
+          "690de504d034cdc43d2ebb47": "Всего плохого."
+        },
+        "ro": {
+          "690dc8bf5ecb135c1daa5ad6": "So you are on your way out. I hoped you would not beat the final boss and get this far.",
+          "690dc8bfebe6efcc72f7244a": "Why'd you stop ignoring me now? Need help again? Too late.",
+          "690de388070ebe722a406e85": "You know, I think you do not deserve to live outside Tarkov, especially after WHAT you handed to Prapor.",
+          "690de3916eefa428bce82381": "On the other hand, I doubt you will live long. Shame that you’ve dragged the rest of us into the same end.",
+          "690de4bf6a671b04d5ada9e3": "Yup, right back at you. (Leave)",
+          "690de504d034cdc43d2ebb47": "All the worst."
+        },
+        "vi": {
+          "690dc8bf5ecb135c1daa5ad6": "So you are on your way out. I hoped you would not beat the final boss and get this far.",
+          "690dc8bfebe6efcc72f7244a": "Why'd you stop ignoring me now? Need help again? Too late.",
+          "690de388070ebe722a406e85": "You know, I think you do not deserve to live outside Tarkov, especially after WHAT you handed to Prapor.",
+          "690de3916eefa428bce82381": "On the other hand, I doubt you will live long. Shame that you’ve dragged the rest of us into the same end.",
+          "690de4bf6a671b04d5ada9e3": "Yup, right back at you. (Leave)",
+          "690de504d034cdc43d2ebb47": "All the worst."
+        },
+        "in": {
+          "690dc8bf5ecb135c1daa5ad6": "So you are on your way out. I hoped you would not beat the final boss and get this far.",
+          "690dc8bfebe6efcc72f7244a": "Why'd you stop ignoring me now? Need help again? Too late.",
+          "690de388070ebe722a406e85": "You know, I think you do not deserve to live outside Tarkov, especially after WHAT you handed to Prapor.",
+          "690de3916eefa428bce82381": "On the other hand, I doubt you will live long. Shame that you’ve dragged the rest of us into the same end.",
+          "690de4bf6a671b04d5ada9e3": "Yup, right back at you. (Leave)",
+          "690de504d034cdc43d2ebb47": "All the worst."
+        },
+        "th": {
+          "690dc8bf5ecb135c1daa5ad6": "So you are on your way out. I hoped you would not beat the final boss and get this far.",
+          "690dc8bfebe6efcc72f7244a": "Why'd you stop ignoring me now? Need help again? Too late.",
+          "690de388070ebe722a406e85": "You know, I think you do not deserve to live outside Tarkov, especially after WHAT you handed to Prapor.",
+          "690de3916eefa428bce82381": "On the other hand, I doubt you will live long. Shame that you’ve dragged the rest of us into the same end.",
+          "690de4bf6a671b04d5ada9e3": "Yup, right back at you. (Leave)",
+          "690de504d034cdc43d2ebb47": "All the worst."
         }
       }
     },
