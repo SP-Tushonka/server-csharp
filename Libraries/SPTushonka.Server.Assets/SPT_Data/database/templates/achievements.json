@@ -3819,6 +3819,974 @@
     "index": 2800
   },
   {
+    "id": "65141f80a3dd9b6aa7159ef0",
+    "imageUrl": "/files/achievement/Standard_26.png",
+    "assetPath": "",
+    "rewards": [],
+    "conditions": {
+      "availableForFinish": [
+        {
+          "index": 0,
+          "dynamicLocale": false,
+          "visibilityConditions": [],
+          "globalQuestCounterId": "",
+          "parentId": "",
+          "dialogId": null,
+          "entryPoint": null,
+          "fromTraderId": null,
+          "id": "65141fb6ed5340c843c5dcb8",
+          "props": {
+            "index": 0,
+            "dynamicLocale": false,
+            "visibilityConditions": [],
+            "globalQuestCounterId": "",
+            "parentId": "",
+            "entryPoint": null,
+            "dialogId": null,
+            "fromTraderId": null
+          },
+          "questNoteId": null,
+          "value": 1,
+          "type": "Completion",
+          "oneSessionOnly": false,
+          "completeInSeconds": 0,
+          "doNotResetIfCounterCompleted": false,
+          "isResetOnConditionFailed": false,
+          "isNecessary": false,
+          "isNotGroupProgress": false,
+          "counter": {
+            "id": "65141fb6806d7ffb8b04ae27",
+            "conditions": [
+              {
+                "id": "65141fce74d2271e0885a3ab",
+                "dynamicLocale": false,
+                "status": [
+                  "Survived"
+                ],
+                "conditionType": "ExitStatus"
+              },
+              {
+                "id": "65141fe88dc6f7ff9e21cac6",
+                "dynamicLocale": false,
+                "bodyPartsWithEffects": [
+                  {
+                    "bodyParts": [
+                      "Head",
+                      "Chest",
+                      "Stomach",
+                      "LeftArm",
+                      "RightArm",
+                      "LeftLeg",
+                      "RightLeg"
+                    ],
+                    "effects": [
+                      "Contusion"
+                    ]
+                  }
+                ],
+                "energy": {
+                  "value": 0,
+                  "compareMethod": ">="
+                },
+                "hydration": {
+                  "value": 0,
+                  "compareMethod": ">="
+                },
+                "time": {
+                  "value": 0,
+                  "compareMethod": ">="
+                },
+                "conditionType": "HealthEffect"
+              }
+            ]
+          },
+          "epicGamesId": null,
+          "steamGamesId": null,
+          "conditionType": "CounterCreator"
+        },
+        {
+          "index": 1,
+          "dynamicLocale": false,
+          "visibilityConditions": [],
+          "globalQuestCounterId": "",
+          "parentId": "",
+          "dialogId": null,
+          "entryPoint": null,
+          "fromTraderId": null,
+          "id": "65141ff769b11104777a6197",
+          "props": {
+            "index": 1,
+            "dynamicLocale": false,
+            "visibilityConditions": [],
+            "globalQuestCounterId": "",
+            "parentId": "",
+            "entryPoint": null,
+            "dialogId": null,
+            "fromTraderId": null
+          },
+          "questNoteId": null,
+          "value": 1,
+          "type": "Completion",
+          "oneSessionOnly": false,
+          "completeInSeconds": 0,
+          "doNotResetIfCounterCompleted": false,
+          "isResetOnConditionFailed": false,
+          "isNecessary": false,
+          "isNotGroupProgress": false,
+          "counter": {
+            "id": "65141ff790660044e21cdefe",
+            "conditions": [
+              {
+                "id": "651420068e3642097140f9ce",
+                "dynamicLocale": false,
+                "status": [
+                  "Survived"
+                ],
+                "conditionType": "ExitStatus"
+              },
+              {
+                "id": "6514208da0346c0178b65cb7",
+                "dynamicLocale": false,
+                "bodyPartsWithEffects": [
+                  {
+                    "bodyParts": [
+                      "Head",
+                      "Chest",
+                      "Stomach",
+                      "LeftArm",
+                      "RightArm",
+                      "LeftLeg",
+                      "RightLeg"
+                    ],
+                    "effects": [
+                      "Dehydration"
+                    ]
+                  }
+                ],
+                "energy": {
+                  "value": 0,
+                  "compareMethod": ">="
+                },
+                "hydration": {
+                  "value": 0,
+                  "compareMethod": ">="
+                },
+                "time": {
+                  "value": 0,
+                  "compareMethod": ">="
+                },
+                "conditionType": "HealthEffect"
+              }
+            ]
+          },
+          "epicGamesId": null,
+          "steamGamesId": null,
+          "conditionType": "CounterCreator"
+        },
+        {
+          "index": 2,
+          "dynamicLocale": false,
+          "visibilityConditions": [],
+          "globalQuestCounterId": "",
+          "parentId": "",
+          "dialogId": null,
+          "entryPoint": null,
+          "fromTraderId": null,
+          "id": "651420b3c6c7ce8343cc8976",
+          "props": {
+            "index": 2,
+            "dynamicLocale": false,
+            "visibilityConditions": [],
+            "globalQuestCounterId": "",
+            "parentId": "",
+            "entryPoint": null,
+            "dialogId": null,
+            "fromTraderId": null
+          },
+          "questNoteId": null,
+          "value": 1,
+          "type": "Completion",
+          "oneSessionOnly": false,
+          "completeInSeconds": 0,
+          "doNotResetIfCounterCompleted": false,
+          "isResetOnConditionFailed": false,
+          "isNecessary": false,
+          "isNotGroupProgress": false,
+          "counter": {
+            "id": "651420b338579d2d25e90298",
+            "conditions": [
+              {
+                "id": "651420cd60e8cec190aeed0b",
+                "dynamicLocale": false,
+                "status": [
+                  "Survived"
+                ],
+                "conditionType": "ExitStatus"
+              },
+              {
+                "id": "65142127cbf1961b0b6f9eed",
+                "dynamicLocale": false,
+                "bodyPartsWithEffects": [
+                  {
+                    "bodyParts": [
+                      "Head",
+                      "Chest",
+                      "Stomach",
+                      "LeftArm",
+                      "RightArm",
+                      "LeftLeg",
+                      "RightLeg"
+                    ],
+                    "effects": [
+                      "HeavyBleeding",
+                      "LightBleeding"
+                    ]
+                  }
+                ],
+                "energy": {
+                  "value": 0,
+                  "compareMethod": ">="
+                },
+                "hydration": {
+                  "value": 0,
+                  "compareMethod": ">="
+                },
+                "time": {
+                  "value": 0,
+                  "compareMethod": ">="
+                },
+                "conditionType": "HealthEffect"
+              }
+            ]
+          },
+          "epicGamesId": null,
+          "steamGamesId": null,
+          "conditionType": "CounterCreator"
+        },
+        {
+          "index": 3,
+          "dynamicLocale": false,
+          "visibilityConditions": [],
+          "globalQuestCounterId": "",
+          "parentId": "",
+          "dialogId": null,
+          "entryPoint": null,
+          "fromTraderId": null,
+          "id": "65142168f401d144e9f3e2ac",
+          "props": {
+            "index": 3,
+            "dynamicLocale": false,
+            "visibilityConditions": [],
+            "globalQuestCounterId": "",
+            "parentId": "",
+            "entryPoint": null,
+            "dialogId": null,
+            "fromTraderId": null
+          },
+          "questNoteId": null,
+          "value": 1,
+          "type": "Completion",
+          "oneSessionOnly": false,
+          "completeInSeconds": 0,
+          "doNotResetIfCounterCompleted": false,
+          "isResetOnConditionFailed": false,
+          "isNecessary": false,
+          "isNotGroupProgress": false,
+          "counter": {
+            "id": "65142168696726dc03a6026c",
+            "conditions": [
+              {
+                "id": "6514217d758e0244999d74a3",
+                "dynamicLocale": false,
+                "status": [
+                  "Survived"
+                ],
+                "conditionType": "ExitStatus"
+              },
+              {
+                "id": "651421bb6006cc06b5d69f9a",
+                "dynamicLocale": false,
+                "bodyPartsWithEffects": [
+                  {
+                    "bodyParts": [
+                      "Head",
+                      "Chest",
+                      "Stomach",
+                      "LeftArm",
+                      "RightArm",
+                      "LeftLeg",
+                      "RightLeg"
+                    ],
+                    "effects": [
+                      "Tremor"
+                    ]
+                  }
+                ],
+                "energy": {
+                  "value": 0,
+                  "compareMethod": ">="
+                },
+                "hydration": {
+                  "value": 0,
+                  "compareMethod": ">="
+                },
+                "time": {
+                  "value": 0,
+                  "compareMethod": ">="
+                },
+                "conditionType": "HealthEffect"
+              }
+            ]
+          },
+          "epicGamesId": null,
+          "steamGamesId": null,
+          "conditionType": "CounterCreator"
+        },
+        {
+          "index": 4,
+          "dynamicLocale": false,
+          "visibilityConditions": [],
+          "globalQuestCounterId": "",
+          "parentId": "",
+          "dialogId": null,
+          "entryPoint": null,
+          "fromTraderId": null,
+          "id": "651421ff151e86f67ca3c3ea",
+          "props": {
+            "index": 4,
+            "dynamicLocale": false,
+            "visibilityConditions": [],
+            "globalQuestCounterId": "",
+            "parentId": "",
+            "entryPoint": null,
+            "dialogId": null,
+            "fromTraderId": null
+          },
+          "questNoteId": null,
+          "value": 1,
+          "type": "Completion",
+          "oneSessionOnly": true,
+          "completeInSeconds": 0,
+          "doNotResetIfCounterCompleted": false,
+          "isResetOnConditionFailed": false,
+          "isNecessary": false,
+          "isNotGroupProgress": false,
+          "counter": {
+            "id": "651421ff0bdc5d67eeef5d10",
+            "conditions": [
+              {
+                "id": "6514221efaa5c244b17f8704",
+                "dynamicLocale": false,
+                "status": [
+                  "Survived"
+                ],
+                "conditionType": "ExitStatus"
+              },
+              {
+                "id": "6514254b8254c55620505b60",
+                "dynamicLocale": false,
+                "bodyPartsWithEffects": [
+                  {
+                    "bodyParts": [
+                      "Head",
+                      "Chest",
+                      "Stomach",
+                      "LeftArm",
+                      "RightArm",
+                      "LeftLeg",
+                      "RightLeg"
+                    ],
+                    "effects": [
+                      "Pain"
+                    ]
+                  }
+                ],
+                "energy": {
+                  "value": 0,
+                  "compareMethod": ">="
+                },
+                "hydration": {
+                  "value": 0,
+                  "compareMethod": ">="
+                },
+                "time": {
+                  "value": 0,
+                  "compareMethod": ">="
+                },
+                "conditionType": "HealthEffect"
+              }
+            ]
+          },
+          "epicGamesId": null,
+          "steamGamesId": null,
+          "conditionType": "CounterCreator"
+        },
+        {
+          "index": 5,
+          "dynamicLocale": false,
+          "visibilityConditions": [],
+          "globalQuestCounterId": "",
+          "parentId": "",
+          "dialogId": null,
+          "entryPoint": null,
+          "fromTraderId": null,
+          "id": "651432b59bf826df60b20d89",
+          "props": {
+            "index": 5,
+            "dynamicLocale": false,
+            "visibilityConditions": [],
+            "globalQuestCounterId": "",
+            "parentId": "",
+            "entryPoint": null,
+            "dialogId": null,
+            "fromTraderId": null
+          },
+          "questNoteId": null,
+          "value": 1,
+          "type": "Completion",
+          "oneSessionOnly": false,
+          "completeInSeconds": 0,
+          "doNotResetIfCounterCompleted": false,
+          "isResetOnConditionFailed": false,
+          "isNecessary": false,
+          "isNotGroupProgress": false,
+          "counter": {
+            "id": "651432b578d231e6dfb3d436",
+            "conditions": [
+              {
+                "id": "651432bcb82d6ad16ca276f7",
+                "dynamicLocale": false,
+                "status": [
+                  "Survived"
+                ],
+                "conditionType": "ExitStatus"
+              },
+              {
+                "id": "651432fbf36677d634dc2b99",
+                "dynamicLocale": false,
+                "bodyPartsWithEffects": [
+                  {
+                    "bodyParts": [
+                      "Head",
+                      "Chest",
+                      "Stomach",
+                      "LeftArm",
+                      "RightArm",
+                      "LeftLeg",
+                      "RightLeg"
+                    ],
+                    "effects": [
+                      "Fracture"
+                    ]
+                  }
+                ],
+                "energy": {
+                  "value": 0,
+                  "compareMethod": ">="
+                },
+                "hydration": {
+                  "value": 0,
+                  "compareMethod": ">="
+                },
+                "time": {
+                  "value": 0,
+                  "compareMethod": ">="
+                },
+                "conditionType": "HealthEffect"
+              }
+            ]
+          },
+          "epicGamesId": null,
+          "steamGamesId": null,
+          "conditionType": "CounterCreator"
+        },
+        {
+          "index": 6,
+          "dynamicLocale": false,
+          "visibilityConditions": [],
+          "globalQuestCounterId": "",
+          "parentId": "",
+          "dialogId": null,
+          "entryPoint": null,
+          "fromTraderId": null,
+          "id": "65143313b1a83e60ef15a45b",
+          "props": {
+            "index": 6,
+            "dynamicLocale": false,
+            "visibilityConditions": [],
+            "globalQuestCounterId": "",
+            "parentId": "",
+            "entryPoint": null,
+            "dialogId": null,
+            "fromTraderId": null
+          },
+          "questNoteId": null,
+          "value": 1,
+          "type": "Completion",
+          "oneSessionOnly": false,
+          "completeInSeconds": 0,
+          "doNotResetIfCounterCompleted": false,
+          "isResetOnConditionFailed": false,
+          "isNecessary": false,
+          "isNotGroupProgress": false,
+          "counter": {
+            "id": "65143313955ee7e3a48b1994",
+            "conditions": [
+              {
+                "id": "65143324b57cd6a715b5c5e9",
+                "dynamicLocale": false,
+                "status": [
+                  "Survived"
+                ],
+                "conditionType": "ExitStatus"
+              },
+              {
+                "id": "6514332c2c4120fc6f8f171d",
+                "dynamicLocale": false,
+                "bodyPartsWithEffects": [
+                  {
+                    "bodyParts": [
+                      "Head",
+                      "Chest",
+                      "Stomach",
+                      "LeftArm",
+                      "RightArm",
+                      "LeftLeg",
+                      "RightLeg"
+                    ],
+                    "effects": [
+                      "Stun"
+                    ]
+                  }
+                ],
+                "energy": {
+                  "value": 0,
+                  "compareMethod": ">="
+                },
+                "hydration": {
+                  "value": 0,
+                  "compareMethod": ">="
+                },
+                "time": {
+                  "value": 0,
+                  "compareMethod": ">="
+                },
+                "conditionType": "HealthEffect"
+              }
+            ]
+          },
+          "epicGamesId": null,
+          "steamGamesId": null,
+          "conditionType": "CounterCreator"
+        },
+        {
+          "index": 7,
+          "dynamicLocale": false,
+          "visibilityConditions": [],
+          "globalQuestCounterId": "",
+          "parentId": "",
+          "dialogId": null,
+          "entryPoint": null,
+          "fromTraderId": null,
+          "id": "651433371dab0f7e105828ff",
+          "props": {
+            "index": 7,
+            "dynamicLocale": false,
+            "visibilityConditions": [],
+            "globalQuestCounterId": "",
+            "parentId": "",
+            "entryPoint": null,
+            "dialogId": null,
+            "fromTraderId": null
+          },
+          "questNoteId": null,
+          "value": 1,
+          "type": "Completion",
+          "oneSessionOnly": false,
+          "completeInSeconds": 0,
+          "doNotResetIfCounterCompleted": false,
+          "isResetOnConditionFailed": false,
+          "isNecessary": false,
+          "isNotGroupProgress": false,
+          "counter": {
+            "id": "65143337de6723689a8767e7",
+            "conditions": [
+              {
+                "id": "6514333bccd17986d3954144",
+                "dynamicLocale": false,
+                "status": [
+                  "Survived"
+                ],
+                "conditionType": "ExitStatus"
+              },
+              {
+                "id": "6514336c7ec3e259573b6ff8",
+                "dynamicLocale": false,
+                "bodyPartsWithEffects": [
+                  {
+                    "bodyParts": [
+                      "Head",
+                      "Chest",
+                      "Stomach",
+                      "LeftArm",
+                      "RightArm",
+                      "LeftLeg",
+                      "RightLeg"
+                    ],
+                    "effects": [
+                      "Flash"
+                    ]
+                  }
+                ],
+                "energy": {
+                  "value": 0,
+                  "compareMethod": ">="
+                },
+                "hydration": {
+                  "value": 0,
+                  "compareMethod": ">="
+                },
+                "time": {
+                  "value": 0,
+                  "compareMethod": ">="
+                },
+                "conditionType": "HealthEffect"
+              }
+            ]
+          },
+          "epicGamesId": null,
+          "steamGamesId": null,
+          "conditionType": "CounterCreator"
+        },
+        {
+          "index": 8,
+          "dynamicLocale": false,
+          "visibilityConditions": [],
+          "globalQuestCounterId": "",
+          "parentId": "",
+          "dialogId": null,
+          "entryPoint": null,
+          "fromTraderId": null,
+          "id": "651433702d8de66f60699f98",
+          "props": {
+            "index": 8,
+            "dynamicLocale": false,
+            "visibilityConditions": [],
+            "globalQuestCounterId": "",
+            "parentId": "",
+            "entryPoint": null,
+            "dialogId": null,
+            "fromTraderId": null
+          },
+          "questNoteId": null,
+          "value": 1,
+          "type": "Completion",
+          "oneSessionOnly": false,
+          "completeInSeconds": 0,
+          "doNotResetIfCounterCompleted": false,
+          "isResetOnConditionFailed": false,
+          "isNecessary": false,
+          "isNotGroupProgress": false,
+          "counter": {
+            "id": "65143370d4ef6a26a0cd5cb5",
+            "conditions": [
+              {
+                "id": "65143384f8b927ebd8a858f8",
+                "dynamicLocale": false,
+                "status": [
+                  "Survived"
+                ],
+                "conditionType": "ExitStatus"
+              },
+              {
+                "id": "651434409df4b7d4c83d0e68",
+                "dynamicLocale": false,
+                "bodyPartsWithEffects": [
+                  {
+                    "bodyParts": [
+                      "Head",
+                      "Chest",
+                      "Stomach",
+                      "LeftArm",
+                      "RightArm",
+                      "LeftLeg",
+                      "RightLeg"
+                    ],
+                    "effects": [
+                      "Wound"
+                    ]
+                  }
+                ],
+                "energy": {
+                  "value": 0,
+                  "compareMethod": ">="
+                },
+                "hydration": {
+                  "value": 0,
+                  "compareMethod": ">="
+                },
+                "time": {
+                  "value": 0,
+                  "compareMethod": ">="
+                },
+                "conditionType": "HealthEffect"
+              }
+            ]
+          },
+          "epicGamesId": null,
+          "steamGamesId": null,
+          "conditionType": "CounterCreator"
+        },
+        {
+          "index": 9,
+          "dynamicLocale": false,
+          "visibilityConditions": [],
+          "globalQuestCounterId": "",
+          "parentId": "",
+          "dialogId": null,
+          "entryPoint": null,
+          "fromTraderId": null,
+          "id": "65145d0d1d3ff24a185abbb0",
+          "props": {
+            "index": 9,
+            "dynamicLocale": false,
+            "visibilityConditions": [],
+            "globalQuestCounterId": "",
+            "parentId": "",
+            "entryPoint": null,
+            "dialogId": null,
+            "fromTraderId": null
+          },
+          "questNoteId": null,
+          "value": 1,
+          "type": "Completion",
+          "oneSessionOnly": false,
+          "completeInSeconds": 0,
+          "doNotResetIfCounterCompleted": false,
+          "isResetOnConditionFailed": false,
+          "isNecessary": false,
+          "isNotGroupProgress": false,
+          "counter": {
+            "id": "65145d0d0cc215bc37c671a1",
+            "conditions": [
+              {
+                "id": "65145d1a9e3aa25876ad5e28",
+                "dynamicLocale": false,
+                "status": [
+                  "Survived"
+                ],
+                "conditionType": "ExitStatus"
+              },
+              {
+                "id": "65145d5c71339b6b6760bc29",
+                "dynamicLocale": false,
+                "bodyPartsWithEffects": [
+                  {
+                    "bodyParts": [
+                      "Head",
+                      "Chest",
+                      "Stomach",
+                      "LeftArm",
+                      "RightArm",
+                      "LeftLeg",
+                      "RightLeg"
+                    ],
+                    "effects": [
+                      "Exhaustion"
+                    ]
+                  }
+                ],
+                "energy": {
+                  "value": 0,
+                  "compareMethod": ">="
+                },
+                "hydration": {
+                  "value": 0,
+                  "compareMethod": ">="
+                },
+                "time": {
+                  "value": 0,
+                  "compareMethod": ">="
+                },
+                "conditionType": "HealthEffect"
+              }
+            ]
+          },
+          "epicGamesId": null,
+          "steamGamesId": null,
+          "conditionType": "CounterCreator"
+        },
+        {
+          "index": 10,
+          "dynamicLocale": false,
+          "visibilityConditions": [],
+          "globalQuestCounterId": "",
+          "parentId": "",
+          "dialogId": null,
+          "entryPoint": null,
+          "fromTraderId": null,
+          "id": "65145e2fd9f595730e564291",
+          "props": {
+            "index": 10,
+            "dynamicLocale": false,
+            "visibilityConditions": [],
+            "globalQuestCounterId": "",
+            "parentId": "",
+            "entryPoint": null,
+            "dialogId": null,
+            "fromTraderId": null
+          },
+          "questNoteId": null,
+          "value": 1,
+          "type": "Completion",
+          "oneSessionOnly": false,
+          "completeInSeconds": 0,
+          "doNotResetIfCounterCompleted": false,
+          "isResetOnConditionFailed": false,
+          "isNecessary": false,
+          "isNotGroupProgress": false,
+          "counter": {
+            "id": "65145e2fefd22125d8790978",
+            "conditions": [
+              {
+                "id": "65145e364cae6a098b1618d7",
+                "dynamicLocale": false,
+                "status": [
+                  "Survived"
+                ],
+                "conditionType": "ExitStatus"
+              },
+              {
+                "id": "65145ede977ff52037e8e154",
+                "dynamicLocale": false,
+                "bodyPartsWithEffects": [
+                  {
+                    "bodyParts": [
+                      "Head",
+                      "Chest",
+                      "Stomach",
+                      "LeftArm",
+                      "RightArm",
+                      "LeftLeg",
+                      "RightLeg"
+                    ],
+                    "effects": [
+                      "Disorientation"
+                    ]
+                  }
+                ],
+                "energy": {
+                  "value": 0,
+                  "compareMethod": ">="
+                },
+                "hydration": {
+                  "value": 0,
+                  "compareMethod": ">="
+                },
+                "time": {
+                  "value": 0,
+                  "compareMethod": ">="
+                },
+                "conditionType": "HealthEffect"
+              }
+            ]
+          },
+          "epicGamesId": null,
+          "steamGamesId": null,
+          "conditionType": "CounterCreator"
+        },
+        {
+          "index": 11,
+          "dynamicLocale": false,
+          "visibilityConditions": [],
+          "globalQuestCounterId": "",
+          "parentId": "",
+          "dialogId": null,
+          "entryPoint": null,
+          "fromTraderId": null,
+          "id": "65145f005e81cb4466a82e04",
+          "props": {
+            "index": 11,
+            "dynamicLocale": false,
+            "visibilityConditions": [],
+            "globalQuestCounterId": "",
+            "parentId": "",
+            "entryPoint": null,
+            "dialogId": null,
+            "fromTraderId": null
+          },
+          "questNoteId": null,
+          "value": 1,
+          "type": "Completion",
+          "oneSessionOnly": false,
+          "completeInSeconds": 0,
+          "doNotResetIfCounterCompleted": false,
+          "isResetOnConditionFailed": false,
+          "isNecessary": false,
+          "isNotGroupProgress": false,
+          "counter": {
+            "id": "65145f0076bd4d1358a6d2e8",
+            "conditions": [
+              {
+                "id": "65145fa2583e05f5779a9bb2",
+                "dynamicLocale": false,
+                "status": [
+                  "Survived"
+                ],
+                "conditionType": "ExitStatus"
+              },
+              {
+                "id": "6514609dfb157fcec6f6c28a",
+                "dynamicLocale": false,
+                "target": [
+                  "Buffs_KultistsToxin"
+                ],
+                "conditionType": "HealthBuff"
+              }
+            ]
+          },
+          "epicGamesId": null,
+          "steamGamesId": null,
+          "conditionType": "CounterCreator"
+        },
+        {
+          "index": 12,
+          "dynamicLocale": false,
+          "visibilityConditions": [],
+          "globalQuestCounterId": "",
+          "parentId": "",
+          "dialogId": null,
+          "entryPoint": null,
+          "fromTraderId": null,
+          "id": "6b17c8ee6773153203624873",
+          "props": {
+            "index": 12,
+            "dynamicLocale": false,
+            "visibilityConditions": [],
+            "globalQuestCounterId": "",
+            "parentId": "",
+            "entryPoint": null,
+            "dialogId": null,
+            "fromTraderId": null
+          },
+          "questNoteId": null,
+          "conditionType": "Block"
+        }
+      ],
+      "fail": []
+    },
+    "instantComplete": false,
+    "showNotificationsInGame": false,
+    "showProgress": false,
+    "prefab": "",
+    "rarity": "Common",
+    "hidden": false,
+    "showConditions": true,
+    "progressBarEnabled": true,
+    "side": "Pmc",
+    "index": 200
+  },
+  {
     "id": "6514321bec10ff011f17ccac",
     "imageUrl": "/files/achievement/Legendary_42.png",
     "assetPath": "",
@@ -10208,6 +11176,149 @@
     "progressBarEnabled": false,
     "side": "Pmc",
     "index": 6999999
+  },
+  {
+    "id": "6a5df73d77ed7453330c176f",
+    "imageUrl": "/files/achievement/6a59f4daca51f594970b435e.png",
+    "assetPath": "",
+    "rewards": [],
+    "conditions": {
+      "availableForFinish": [
+        {
+          "index": 0,
+          "dynamicLocale": false,
+          "visibilityConditions": [],
+          "globalQuestCounterId": "",
+          "parentId": "",
+          "dialogId": null,
+          "entryPoint": null,
+          "fromTraderId": null,
+          "id": "6a5df6fc43e0793999adc2aa",
+          "props": {
+            "index": 0,
+            "dynamicLocale": false,
+            "visibilityConditions": [],
+            "globalQuestCounterId": "",
+            "parentId": "",
+            "entryPoint": null,
+            "dialogId": null,
+            "fromTraderId": null
+          },
+          "questNoteId": null,
+          "value": 1,
+          "compareMethod": "==",
+          "target": [
+            "69c3d6a9af28f094100fe128"
+          ],
+          "conditionType": "SelectModifiers"
+        },
+        {
+          "index": 1,
+          "dynamicLocale": false,
+          "visibilityConditions": [],
+          "globalQuestCounterId": "",
+          "parentId": "",
+          "dialogId": null,
+          "entryPoint": null,
+          "fromTraderId": null,
+          "id": "6a5df707a553893bda4b4c8f",
+          "props": {
+            "index": 1,
+            "dynamicLocale": false,
+            "visibilityConditions": [],
+            "globalQuestCounterId": "",
+            "parentId": "",
+            "entryPoint": null,
+            "dialogId": null,
+            "fromTraderId": null
+          },
+          "questNoteId": null,
+          "value": 1,
+          "type": "Completion",
+          "oneSessionOnly": false,
+          "completeInSeconds": 0,
+          "doNotResetIfCounterCompleted": false,
+          "isResetOnConditionFailed": false,
+          "isNecessary": false,
+          "isNotGroupProgress": false,
+          "counter": {
+            "id": "6a5df707ce22537918d392bf",
+            "conditions": [
+              {
+                "id": "6a5df738967a6e161e407fc3",
+                "dynamicLocale": false,
+                "bodyPartsWithEffects": [
+                  {
+                    "bodyParts": [
+                      "Head",
+                      "Chest",
+                      "Stomach",
+                      "LeftArm",
+                      "RightArm",
+                      "LeftLeg",
+                      "RightLeg"
+                    ],
+                    "effects": [
+                      "Tremor"
+                    ]
+                  }
+                ],
+                "energy": {
+                  "value": 0,
+                  "compareMethod": ">="
+                },
+                "hydration": {
+                  "value": 0,
+                  "compareMethod": ">="
+                },
+                "time": {
+                  "value": 0,
+                  "compareMethod": ">="
+                },
+                "conditionType": "HealthEffect"
+              }
+            ]
+          },
+          "epicGamesId": null,
+          "steamGamesId": null,
+          "conditionType": "CounterCreator"
+        },
+        {
+          "index": 2,
+          "dynamicLocale": false,
+          "visibilityConditions": [],
+          "globalQuestCounterId": "",
+          "parentId": "",
+          "dialogId": null,
+          "entryPoint": null,
+          "fromTraderId": null,
+          "id": "6b17c93012ad7a2e56f03e76",
+          "props": {
+            "index": 2,
+            "dynamicLocale": false,
+            "visibilityConditions": [],
+            "globalQuestCounterId": "",
+            "parentId": "",
+            "entryPoint": null,
+            "dialogId": null,
+            "fromTraderId": null
+          },
+          "questNoteId": null,
+          "conditionType": "Block"
+        }
+      ],
+      "fail": []
+    },
+    "instantComplete": false,
+    "showNotificationsInGame": false,
+    "showProgress": false,
+    "prefab": "",
+    "rarity": "Common",
+    "hidden": false,
+    "showConditions": false,
+    "progressBarEnabled": true,
+    "side": "Pmc",
+    "index": 8999999
   },
   {
     "id": "6a5df752accb14ca770ccb07",
