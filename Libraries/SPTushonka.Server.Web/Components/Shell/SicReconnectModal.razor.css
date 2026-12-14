@@ -1,0 +1,136 @@
+/* MudBlazor's reset drops the browser's centering for modal dialogs */
+.sic-reconnect {
+    position: fixed;
+    inset: 0;
+    width: min(400px, calc(100vw - 32px));
+    max-width: none;
+    height: fit-content;
+    margin: auto;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #ececf1;
+    font-family: Inter, var(--spt-font);
+    font-size: 14px;
+}
+
+.sic-reconnect::backdrop {
+    background: rgba(5, 5, 8, 0.72);
+    backdrop-filter: blur(3px);
+}
+
+.sic-reconnect-card {
+    box-sizing: border-box;
+    padding: 28px 28px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    border: 1px solid #26262c;
+    border-radius: 12px;
+    background: #111115;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6);
+    text-align: center;
+}
+
+.sic-reconnect-logo {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: #facc15;
+    color: #0b0b0e;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+}
+
+.sic-reconnect-state {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Blazor sets one of these classes on the dialog for each connection state */
+.components-reconnect-show .sic-reconnect-when-trying,
+.components-reconnect-retrying .sic-reconnect-when-trying,
+.components-reconnect-failed .sic-reconnect-when-failed,
+.components-reconnect-paused .sic-reconnect-when-paused,
+.components-reconnect-resume-failed .sic-reconnect-when-ended,
+.components-reconnect-rejected .sic-reconnect-when-ended {
+    display: flex;
+}
+
+.sic-reconnect-when-retrying {
+    display: none;
+}
+
+.components-reconnect-retrying .sic-reconnect-when-retrying {
+    display: block;
+}
+
+.sic-reconnect-title {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.sic-reconnect-text {
+    margin: 0;
+    color: #a1a1aa;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.sic-reconnect-actions {
+    margin-top: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+}
+
+/* MudBlazor styles #components-reconnect-modal and its buttons by id, so these need the id to win */
+#components-reconnect-modal.sic-reconnect {
+    background-color: transparent !important;
+}
+
+#components-reconnect-modal .sic-btn {
+    min-width: 0;
+    margin: 0 !important;
+    padding: 0 14px;
+    color: #ececf1;
+    font-size: 13px;
+    letter-spacing: normal;
+    text-transform: none;
+}
+
+#components-reconnect-modal .sic-btn-primary {
+    color: #0b0b0e;
+}
+
+.sic-reconnect-spinner {
+    width: 28px;
+    height: 28px;
+    margin-bottom: 4px;
+    box-sizing: border-box;
+    border: 3px solid #26262c;
+    border-top-color: #facc15;
+    border-radius: 50%;
+    animation: sic-reconnect-spin 0.9s linear infinite;
+}
+
+@keyframes sic-reconnect-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sic-reconnect-spinner {
+        animation-duration: 3s;
+    }
+}

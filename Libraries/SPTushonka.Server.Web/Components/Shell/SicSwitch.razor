@@ -1,0 +1,28 @@
+<button type="button"
+        role="switch"
+        class="@(Value ? "sic-switch sic-switch-on" : "sic-switch")"
+        aria-checked="@(Value ? "true" : "false")"
+        aria-label="@Label"
+        disabled="@Disabled"
+        @onclick="Toggle">
+    <span class="sic-switch-knob"></span>
+</button>
+
+@code {
+    [Parameter]
+    public bool Value { get; set; }
+
+    [Parameter]
+    public EventCallback<bool> ValueChanged { get; set; }
+
+    [Parameter]
+    public bool Disabled { get; set; }
+
+    [Parameter]
+    public string Label { get; set; } = string.Empty;
+
+    private Task Toggle()
+    {
+        return ValueChanged.InvokeAsync(!Value);
+    }
+}

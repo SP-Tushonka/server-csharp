@@ -1,0 +1,284 @@
+@using Microsoft.AspNetCore.Components.Routing
+@using Microsoft.JSInterop
+@using SPTarkov.Server.Core.Models.Spt.Launcher
+@using SPTarkov.Server.Web.Utils
+@implements IDisposable
+@inject NavigationManager Navigation
+@inject IReadOnlyList<ModPage> ModPages
+@inject IJSRuntime JsRuntime
+
+<nav class="sic-rail" aria-label="SIC pages">
+    <a class="sic-rail-logo" href="" aria-label="SIC home">SIC</a>
+
+    @foreach (var railPage in Pages)
+    {
+        var active = _activeKey == railPage.Key;
+        <a class="@(active ? "sic-rail-item sic-rail-item-active" : "sic-rail-item")"
+           href="@railPage.Href"
+           aria-current="@(active ? "page" : null)">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="@railPage.Icon"></path></svg>
+            <span>@railPage.Label</span>
+        </a>
+    }
+
+    @if (ModPages.Count > 0)
+    {
+        <div class="sic-rail-divider"></div>
+
+        <button type="button"
+                class="@(_flyoutOpen ? "sic-rail-item sic-rail-mods sic-rail-item-open" : "sic-rail-item sic-rail-mods")"
+                aria-label="@($"Mod pages, {ModPages.Count} installed")"
+                aria-expanded="@(_flyoutOpen ? "true" : "false")"
+                @onclick="ToggleFlyout">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="@ModsIcon"></path></svg>
+            <span>Mods</span>
+            <span class="sic-rail-count">@ModPages.Count</span>
+        </button>
+
+        @foreach (var mod in RailMods)
+        {
+            var active = ReferenceEquals(mod, _activeMod);
+            <a class="@(active ? "sic-rail-item sic-rail-mod sic-rail-item-active" : "sic-rail-item sic-rail-mod")"
+               href="@mod.HomePage"
+               title="@mod.Name"
+               aria-current="@(active ? "page" : null)">
+                <span class="sic-rail-badge">@ModPageLabels.GetInitials(mod.Name)</span>
+                <span class="sic-rail-mod-name">@mod.Name</span>
+            </a>
+        }
+    }
+
+    <div class="sic-rail-spacer"></div>
+
+    <a class="@(_activeKey == "thanks" ? "sic-rail-item sic-rail-item-active" : "sic-rail-item")"
+       href="thank-you"
+       aria-current="@(_activeKey == "thanks" ? "page" : null)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path></svg>
+        <span>Thanks</span>
+    </a>
+
+    <div class="sic-rail-account">
+        <button type="button"
+                class="sic-rail-avatar"
+                aria-label="@($"Signed in as {_userName}, account menu")"
+                aria-expanded="@(_accountOpen ? "true" : "false")"
+                @onclick="ToggleAccount">
+            @GetAvatarText(_userName)
+        </button>
+
+        @if (_accountOpen)
+        {
+            <div class="sic-rail-account-menu" role="menu">
+                <span class="sic-rail-account-name">@_userName</span>
+                <form method="post" action="spt-web-auth/logout">
+                    <AntiforgeryToken />
+                    <button type="submit" class="sic-rail-menu-item" role="menuitem">Sign out</button>
+                </form>
+            </div>
+        }
+    </div>
+</nav>
+
+@if (_flyoutOpen)
+{
+    <div class="sic-flyout-backdrop" @onclick="CloseFlyout"></div>
+    <section class="sic-flyout" role="dialog" aria-labelledby="sic-flyout-title">
+        <div class="sic-flyout-header">
+            <h2 id="sic-flyout-title">Mod pages</h2>
+            <span class="sic-flyout-count">@ModPages.Count</span>
+            <div class="sic-spacer"></div>
+            <button type="button" class="sic-icon-button" aria-label="Close mod pages" @onclick="CloseFlyout">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+            </button>
+        </div>
+
+        <label class="sic-search">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+            <span class="sic-visually-hidden">Search mod pages</span>
+            <input type="search" placeholder="Search mod pages" @bind="_search" @bind:event="oninput" />
+        </label>
+
+        <p class="sic-flyout-hint">Pinned pages stay in the rail. Pins are kept in this browser.</p>
+
+        <ul class="sic-flyout-list">
+            @foreach (var mod in FilteredMods)
+            {
+                var pinned = _pins.Contains(mod.HomePage);
+                <li>
+                    <a class="sic-flyout-link" href="@mod.HomePage" @onclick="CloseFlyout">
+                        <span class="sic-rail-badge">@ModPageLabels.GetInitials(mod.Name)</span>
+                        <span class="sic-flyout-text">
+                            <span class="sic-flyout-name">@mod.Name</span>
+                            @if (!string.IsNullOrWhiteSpace(mod.Description))
+                            {
+                                <span class="sic-flyout-description">@mod.Description</span>
+                            }
+                        </span>
+                    </a>
+                    <button type="button"
+                            class="@(pinned ? "sic-icon-button sic-pin sic-pin-on" : "sic-icon-button sic-pin")"
+                            aria-label="@((pinned ? "Unpin " : "Pin ") + mod.Name)"
+                            aria-pressed="@(pinned ? "true" : "false")"
+                            @onclick="() => TogglePinAsync(mod)">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="@(pinned ? "currentColor" : "none")" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6l-1 6 4 4H6l4-4zM12 13v8"></path></svg>
+                    </button>
+                </li>
+            }
+        </ul>
+    </section>
+}
+
+@code {
+    private const int MaxRailMods = 5;
+    private const string ModsIcon = "M9 4h6v3a2 2 0 1 0 4 0V4h1v6h-3a2 2 0 1 0 0 4h3v6h-6v-3a2 2 0 1 0-4 0v3H4v-6h3a2 2 0 1 0 0-4H4V4z";
+
+    private static readonly IReadOnlyList<RailPage> Pages =
+    [
+        new("home", "Home", "", "M3 11l9-7 9 7M5 10v10h14V10", ""),
+        new("database", "Database", "database", "M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3", "database"),
+        new("configs", "Configs", "configs", "M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M14 4v4M8 10v4M16 16v4", "configs"),
+        new("profiles", "Profiles", "profiles", "M16 20v-1a4 4 0 0 0-8 0v1M12 12a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM20 20v-1a3 3 0 0 0-2-2.8M4 20v-1a3 3 0 0 1 2-2.8", "profiles"),
+        new("users", "Users", "credentials", "M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6zM9.5 12l2 2 3.5-4", "credentials"),
+        new("tools", "Tools", "tools", "M14.7 6.3a4 4 0 0 0-5.4 5.2L3 17.8V21h3.2l6.3-6.3a4 4 0 0 0 5.2-5.4l-2.6 2.6-2.4-.6-.6-2.4z", "tools"),
+        new("status", "Status", "status", "M3 12h4l3-7 4 14 3-7h4", "status"),
+    ];
+
+    [CascadingParameter]
+    private Task<AuthenticationState>? AuthenticationState { get; set; }
+
+    private readonly HashSet<string> _pins = new(StringComparer.OrdinalIgnoreCase);
+    private string _activeKey = string.Empty;
+    private ModPage? _activeMod;
+    private string _userName = string.Empty;
+    private string _search = string.Empty;
+    private bool _flyoutOpen;
+    private bool _accountOpen;
+
+    private IEnumerable<ModPage> RailMods
+    {
+        get
+        {
+            var pinned = ModPages.Where(mod => _pins.Contains(mod.HomePage) && !ReferenceEquals(mod, _activeMod));
+            var shown = _activeMod is null ? pinned : pinned.Prepend(_activeMod);
+            return shown.Take(MaxRailMods);
+        }
+    }
+
+    private IEnumerable<ModPage> FilteredMods
+    {
+        get
+        {
+            var search = _search.Trim();
+            return string.IsNullOrEmpty(search)
+                ? ModPages
+                : ModPages.Where(mod =>
+                    mod.Name.Contains(search, StringComparison.OrdinalIgnoreCase)
+                    || (mod.Description?.Contains(search, StringComparison.OrdinalIgnoreCase) ?? false)
+                );
+        }
+    }
+
+    protected override async Task OnInitializedAsync()
+    {
+        Navigation.LocationChanged += OnLocationChanged;
+        UpdateActive();
+
+        if (AuthenticationState is not null)
+        {
+            var state = await AuthenticationState;
+            _userName = state.User.Identity?.Name ?? string.Empty;
+        }
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender || ModPages.Count == 0)
+        {
+            return;
+        }
+
+        try
+        {
+            await using var module = await JsRuntime.InvokeAsync<IJSObjectReference>("import", "./SPTarkov.Server.Web/js/sic-shell.js");
+            var pins = await module.InvokeAsync<string[]>("getPins");
+            _pins.UnionWith(pins);
+            StateHasChanged();
+        }
+        catch (JSDisconnectedException)
+        {
+        }
+    }
+
+    private void OnLocationChanged(object? sender, LocationChangedEventArgs args)
+    {
+        UpdateActive();
+        _flyoutOpen = false;
+        _accountOpen = false;
+        InvokeAsync(StateHasChanged);
+    }
+
+    // Only the first path segment is compared, so every page under a mod's home page counts as that mod
+    private void UpdateActive()
+    {
+        var segment = GetFirstSegment(Navigation.ToBaseRelativePath(Navigation.Uri));
+
+        _activeKey = segment == "thank-you" ? "thanks" : Pages.FirstOrDefault(page => page.Segment == segment)?.Key ?? string.Empty;
+        _activeMod = string.IsNullOrEmpty(_activeKey) && !string.IsNullOrEmpty(segment)
+            ? ModPages.FirstOrDefault(mod => GetFirstSegment(mod.HomePage) == segment)
+            : null;
+    }
+
+    private static string GetFirstSegment(string path)
+    {
+        var trimmed = path.Split('?', '#')[0].Trim('/');
+        var slash = trimmed.IndexOf('/');
+        return (slash < 0 ? trimmed : trimmed[..slash]).ToLowerInvariant();
+    }
+
+    private void ToggleFlyout()
+    {
+        _flyoutOpen = !_flyoutOpen;
+        _accountOpen = false;
+    }
+
+    private void CloseFlyout()
+    {
+        _flyoutOpen = false;
+    }
+
+    private void ToggleAccount()
+    {
+        _accountOpen = !_accountOpen;
+        _flyoutOpen = false;
+    }
+
+    private async Task TogglePinAsync(ModPage mod)
+    {
+        if (!_pins.Remove(mod.HomePage))
+        {
+            _pins.Add(mod.HomePage);
+        }
+
+        try
+        {
+            await using var module = await JsRuntime.InvokeAsync<IJSObjectReference>("import", "./SPTarkov.Server.Web/js/sic-shell.js");
+            // Without the cast every pin would be passed as its own argument
+            await module.InvokeVoidAsync("setPins", (object)_pins.ToArray());
+        }
+        catch (JSDisconnectedException)
+        {
+        }
+    }
+
+    private static string GetAvatarText(string userName)
+    {
+        return userName.Length <= 3 ? userName : userName[..2].ToUpperInvariant();
+    }
+
+    public void Dispose()
+    {
+        Navigation.LocationChanged -= OnLocationChanged;
+    }
+
+    private sealed record RailPage(string Key, string Label, string Href, string Icon, string Segment);
+}

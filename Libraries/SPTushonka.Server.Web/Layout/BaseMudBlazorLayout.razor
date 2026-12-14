@@ -1,41 +1,27 @@
 ﻿@inherits LayoutComponentBase
-@inject NavigationManager NavigationManager
+@using SPTarkov.Server.Web.Components.Shell
 
 <MudThemeProvider Theme="@_theme" IsDarkMode=true />
 <MudPopoverProvider />
 <MudDialogProvider />
 <MudSnackbarProvider />
 
-<main>
-@if (!IsLandingPage)
-{
-    <div class="spt-home-button-container">
-        <MudTooltip Text="Return to landing page" Placement="Placement.Right">
-            <MudIconButton Icon="@Icons.Material.Filled.Home"
-                           Href="/"
-                           Variant="Variant.Outlined"
-                           Color="Color.Warning"
-                           Size="Size.Medium"
-                           Class="spt-home-button"
-                           OnClick="Collect"
-                           AriaLabel="Return to landing page" />
-        </MudTooltip>
-    </div>
-}
-
-@Body
-</main>
+@* Mod pages use this layout too, so the rail is the only thing it adds around their content *@
+<AuthorizeView>
+    <Authorized>
+        <SicRail />
+        <main class="sic-shell-content">
+            @Body
+        </main>
+    </Authorized>
+    <NotAuthorized>
+        <main>
+            @Body
+        </main>
+    </NotAuthorized>
+</AuthorizeView>
 
 @code {
-    private bool IsLandingPage
-    {
-        get
-        {
-            var relativePath = NavigationManager.ToBaseRelativePath(NavigationManager.Uri).Trim('/');
-            return string.IsNullOrWhiteSpace(relativePath);
-        }
-    }
-
     private readonly MudTheme _theme = new()
     {
         PaletteDark = new PaletteDark
@@ -57,9 +43,4 @@
             TableHover = "rgba(56,189,248,0.08)"
         }
     };
-
-    private static void Collect(MouseEventArgs obj)
-    {
-        GC.Collect();
-    }
 }

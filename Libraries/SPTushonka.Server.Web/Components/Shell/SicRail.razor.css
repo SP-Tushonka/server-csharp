@@ -1,0 +1,389 @@
+/* MudBlazor's layers start at 1100, and the menus and dialogs of mod pages have to stay on top of the rail */
+.sic-rail {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 1050;
+    width: 72px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 12px 0;
+    overflow-y: auto;
+    border-right: 1px solid #26262c;
+    background: #0e0e12;
+    color: #ececf1;
+    font-family: Inter, var(--spt-font);
+    scrollbar-width: none;
+}
+
+.sic-rail-logo {
+    width: 40px;
+    height: 40px;
+    flex: 0 0 auto;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: #facc15;
+    color: #0b0b0e;
+    font-size: 13px;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.sic-rail-item {
+    position: relative;
+    width: 60px;
+    flex: 0 0 auto;
+    padding: 8px 0 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: #a1a1aa;
+    font: inherit;
+    font-size: 10px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.sic-rail-item:hover {
+    background: #17171c;
+    color: #ececf1;
+}
+
+.sic-rail-item:focus-visible,
+.sic-rail-avatar:focus-visible,
+.sic-rail-logo:focus-visible {
+    outline: 2px solid #38bdf8;
+    outline-offset: 2px;
+}
+
+.sic-rail-item-active,
+.sic-rail-item-active:hover {
+    background: #221d0a;
+    color: #facc15;
+}
+
+.sic-rail-item-open {
+    background: #1b1b20;
+    color: #ececf1;
+}
+
+.sic-rail-divider {
+    width: 36px;
+    height: 1px;
+    flex: 0 0 auto;
+    margin: 8px 0 4px;
+    background: #26262c;
+}
+
+.sic-rail-count {
+    position: absolute;
+    top: 4px;
+    right: 10px;
+    min-width: 16px;
+    height: 16px;
+    padding: 0 4px;
+    box-sizing: border-box;
+    border-radius: 8px;
+    background: #2a2a31;
+    color: #ececf1;
+    font-size: 10px;
+    line-height: 16px;
+}
+
+.sic-rail-mod {
+    color: #c4c4cc;
+}
+
+.sic-rail-badge {
+    width: 26px;
+    height: 26px;
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 7px;
+    background: #1f2937;
+    color: #7dd3fc;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.sic-rail-item-active .sic-rail-badge {
+    background: #facc15;
+    color: #0b0b0e;
+}
+
+.sic-rail-mod-name {
+    max-width: 58px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.sic-rail-spacer {
+    flex: 1 1 auto;
+}
+
+.sic-rail-account {
+    position: relative;
+    margin-top: 6px;
+}
+
+.sic-rail-avatar {
+    width: 36px;
+    height: 36px;
+    border: 1px solid #33333a;
+    border-radius: 50%;
+    background: #1b1b20;
+    color: #ececf1;
+    font: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.sic-rail-account-menu {
+    position: fixed;
+    bottom: 12px;
+    left: 80px;
+    z-index: 1060;
+    min-width: 200px;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    border: 1px solid #33333a;
+    border-radius: 10px;
+    background: #16161b;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+}
+
+.sic-rail-account-name {
+    padding: 6px 10px 8px;
+    border-bottom: 1px solid #26262c;
+    margin-bottom: 4px;
+    color: #a1a1aa;
+    font-size: 12px;
+}
+
+.sic-rail-account-note {
+    padding: 8px 10px 6px;
+    border-top: 1px solid #26262c;
+    margin-top: 4px;
+    color: #8b8b94;
+    font-size: 12px;
+}
+
+.sic-rail-menu-item {
+    width: 100%;
+    display: block;
+    padding: 8px 10px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: #ececf1;
+    font: inherit;
+    font-size: 13px;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.sic-rail-menu-item:hover {
+    background: #222228;
+}
+
+.sic-rail-account form {
+    margin: 0;
+}
+
+.sic-flyout-backdrop {
+    position: fixed;
+    inset: 0 0 0 72px;
+    z-index: 1040;
+    background: rgba(0, 0, 0, 0.45);
+}
+
+.sic-flyout {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 72px;
+    z-index: 1045;
+    width: 360px;
+    max-width: calc(100vw - 72px);
+    box-sizing: border-box;
+    padding: 20px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    overflow-y: auto;
+    border-right: 1px solid #33333a;
+    background: #121217;
+    box-shadow: 24px 0 48px rgba(0, 0, 0, 0.5);
+    color: #ececf1;
+    font-family: Inter, var(--spt-font);
+}
+
+.sic-flyout-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.sic-flyout-header h2 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.sic-flyout-count {
+    padding: 1px 8px;
+    border-radius: 10px;
+    background: #2a2a31;
+    color: #c4c4cc;
+    font-size: 12px;
+}
+
+.sic-spacer {
+    flex: 1 1 auto;
+}
+
+.sic-icon-button {
+    width: 34px;
+    height: 34px;
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: #a1a1aa;
+    cursor: pointer;
+}
+
+.sic-icon-button:hover {
+    background: #222228;
+    color: #ececf1;
+}
+
+.sic-flyout-hint {
+    margin: 0;
+    color: #8b8b94;
+    font-size: 12px;
+}
+
+.sic-flyout-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.sic-flyout-list li {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.sic-flyout-link {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px;
+    border-radius: 8px;
+    color: #ececf1;
+    text-decoration: none;
+}
+
+.sic-flyout-link:hover {
+    background: #1b1b20;
+}
+
+.sic-flyout-link .sic-rail-badge {
+    width: 30px;
+    height: 30px;
+    font-size: 11px;
+}
+
+.sic-flyout-text {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.sic-flyout-name {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.sic-flyout-description {
+    overflow: hidden;
+    color: #8b8b94;
+    font-size: 12px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.sic-pin {
+    color: #6b6b73;
+}
+
+@media (max-width: 640px) {
+    .sic-rail {
+        top: auto;
+        right: 0;
+        width: auto;
+        height: 64px;
+        flex-direction: row;
+        padding: 0 8px;
+        overflow-x: auto;
+        overflow-y: hidden;
+        border-top: 1px solid #26262c;
+        border-right: 0;
+    }
+
+    .sic-rail-logo,
+    .sic-rail-divider,
+    .sic-rail-spacer {
+        display: none;
+    }
+
+    .sic-flyout-backdrop {
+        inset: 0 0 64px 0;
+    }
+
+    .sic-flyout {
+        bottom: 64px;
+        left: 0;
+        width: 100vw;
+        max-width: none;
+    }
+
+    .sic-rail-account-menu {
+        bottom: 72px;
+        left: auto;
+        right: 8px;
+    }
+}
+
+.sic-pin-on {
+    color: #facc15;
+}
