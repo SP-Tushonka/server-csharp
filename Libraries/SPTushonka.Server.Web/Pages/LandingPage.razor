@@ -1,118 +1,123 @@
 @page "/"
-@using SPTarkov.Server.Web.Layout
+@using SPTarkov.Server.Core.Helpers
+@using SPTarkov.Server.Core.Helpers.Profile
+@using SPTarkov.Server.Core.Models.Spt.Config
 @using SPTarkov.Server.Core.Models.Spt.Launcher
+@using SPTarkov.Server.Core.Models.Spt.Mod
+@using SPTarkov.Server.Core.Utils
+@using SPTarkov.Server.Web.Layout
+@using SPTarkov.Server.Web.Utils
 
 @layout BaseMudBlazorLayout
 
 @inject WebLocalizationService WebLocalizationService
 @inject IReadOnlyList<ModPage> ModPages
+@inject IReadOnlyList<SptMod> LoadedMods
+@inject CoreConfig CoreConfig
+@inject ProfileHelper ProfileHelper
+@inject ProfileEditorService ProfileEditorService
 
-<PageTitle>@WebLocalizationService.GetText("spt-server")</PageTitle>
+<PageTitle>@L("spt-server")</PageTitle>
 
-<div class="landing-page spt-page">
-
-    <MudContainer MaxWidth="MaxWidth.False" Class="landing-container pa-6">
-        <header class="landing-hero">
-            <MudText Typo="Typo.h1" Class="spt-title">@WebLocalizationService.GetText("landing-page-title")</MudText>
-            <MudText Typo="Typo.body1" Class="landing-subtitle spt-subtitle">
-                @WebLocalizationService.GetText("landing-page-subtitle")
-            </MudText>
+<div class="sic-page">
+    <main class="sic-main landing-main">
+        <header class="sic-header landing-header">
+            <div class="sic-header-text">
+                <h1 class="sic-h1 sic-h1-lg">@L("landing-page-title")</h1>
+                <p class="sic-lead landing-lead">@L("landing-page-subtitle")</p>
+            </div>
         </header>
 
-        <section class="landing-section" aria-labelledby="server-pages-heading">
-            <MudText Typo="Typo.h2" Id="server-pages-heading" Class="landing-section-title">@WebLocalizationService.GetText("landing-page-server-page-category")</MudText>
+        <section class="sic-grid sic-grid-4" aria-label="@L("landing-at-a-glance")">
+            <div class="sic-card">
+                <div class="sic-stat-label">@L("status-spt-version")</div>
+                <div class="sic-stat-value">@_sptVersion</div>
+            </div>
+            <div class="sic-card">
+                <div class="sic-stat-label">@L("status-uptime")</div>
+                <div class="sic-stat-value">@_uptime</div>
+            </div>
+            <div class="sic-card">
+                <div class="sic-stat-label">@L("landing-profiles")</div>
+                <div class="sic-stat-value">@_profileCount <small>@string.Format(L("landing-profiles-online"), _onlineCount)</small></div>
+            </div>
+            <div class="sic-card">
+                <div class="sic-stat-label">@L("landing-server-mods")</div>
+                <div class="sic-stat-value">@LoadedMods.Count <small>@_modNames</small></div>
+            </div>
+        </section>
 
-            <nav class="landing-grid" aria-label="Server pages">
+        <section class="sic-section" aria-labelledby="server-pages-heading">
+            <h2 id="server-pages-heading" class="sic-section-title">@L("landing-page-server-page-category")</h2>
+            <nav class="sic-grid sic-grid-3" aria-label="@L("landing-page-server-page-category")">
                 @foreach (var link in _pages)
                 {
-                    <a class="landing-link-card spt-card" href="@link.Href">
-                        <span class="landing-link-icon">
-                            <MudIcon Icon="@(link.Icon)" Size="Size.Medium" />
+                    <a class="sic-link-card" href="@link.Href">
+                        <span class="sic-link-card-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="@link.Icon"></path></svg>
                         </span>
-                        <span class="landing-link-copy">
-                            <span class="landing-link-title">@link.Title</span>
-                            <span class="landing-link-description">@link.Description</span>
+                        <span class="sic-link-card-text">
+                            <span class="sic-link-card-title">@link.Title</span>
+                            <span class="sic-link-card-description">@link.Description</span>
                         </span>
-                        <MudIcon Icon="@Icons.Material.Filled.ArrowForward" Size="Size.Small" Class="landing-link-arrow" />
                     </a>
                 }
             </nav>
         </section>
 
-        @if (_modPages.Count > 0)
+        @if (ModPages.Count > 0)
         {
-            <section class="landing-section" aria-labelledby="mod-pages-heading">
-                <MudText Typo="Typo.h2" Id="mod-pages-heading" Class="landing-section-title">@WebLocalizationService.GetText("landing-page-mod-page-category")</MudText>
-
-                <nav class="landing-grid landing-mod-grid" aria-label="Mod pages">
-                    @foreach (var link in _modPages)
+            <section class="sic-section" aria-labelledby="mod-pages-heading">
+                <h2 id="mod-pages-heading" class="sic-section-title">@L("landing-page-mod-page-category")</h2>
+                <nav class="sic-grid sic-grid-3" aria-label="@L("landing-page-mod-page-category")">
+                    @foreach (var modPage in ModPages)
                     {
-                        <a class="landing-link-card landing-mod-link-card spt-card" href="@link.Href">
-                            <span class="landing-link-icon">
-                                <MudIcon Icon="@(link.Icon)" Size="Size.Medium" />
+                        <a class="sic-link-card" href="@modPage.HomePage">
+                            <span class="sic-link-card-icon sic-link-card-icon-mod">@ModPageLabels.GetInitials(modPage.Name)</span>
+                            <span class="sic-link-card-text">
+                                <span class="sic-link-card-title">@modPage.Name</span>
+                                <span class="sic-link-card-description">@(modPage.Description ?? L("desc-not-set-author"))</span>
                             </span>
-                            <span class="landing-link-copy">
-                                <span class="landing-link-title">@link.Title</span>
-                                <span class="landing-link-description">@link.Description</span>
-                            </span>
-                            <MudIcon Icon="@Icons.Material.Filled.ArrowForward" Size="Size.Small" Class="landing-link-arrow" />
                         </a>
                     }
                 </nav>
             </section>
         }
-    </MudContainer>
+    </main>
 </div>
 
 @code {
     private IReadOnlyList<LandingPageLink> _pages = [];
-    private IReadOnlyList<LandingPageLink> _modPages = [];
+    private string _sptVersion = string.Empty;
+    private string _uptime = string.Empty;
+    private string _modNames = string.Empty;
+    private int _profileCount;
+    private int _onlineCount;
 
     protected override void OnInitialized()
     {
         _pages =
         [
-            new LandingPageLink(
-                WebLocalizationService.GetText("database-browser"), "/database",
-                WebLocalizationService.GetText("database-browser-desc"), Icons.Material.Filled.Dataset
-                ),
-            new LandingPageLink(
-                WebLocalizationService.GetText("config-editor"), "/configs",
-                WebLocalizationService.GetText("config-editor-desc"), Icons.Material.Filled.Tune
-                ),
-            new LandingPageLink(
-                WebLocalizationService.GetText("profile-control"), "/profiles",
-                WebLocalizationService.GetText("profile-control-desc"), Icons.Material.Filled.ManageAccounts
-                ),
-            new LandingPageLink(
-                WebLocalizationService.GetText("user-credentials"), "/credentials",
-                WebLocalizationService.GetText("user-credentials-desc"), Icons.Material.Filled.AdminPanelSettings
-                ),
-            new LandingPageLink(
-                WebLocalizationService.GetText("tools"), "/tools",
-                WebLocalizationService.GetText("tools-desc"), Icons.Material.Filled.Build
-                ),
-            new LandingPageLink(
-                WebLocalizationService.GetText("server-health"), "/status",
-                WebLocalizationService.GetText("server-health-desc"), Icons.Material.Filled.MonitorHeart
-                ),
-            new LandingPageLink(
-                WebLocalizationService.GetText("version-4-contribute"), "/thank-you",
-                WebLocalizationService.GetText("version-4-contribute-desc"), Icons.Material.Filled.VolunteerActivism
-                )
+            new LandingPageLink(L("database-browser"), "database", L("database-browser-desc"), "M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"),
+            new LandingPageLink(L("config-editor"), "configs", L("config-editor-desc"), "M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M14 4v4M8 10v4M16 16v4"),
+            new LandingPageLink(L("profile-control"), "profiles", L("profile-control-desc"), "M16 20v-1a4 4 0 0 0-8 0v1M12 12a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z"),
+            new LandingPageLink(L("user-credentials"), "credentials", L("user-credentials-desc"), "M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6zM9.5 12l2 2 3.5-4"),
+            new LandingPageLink(L("tools"), "tools", L("tools-desc"), "M14.7 6.3a4 4 0 0 0-5.4 5.2L3 17.8V21h3.2l6.3-6.3a4 4 0 0 0 5.2-5.4l-2.6 2.6-2.4-.6-.6-2.4z"),
+            new LandingPageLink(L("server-health"), "status", L("server-health-desc"), "M3 12h4l3-7 4 14 3-7h4"),
         ];
 
-        // Mod pages come from a shared list. Here we just layer on some presentation.
-        _modPages = ModPages
-            .Select(page => new LandingPageLink(
-                page.Name,
-                page.HomePage,
-                page.Description ?? WebLocalizationService.GetText("desc-not-set-author"),
-                Icons.Material.Filled.Extension
-            ))
-            .ToList();
+        _sptVersion = ProgramStatics.SPT_VERSION().ToString();
+        _uptime = StatusFormatting.FormatUptime(DateTimeOffset.Now.ToUnixTimeSeconds() - (CoreConfig.ServerStartTime ?? DateTimeOffset.Now.ToUnixTimeSeconds()));
+        _profileCount = ProfileHelper.GetProfiles().Count;
+        _onlineCount = ProfileHelper.GetProfiles().Keys.Count(ProfileEditorService.IsOnline);
+        _modNames = string.Join(", ", LoadedMods.Select(mod => mod.ModMetadata.Name).Take(3)) + (LoadedMods.Count > 3 ? "…" : string.Empty);
 
         base.OnInitialized();
+    }
+
+    private string L(string key)
+    {
+        return WebLocalizationService.GetText(key);
     }
 
     private sealed record LandingPageLink(string Title, string Href, string Description, string Icon);
