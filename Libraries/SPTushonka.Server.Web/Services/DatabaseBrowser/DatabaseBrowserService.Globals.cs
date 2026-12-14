@@ -2,19 +2,17 @@ using System.Collections;
 using System.Globalization;
 using System.Reflection;
 using System.Text.Json.Serialization;
-using SPTarkov.Server.Core.Models.Eft.Common;
 using SPTarkov.Server.Core.Models.Spt.Tables;
-using SPTarkov.Server.Core.Utils;
 using SPTarkov.Server.Web.Models.Database;
 using Color = MudBlazor.Color;
 
-namespace SPTarkov.Server.Web.Pages.Database;
+namespace SPTarkov.Server.Web.Services.DatabaseBrowser;
 
-public partial class DatabasePage
+public partial class DatabaseBrowserService
 {
     private DatabaseTableDefinition BuildGlobalsTable()
     {
-        var globals = GlobalTable;
+        var globals = globalTable;
         var rows = new List<DatabaseRow>();
 
         rows.AddRange(BuildGlobalConfigRows(globals.Configuration));
@@ -56,7 +54,6 @@ public partial class DatabasePage
             "Globals",
             "Global gameplay configuration, infection data, bot presets, bot weapon scatterings, and item presets.",
             "matching global records",
-            "Select a global record to inspect its source details.",
             [
                 new DatabaseTableColumn("Name", row => row.Title, IsPrimary: true),
                 new DatabaseTableColumn("Scope", row => row.Values.GetValueOrDefault("scope", string.Empty)),
@@ -74,7 +71,7 @@ public partial class DatabasePage
                         .ToString("N0", CultureInfo.CurrentCulture)
                 ),
                 new DatabaseStat("Item presets", globals.ItemPresets.Count.ToString("N0", CultureInfo.CurrentCulture)),
-                new DatabaseStat("Locale", _localeName),
+                new DatabaseStat("Locale", LocaleName),
             ],
             rows
         );
@@ -89,8 +86,7 @@ public partial class DatabasePage
             var type = GetTypeLabel(value, property.PropertyType);
             var entries = GetEntryCount(value);
             var valueLabel = GetScalarValueLabel(value);
-            var propertiesJson = SerializeObject(value, property.PropertyType);
-            var properties = SPTarkov.Server.Web.Utils.JsonPropertyFlattener.BuildProperties(propertiesJson);
+            var propertySource = new DatabaseRowProperties(() => SerializeObject(value, property.PropertyType));
 
             yield return new DatabaseRow(
                 $"config.{name}",
@@ -117,8 +113,7 @@ public partial class DatabasePage
                     ),
                 ],
                 [new DatabaseChip("config", Color.Warning), new DatabaseChip(type, Color.Info)],
-                properties,
-                propertiesJson,
+                propertySource,
                 string.Join(" ", name, property.Name, type, valueLabel)
             );
         }
@@ -128,9 +123,11 @@ public partial class DatabasePage
     {
         foreach (var (location, infection) in locationInfection.OrderBy(pair => pair.Key))
         {
-            var propertiesJson = SerializeObject(
-                new Dictionary<string, object> { ["location"] = location, ["infection"] = infection },
-                typeof(Dictionary<string, object>)
+            var propertySource = new DatabaseRowProperties(() =>
+                SerializeObject(
+                    new Dictionary<string, object> { ["location"] = location, ["infection"] = infection },
+                    typeof(Dictionary<string, object>)
+                )
             );
 
             yield return new DatabaseRow(
@@ -155,8 +152,7 @@ public partial class DatabasePage
                     ),
                 ],
                 [new DatabaseChip("LocationInfection", Color.Warning)],
-                SPTarkov.Server.Web.Utils.JsonPropertyFlattener.BuildProperties(propertiesJson),
-                propertiesJson,
+                propertySource,
                 string.Join(" ", location, infection)
             );
         }
@@ -165,7 +161,7 @@ public partial class DatabasePage
     private DatabaseRow BuildBotPresetRow(BotPreset preset)
     {
         var title = $"{preset.Role} {preset.BotDifficulty}".Trim();
-        var propertiesJson = SerializeObject(preset, typeof(BotPreset));
+        var propertySource = new DatabaseRowProperties(() => SerializeObject(preset, typeof(BotPreset)));
 
         return new DatabaseRow(
             $"bot_presets.{preset.Role}.{preset.BotDifficulty}",
@@ -193,15 +189,14 @@ public partial class DatabasePage
                 ),
             ],
             [new DatabaseChip("bot preset", Color.Warning), new DatabaseChip(preset.BotDifficulty, Color.Info)],
-            SPTarkov.Server.Web.Utils.JsonPropertyFlattener.BuildProperties(propertiesJson),
-            propertiesJson,
+            propertySource,
             string.Join(" ", preset.Role, preset.BotDifficulty, preset.UseThis)
         );
     }
 
     private DatabaseRow BuildBotWeaponScatteringRow(BotWeaponScattering scattering)
     {
-        var propertiesJson = SerializeObject(scattering, typeof(BotWeaponScattering));
+        var propertySource = new DatabaseRowProperties(() => SerializeObject(scattering, typeof(BotWeaponScattering)));
 
         return new DatabaseRow(
             $"BotWeaponScatterings.{scattering.Name}",
@@ -227,8 +222,7 @@ public partial class DatabasePage
                 ),
             ],
             [new DatabaseChip("weapon scattering", Color.Warning)],
-            SPTarkov.Server.Web.Utils.JsonPropertyFlattener.BuildProperties(propertiesJson),
-            propertiesJson,
+            propertySource,
             string.Join(
                 " ",
                 scattering.Name,
@@ -243,7 +237,7 @@ public partial class DatabasePage
     {
         var title = GetNonEmptyValue(preset.Name, id);
         var itemCount = preset.Items?.Count ?? 0;
-        var propertiesJson = SerializeObject(preset, typeof(Preset));
+        var propertySource = new DatabaseRowProperties(() => SerializeObject(preset, typeof(Preset)));
 
         return new DatabaseRow(
             $"ItemPresets.{id}",
@@ -274,15 +268,14 @@ public partial class DatabasePage
                 ),
             ],
             [new DatabaseChip("item preset", Color.Warning), new DatabaseChip(GetNonEmptyValue(preset.Type, "Preset"), Color.Info)],
-            SPTarkov.Server.Web.Utils.JsonPropertyFlattener.BuildProperties(propertiesJson),
-            propertiesJson,
+            propertySource,
             string.Join(" ", id, title, preset.Type, preset.Parent, preset.Encyclopedia)
         );
     }
 
     private string SerializeObject(object? value, Type type)
     {
-        return value is null ? "null" : JsonUtil.Serialize(value, type, indented: true) ?? "{}";
+        return value is null ? "null" : jsonUtil.Serialize(value, type, indented: true) ?? "{}";
     }
 
     private static string GetJsonPropertyName(PropertyInfo property)

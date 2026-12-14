@@ -10,13 +10,13 @@
                     <MudProgressCircular Indeterminate="true" Size="Size.Large" Color="Color.Warning" />
                     <MudStack Spacing="1" AlignItems="AlignItems.Center">
                         <MudText Typo="Typo.h6">Loading trader assort</MudText>
-                        <MudText Typo="Typo.body2" Color="Color.Secondary" Align="Align.Center">@LoadingMessage</MudText>
+                        <span class="database-muted">@LoadingMessage</span>
                     </MudStack>
                 </MudPaper>
             }
             else
             {
-                <DatabaseTraderAssortBrowser Assort="Assort" OnClose="OnClose" />
+                <DatabaseTraderAssortBrowser Assort="Assort" OnClose="OnClose" Resolve="Resolve" />
             }
         </div>
     </div>
@@ -37,4 +37,7 @@
 
     [Parameter]
     public EventCallback OnClose { get; set; }
+
+    [Parameter]
+    public Func<string?, DatabaseLink?> Resolve { get; set; } = _ => null;
 }

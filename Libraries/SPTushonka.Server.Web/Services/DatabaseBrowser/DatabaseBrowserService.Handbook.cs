@@ -4,20 +4,20 @@ using SPTarkov.Server.Core.Utils;
 using SPTarkov.Server.Web.Models.Database;
 using Color = MudBlazor.Color;
 
-namespace SPTarkov.Server.Web.Pages.Database;
+namespace SPTarkov.Server.Web.Services.DatabaseBrowser;
 
-public partial class DatabasePage
+public partial class DatabaseBrowserService
 {
     private DatabaseTableDefinition BuildHandbookTable()
     {
-        var locale = LocaleService.GetLocaleDb();
-        var handbook = TemplateTable.Handbook;
+        var locale = GetLocale();
+        var handbook = templateTable.Handbook;
         var categories = handbook.Categories ?? [];
         var categoryNames = BuildCategoryNames(categories, locale);
 
         var rows = categories
-            .Select(category => BuildHandbookCategoryRow(category, categoryNames, JsonUtil))
-            .Concat((handbook.Items ?? []).Select(item => BuildHandbookItemRow(item, locale, categoryNames, JsonUtil)))
+            .Select(category => BuildHandbookCategoryRow(category, categoryNames, jsonUtil))
+            .Concat((handbook.Items ?? []).Select(item => BuildHandbookItemRow(item, locale, categoryNames, jsonUtil)))
             .OrderBy(row => row.Values.GetValueOrDefault("recordType", string.Empty))
             .ThenBy(row => row.Title)
             .ToList();
@@ -53,7 +53,6 @@ public partial class DatabasePage
             "Handbook",
             "Handbook categories and item price records used by ragfair, item browsing, and economy logic.",
             "matching handbook records",
-            "Select a handbook record to inspect its source details.",
             [
                 new DatabaseTableColumn("Name", row => row.Title, IsPrimary: true),
                 new DatabaseTableColumn("Type", row => row.Values.GetValueOrDefault("recordType", string.Empty)),
@@ -67,7 +66,7 @@ public partial class DatabasePage
                 new DatabaseStat("Records", rows.Count.ToString("N0", CultureInfo.CurrentCulture)),
                 new DatabaseStat("Categories", categories.Count.ToString("N0", CultureInfo.CurrentCulture)),
                 new DatabaseStat("Items", (handbook.Items?.Count ?? 0).ToString("N0", CultureInfo.CurrentCulture)),
-                new DatabaseStat("Locale", _localeName),
+                new DatabaseStat("Locale", LocaleName),
             ],
             rows
         );
@@ -82,8 +81,7 @@ public partial class DatabasePage
         var order = GetNonEmptyValue(category.Order, "n/a");
         var icon = GetNonEmptyValue(category.Icon, "n/a");
         var color = GetNonEmptyValue(category.Color, "n/a");
-        var propertiesJson = jsonUtil.Serialize(category, indented: true) ?? "{}";
-        var properties = SPTarkov.Server.Web.Utils.JsonPropertyFlattener.BuildProperties(propertiesJson);
+        var propertySource = new DatabaseRowProperties(() => jsonUtil.Serialize(category, indented: true) ?? "{}");
 
         var values = new Dictionary<string, string>
         {
@@ -118,8 +116,7 @@ public partial class DatabasePage
             values,
             sections,
             [new DatabaseChip("Category", Color.Warning), new DatabaseChip(parent, Color.Info)],
-            properties,
-            propertiesJson,
+            propertySource,
             string.Join(" ", id, title, parent, parentId, order, icon, color)
         );
     }
@@ -137,8 +134,7 @@ public partial class DatabasePage
         var title = GetLocaleValue(locale, $"{id} Name", id);
         var description = GetLocaleValue(locale, $"{id} Description", "Handbook item price record.");
         var price = GetPriceLabel(item.Price);
-        var propertiesJson = jsonUtil.Serialize(item, indented: true) ?? "{}";
-        var properties = SPTarkov.Server.Web.Utils.JsonPropertyFlattener.BuildProperties(propertiesJson);
+        var propertySource = new DatabaseRowProperties(() => jsonUtil.Serialize(item, indented: true) ?? "{}");
 
         var values = new Dictionary<string, string>
         {
@@ -169,8 +165,7 @@ public partial class DatabasePage
             values,
             sections,
             [new DatabaseChip("Item", Color.Warning), new DatabaseChip(parent, Color.Info)],
-            properties,
-            propertiesJson,
+            propertySource,
             string.Join(" ", id, title, description, parent, parentId, price)
         );
     }

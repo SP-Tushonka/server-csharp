@@ -1,23 +1,17 @@
 using System.Globalization;
-using SPTarkov.Server.Core.Models.Common;
 using SPTarkov.Server.Core.Models.Eft.Common.Tables;
-using SPTarkov.Server.Core.Utils;
 using SPTarkov.Server.Web.Models.Database;
+using SPTarkov.Server.Web.Utils;
 using Color = MudBlazor.Color;
 
-namespace SPTarkov.Server.Web.Pages.Database;
+namespace SPTarkov.Server.Web.Services.DatabaseBrowser;
 
-public partial class DatabasePage
+public partial class DatabaseBrowserService
 {
-    private Dictionary<MongoId, DatabaseAssortItemLookup>? _assortItemLookup;
-    private string? _assortItemLookupLocale;
-
     private DatabaseTableDefinition BuildTradersTable()
     {
-        var rows = TradersTable
-            .Values.Select(trader => BuildTraderRow(trader, JsonUtil, includeProperties: false))
-            .OrderBy(row => row.Title)
-            .ToList();
+        var locale = GetLocale();
+        var rows = tradersTable.Values.Select(trader => BuildTraderRow(trader, locale)).OrderBy(row => row.Title).ToList();
 
         var filters = new List<DatabaseTableFilter>
         {
@@ -31,17 +25,6 @@ public partial class DatabasePage
                     row => row.Values.GetValueOrDefault("currency", string.Empty)
                 ),
                 row => row.Values.GetValueOrDefault("currency", string.Empty)
-            ),
-            new(
-                "location",
-                "Location",
-                "All locations",
-                BuildFilterOptions(
-                    rows,
-                    row => row.Values.GetValueOrDefault("location", string.Empty),
-                    row => row.Values.GetValueOrDefault("location", string.Empty)
-                ),
-                row => row.Values.GetValueOrDefault("location", string.Empty)
             ),
             new(
                 "insurance",
@@ -72,13 +55,11 @@ public partial class DatabasePage
             "Traders",
             "Trader templates, assort inventories, services, loyalty levels, and full source properties.",
             "matching traders",
-            "Select a trader to inspect its template details.",
             [
                 new DatabaseTableColumn("Name", row => row.Title, IsPrimary: true),
-                new DatabaseTableColumn("Location", row => row.Values.GetValueOrDefault("location", string.Empty)),
                 new DatabaseTableColumn("Currency", row => row.Values.GetValueOrDefault("currency", string.Empty)),
-                new DatabaseTableColumn("Assort", row => row.Values.GetValueOrDefault("assortItems", string.Empty)),
-                new DatabaseTableColumn("Loyalty", row => row.Values.GetValueOrDefault("loyaltyLevels", string.Empty)),
+                new DatabaseTableColumn("Assort", row => row.Values.GetValueOrDefault("assortItems", string.Empty)) { IsNumber = true },
+                new DatabaseTableColumn("Loyalty", row => row.Values.GetValueOrDefault("loyaltyLevels", string.Empty)) { IsNumber = true },
                 new DatabaseTableColumn("Insurance", row => row.Values.GetValueOrDefault("insurance", string.Empty)),
                 new DatabaseTableColumn("Repair", row => row.Values.GetValueOrDefault("repair", string.Empty)),
                 new DatabaseTableColumn("Id", row => row.Id, IsMono: true),
@@ -88,52 +69,44 @@ public partial class DatabasePage
                 new DatabaseStat("Traders", rows.Count.ToString("N0", CultureInfo.CurrentCulture)),
                 new DatabaseStat(
                     "Assort items",
-                    rows.Sum(row => int.Parse(row.Values.GetValueOrDefault("assortItemsRaw", "0"), CultureInfo.InvariantCulture))
-                        .ToString("N0", CultureInfo.CurrentCulture)
+                    tradersTable.Values.Sum(trader => trader.Assort?.Items?.Count ?? 0).ToString("N0", CultureInfo.CurrentCulture)
                 ),
-                new DatabaseStat("Locale", _localeName),
+                new DatabaseStat("Locale", LocaleName),
             ],
             rows
         );
     }
 
-    private DatabaseRow BuildTraderRow(Trader trader, JsonUtil jsonUtil, bool includeProperties)
+    private DatabaseRow BuildTraderRow(Trader trader, Dictionary<string, string> locale)
     {
         var id = trader.Base.Id.ToString();
-        RegisterDetailRowFactory(TradersTableId, id, () => BuildTraderRow(trader, jsonUtil, includeProperties: true));
-        RegisterTraderAssortFactory(TradersTableId, id, () => BuildTraderAssort(trader, jsonUtil));
-
-        var title = GetTraderName(trader);
-        var subtitle = GetNonEmptyValue(trader.Base.Name, id);
-        var location = GetNonEmptyValue(trader.Base.Location, "n/a");
+        var title = GetTraderName(trader, locale);
+        var fullName = GetLocaleValue(
+            locale,
+            $"{id} FullName",
+            string.Join(" ", new[] { trader.Base.Name, trader.Base.Surname }.Where(part => !string.IsNullOrWhiteSpace(part)))
+        );
+        var description = GetLocaleValue(locale, $"{id} Description", GetNonEmptyValue(fullName, "No trader description available."));
+        var location = GetLocaleValue(locale, $"{id} Location", GetNonEmptyValue(trader.Base.Location, "n/a"));
         var currency = trader.Base.Currency?.ToString() ?? "n/a";
         var insurance = GetAvailabilityLabel(trader.Base.Insurance?.Availability);
         var repair = GetAvailabilityLabel(trader.Base.Repair?.Availability);
         var loyaltyLevelCount = trader.Base.LoyaltyLevels?.Count ?? 0;
         var assortItemCount = trader.Assort?.Items?.Count ?? 0;
         var barterSchemeCount = trader.Assort?.BarterScheme?.Count ?? 0;
-        var loyalLevelItemCount = trader.Assort?.LoyalLevelItems?.Count ?? 0;
         var suitCount = trader.Suits?.Count ?? 0;
         var serviceCount = trader.Services?.Count ?? 0;
-        var dialogueCount = trader.Dialogue?.Values.Sum(dialogue => dialogue?.Count ?? 0) ?? 0;
         var questAssortCount = trader.QuestAssort?.Values.Sum(assort => assort?.Count ?? 0) ?? 0;
-        var propertiesJson = includeProperties ? jsonUtil.Serialize(trader, indented: true) ?? "{}" : "{}";
-        var properties = includeProperties ? SPTarkov.Server.Web.Utils.JsonPropertyFlattener.BuildProperties(propertiesJson) : [];
+        var propertySource = new DatabaseRowProperties(() => jsonUtil.Serialize(trader, indented: true) ?? "{}");
 
         var values = new Dictionary<string, string>
         {
             ["assortItems"] = assortItemCount.ToString("N0", CultureInfo.CurrentCulture),
-            ["assortItemsRaw"] = assortItemCount.ToString(CultureInfo.InvariantCulture),
-            ["barterSchemes"] = barterSchemeCount.ToString("N0", CultureInfo.CurrentCulture),
-            ["canBrowseAssort"] = "true",
             ["currency"] = currency,
             ["insurance"] = insurance,
             ["location"] = location,
-            ["loyalLevelItems"] = loyalLevelItemCount.ToString("N0", CultureInfo.CurrentCulture),
             ["loyaltyLevels"] = loyaltyLevelCount.ToString("N0", CultureInfo.CurrentCulture),
             ["repair"] = repair,
-            ["services"] = serviceCount.ToString("N0", CultureInfo.CurrentCulture),
-            ["suits"] = suitCount.ToString("N0", CultureInfo.CurrentCulture),
         };
 
         var sections = new List<DatabaseDetailSection>
@@ -141,11 +114,8 @@ public partial class DatabasePage
             new(
                 "Identity",
                 [
-                    new DatabaseDetailValue("Nickname", GetNonEmptyValue(trader.Base.Nickname, "n/a")),
-                    new DatabaseDetailValue("Name", GetNonEmptyValue(trader.Base.Name, "n/a")),
-                    new DatabaseDetailValue("Surname", GetNonEmptyValue(trader.Base.Surname, "n/a")),
+                    new DatabaseDetailValue("Full name", GetNonEmptyValue(fullName, "n/a")),
                     new DatabaseDetailValue("Location", location),
-                    new DatabaseDetailValue("Avatar", GetNonEmptyValue(trader.Base.Avatar, "n/a")),
                     new DatabaseDetailValue("Unlocked by default", GetBoolLabel(trader.Base.UnlockedByDefault)),
                 ]
             ),
@@ -165,7 +135,6 @@ public partial class DatabasePage
                 [
                     new DatabaseDetailValue("Items", assortItemCount.ToString("N0", CultureInfo.CurrentCulture)),
                     new DatabaseDetailValue("Barter schemes", barterSchemeCount.ToString("N0", CultureInfo.CurrentCulture)),
-                    new DatabaseDetailValue("Loyal level items", loyalLevelItemCount.ToString("N0", CultureInfo.CurrentCulture)),
                     new DatabaseDetailValue("Next resupply", GetNumberLabel(trader.Assort?.NextResupply)),
                     new DatabaseDetailValue("Quest assort locks", questAssortCount.ToString("N0", CultureInfo.CurrentCulture)),
                     new DatabaseDetailValue(
@@ -182,13 +151,12 @@ public partial class DatabasePage
                     new DatabaseDetailValue("Medic", GetBoolLabel(trader.Base.Medic)),
                     new DatabaseDetailValue("Services", serviceCount.ToString("N0", CultureInfo.CurrentCulture)),
                     new DatabaseDetailValue("Suits", suitCount.ToString("N0", CultureInfo.CurrentCulture)),
-                    new DatabaseDetailValue("Dialogue entries", dialogueCount.ToString("N0", CultureInfo.CurrentCulture)),
                 ]
             ),
-            new("Loyalty", BuildTraderLoyaltyValues(trader.Base.LoyaltyLevels)),
+            new("Loyalty levels", BuildTraderLoyaltyValues(trader.Base.LoyaltyLevels), IsList: true),
         };
 
-        var chips = new List<DatabaseChip> { new(currency, Color.Warning), new(location, Color.Info) };
+        var chips = new List<DatabaseChip> { new(currency, Color.Warning) };
 
         if (trader.Base.Insurance?.Availability == true)
         {
@@ -200,34 +168,25 @@ public partial class DatabasePage
             chips.Add(new DatabaseChip("Repair", Color.Success));
         }
 
-        var description = string.Join(
-            " ",
-            new[]
-            {
-                GetNonEmptyValue(trader.Base.Nickname, string.Empty),
-                GetNonEmptyValue(trader.Base.Name, string.Empty),
-                GetNonEmptyValue(trader.Base.Surname, string.Empty),
-            }.Where(part => !string.IsNullOrWhiteSpace(part))
-        );
-
         return new DatabaseRow(
             id,
             title,
-            subtitle,
-            string.IsNullOrWhiteSpace(description) ? "No trader description available." : description,
+            fullName,
+            description,
             values,
             sections,
             chips,
-            properties,
-            propertiesJson,
-            string.Join(" ", id, title, subtitle, description, location, currency, insurance, repair)
-        );
+            propertySource,
+            string.Join(" ", id, title, fullName, location, currency, insurance, repair)
+        )
+        {
+            ImageUrl = trader.Base.Avatar,
+            Assort = new Lazy<DatabaseTraderAssort>(() => BuildTraderAssort(trader, title, locale)),
+        };
     }
 
-    private DatabaseTraderAssort BuildTraderAssort(Trader trader, JsonUtil jsonUtil)
+    private DatabaseTraderAssort BuildTraderAssort(Trader trader, string traderName, Dictionary<string, string> locale)
     {
-        var locale = LocaleService.GetLocaleDb();
-        var templates = TemplateTable.Items;
         var assortItems = trader.Assort?.Items ?? [];
         var rows = new List<DatabaseTraderAssortRow>(assortItems.Count);
         var loyaltyLevels = new HashSet<int>();
@@ -248,17 +207,17 @@ public partial class DatabasePage
                 barterCount++;
             }
 
-            if (string.IsNullOrWhiteSpace(item.ParentId))
+            if (item.ParentId == "hideout")
             {
                 rootItemCount++;
             }
 
-            rows.Add(BuildTraderAssortRow(item, templates, locale, jsonUtil, loyaltyLevel, barterSchemes));
+            rows.Add(BuildTraderAssortRow(item, locale, loyaltyLevel, barterSchemes));
         }
 
         return new DatabaseTraderAssort(
             trader.Base.Id.ToString(),
-            GetTraderName(trader),
+            traderName,
             [
                 new DatabaseStat("Assort items", rows.Count.ToString("N0", CultureInfo.CurrentCulture)),
                 new DatabaseStat("Root items", rootItemCount.ToString("N0", CultureInfo.CurrentCulture)),
@@ -269,47 +228,17 @@ public partial class DatabasePage
         );
     }
 
-    private DatabaseAssortItemLookup GetAssortItemLookup(
-        MongoId templateMongoId,
-        Dictionary<MongoId, TemplateItem> templates,
-        Dictionary<string, string> locale
-    )
-    {
-        if (_assortItemLookup is null || _assortItemLookupLocale != _localeName)
-        {
-            _assortItemLookup = [];
-            _assortItemLookupLocale = _localeName;
-        }
-
-        if (_assortItemLookup.TryGetValue(templateMongoId, out var cachedLookup))
-        {
-            return cachedLookup;
-        }
-
-        var templateId = templateMongoId.ToString();
-        var template = templates.GetValueOrDefault(templateMongoId);
-        var lookup = new DatabaseAssortItemLookup(
-            templateId,
-            GetLocaleValue(locale, $"{templateId} Name", template?.Properties?.Name ?? template?.Name ?? templateId),
-            GetLocaleValue(locale, $"{templateId} ShortName", template?.Properties?.ShortName ?? string.Empty)
-        );
-
-        _assortItemLookup[templateMongoId] = lookup;
-        return lookup;
-    }
-
     private DatabaseTraderAssortRow BuildTraderAssortRow(
         Item item,
-        Dictionary<MongoId, TemplateItem> templates,
         Dictionary<string, string> locale,
-        JsonUtil jsonUtil,
         int? loyaltyLevel,
         IReadOnlyList<List<BarterScheme>> barterSchemes
     )
     {
         var itemId = item.Id.ToString();
-        var templateLookup = GetAssortItemLookup(item.Template, templates, locale);
-        var templateId = templateLookup.TemplateId;
+        var templateId = item.Template.ToString();
+        var name = GetName(templateId);
+        var shortName = GetLocaleValue(locale, $"{templateId} ShortName", string.Empty);
         var parentId = item.ParentId ?? string.Empty;
         var slotId = GetNonEmptyValue(item.SlotId, "n/a");
         var loyaltyLabel = loyaltyLevel is null ? "n/a" : $"LL{loyaltyLevel.Value}";
@@ -321,29 +250,15 @@ public partial class DatabasePage
         return new DatabaseTraderAssortRow(
             itemId,
             templateId,
-            templateLookup.Name,
-            templateLookup.ShortName,
+            name,
+            shortName,
             parentId,
             slotId,
             loyaltyLabel,
             loyaltyLevel?.ToString(CultureInfo.InvariantCulture) ?? string.Empty,
             barter,
-            string.Join(" ", itemId, templateId, templateLookup.Name, templateLookup.ShortName, parentId, slotId, loyaltyLabel),
-            () =>
-                BuildTraderAssortRowDetails(
-                    item,
-                    itemId,
-                    templateId,
-                    parentId,
-                    slotId,
-                    loyaltyLevel,
-                    loyaltyLabel,
-                    barter,
-                    barterSchemes,
-                    templates,
-                    locale,
-                    jsonUtil
-                )
+            string.Join(" ", itemId, templateId, name, shortName, parentId, slotId, loyaltyLabel),
+            () => BuildTraderAssortRowDetails(item, itemId, templateId, parentId, slotId, loyaltyLevel, loyaltyLabel, barter, barterSchemes)
         );
     }
 
@@ -356,13 +271,9 @@ public partial class DatabasePage
         int? loyaltyLevel,
         string loyaltyLabel,
         string barter,
-        IReadOnlyList<List<BarterScheme>> barterSchemes,
-        Dictionary<MongoId, TemplateItem> templates,
-        Dictionary<string, string> locale,
-        JsonUtil jsonUtil
+        IReadOnlyList<List<BarterScheme>> barterSchemes
     )
     {
-        var barterPreview = BuildBarterPreview(barterSchemes, templates, locale);
         var propertiesJson =
             jsonUtil.Serialize(
                 new
@@ -373,92 +284,55 @@ public partial class DatabasePage
                 },
                 indented: true
             ) ?? "{}";
-        var properties = SPTarkov.Server.Web.Utils.JsonPropertyFlattener.BuildProperties(propertiesJson);
+        var properties = JsonPropertyFlattener.BuildProperties(propertiesJson);
 
         var sections = new List<DatabaseDetailSection>
         {
             new(
                 "Item",
                 [
-                    new DatabaseDetailValue("Template", templateId, IsMono: true),
+                    new DatabaseDetailValue("Template", GetName(templateId), Link: Resolve(templateId)),
                     new DatabaseDetailValue("Item id", itemId, IsMono: true),
                     new DatabaseDetailValue("Parent", GetNonEmptyValue(parentId, "root"), IsMono: !string.IsNullOrWhiteSpace(parentId)),
                     new DatabaseDetailValue("Slot", slotId),
-                ]
-            ),
-            new(
-                "Sale",
-                [
                     new DatabaseDetailValue("Loyalty", loyaltyLabel),
                     new DatabaseDetailValue("Barter", barter),
-                    new DatabaseDetailValue("Barter preview", barterPreview),
                     new DatabaseDetailValue("Stack", GetNumberLabel(item.Upd?.StackObjectsCount)),
                 ]
             ),
         };
 
-        return new DatabaseTraderAssortRowDetails(sections, properties, propertiesJson);
-    }
-
-    private string BuildBarterPreview(
-        IReadOnlyList<List<BarterScheme>> barterSchemes,
-        Dictionary<MongoId, TemplateItem> templates,
-        Dictionary<string, string> locale
-    )
-    {
-        if (barterSchemes.Count == 0)
+        for (var index = 0; index < barterSchemes.Count; index++)
         {
-            return "n/a";
+            var requirements = barterSchemes[index]
+                .Select(requirement => new DatabaseDetailValue(
+                    "Cost",
+                    $"{FormatNumber(requirement.Count)} × {GetName(requirement.Template.ToString())}",
+                    Link: Resolve(requirement.Template.ToString())
+                ))
+                .ToList();
+
+            sections.Add(
+                new DatabaseDetailSection(barterSchemes.Count == 1 ? "Price" : $"Price option {index + 1}", requirements, IsList: true)
+            );
         }
 
-        return string.Join(
-            " | ",
-            barterSchemes
-                .Take(3)
-                .Select(barterScheme =>
-                    string.Join(" + ", barterScheme.Select(requirement => GetBarterRequirementLabel(requirement, templates, locale)))
-                )
-        );
-    }
-
-    private string GetBarterRequirementLabel(
-        BarterScheme requirement,
-        Dictionary<MongoId, TemplateItem> templates,
-        Dictionary<string, string> locale
-    )
-    {
-        var item = GetAssortItemLookup(requirement.Template, templates, locale);
-        var templateId = item.TemplateId;
-        var name = GetNonEmptyValue(item?.ShortName, item?.Name ?? templateId);
-        var count = requirement.Count?.ToString("N0", CultureInfo.CurrentCulture) ?? "1";
-
-        return $"{count} x {name}";
+        return new DatabaseTraderAssortRowDetails(sections, properties, propertiesJson);
     }
 
     private static List<DatabaseDetailValue> BuildTraderLoyaltyValues(IReadOnlyList<TraderLoyaltyLevel>? loyaltyLevels)
     {
-        if (loyaltyLevels is null || loyaltyLevels.Count == 0)
-        {
-            return [new DatabaseDetailValue("Levels", "0")];
-        }
+        var values = new List<DatabaseDetailValue>();
 
-        var values = new List<DatabaseDetailValue> { new("Levels", loyaltyLevels.Count.ToString("N0", CultureInfo.CurrentCulture)) };
-
-        for (var index = 0; index < loyaltyLevels.Count; index++)
+        for (var index = 0; index < (loyaltyLevels?.Count ?? 0); index++)
         {
-            var level = loyaltyLevels[index];
-            var label = $"LL{index + 1}";
-            var requirements = string.Join(
-                ", ",
-                new[]
-                {
-                    $"PMC {GetNumberLabel(level.MinLevel)}",
-                    $"standing {GetDecimalLabel(level.MinStanding)}",
-                    $"sales {GetLongLabel(level.MinSalesSum)}",
-                }
+            var level = loyaltyLevels![index];
+            values.Add(
+                new DatabaseDetailValue(
+                    $"LL{index + 1}",
+                    $"Level {GetNumberLabel(level.MinLevel)}, standing {GetDecimalLabel(level.MinStanding)}, sales {GetLongLabel(level.MinSalesSum)}"
+                )
             );
-
-            values.Add(new DatabaseDetailValue(label, requirements));
         }
 
         return values;
@@ -493,6 +367,4 @@ public partial class DatabasePage
     {
         return value is null ? "n/a" : value.Value.ToString("N0", CultureInfo.CurrentCulture);
     }
-
-    private sealed record DatabaseAssortItemLookup(string TemplateId, string Name, string ShortName);
 }

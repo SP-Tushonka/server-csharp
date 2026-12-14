@@ -5,7 +5,6 @@ public sealed record DatabaseTableDefinition(
     string Name,
     string Description,
     string ResultLabel,
-    string SelectionHint,
     IReadOnlyList<DatabaseTableColumn> Columns,
     IReadOnlyList<DatabaseTableFilter> Filters,
     IReadOnlyList<DatabaseStat> Stats,
@@ -13,15 +12,5 @@ public sealed record DatabaseTableDefinition(
 )
 {
     public static DatabaseTableDefinition Empty { get; } =
-        new(
-            string.Empty,
-            "Database",
-            "Browse server database records.",
-            "matching records",
-            "Select a row to inspect its data.",
-            [],
-            [],
-            [],
-            []
-        );
+        new(string.Empty, "Database", "Browse server database records.", "matching records", [], [], [], []);
 }

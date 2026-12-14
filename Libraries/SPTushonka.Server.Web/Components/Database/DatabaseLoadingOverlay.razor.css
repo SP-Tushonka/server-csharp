@@ -1,0 +1,19 @@
+.database-loading-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1400;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background: rgba(3, 7, 18, 0.82);
+    backdrop-filter: blur(10px);
+}
+
+.database-loading-overlay ::deep .database-loading-panel {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    max-width: min(460px, 100%);
+    border-color: rgba(250, 204, 21, 0.42);
+    background: rgba(9, 9, 11, 0.92);
+}

@@ -22,7 +22,7 @@
                                Color="Color.Secondary"
                                Size="Size.Small"
                                OnClick="OnClose"
-                               Title="Close assort browser" />
+                               title="Close assort browser" />
             }
         </MudStack>
 
@@ -88,12 +88,7 @@
                 </HeaderContent>
                 <RowTemplate>
                     <MudTd DataLabel="Name">
-                        <MudButton Variant="Variant.Text"
-                                   Color="Color.Warning"
-                                   Class="database-row-button px-0"
-                                   OnClick="@(() => SelectRow(context))">
-                            @context.Name
-                        </MudButton>
+                        <span class="database-row-title">@context.Name</span>
                     </MudTd>
                     <MudTd DataLabel="Loyalty">@context.LoyaltyLevel</MudTd>
                     <MudTd DataLabel="Barter">@context.Barter</MudTd>
@@ -128,14 +123,7 @@
 
                         @foreach (var sectionData in SelectedRowDetails.DetailSections)
                         {
-                            <MudDivider />
-                            <MudText Typo="Typo.subtitle2">@sectionData.Title</MudText>
-                            <div class="database-detail-grid">
-                                @foreach (var value in sectionData.Values)
-                                {
-                                    <DatabaseDetailValueCard Value="value" />
-                                }
-                            </div>
+                            <DatabaseDetailSectionView Section="sectionData" Resolve="Resolve" />
                         }
 
                         <MudDivider />
@@ -143,14 +131,14 @@
                         <MudStack Spacing="2" Class="database-properties">
                             <MudStack Spacing="0">
                                 <MudText Typo="Typo.subtitle2">All assort properties</MudText>
-                                <MudText Typo="Typo.caption" Color="Color.Secondary">
+                                <span class="database-muted">
                                     @SelectedRowDetails.Properties.Count.ToString("N0", CultureInfo.CurrentCulture) populated property values
-                                </MudText>
+                                </span>
                             </MudStack>
 
                             @if (SelectedRowDetails.Properties.Count == 0)
                             {
-                                <MudText Typo="Typo.body2" Color="Color.Secondary">No properties are populated for this assort item.</MudText>
+                                <span class="database-muted">No properties are populated for this assort item.</span>
                             }
                             else
                             {
@@ -213,6 +201,9 @@
     [Parameter]
     public EventCallback OnClose { get; set; }
 
+    [Parameter]
+    public Func<string?, DatabaseLink?> Resolve { get; set; } = _ => null;
+
     private DatabaseTraderAssortRow? SelectedRow { get; set; }
     private DatabaseTraderAssortRowDetails SelectedRowDetails { get; set; } = new([], [], "{}");
 
@@ -274,12 +265,14 @@
                 continue;
             }
 
-            if (_placementFilter == RootPlacementFilter && !string.IsNullOrWhiteSpace(row.ParentId))
+            var isRoot = string.IsNullOrWhiteSpace(row.ParentId) || row.ParentId == "hideout";
+
+            if (_placementFilter == RootPlacementFilter && !isRoot)
             {
                 continue;
             }
 
-            if (_placementFilter == ChildPlacementFilter && string.IsNullOrWhiteSpace(row.ParentId))
+            if (_placementFilter == ChildPlacementFilter && isRoot)
             {
                 continue;
             }

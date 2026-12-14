@@ -5,18 +5,18 @@ using SPTarkov.Server.Core.Utils;
 using SPTarkov.Server.Web.Models.Database;
 using Color = MudBlazor.Color;
 
-namespace SPTarkov.Server.Web.Pages.Database;
+namespace SPTarkov.Server.Web.Services.DatabaseBrowser;
 
-public partial class DatabasePage
+public partial class DatabaseBrowserService
 {
     private DatabaseTableDefinition BuildCustomizationTable()
     {
-        var locale = LocaleService.GetLocaleDb();
-        var customization = TemplateTable.Customization;
+        var locale = GetLocale();
+        var customization = templateTable.Customization;
         var customizationNames = BuildCustomizationNames(customization, locale);
 
         var rows = customization
-            .Values.Select(item => BuildCustomizationRow(item, locale, customizationNames, JsonUtil))
+            .Values.Select(item => BuildCustomizationRow(item, locale, customizationNames, jsonUtil))
             .OrderBy(row => row.Title)
             .ToList();
 
@@ -73,7 +73,6 @@ public partial class DatabasePage
             "Customization",
             "Customization templates for character body parts, suits, voices, dog tags, gestures, and environment options.",
             "matching customization records",
-            "Select a customization record to inspect its template details.",
             [
                 new DatabaseTableColumn("Name", row => row.Title, IsPrimary: true),
                 new DatabaseTableColumn("Parent", row => row.Values.GetValueOrDefault("parent", string.Empty)),
@@ -96,7 +95,7 @@ public partial class DatabasePage
                     rows.Count(row => row.Values.GetValueOrDefault("availableAsDefault", string.Empty) == "true")
                         .ToString("N0", CultureInfo.CurrentCulture)
                 ),
-                new DatabaseStat("Locale", _localeName),
+                new DatabaseStat("Locale", LocaleName),
             ],
             rows
         );
@@ -127,8 +126,7 @@ public partial class DatabasePage
         var profileVersions = GetStringListLabel(properties?.ProfileVersions, "n/a");
         var availableAsDefault = properties?.AvailableAsDefault == true;
         var defaultLabel = availableAsDefault ? "Default" : "Unlockable";
-        var propertiesJson = jsonUtil.Serialize(item, indented: true) ?? "{}";
-        var flattenedProperties = SPTarkov.Server.Web.Utils.JsonPropertyFlattener.BuildProperties(propertiesJson);
+        var propertySource = new DatabaseRowProperties(() => jsonUtil.Serialize(item, indented: true) ?? "{}");
 
         var values = new Dictionary<string, string>
         {
@@ -206,8 +204,7 @@ public partial class DatabasePage
             values,
             sections,
             chips,
-            flattenedProperties,
-            propertiesJson,
+            propertySource,
             string.Join(" ", id, title, shortName, description, item.Name, parent, parentId, type, bodyPart, side, game, profileVersions)
         );
     }

@@ -1,9 +1,10 @@
 using System.Globalization;
 using SPTarkov.Server.Core.Models.Eft.Common.Tables;
+using SPTarkov.Server.Web.Models.Database;
 
-namespace SPTarkov.Server.Web.Pages.Database;
+namespace SPTarkov.Server.Web.Services.DatabaseBrowser;
 
-public partial class DatabasePage
+public partial class DatabaseBrowserService
 {
     private static string GetLocaleValue(Dictionary<string, string> locale, string key, string fallback)
     {
@@ -68,5 +69,19 @@ public partial class DatabasePage
     private static string GetNumberLabel(int? value)
     {
         return value is null ? "n/a" : value.Value.ToString("N0", CultureInfo.CurrentCulture);
+    }
+
+    private static List<DatabaseFilterOption> BuildFilterOptions(
+        IEnumerable<DatabaseRow> rows,
+        Func<DatabaseRow, string> getValue,
+        Func<DatabaseRow, string> getLabel
+    )
+    {
+        return rows.Select(row => new DatabaseFilterOption(getValue(row), getLabel(row)))
+            .Where(option => !string.IsNullOrWhiteSpace(option.Value) && !string.IsNullOrWhiteSpace(option.Label))
+            .GroupBy(option => option.Value)
+            .Select(group => group.First())
+            .OrderBy(option => option.Label)
+            .ToList();
     }
 }

@@ -1,18 +1,17 @@
 using System.Globalization;
+using SPTarkov.Server.Core.Models.Common;
 using SPTarkov.Server.Core.Models.Eft.Common.Tables;
-using SPTarkov.Server.Core.Models.Enums;
 using SPTarkov.Server.Core.Models.Spt.Bots;
-using SPTarkov.Server.Core.Utils;
 using SPTarkov.Server.Web.Models.Database;
 using Color = MudBlazor.Color;
 
-namespace SPTarkov.Server.Web.Pages.Database;
+namespace SPTarkov.Server.Web.Services.DatabaseBrowser;
 
-public partial class DatabasePage
+public partial class DatabaseBrowserService
 {
     private DatabaseTableDefinition BuildBotsTable()
     {
-        var bots = BotTable;
+        var bots = botTable;
         var rows = new List<DatabaseRow> { BuildBotBaseRow(bots.Base), BuildBotCoreRow(bots.Core) };
 
         rows.AddRange(bots.Types.OrderBy(pair => pair.Key).Select(pair => BuildBotTypeRow(pair.Key, pair.Value)));
@@ -48,7 +47,6 @@ public partial class DatabasePage
             "Bots",
             "Bot base profile, core AI constants, and bot type templates for appearance, difficulty, generation, health, inventory, and skills.",
             "matching bot records",
-            "Select a bot record to inspect its template details.",
             [
                 new DatabaseTableColumn("Name", row => row.Title, IsPrimary: true),
                 new DatabaseTableColumn("Type", row => row.Values.GetValueOrDefault("recordType", string.Empty)),
@@ -67,7 +65,7 @@ public partial class DatabasePage
                     rows.Count(row => row.Values.GetValueOrDefault("hasInventory", string.Empty) == "true")
                         .ToString("N0", CultureInfo.CurrentCulture)
                 ),
-                new DatabaseStat("Locale", _localeName),
+                new DatabaseStat("Locale", LocaleName),
             ],
             rows
         );
@@ -75,7 +73,7 @@ public partial class DatabasePage
 
     private DatabaseRow BuildBotBaseRow(BotBase botBase)
     {
-        var propertiesJson = SerializeObject(botBase, typeof(BotBase));
+        var propertySource = new DatabaseRowProperties(() => SerializeObject(botBase, typeof(BotBase)));
         var inventoryItemCount = botBase.Inventory?.Items?.Count ?? 0;
         var questCount = botBase.Quests?.Count ?? 0;
         var traderCount = botBase.TradersInfo?.Count ?? 0;
@@ -125,15 +123,14 @@ public partial class DatabasePage
                 ),
             ],
             [new DatabaseChip("Base", Color.Warning)],
-            SPTarkov.Server.Web.Utils.JsonPropertyFlattener.BuildProperties(propertiesJson),
-            propertiesJson,
+            propertySource,
             string.Join(" ", "base", botBase.Id, botBase.Info?.Nickname, botBase.Info?.Side, botBase.Info?.Level)
         );
     }
 
     private DatabaseRow BuildBotCoreRow(CoreBot core)
     {
-        var propertiesJson = SerializeObject(core, typeof(CoreBot));
+        var propertySource = new DatabaseRowProperties(() => SerializeObject(core, typeof(CoreBot)));
         var propertyCount = typeof(CoreBot).GetProperties().Length;
 
         return new DatabaseRow(
@@ -164,8 +161,7 @@ public partial class DatabasePage
                 ),
             ],
             [new DatabaseChip("Core", Color.Warning)],
-            SPTarkov.Server.Web.Utils.JsonPropertyFlattener.BuildProperties(propertiesJson),
-            propertiesJson,
+            propertySource,
             "core bot settings constants"
         );
     }
@@ -190,7 +186,7 @@ public partial class DatabasePage
         var appearanceCount = GetBotAppearanceCount(botType.BotAppearance);
         var firstNameCount = botType.FirstNames?.Count ?? 0;
         var lastNameCount = botType.LastNames?.Count() ?? 0;
-        var propertiesJson = SerializeObject(botType, typeof(BotType));
+        var propertySource = new DatabaseRowProperties(() => SerializeObject(botType, typeof(BotType)));
 
         return new DatabaseRow(
             role,
@@ -244,10 +240,12 @@ public partial class DatabasePage
                         ),
                     ]
                 ),
+                new DatabaseDetailSection("Health", BuildBotHealthValues(botType.BotHealth), IsList: true),
+                new DatabaseDetailSection("Equipment", BuildBotEquipmentValues(botType), IsList: true),
+                new DatabaseDetailSection("Kill rewards", BuildBotKillRewardValues(botType.BotExperience), IsList: true),
             ],
             [new DatabaseChip("Bot type", Color.Warning), new DatabaseChip(levelLabel, Color.Info)],
-            SPTarkov.Server.Web.Utils.JsonPropertyFlattener.BuildProperties(propertiesJson),
-            propertiesJson,
+            propertySource,
             string.Join(
                 " ",
                 role,
@@ -280,8 +278,7 @@ public partial class DatabasePage
             },
             [new DatabaseDetailSection("Bot type", [new DatabaseDetailValue("Role", role), new DatabaseDetailValue("Status", "Missing")])],
             [new DatabaseChip("Missing", Color.Warning)],
-            [],
-            "{}",
+            new DatabaseRowProperties(() => "{}"),
             role
         );
     }
@@ -318,5 +315,89 @@ public partial class DatabasePage
         where TKey : notnull
     {
         return dictionary is null || dictionary.Count == 0 ? "n/a" : string.Join(", ", dictionary.Keys);
+    }
+
+    private static List<DatabaseDetailValue> BuildBotHealthValues(BotTypeHealth? health)
+    {
+        var parts = health?.BodyParts?.FirstOrDefault();
+        if (parts is null)
+        {
+            return [];
+        }
+
+        var values = new List<DatabaseDetailValue>
+        {
+            new("Head", GetRangeLabel(parts.Head)),
+            new("Chest", GetRangeLabel(parts.Chest)),
+            new("Stomach", GetRangeLabel(parts.Stomach)),
+            new("Left arm", GetRangeLabel(parts.LeftArm)),
+            new("Right arm", GetRangeLabel(parts.RightArm)),
+            new("Left leg", GetRangeLabel(parts.LeftLeg)),
+            new("Right leg", GetRangeLabel(parts.RightLeg)),
+        };
+
+        var presetCount = health!.BodyParts.Count();
+        if (presetCount > 1)
+        {
+            values.Add(new DatabaseDetailValue("Presets", $"{presetCount} health presets, the first is shown"));
+        }
+
+        return values;
+    }
+
+    private List<DatabaseDetailValue> BuildBotEquipmentValues(BotType botType)
+    {
+        var values = new List<DatabaseDetailValue>();
+
+        foreach (var (slot, pool) in (botType.BotInventory?.Equipment ?? []).OrderBy(pair => pair.Key.ToString()))
+        {
+            if (pool is null || pool.Count == 0)
+            {
+                continue;
+            }
+
+            var chance = botType.BotChances?.EquipmentChances?.GetValueOrDefault(slot.ToString());
+            var totalWeight = pool.Values.Sum();
+            var top = pool.MaxBy(pair => pair.Value);
+            var share = totalWeight > 0 ? top.Value / totalWeight : 0;
+            var templateId = top.Key.ToString();
+
+            values.Add(
+                new DatabaseDetailValue(
+                    slot.ToString(),
+                    $"{(chance is null ? "n/a" : $"{chance:0}%")} chance, {pool.Count} options, most often {GetName(templateId)} ({share:P0})",
+                    Link: Resolve(templateId)
+                )
+            );
+        }
+
+        return values;
+    }
+
+    private static List<DatabaseDetailValue> BuildBotKillRewardValues(Experience? experience)
+    {
+        var values = new List<DatabaseDetailValue>();
+
+        foreach (var (difficulty, reward) in experience?.Reward ?? [])
+        {
+            values.Add(new DatabaseDetailValue(difficulty, $"{reward.Min:N0}-{reward.Max:N0} experience"));
+        }
+
+        foreach (var (difficulty, standing) in experience?.StandingForKill ?? [])
+        {
+            values.Add(new DatabaseDetailValue(difficulty, $"{standing:+0.##;-0.##;0} Fence standing"));
+        }
+
+        return values;
+    }
+
+    private static string GetRangeLabel(MinMax<double>? range)
+    {
+        if (range is null)
+        {
+            return "n/a";
+        }
+
+        return range.Min == range.Max ? $"{range.Min:N0}" : $"{range.Min:N0}-{range.Max:N0}";
     }
 }
