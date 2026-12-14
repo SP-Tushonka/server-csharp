@@ -1,10 +1,10 @@
-using System.Net;
 using System.Security.Claims;
 using SPTarkov.Common.Models.Logging;
 using SPTarkov.DI.Annotations;
 using SPTarkov.Server.Core.DI;
 using SPTarkov.Server.Core.Models.Spt.Config;
 using SPTarkov.Server.Core.Utils;
+using SPTarkov.Server.Web.Utils;
 
 namespace SPTarkov.Server.Web.Services;
 
@@ -46,7 +46,7 @@ public class AuthService(ISptLogger<AuthService> logger, HttpConfig httpConfig, 
     {
         var authenticationConfig = httpConfig.WebAuthenticationConfig;
 
-        return !authenticationConfig.Enabled || (!authenticationConfig.RequireCredentialsOnLocalhost && IsLocalRequest(httpContext));
+        return !authenticationConfig.Enabled || (!authenticationConfig.RequireCredentialsOnLocalhost && LocalVisitor.IsLocal(httpContext));
     }
 
     internal ClaimsPrincipal CreateDefaultPrincipal()
@@ -167,7 +167,7 @@ public class AuthService(ISptLogger<AuthService> logger, HttpConfig httpConfig, 
                 return null;
             }
 
-            if (!authenticationConfig.AllowDefaultUserFromAnyIp && !IsLocalRequest(httpContext))
+            if (!authenticationConfig.AllowDefaultUserFromAnyIp && !LocalVisitor.IsLocal(httpContext))
             {
                 return null;
             }
@@ -264,25 +264,6 @@ public class AuthService(ISptLogger<AuthService> logger, HttpConfig httpConfig, 
         }
 
         return CreatePrincipal(credential.Username, credential.IsAdministrator, credential.MustChangePassword == true);
-    }
-
-    private static bool IsLocalRequest(HttpContext httpContext)
-    {
-        var remoteIpAddress = httpContext.Connection.RemoteIpAddress;
-
-        if (remoteIpAddress is null)
-        {
-            return true;
-        }
-
-        if (IPAddress.IsLoopback(remoteIpAddress))
-        {
-            return true;
-        }
-
-        var localIpAddress = httpContext.Connection.LocalIpAddress;
-
-        return localIpAddress is not null && remoteIpAddress.Equals(localIpAddress);
     }
 
     private async Task CreateOrLoadUserCredentials()

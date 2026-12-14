@@ -40,6 +40,13 @@ public record HttpConfig : BaseConfig
     [JsonPropertyName("serverImagePathOverride")]
     public required Dictionary<string, string> ServerImagePathOverride { get; set; }
 
+    /// <summary>
+    ///     IP addresses or ranges of reverse proxies on other machines, e.g. "172.18.0.0/16".
+    ///     The X-Forwarded-For header is only read from these and from proxies on this PC.
+    /// </summary>
+    [JsonPropertyName("trustedProxies")]
+    public List<string> TrustedProxies { get; set; } = [];
+
     [JsonPropertyName("webAuthenticationConfig")]
     public required WebAuthenticationConfig WebAuthenticationConfig { get; set; }
 }
