@@ -139,6 +139,7 @@ public class MainStoryChapterHelper(TemplateTable templateTable, TimeUtil timeUt
                         or QuestStatusEnum.Started
                         or QuestStatusEnum.AvailableForFinish
                         or QuestStatusEnum.AvailableAfter
+                        or QuestStatusEnum.FailRestartable
                 || (status is not (QuestStatusEnum.Success or QuestStatusEnum.Fail) && TaskStillComing(profile, taskId))
             )
             {
