@@ -1,0 +1,9 @@
+@inject NavigationManager NavigationManager
+
+@code {
+    // Only a new request checks the sign-in cookie again and sends the visitor to the login page
+    protected override void OnInitialized()
+    {
+        NavigationManager.NavigateTo(NavigationManager.Uri, forceLoad: true);
+    }
+}

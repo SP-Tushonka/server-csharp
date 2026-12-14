@@ -5,6 +5,8 @@
 @using SPTarkov.Server.Web.Services
 
 @layout BaseMudBlazorLayout
+@attribute [AllowAnonymous]
+@attribute [AllowStartingPassword]
 @inject WebLocalizationService WebLocalizationService
 
 <PageTitle>@WebLocalizationService.GetText("login-page-title")</PageTitle>
@@ -40,6 +42,14 @@
         if (query.ContainsKey("authError"))
         {
             Message = WebLocalizationService.GetText("login-invalid-username-password");
+        }
+        else if (query.TryGetValue("authWait", out var wait) && int.TryParse(wait, out var seconds))
+        {
+            Message = string.Format(WebLocalizationService.GetText("login-too-many-tries"), seconds);
+        }
+        else if (query.ContainsKey("formExpired"))
+        {
+            Message = WebLocalizationService.GetText("login-form-expired");
         }
         else if (query.ContainsKey("noPermissions"))
         {

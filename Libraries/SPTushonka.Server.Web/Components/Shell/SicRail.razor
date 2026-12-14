@@ -70,10 +70,19 @@
         {
             <div class="sic-rail-account-menu" role="menu">
                 <span class="sic-rail-account-name">@_userName</span>
-                <form method="post" action="spt-web-auth/logout">
-                    <AntiforgeryToken />
-                    <button type="submit" class="sic-rail-menu-item" role="menuitem">Sign out</button>
-                </form>
+                <a class="sic-rail-menu-item" role="menuitem" href="@($"change-password?returnUrl={Uri.EscapeDataString(CurrentPath)}")">Change password</a>
+                @if (_isAutomatic)
+                {
+                    <a class="sic-rail-menu-item" role="menuitem" href="login">Sign in as someone else</a>
+                    <span class="sic-rail-account-note">Signed in automatically on this PC</span>
+                }
+                else
+                {
+                    <form method="post" action="spt-web-auth/logout">
+                        <AntiforgeryToken />
+                        <button type="submit" class="sic-rail-menu-item" role="menuitem">Sign out</button>
+                    </form>
+                }
             </div>
         }
     </div>
@@ -153,6 +162,12 @@
     private string _search = string.Empty;
     private bool _flyoutOpen;
     private bool _accountOpen;
+    private bool _isAutomatic;
+
+    private string CurrentPath
+    {
+        get { return "/" + Navigation.ToBaseRelativePath(Navigation.Uri); }
+    }
 
     private IEnumerable<ModPage> RailMods
     {
@@ -187,6 +202,7 @@
         {
             var state = await AuthenticationState;
             _userName = state.User.Identity?.Name ?? string.Empty;
+            _isAutomatic = AuthService.IsAutomatic(state.User);
         }
     }
 

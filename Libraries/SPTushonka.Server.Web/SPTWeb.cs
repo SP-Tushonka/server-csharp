@@ -1,7 +1,10 @@
 ﻿using System.Reflection;
+using System.Security.Claims;
 using System.Text;
+using Microsoft.AspNetCore.Antiforgery;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Components.Authorization;
 using Microsoft.AspNetCore.Mvc.ApplicationParts;
 using Microsoft.AspNetCore.Mvc.Controllers;
 using Microsoft.Extensions.FileProviders;
@@ -11,6 +14,7 @@ using SPTarkov.Server.Core.Models.Spt.Launcher;
 using SPTarkov.Server.Core.Models.Spt.Mod;
 using SPTarkov.Server.Core.Servers;
 using SPTarkov.Server.Core.Utils;
+using SPTarkov.Server.Web.Models.Auth;
 using SPTarkov.Server.Web.Services;
 
 namespace SPTarkov.Server.Web;
@@ -55,6 +59,22 @@ public static class SPTWeb
                     options.AccessDeniedPath = AuthService.LoginPagePath;
                     options.Events = new CookieAuthenticationEvents
                     {
+                        OnValidatePrincipal = context =>
+                        {
+                            var authService = context.HttpContext.RequestServices.GetRequiredService<AuthService>();
+                            var user = context.Principal is null ? null : authService.RefreshPrincipal(context.Principal);
+
+                            if (user is null)
+                            {
+                                context.RejectPrincipal();
+                            }
+                            else
+                            {
+                                context.ReplacePrincipal(user);
+                            }
+
+                            return Task.CompletedTask;
+                        },
                         OnRedirectToLogin = context =>
                         {
                             context.Response.Redirect(AuthService.GetLoginPageUrl(GetCurrentRequestUrl(context.Request)));
@@ -89,6 +109,7 @@ public static class SPTWeb
         }
 
         builder.Services.AddRazorComponents().AddInteractiveServerComponents();
+        builder.Services.AddScoped<AuthenticationStateProvider, SicAuthenticationStateProvider>();
     }
 
     public static void UseSptBlazor(this WebApplication app)
@@ -102,9 +123,16 @@ public static class SPTWeb
             {
                 var authService = context.RequestServices.GetRequiredService<AuthService>();
 
-                if (authService.ShouldBypassCredentials(context) && context.User.Identity?.IsAuthenticated != true)
+                var isSignedIn = context.User.Identity?.IsAuthenticated == true && !AuthService.MustChangePassword(context.User);
+                if (!isSignedIn && authService.ShouldBypassCredentials(context))
                 {
-                    context.User = authService.CreateDefaultPrincipal();
+                    context.User = authService.CreateAutomaticPrincipal();
+                }
+
+                if (AuthService.MustChangePassword(context.User) && PageAccess.NeedsChangedPassword(context.GetEndpoint()))
+                {
+                    context.Response.Redirect(AuthService.GetChangePasswordPageUrl(GetCurrentRequestUrl(context.Request)));
+                    return;
                 }
 
                 await next();
@@ -113,12 +141,15 @@ public static class SPTWeb
         app.UseAuthorization();
         app.UseAntiforgery();
         app.MapControllers();
-        app.MapPost(AuthService.LoginPath, HandleLogin).DisableAntiforgery();
-        app.MapPost(AuthService.LogoutPath, HandleLogout).DisableAntiforgery();
-        app.MapPost(AuthService.ChangePasswordPath, HandleChangePassword).DisableAntiforgery();
+        app.MapPost(AuthService.LoginPath, HandleLogin).WithMetadata(new RequireAntiforgeryTokenAttribute());
+        app.MapPost(AuthService.LogoutPath, HandleLogout).WithMetadata(new RequireAntiforgeryTokenAttribute());
+        app.MapPost(AuthService.ChangePasswordPath, HandleChangePassword)
+            .WithMetadata(new RequireAntiforgeryTokenAttribute(), new AllowStartingPasswordAttribute())
+            .RequireAuthorization();
         app.MapGet("/profiles/{profileId}/download", HandleProfileDownload).RequireAuthorization(AuthService.AdministratorPolicy);
 
         var razorBuilder = app.MapRazorComponents<App>().AddInteractiveServerRenderMode();
+        razorBuilder.Add(PageAccess.RequireSignIn);
         var routableComponents = ModRouteValidator.GetRoutableComponents([typeof(SPTWeb).Assembly]);
 
         foreach (var mod in _sptWebMods)
@@ -210,77 +241,85 @@ public static class SPTWeb
 
     private static async Task<IResult> HandleLogin(HttpContext context, AuthService authService)
     {
+        if (!HasValidFormToken(context))
+        {
+            return Results.Redirect($"{AuthService.LoginPagePath}?formExpired=1");
+        }
+
         var form = await context.Request.ReadFormAsync();
         var returnUrl = AuthService.GetSafeReturnUrl(form["returnUrl"].ToString());
         var failureUrl = AuthService.GetSafeReturnUrl(form["failureUrl"].ToString());
-        var username = form["username"].ToString();
-        var password = form["password"].ToString();
 
-        var authenticatedUser = await authService.ValidateCredentialsAsync(username, password, context);
-
-        if (authenticatedUser is null)
+        var attempt = await authService.SignInAsync(form["username"].ToString(), form["password"].ToString(), context);
+        if (attempt.User is null)
         {
-            return Results.Redirect(AuthService.AddLoginError(failureUrl));
+            return Results.Redirect(AuthService.AddLoginError(failureUrl, attempt.Wait));
         }
 
-        await context.SignInAsync(
-            AuthService.AuthenticationScheme,
-            authenticatedUser,
-            new AuthenticationProperties { IsPersistent = true, AllowRefresh = true }
-        );
-
-        if (authenticatedUser.HasClaim(AuthService.MustChangePasswordClaimType, AuthService.MustChangePasswordClaimValue))
-        {
-            return Results.Redirect($"/change-password?returnUrl={Uri.EscapeDataString(returnUrl)}");
-        }
+        await SignInAsync(context, attempt.User);
 
         return Results.Redirect(returnUrl);
     }
 
     private static async Task<IResult> HandleChangePassword(HttpContext context, AuthService authService)
     {
+        if (!HasValidFormToken(context))
+        {
+            return Results.Redirect(AuthService.GetChangePasswordPageUrl("/", PasswordChangeResult.FormExpired));
+        }
+
         var form = await context.Request.ReadFormAsync();
-
         var returnUrl = AuthService.GetSafeReturnUrl(form["returnUrl"].ToString());
-
         var newPassword = form["newPassword"].ToString();
-        var confirmPassword = form["confirmPassword"].ToString();
 
-        if (newPassword != confirmPassword)
+        if (newPassword != form["confirmPassword"].ToString())
         {
-            return Results.Redirect($"/change-password?returnUrl={Uri.EscapeDataString(returnUrl)}&passwordMismatch=1");
+            return Results.Redirect(AuthService.GetChangePasswordPageUrl(returnUrl, PasswordChangeResult.Mismatch));
         }
 
-        var username = context.User.Identity?.Name;
-
-        if (string.IsNullOrWhiteSpace(username))
-        {
-            return Results.Redirect(AuthService.GetLoginPageUrl(returnUrl));
-        }
-
-        var changed = await authService.TryChangeInitialPassword(username, newPassword);
-
-        if (!changed)
-        {
-            return Results.Redirect($"/change-password?returnUrl={Uri.EscapeDataString(returnUrl)}&passwordError=1");
-        }
-
-        var updatedUser = authService.CreateAuthenticatedPrincipal(username);
-
-        await context.SignInAsync(
-            AuthService.AuthenticationScheme,
-            updatedUser,
-            new AuthenticationProperties { IsPersistent = true, AllowRefresh = true }
+        var result = await authService.ChangePasswordAsync(
+            context.User,
+            form["currentPassword"].ToString(),
+            newPassword,
+            AuthService.GetAddress(context)
         );
+
+        if (result != PasswordChangeResult.Changed)
+        {
+            return Results.Redirect(AuthService.GetChangePasswordPageUrl(returnUrl, result));
+        }
+
+        var user = authService.CreateSignedInPrincipal(context.User.Identity?.Name ?? string.Empty);
+        if (user is not null && !AuthService.IsAutomatic(context.User))
+        {
+            await SignInAsync(context, user);
+        }
 
         return Results.Redirect(returnUrl);
     }
 
-    private static async Task<IResult> HandleLogout(HttpContext context)
+    private static async Task HandleLogout(HttpContext context)
     {
-        await context.SignOutAsync(AuthService.AuthenticationScheme);
+        if (HasValidFormToken(context))
+        {
+            await context.SignOutAsync(AuthService.AuthenticationScheme);
+        }
 
-        return Results.Redirect("/");
+        context.Response.Redirect("/");
+    }
+
+    private static Task SignInAsync(HttpContext context, ClaimsPrincipal user)
+    {
+        return context.SignInAsync(
+            AuthService.AuthenticationScheme,
+            user,
+            new AuthenticationProperties { IsPersistent = true, AllowRefresh = true }
+        );
+    }
+
+    private static bool HasValidFormToken(HttpContext context)
+    {
+        return context.Features.Get<IAntiforgeryValidationFeature>()?.IsValid == true;
     }
 
     private static IResult HandleProfileDownload(string profileId, SaveServer saveServer, JsonUtil jsonUtil)
@@ -304,7 +343,8 @@ public static class SPTWeb
 
     private static string GetCurrentRequestUrl(HttpRequest request)
     {
-        return $"{request.PathBase}{request.Path}{request.QueryString}";
+        // A form address has no page to come back to
+        return HttpMethods.IsGet(request.Method) ? $"{request.PathBase}{request.Path}{request.QueryString}" : "/";
     }
 
     private static string NormalizeHomePage(string homePage)

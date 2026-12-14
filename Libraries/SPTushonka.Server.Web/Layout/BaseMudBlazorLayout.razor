@@ -9,10 +9,19 @@
 @* Mod pages use this layout too, so the rail is the only thing it adds around their content *@
 <AuthorizeView>
     <Authorized>
-        <SicRail />
-        <main class="sic-shell-content">
-            @Body
-        </main>
+        @if (AuthService.MustChangePassword(context.User))
+        {
+            <main>
+                @Body
+            </main>
+        }
+        else
+        {
+            <SicRail />
+            <main class="sic-shell-content">
+                @Body
+            </main>
+        }
     </Authorized>
     <NotAuthorized>
         <main>
