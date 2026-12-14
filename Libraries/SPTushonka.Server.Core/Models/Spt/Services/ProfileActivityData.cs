@@ -14,6 +14,11 @@ public class ProfileActivityData
     /// </summary>
     public long LastKeepAlive { get; set; }
     public ProfileActivityRaidData? RaidData { get; set; } = null;
+
+    /// <summary>
+    ///     True between the local raid start and end requests
+    /// </summary>
+    public bool InRaid { get; set; }
     public IReadOnlyList<ProfileActiveClientMods> ActiveClientMods { get; set; } = [];
 }
 
