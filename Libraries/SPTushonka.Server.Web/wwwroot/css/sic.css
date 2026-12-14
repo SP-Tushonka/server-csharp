@@ -1,0 +1,777 @@
+/* Mod pages load this file too, so names without the sic- prefix could change how they look */
+
+.sic-shell-content {
+    min-height: 100vh;
+    padding-left: 72px;
+}
+
+/* The router focuses the page title after every navigation, which would draw a ring around it */
+h1[tabindex="-1"]:focus {
+    outline: none;
+}
+
+.sic-page,
+.sic-page * {
+    scrollbar-width: thin;
+    scrollbar-color: #3f3f46 transparent;
+}
+
+.sic-page {
+    min-height: 100vh;
+    box-sizing: border-box;
+    background: #0b0b0e;
+    color: #ececf1;
+    font-family: Inter, var(--spt-font);
+    font-size: 14px;
+}
+
+.sic-page a:not(.sic-btn):not(.sic-link-card):not(.sic-list-item):not(.sic-tab) {
+    color: #7dd3fc;
+    text-decoration: none;
+}
+
+.sic-page a:not(.sic-btn):not(.sic-link-card):not(.sic-list-item):not(.sic-tab):hover {
+    color: #bae6fd;
+}
+
+.sic-main {
+    padding: 32px 48px 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+.sic-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+}
+
+.sic-header-text {
+    flex: 1 1 320px;
+    min-width: 0;
+}
+
+.sic-h1 {
+    margin: 0;
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+}
+
+.sic-h1-lg {
+    font-size: 32px;
+    letter-spacing: -0.02em;
+}
+
+.sic-h2 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.sic-lead {
+    margin: 6px 0 0;
+    color: #a1a1aa;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.sic-section {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.sic-section-title {
+    margin: 0;
+    color: #a1a1aa;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.sic-muted {
+    color: #a1a1aa;
+}
+
+.sic-faint {
+    color: #8b8b94;
+    font-size: 12px;
+}
+
+.sic-mono {
+    font-family: Consolas, "JetBrains Mono", "Liberation Mono", monospace;
+}
+
+.sic-spacer {
+    flex: 1 1 auto;
+}
+
+/* Without a fixed corner a hidden label inside a scrolling list makes the whole page taller */
+.sic-visually-hidden {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+.sic-card {
+    padding: 16px 18px;
+    border: 1px solid #26262c;
+    border-radius: 10px;
+    background: #111115;
+}
+
+.sic-grid {
+    display: grid;
+    gap: 12px;
+}
+
+.sic-grid-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.sic-grid-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.sic-grid-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.sic-stat-label {
+    color: #a1a1aa;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.sic-stat-value {
+    margin-top: 6px;
+    font-size: 22px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.sic-stat-value small {
+    color: #a1a1aa;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.sic-stat-note {
+    margin-top: 4px;
+    color: #a1a1aa;
+    font-size: 12px;
+}
+
+.sic-link-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 18px;
+    border: 1px solid #26262c;
+    border-radius: 10px;
+    background: #111115;
+    color: #ececf1;
+    text-decoration: none;
+}
+
+.sic-link-card:hover {
+    border-color: #3f3f46;
+    background: #15151a;
+}
+
+.sic-link-card-icon {
+    flex: 0 0 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9px;
+    background: #221d0a;
+    color: #facc15;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.sic-link-card-icon-mod {
+    background: #1f2937;
+    color: #7dd3fc;
+}
+
+.sic-link-card-text {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.sic-link-card-title {
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.sic-link-card-description {
+    color: #a1a1aa;
+    font-size: 13px;
+    line-height: 1.45;
+}
+
+.sic-btn {
+    height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 0 14px;
+    border: 1px solid #33333a;
+    border-radius: 8px;
+    background: #16161b;
+    color: #ececf1;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.sic-btn:hover:not(:disabled) {
+    border-color: #52525b;
+    background: #1c1c22;
+}
+
+.sic-btn:focus-visible,
+.sic-input:focus-visible,
+.sic-tab:focus-visible,
+.sic-list-item:focus-visible {
+    outline: 2px solid #38bdf8;
+    outline-offset: 2px;
+}
+
+.sic-btn:disabled {
+    border-color: #26262c;
+    background: transparent;
+    color: #6b6b73;
+    cursor: default;
+}
+
+.sic-btn-primary {
+    border-color: #facc15;
+    background: #facc15;
+    color: #0b0b0e;
+    font-weight: 700;
+}
+
+.sic-btn-primary:hover:not(:disabled) {
+    border-color: #fde047;
+    background: #fde047;
+}
+
+.sic-btn-primary:disabled {
+    border-color: #3f3a1e;
+    background: #3f3a1e;
+    color: #8b8150;
+}
+
+.sic-btn-accent {
+    border-color: #5c4d12;
+    background: #221d0a;
+    color: #fde68a;
+}
+
+.sic-btn-accent:hover:not(:disabled) {
+    border-color: #a16207;
+    background: #2e260c;
+}
+
+.sic-btn-danger {
+    border-color: #991b1b;
+    background: #991b1b;
+    color: #fff;
+}
+
+.sic-btn-danger:hover:not(:disabled) {
+    border-color: #b91c1c;
+    background: #b91c1c;
+}
+
+.sic-btn-danger-outline {
+    border-color: #7f1d1d;
+    background: transparent;
+    color: #fca5a5;
+}
+
+.sic-btn-danger-outline:hover:not(:disabled) {
+    border-color: #b91c1c;
+    background: #1f0d0d;
+}
+
+.sic-btn-ghost {
+    border-color: transparent;
+    background: transparent;
+    color: #facc15;
+}
+
+.sic-btn-ghost:hover:not(:disabled) {
+    border-color: transparent;
+    background: #221d0a;
+}
+
+.sic-btn-small {
+    height: 30px;
+    padding: 0 10px;
+    font-size: 12px;
+}
+
+.sic-input {
+    height: 36px;
+    box-sizing: border-box;
+    padding: 0 10px;
+    border: 1px solid #33333a;
+    border-radius: 8px;
+    background: #0b0b0e;
+    color: #ececf1;
+    font: inherit;
+    font-size: 13px;
+}
+
+.sic-input:focus {
+    border-color: #38bdf8;
+    outline: 0;
+}
+
+.sic-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    color: #a1a1aa;
+    font-size: 12px;
+}
+
+.sic-search {
+    height: 36px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 10px;
+    border: 1px solid #33333a;
+    border-radius: 8px;
+    background: #16161b;
+    color: #a1a1aa;
+}
+
+.sic-search:focus-within {
+    border-color: #38bdf8;
+}
+
+.sic-search input {
+    flex: 1 1 auto;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: #ececf1;
+    font: inherit;
+    font-size: 13px;
+}
+
+.sic-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-bottom: -1px;
+}
+
+.sic-tab {
+    padding: 10px 12px;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    background: transparent;
+    color: #a1a1aa;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.sic-tab:hover:not(:disabled) {
+    color: #ececf1;
+}
+
+.sic-tab-active {
+    border-bottom-color: #facc15;
+    color: #ececf1;
+}
+
+.sic-tab:disabled {
+    color: #52525b;
+    cursor: default;
+}
+
+.sic-switch {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #8b8b94;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.sic-switch-track {
+    position: relative;
+    width: 34px;
+    height: 20px;
+    flex: 0 0 auto;
+    border-radius: 999px;
+    background: #33333a;
+    transition: background 120ms ease;
+}
+
+.sic-switch-track::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #a1a1aa;
+    transition: left 120ms ease, background 120ms ease;
+}
+
+.sic-switch[aria-checked="true"] {
+    color: #fde68a;
+}
+
+.sic-switch[aria-checked="true"] .sic-switch-track {
+    background: #facc15;
+}
+
+.sic-switch[aria-checked="true"] .sic-switch-track::after {
+    left: 17px;
+    background: #0b0b0e;
+}
+
+.sic-switch-small .sic-switch-track {
+    width: 28px;
+    height: 16px;
+}
+
+.sic-switch-small .sic-switch-track::after {
+    top: 2px;
+    left: 2px;
+    width: 12px;
+    height: 12px;
+}
+
+.sic-switch-small[aria-checked="true"] .sic-switch-track::after {
+    left: 14px;
+}
+
+.sic-switch:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+.sic-switch:focus-visible {
+    outline: 2px solid #38bdf8;
+    outline-offset: 2px;
+}
+
+.sic-segment {
+    display: inline-flex;
+    padding: 3px;
+    border: 1px solid #2a2a31;
+    border-radius: 8px;
+    background: #16161b;
+}
+
+.sic-segment-item {
+    height: 30px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: #a1a1aa;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.sic-segment-item-active {
+    background: #2a2a31;
+    color: #ececf1;
+}
+
+.sic-sidepanel {
+    flex: 1 1 260px;
+    max-width: 300px;
+    min-width: 0;
+    box-sizing: border-box;
+    border-right: 1px solid #26262c;
+    background: #0e0e12;
+    display: flex;
+    flex-direction: column;
+}
+
+.sic-sidepanel-head {
+    padding: 20px 16px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.sic-sidepanel-list {
+    margin: 0;
+    padding: 0 8px 16px;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.sic-list-item {
+    width: 100%;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+    padding: 10px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: #ececf1;
+    font: inherit;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.sic-list-item:hover {
+    background: #17171c;
+}
+
+.sic-list-item-active,
+.sic-list-item-active:hover {
+    background: rgba(56, 189, 248, 0.13);
+}
+
+.sic-list-item-accent,
+.sic-list-item-accent:hover {
+    background: #221d0a;
+    color: #facc15;
+}
+
+.sic-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+}
+
+.sic-table th {
+    padding: 8px 12px 8px 0;
+    border-bottom: 1px solid #26262c;
+    color: #a1a1aa;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-align: left;
+    text-transform: uppercase;
+}
+
+.sic-table td {
+    padding: 9px 12px 9px 0;
+    border-bottom: 1px solid #1c1c21;
+    vertical-align: middle;
+}
+
+.sic-table .sic-number {
+    text-align: right;
+}
+
+.sic-table tr.sic-row-selected td {
+    background: rgba(56, 189, 248, 0.13);
+}
+
+.sic-table tbody tr.sic-row-clickable {
+    cursor: pointer;
+}
+
+.sic-table tbody tr.sic-row-clickable:hover td {
+    background: rgba(56, 189, 248, 0.06);
+}
+
+.sic-facts {
+    margin: 0;
+}
+
+.sic-fact {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 0;
+    border-bottom: 1px solid #222228;
+}
+
+.sic-fact dt {
+    color: #a1a1aa;
+}
+
+.sic-fact dd {
+    margin: 0;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.sic-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: #221d0a;
+    color: #facc15;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.sic-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 32px;
+    padding: 0 12px;
+    border-radius: 999px;
+    background: #0f2a1a;
+    color: #86efac;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.sic-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #4ade80;
+}
+
+.sic-alert {
+    padding: 12px 14px;
+    border: 1px solid #5c4d12;
+    border-radius: 10px;
+    background: #1a1608;
+    color: #fde68a;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* Named after the BackgroundColor of items. Tiles read --inv-tint because their own background wins over this one. */
+.inv-bg-violet { --inv-tint: rgba(76, 42, 85, 0.6); background: var(--inv-tint); }
+.inv-bg-grey { --inv-tint: rgba(29, 29, 29, 0.7); background: var(--inv-tint); }
+.inv-bg-yellow { --inv-tint: rgba(104, 102, 40, 0.5); background: var(--inv-tint); }
+.inv-bg-orange { --inv-tint: rgba(96, 40, 0, 0.5); background: var(--inv-tint); }
+.inv-bg-green { --inv-tint: rgba(21, 45, 0, 0.6); background: var(--inv-tint); }
+.inv-bg-red { --inv-tint: rgba(109, 36, 24, 0.5); background: var(--inv-tint); }
+.inv-bg-black { --inv-tint: rgba(0, 0, 0, 0.6); background: var(--inv-tint); }
+.inv-bg-blue { --inv-tint: rgba(28, 65, 86, 0.6); background: var(--inv-tint); }
+.inv-bg-tracergreen { --inv-tint: rgba(0, 104, 0, 0.4); background: var(--inv-tint); }
+.inv-bg-tracerred { --inv-tint: rgba(104, 0, 0, 0.4); background: var(--inv-tint); }
+.inv-bg-traceryellow { --inv-tint: rgba(104, 104, 0, 0.4); background: var(--inv-tint); }
+
+.sic-alert-info {
+    border-color: #1e3a5f;
+    background: #0d1a2a;
+    color: #bfdbfe;
+}
+
+.sic-empty {
+    padding: 28px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    border: 1px dashed #2e2e35;
+    border-radius: 10px;
+    color: #a1a1aa;
+    text-align: center;
+}
+
+.sic-empty-title {
+    color: #ececf1;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.sic-danger-zone {
+    padding: 16px 18px;
+    border: 1px solid #4c1d1d;
+    border-radius: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+}
+
+.sic-savebar {
+    position: sticky;
+    bottom: 0;
+    z-index: 5;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 32px;
+    border-top: 1px solid #26262c;
+    background: #101014;
+}
+
+@media (max-width: 1100px) {
+    .sic-grid-3,
+    .sic-grid-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .sic-main {
+        padding: 24px;
+    }
+}
+
+@media (max-width: 640px) {
+    .sic-shell-content {
+        padding-left: 0;
+        padding-bottom: 64px;
+    }
+
+    .sic-grid-2,
+    .sic-grid-3,
+    .sic-grid-4 {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .sic-main {
+        padding: 16px;
+    }
+
+    .sic-savebar {
+        bottom: 64px;
+        padding: 12px 16px;
+    }
+}

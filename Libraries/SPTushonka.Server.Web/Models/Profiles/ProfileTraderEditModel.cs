@@ -6,6 +6,11 @@ public sealed class ProfileTraderEditModel
 
     public string Label { get; set; } = string.Empty;
 
+    /// <summary>
+    ///     Server relative avatar image path, empty when the trader has none
+    /// </summary>
+    public string Avatar { get; set; } = string.Empty;
+
     public int LoyaltyLevel { get; set; }
 
     public int MaxLoyaltyLevel { get; set; }
@@ -24,6 +29,7 @@ public sealed class ProfileTraderEditModel
         {
             Id = Id,
             Label = Label,
+            Avatar = Avatar,
             LoyaltyLevel = LoyaltyLevel,
             MaxLoyaltyLevel = MaxLoyaltyLevel,
             Standing = Standing,

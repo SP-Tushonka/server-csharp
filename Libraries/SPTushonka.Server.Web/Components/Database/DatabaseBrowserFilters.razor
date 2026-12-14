@@ -1,81 +1,53 @@
 @using SPTarkov.Server.Web.Models.Database
 
-<MudPaper Elevation="0" Class="database-sidebar spt-panel pa-4">
-    <MudStack Spacing="3">
-        <MudText Typo="Typo.h6">Table</MudText>
-
-        <MudSelect T="string"
-                   Value="@SelectedTableId"
-                   ValueChanged="SelectedTableIdChanged"
-                   Label="Table"
-                   Variant="Variant.Outlined"
-                   Margin="Margin.Dense"
-                   Dense="true"
-                   Class="database-header-table-select">
-            @foreach (var table in Tables)
-            {
-                <MudSelectItem T="string" Value="@table.Id">@table.Name</MudSelectItem>
-            }
-        </MudSelect>
-
-        <MudText Typo="Typo.h6">Filters</MudText>
-
+<div class="database-toolbar">
+    <div class="database-search">
         <MudTextField Value="@SearchText"
                       ValueChanged="SearchTextChanged"
-                      Label="Search"
+                      Placeholder="Search names, text and ids"
                       Variant="Variant.Outlined"
                       Margin="Margin.Dense"
                       Immediate="true"
+                      DebounceInterval="250"
+                      Clearable="true"
                       Adornment="Adornment.Start"
-                      AdornmentIcon="@Icons.Material.Filled.Search" />
+                      AdornmentIcon="@Icons.Material.Filled.Search"
+                      aria-label="Search names, text and ids" />
+    </div>
 
-        @foreach (var filter in SelectedTable.Filters)
-        {
+    @foreach (var filter in SelectedTable.Filters)
+    {
+        var value = GetFilterValue(filter.Id);
+        <div class="@(string.IsNullOrEmpty(value) ? "database-filter" : "database-filter database-filter-active")" title="@filter.Label">
             <MudSelect T="string"
-                       Value="@GetFilterValue(filter.Id)"
-                       ValueChanged="@((value) => SetFilterValue(filter.Id, value))"
-                       Label="@filter.Label"
+                       Value="@value"
+                       ValueChanged="@((selected) => SetFilterValue(filter.Id, selected))"
                        Variant="Variant.Outlined"
                        Margin="Margin.Dense"
-                       Dense="true">
+                       Dense="true"
+                       aria-label="@filter.Label">
                 <MudSelectItem T="string" Value="@string.Empty">@filter.AllLabel</MudSelectItem>
                 @foreach (var option in filter.Options)
                 {
                     <MudSelectItem T="string" Value="@option.Value">@option.Label</MudSelectItem>
                 }
             </MudSelect>
-        }
+        </div>
+    }
 
-        <MudDivider />
+    <div class="database-spacer"></div>
 
-        <MudStack Spacing="1">
-            <MudText Typo="Typo.subtitle2">Current result</MudText>
-            <MudText Typo="Typo.h4">@ResultCountLabel</MudText>
-            <MudText Typo="Typo.caption" Color="Color.Secondary">@SelectedTable.ResultLabel</MudText>
-        </MudStack>
+    <span class="database-muted"><strong class="database-result-count">@ResultCountLabel</strong> @SelectedTable.ResultLabel</span>
 
-        <MudButton Variant="Variant.Outlined"
-                   Color="Color.Secondary"
-                   StartIcon="@Icons.Material.Filled.FilterAltOff"
-                   OnClick="OnClearFilters"
-                   FullWidth="true">
-            Clear filters
-        </MudButton>
-    </MudStack>
-</MudPaper>
+    <button type="button" class="sic-btn sic-btn-ghost database-clear-filters" @onclick="OnClearFilters">
+        <MudIcon Icon="@Icons.Material.Filled.FilterAltOff" Size="Size.Small" />
+        Clear filters
+    </button>
+</div>
 
 @code {
     [Parameter]
-    public IReadOnlyList<DatabaseTableDefinition> Tables { get; set; } = [];
-
-    [Parameter]
     public DatabaseTableDefinition SelectedTable { get; set; } = DatabaseTableDefinition.Empty;
-
-    [Parameter]
-    public string SelectedTableId { get; set; } = string.Empty;
-
-    [Parameter]
-    public EventCallback<string> SelectedTableIdChanged { get; set; }
 
     [Parameter]
     public string SearchText { get; set; } = string.Empty;

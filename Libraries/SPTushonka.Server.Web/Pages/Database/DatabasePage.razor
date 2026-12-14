@@ -8,43 +8,59 @@
 <PageTitle>@L("database-page-title")</PageTitle>
 
 <div class="database-page spt-page">
-<DatabaseLoadingOverlay Visible="@IsLoadingOverlayVisible"
-                        Error="@_loadError"
-                        LoadingTitle="@_loadingTitle"
-                        LoadingMessage="@_loadingMessage" />
+    <DatabaseLoadingOverlay Visible="@_isLoading"
+                            Error="@_loadError"
+                            LoadingTitle="@_loadingTitle"
+                            LoadingMessage="@_loadingMessage" />
 
-<MudContainer MaxWidth="MaxWidth.False" Class="database-page-container pa-6">
-    <MudStack Spacing="4">
-        <DatabaseBrowserHeader Table="@SelectedTable" />
+    <DatabaseBrowserHeader Table="@_table"
+                           Tables="@BrowserService.Tables"
+                           SelectedTableId="@_table.Id"
+                           SelectedTableIdChanged="OnTableChanged"
+                           CachedSince="@BrowserService.CachedSince"
+                           OnRefresh="RefreshAsync" />
 
-        <div class="database-browser-grid">
-            <DatabaseBrowserFilters Tables="@_tables"
-                                    SelectedTable="@SelectedTable"
-                                    SelectedTableId="@_selectedTableId"
-                                    SelectedTableIdChanged="OnTableChanged"
-                                    SearchText="@_searchText"
-                                    SearchTextChanged="OnSearchChanged"
-                                    ResultCountLabel="@FilteredRowCountLabel"
-                                    GetFilterValue="GetFilterValue"
-                                    SetFilterValue="SetFilterValue"
-                                    OnClearFilters="ClearFilters" />
+    <DatabaseBrowserFilters SelectedTable="@_table"
+                            SearchText="@_searchText"
+                            SearchTextChanged="OnSearchChanged"
+                            ResultCountLabel="@FilteredRowCountLabel"
+                            GetFilterValue="GetFilterValue"
+                            SetFilterValue="SetFilterValue"
+                            OnClearFilters="ClearFilters" />
 
-            <DatabaseBrowserTable Table="@SelectedTable"
-                                  Rows="@FilteredRows"
-                                  SelectedRow="@_selectedRow"
-                                  SelectedRowChanged="SelectRow" />
-        </div>
+    <div class="@(_selectedRow is null ? "database-workspace" : "database-workspace database-workspace-open")" @ref="_workspace">
+        <DatabaseBrowserTable @ref="_tableComponent"
+                              Table="@_table"
+                              Rows="@_filteredRows"
+                              Compact="@(_selectedRow is not null)"
+                              SelectedRow="@_selectedRow"
+                              SelectedRowChanged="SelectRow" />
 
-        <DatabaseRecordDetailsModal Row="@_selectedRow"
-                                    Open="@_isDetailsOpen"
+        @if (_selectedRow is not null)
+        {
+            <div class="database-resize-handle"
+                 role="separator"
+                 aria-orientation="vertical"
+                 aria-label="Resize the details panel"
+                 tabindex="0"
+                 @ref="_resizeHandle">
+            </div>
+        }
+
+        <DatabaseRecordDetailsPanel Row="@_selectedRow"
+                                    TableId="@_table.Id"
+                                    Properties="@_selectedProperties"
+                                    Relations="@_selectedRelations"
+                                    Resolve="BrowserService.Resolve"
                                     OnClose="CloseDetails"
-                                    OnBrowseTraderAssort="OpenTraderAssort" />
+                                    OnBrowseTraderAssort="OpenTraderAssort"
+                                    OnCopy="CopyAsync" />
+    </div>
 
-        <DatabaseTraderAssortModal Assort="@_selectedTraderAssort"
-                                   Open="@_isAssortOpen"
-                                   Loading="@_isAssortLoading"
-                                   LoadingMessage="@_loadingMessage"
-                                   OnClose="CloseTraderAssort" />
-    </MudStack>
-</MudContainer>
+    <DatabaseTraderAssortModal Assort="@_selectedTraderAssort"
+                               Open="@_isAssortOpen"
+                               Loading="@_isAssortLoading"
+                               LoadingMessage="@_loadingMessage"
+                               Resolve="BrowserService.Resolve"
+                               OnClose="CloseTraderAssort" />
 </div>

@@ -35,6 +35,7 @@
             @if (ShowForm)
             {
                 <form method="post" action="@AuthService.LoginPath" class="auth-form">
+                    <AntiforgeryToken />
                     <input type="hidden" name="returnUrl" value="@ReturnUrl" />
                     <input type="hidden" name="failureUrl" value="@FailureUrl" />
 

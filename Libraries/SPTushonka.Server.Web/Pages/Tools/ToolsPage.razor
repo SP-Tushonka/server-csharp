@@ -10,142 +10,75 @@
 
 <PageTitle>@L("tools-page-title")</PageTitle>
 
-<div class="tools-page spt-page">
-    <MudContainer MaxWidth="MaxWidth.False" Class="tools-page-container pa-6">
-        <MudStack Spacing="4">
-            <MudPaper Elevation="0" Class="tools-header spt-panel pa-5">
-                <MudStack Row AlignItems="AlignItems.Center" Justify="Justify.SpaceBetween" Class="tools-header-content">
-                    <MudStack Spacing="1">
-                        <MudStack Row AlignItems="AlignItems.Center" Spacing="3" Class="tools-title-row">
-                            <MudIcon Icon="@Icons.Material.Filled.Build" Color="Color.Warning" Size="Size.Large" />
-                            <MudText Typo="Typo.h3">@L("tools-page-heading")</MudText>
-                        </MudStack>
-                        <MudText Typo="Typo.body2">@L("tools-page-subtitle")</MudText>
-                    </MudStack>
+<div class="sic-page">
+    <main class="sic-main">
+        <header>
+            <h1 class="sic-h1">@L("tools-page-heading")</h1>
+            <p class="sic-lead">@L("tools-page-subtitle")</p>
+        </header>
 
-                    <MudStack Row Spacing="2" Class="tools-stat-stack">
-                        <MudPaper Elevation="0" Class="tools-stat spt-panel pa-3">
-                            <MudText Typo="Typo.caption">@L("tools-generated")</MudText>
-                            <MudText Typo="Typo.h5">@_mongoIds.Count.ToString("N0")</MudText>
-                        </MudPaper>
-                        <MudPaper Elevation="0" Class="tools-stat spt-panel pa-3">
-                            <MudText Typo="Typo.caption">@L("tools-used")</MudText>
-                            <MudText Typo="Typo.h5">@_mongoIds.Count(id => id.Used).ToString("N0")</MudText>
-                        </MudPaper>
-                    </MudStack>
-                </MudStack>
-            </MudPaper>
+        <nav class="tools-tabs" aria-label="@L("tools-page-heading")">
+            <span class="sic-tab sic-tab-active">@L("tools-mongoids-tab")</span>
+        </nav>
 
-            <MudPaper Elevation="0" Class="tools-tabs-panel spt-panel">
-                <MudTabs Class="tools-tabs" PanelClass="tools-tab-panel" Rounded="false" Elevation="0">
-                    <MudTabPanel Text="@L("tools-mongoids-tab")" Icon="@Icons.Material.Filled.Fingerprint">
-                        <div class="tools-grid">
-                            <MudPaper Elevation="0" Class="tools-sidebar spt-panel pa-4">
-                                <MudStack Spacing="3">
-                                    <MudText Typo="Typo.h6">@L("tools-mongoid-generator")</MudText>
+        <section class="sic-section tools-generator" aria-labelledby="tools-generator">
+            <div class="tools-controls">
+                <h2 id="tools-generator" class="sic-h2 tools-generator-title">@L("tools-mongoid-generator")</h2>
+                <label class="sic-field">
+                    @L("tools-quantity")
+                    <input class="sic-input tools-quantity" type="number" min="1" max="@MaxMongoIdBatchSize" @bind="_mongoIdCount" />
+                </label>
+                <button type="button" class="sic-btn sic-btn-primary" title="@L("tools-generate-mongoids-tooltip")" @onclick="GenerateMongoIds">@L("tools-generate")</button>
+                <div class="sic-spacer"></div>
+                @if (_mongoIds.Count > 0)
+                {
+                    <span class="sic-muted tools-counts">@string.Format(L("tools-counts"), UnusedCount, _mongoIds.Count - UnusedCount)</span>
+                }
+                <button type="button" class="sic-btn" disabled="@(!_mongoIds.Any(id => id.Used))" @onclick="ClearUsedMongoIds">@L("tools-clear-used-ids")</button>
+                <button type="button" class="sic-btn" disabled="@(_mongoIds.Count == 0)" @onclick="ClearMongoIds">@L("tools-clear-generated-ids")</button>
+            </div>
 
-                                    <MudNumericField T="int"
-                                                     Label="@L("tools-quantity")"
-                                                     Variant="Variant.Outlined"
-                                                     Min="1"
-                                                     Max="@MaxMongoIdBatchSize"
-                                                     Step="1"
-                                                     Immediate="true"
-                                                     @bind-Value="_mongoIdCount" />
-
-                                    <MudStack Row Spacing="2" Class="tools-actions">
-                                        <MudTooltip Text="@L("tools-generate-mongoids-tooltip")">
-                                            <MudButton Variant="Variant.Filled"
-                                                       Color="Color.Warning"
-                                                       Class="tools-generate-button"
-                                                       StartIcon="@Icons.Material.Filled.Add"
-                                                       OnClick="GenerateMongoIds">
-                                                @L("tools-generate")
-                                            </MudButton>
-                                        </MudTooltip>
-
-                                        <MudTooltip Text="@L("tools-clear-generated-ids")">
-                                            <MudIconButton Icon="@Icons.Material.Filled.DeleteSweep"
-                                                           Variant="Variant.Outlined"
-                                                           Color="Color.Secondary"
-                                                           Disabled="@(!_mongoIds.Any())"
-                                                           OnClick="ClearMongoIds"
-                                                           AriaLabel="@L("tools-clear-generated-ids")" />
-                                        </MudTooltip>
-                                    </MudStack>
-                                </MudStack>
-                            </MudPaper>
-
-                            <MudPaper Elevation="0" Class="tools-results spt-panel pa-4">
-                                <MudStack Spacing="3" Class="tools-results-stack">
-                                    <MudStack Row AlignItems="AlignItems.Center" Justify="Justify.SpaceBetween" Class="tools-section-toolbar">
-                                        <MudStack Spacing="0">
-                                            <MudText Typo="Typo.h6">@L("tools-generated-mongoids")</MudText>
-                                            <MudText Typo="Typo.caption">@UnusedMongoIdCountLabel @L("tools-unused-count")</MudText>
-                                        </MudStack>
-
-                                        <MudTooltip Text="@L("tools-clear-used-ids")">
-                                            <MudIconButton Icon="@Icons.Material.Filled.DoneAll"
-                                                           Variant="Variant.Outlined"
-                                                           Color="Color.Secondary"
-                                                           Disabled="@(!_mongoIds.Any(id => id.Used))"
-                                                           OnClick="ClearUsedMongoIds"
-                                                           AriaLabel="@L("tools-clear-used-ids")" />
-                                        </MudTooltip>
-                                    </MudStack>
-
-                                    <div class="tools-id-scroll">
-                                        @if (_mongoIds.Count == 0)
-                                        {
-                                            <MudStack AlignItems="AlignItems.Center" Justify="Justify.Center" Class="tools-empty-state">
-                                                <MudIcon Icon="@Icons.Material.Filled.Fingerprint" Color="Color.Warning" Size="Size.Large" />
-                                                <MudText Typo="Typo.h6">@L("tools-no-mongoids-generated")</MudText>
-                                            </MudStack>
-                                        }
-                                        else
-                                        {
-                                            <div class="tools-id-list">
-                                                @foreach (var mongoId in _mongoIds)
-                                                {
-                                                    <MudTooltip Text="@GetMongoIdTooltip(mongoId)">
-                                                        <button type="button"
-                                                                class="@GetMongoIdClass(mongoId)"
-                                                                @onclick="() => CopyMongoId(mongoId)">
-                                                            <span class="tools-id-main">
-                                                                <MudIcon Icon="@GetMongoIdIcon(mongoId)" Size="Size.Small" />
-                                                                <span class="tools-mongo-id spt-mono">@mongoId.Value</span>
-                                                            </span>
-                                                            <MudChip T="string"
-                                                                     Size="Size.Small"
-                                                                     Color="@GetMongoIdChipColor(mongoId)"
-                                                                     Class="tools-id-chip">
-                                                                @(mongoId.Used ? L("tools-used") : L("tools-unused"))
-                                                            </MudChip>
-                                                        </button>
-                                                    </MudTooltip>
-                                                }
-                                            </div>
-                                        }
-                                    </div>
-                                </MudStack>
-                            </MudPaper>
-                        </div>
-                    </MudTabPanel>
-                </MudTabs>
-            </MudPaper>
-        </MudStack>
-    </MudContainer>
+            @if (_mongoIds.Count == 0)
+            {
+                <div class="sic-empty">
+                    <span class="sic-empty-title">@L("tools-no-mongoids-generated")</span>
+                    <span class="sic-faint">@L("tools-empty-hint")</span>
+                </div>
+            }
+            else
+            {
+                <ul class="tools-ids">
+                    @foreach (var mongoId in _mongoIds)
+                    {
+                        <li>
+                            <button type="button"
+                                    class="tools-id"
+                                    aria-label="@($"{(mongoId.Used ? L("tools-copy-mongoid-again") : L("tools-copy-mongoid"))} {mongoId.Value}")"
+                                    title="@(mongoId.Used ? L("tools-copy-mongoid-again") : L("tools-copy-mongoid"))"
+                                    @onclick="() => CopyMongoId(mongoId)">
+                                <span class="@(mongoId.Used ? "tools-id-value sic-mono tools-id-used" : "tools-id-value sic-mono")">@mongoId.Value</span>
+                                <span class="sic-faint">@(mongoId.Used ? L("tools-used") : L("tools-unused"))</span>
+                                <span class="tools-copy" aria-hidden="true">
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg>
+                                </span>
+                            </button>
+                        </li>
+                    }
+                </ul>
+            }
+        </section>
+    </main>
 </div>
 
 @code {
     private const int MaxMongoIdBatchSize = 100;
 
     private readonly List<GeneratedMongoId> _mongoIds = [];
-    private int _mongoIdCount = 1;
+    private int _mongoIdCount = 6;
 
-    private string UnusedMongoIdCountLabel
+    private int UnusedCount
     {
-        get { return _mongoIds.Count(id => !id.Used).ToString("N0"); }
+        get { return _mongoIds.Count(id => !id.Used); }
     }
 
     private void GenerateMongoIds()
@@ -153,9 +86,7 @@
         var count = Math.Clamp(_mongoIdCount, 1, MaxMongoIdBatchSize);
         _mongoIdCount = count;
 
-        var generatedIds = Enumerable.Range(0, count)
-            .Select(_ => new GeneratedMongoId(new MongoId().ToString()))
-            .ToList();
+        var generatedIds = Enumerable.Range(0, count).Select(_ => new GeneratedMongoId(new MongoId().ToString())).ToList();
 
         _mongoIds.InsertRange(0, generatedIds);
     }
@@ -174,26 +105,6 @@
     private void ClearUsedMongoIds()
     {
         _mongoIds.RemoveAll(mongoId => mongoId.Used);
-    }
-
-    private static string GetMongoIdClass(GeneratedMongoId mongoId)
-    {
-        return mongoId.Used ? "tools-id-row tools-id-row-used" : "tools-id-row";
-    }
-
-    private static string GetMongoIdIcon(GeneratedMongoId mongoId)
-    {
-        return mongoId.Used ? Icons.Material.Filled.CheckCircle : Icons.Material.Filled.ContentCopy;
-    }
-
-    private static Color GetMongoIdChipColor(GeneratedMongoId mongoId)
-    {
-        return mongoId.Used ? Color.Success : Color.Info;
-    }
-
-    private string GetMongoIdTooltip(GeneratedMongoId mongoId)
-    {
-        return mongoId.Used ? L("tools-copy-mongoid-again") : L("tools-copy-mongoid");
     }
 
     private string L(string key)

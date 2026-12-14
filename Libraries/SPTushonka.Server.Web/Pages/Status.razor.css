@@ -1,0 +1,57 @@
+.status-columns {
+    gap: 24px;
+    align-items: start;
+}
+
+.status-text {
+    margin: 0;
+}
+
+.status-col-fit {
+    width: 1%;
+    padding-left: 24px;
+    white-space: nowrap;
+}
+
+.status-col-fit.sic-number {
+    padding-right: 0;
+}
+
+.status-profile-name {
+    overflow-wrap: anywhere;
+}
+
+.status-state-online {
+    color: #86efac;
+    font-weight: 600;
+}
+
+.status-online {
+    color: #86efac;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.status-mod {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+}
+
+.status-mod-badge {
+    flex-basis: 36px;
+    height: 36px;
+    font-size: 12px;
+}
+
+.status-mod-text {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.status-mod-name {
+    font-weight: 600;
+}

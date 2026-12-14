@@ -1,107 +1,69 @@
 using System.Globalization;
 using Microsoft.AspNetCore.Components;
-using SPTarkov.Server.Core.Exceptions.Database;
-using SPTarkov.Server.Core.Models.Spt.Tables;
-using SPTarkov.Server.Core.Services;
-using SPTarkov.Server.Core.Services.Locales;
-using SPTarkov.Server.Core.Utils;
+using Microsoft.JSInterop;
+using MudBlazor;
+using SPTarkov.Server.Web.Components.Database;
 using SPTarkov.Server.Web.Models.Database;
 using SPTarkov.Server.Web.Services;
+using SPTarkov.Server.Web.Services.DatabaseBrowser;
 
 namespace SPTarkov.Server.Web.Pages.Database;
 
 public partial class DatabasePage
 {
     private const string AllFilterValues = "";
-    private const string ItemsTableId = "items";
-    private const string QuestsTableId = "quests";
-    private const string TradersTableId = "traders";
-    private const string AchievementsTableId = "achievements";
-    private const string CustomAchievementsTableId = "custom-achievements";
-    private const string HandbookTableId = "handbook";
-    private const string CustomizationTableId = "customization";
-    private const string GlobalsTableId = "globals";
-    private const string BotsTableId = "bots";
+
+    // Builds faster than this would only make the overlay flash
+    private static readonly TimeSpan _overlayDelay = TimeSpan.FromMilliseconds(150);
 
     [Inject]
-    private TemplateTable TemplateTable { get; set; } = null!;
+    private DatabaseBrowserService BrowserService { get; set; } = null!;
 
     [Inject]
-    private BotTable BotTable { get; set; } = null!;
+    private NavigationManager NavigationManager { get; set; } = null!;
 
     [Inject]
-    private GlobalTable GlobalTable { get; set; } = null!;
-
-    [Inject]
-    private TradersTable TradersTable { get; set; } = null!;
-
-    [Inject]
-    private LocaleService LocaleService { get; set; } = null!;
-
-    [Inject]
-    private JsonUtil JsonUtil { get; set; } = null!;
+    private IJSRuntime JsRuntime { get; set; } = null!;
 
     [Inject]
     private WebLocalizationService WebLocalizationService { get; set; } = null!;
 
+    [Inject]
+    private ISnackbar Snackbar { get; set; } = null!;
+
+    [SupplyParameterFromQuery(Name = "table")]
+    private string? TableQuery { get; set; }
+
+    [SupplyParameterFromQuery(Name = "id")]
+    private string? IdQuery { get; set; }
+
     private readonly Dictionary<string, string> _filterValues = [];
-    private readonly Dictionary<string, Func<DatabaseRow>> _detailRowFactories = [];
-    private readonly Dictionary<string, DatabaseRow> _detailRowCache = [];
-    private readonly Dictionary<string, Func<DatabaseTraderAssort>> _traderAssortFactories = [];
-    private readonly Dictionary<string, DatabaseTraderAssort> _traderAssortCache = [];
-    private List<DatabaseTableDefinition> _tables = [];
+    private DatabaseTableDefinition _table = DatabaseTableDefinition.Empty;
+    private IReadOnlyList<DatabaseRow> _filteredRows = [];
     private DatabaseRow? _selectedRow;
+    private IReadOnlyList<DatabaseProperty> _selectedProperties = [];
+    private IReadOnlyList<DatabaseRelation> _selectedRelations = [];
     private DatabaseTraderAssort? _selectedTraderAssort;
-    private bool _isDetailsOpen;
     private bool _isAssortOpen;
     private bool _isLoading = true;
-    private bool _isRecordLoading;
     private bool _isAssortLoading;
+    private bool _hasRendered;
+    private int _queryVersion;
     private string? _loadError;
     private string _loadingTitle = string.Empty;
     private string _loadingMessage = string.Empty;
     private string _searchText = string.Empty;
-    private string _selectedTableId = ItemsTableId;
-    private string _localeName = "en";
 
-    private bool IsLoadingOverlayVisible
-    {
-        get { return _isLoading || _isRecordLoading; }
-    }
-
-    private DatabaseTableDefinition SelectedTable
-    {
-        get { return _tables.FirstOrDefault(table => table.Id == _selectedTableId) ?? DatabaseTableDefinition.Empty; }
-    }
-
-    private IEnumerable<DatabaseRow> FilteredRows
-    {
-        get
-        {
-            var rows = SelectedTable.Rows.AsEnumerable();
-
-            foreach (var filter in SelectedTable.Filters)
-            {
-                var value = GetFilterValue(filter.Id);
-                if (!string.IsNullOrWhiteSpace(value))
-                {
-                    rows = rows.Where(row => filter.GetValue(row) == value);
-                }
-            }
-
-            if (!string.IsNullOrWhiteSpace(_searchText))
-            {
-                var searchText = _searchText.Trim();
-                rows = rows.Where(row => row.SearchText.Contains(searchText, StringComparison.OrdinalIgnoreCase));
-            }
-
-            return rows;
-        }
-    }
+    private ElementReference _workspace;
+    private ElementReference _resizeHandle;
+    private DatabaseBrowserTable? _tableComponent;
+    private bool _isResizeReady;
+    private bool _rowClicked;
+    private string? _pendingScrollRowId;
 
     private string FilteredRowCountLabel
     {
-        get { return FilteredRows.Count().ToString("N0", CultureInfo.CurrentCulture); }
+        get { return _filteredRows.Count.ToString("N0", CultureInfo.CurrentCulture); }
     }
 
     protected override void OnInitialized()
@@ -111,141 +73,198 @@ public partial class DatabasePage
         base.OnInitialized();
     }
 
+    protected override async Task OnParametersSetAsync()
+    {
+        // The first load waits for the first render so the loading overlay is on screen while the table builds
+        if (_hasRendered)
+        {
+            await ApplyQueryAsync();
+        }
+    }
+
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
         await base.OnAfterRenderAsync(firstRender);
 
-        if (!firstRender)
+        if (firstRender)
         {
+            _hasRendered = true;
+            await ApplyQueryAsync();
+            return;
+        }
+
+        if (_selectedRow is null)
+        {
+            _isResizeReady = false;
             return;
         }
 
         try
         {
-            await Task.Yield();
-            await LoadTablesWhenReadyAsync();
+            if (!_isResizeReady)
+            {
+                _isResizeReady = true;
+                await using var module = await JsRuntime.InvokeAsync<IJSObjectReference>(
+                    "import",
+                    "./SPTarkov.Server.Web/js/database-browser.js"
+                );
+                await module.InvokeVoidAsync("initResize", _resizeHandle, _workspace);
+            }
+
+            if (_pendingScrollRowId is not null && _tableComponent is not null)
+            {
+                var rowId = _pendingScrollRowId;
+                _pendingScrollRowId = null;
+                await _tableComponent.ScrollToRowAsync(rowId);
+            }
+        }
+        catch (JSDisconnectedException) { }
+    }
+
+    // Every table switch and row pick goes through the url, so links can be shared and the back button works
+    private async Task ApplyQueryAsync()
+    {
+        var version = ++_queryVersion;
+        var tableId = BrowserService.Tables.Any(table => table.Id == TableQuery) ? TableQuery! : DatabaseBrowserService.ItemsTableId;
+        _isAssortOpen = false;
+
+        if (tableId != _table.Id)
+        {
+            var name = BrowserService.Tables.First(table => table.Id == tableId).Name;
+            var table = await RunWithOverlayAsync(
+                () => BrowserService.GetTable(tableId),
+                L("database-loading-browser"),
+                string.Format(L("database-preparing-table"), name)
+            );
+            if (version != _queryVersion)
+            {
+                return;
+            }
+
+            if (table is null)
+            {
+                return;
+            }
+
+            _table = table;
+            _searchText = string.Empty;
+            UpdateFilteredRows();
+        }
+
+        var row = string.IsNullOrWhiteSpace(IdQuery) ? null : _table.Rows.FirstOrDefault(candidate => candidate.Id == IdQuery);
+
+        if (row is null)
+        {
+            _selectedRow = null;
+            _selectedProperties = [];
+            _selectedRelations = [];
+        }
+        else if (!ReferenceEquals(row, _selectedRow))
+        {
+            var details = await RunWithOverlayAsync(
+                () => new SelectedRowDetails(row.Properties, BrowserService.GetRelations(row.Id)),
+                L("database-loading-record-details"),
+                string.Format(L("database-preparing-row-properties"), row.Title)
+            );
+            if (version != _queryVersion || details is null)
+            {
+                return;
+            }
+
+            _selectedRow = row;
+            _selectedProperties = details.Properties;
+            _selectedRelations = details.Relations;
+
+            // Scrolling to a clicked row would move it away from under the cursor
+            _pendingScrollRowId = _rowClicked ? null : row.Id;
+        }
+
+        _rowClicked = false;
+
+        _loadError = null;
+        _isLoading = false;
+        await InvokeAsync(StateHasChanged);
+    }
+
+    // The overlay cannot render while a build runs on the circuit's own thread
+    private async Task<T?> RunWithOverlayAsync<T>(Func<T> build, string title, string message)
+        where T : class
+    {
+        var task = Task.Run(build);
+
+        if (await Task.WhenAny(task, Task.Delay(_overlayDelay)) != task)
+        {
+            _loadingTitle = title;
+            _loadingMessage = message;
+            _isLoading = true;
+            await InvokeAsync(StateHasChanged);
+        }
+
+        try
+        {
+            return await task;
         }
         catch (Exception exception)
         {
-            _loadError = GetLoadErrorMessage(exception);
+            var error = GetLoadErrorMessage(exception);
+
+            if (_table.Rows.Count == 0)
+            {
+                _loadError = error;
+            }
+            else
+            {
+                Snackbar.Add(error, Severity.Error);
+            }
+
+            return null;
         }
         finally
         {
             _isLoading = false;
         }
-
-        StateHasChanged();
     }
 
-    private async Task LoadTablesWhenReadyAsync()
+    private void Navigate(string tableId, string? rowId, bool replace)
     {
-        const int maxAttempts = 120;
-
-        for (var attempt = 0; attempt < maxAttempts; attempt++)
-        {
-            try
-            {
-                LoadTables();
-                return;
-            }
-            catch (DatabaseNullException) when (attempt < maxAttempts - 1)
-            {
-                await Task.Delay(250);
-            }
-        }
+        var uri = NavigationManager.GetUriWithQueryParameters(new Dictionary<string, object?> { ["table"] = tableId, ["id"] = rowId });
+        NavigationManager.NavigateTo(uri, new NavigationOptions { ReplaceHistoryEntry = replace });
     }
 
-    private void LoadTables()
+    private async Task RefreshAsync()
     {
-        _detailRowFactories.Clear();
-        _detailRowCache.Clear();
-        _traderAssortFactories.Clear();
-        _traderAssortCache.Clear();
-        _localeName = LocaleService.GetDesiredGameLocale();
-        _tables =
-        [
-            BuildTable("Items", BuildItemsTable),
-            BuildTable("Quests", BuildQuestsTable),
-            BuildTable("Traders", BuildTradersTable),
-            BuildTable("Achievements", BuildAchievementsTable),
-            BuildTable("CustomAchievements", BuildCustomAchievementsTable),
-            BuildTable("Handbook", BuildHandbookTable),
-            BuildTable("Customization", BuildCustomizationTable),
-            BuildTable("Globals", BuildGlobalsTable),
-            BuildTable("Bots", BuildBotsTable),
-        ];
-        _selectedTableId = _tables.FirstOrDefault()?.Id ?? ItemsTableId;
-    }
+        var searchText = _searchText;
+        BrowserService.Refresh();
+        _table = DatabaseTableDefinition.Empty;
+        _selectedRow = null;
+        await ApplyQueryAsync();
 
-    private static DatabaseTableDefinition BuildTable(string tableName, Func<DatabaseTableDefinition> buildTable)
-    {
-        try
-        {
-            return buildTable();
-        }
-        catch (DatabaseNullException)
-        {
-            throw;
-        }
-        catch (Exception exception)
-        {
-            throw new InvalidOperationException($"Failed to build {tableName} database table.", exception);
-        }
-    }
-
-    private void RegisterDetailRowFactory(string tableId, string rowId, Func<DatabaseRow> buildRow)
-    {
-        _detailRowFactories[GetRowKey(tableId, rowId)] = buildRow;
-    }
-
-    private void RegisterTraderAssortFactory(string tableId, string rowId, Func<DatabaseTraderAssort> buildAssort)
-    {
-        _traderAssortFactories[GetRowKey(tableId, rowId)] = buildAssort;
-    }
-
-    private DatabaseRow BuildDetailsRow(DatabaseRow row)
-    {
-        var cacheKey = GetRowKey(_selectedTableId, row.Id);
-
-        if (_detailRowCache.TryGetValue(cacheKey, out var cachedRow))
-        {
-            return cachedRow;
-        }
-
-        var detailsRow = _detailRowFactories.TryGetValue(cacheKey, out var buildRow) ? buildRow() : row;
-        _detailRowCache[cacheKey] = detailsRow;
-
-        return detailsRow;
+        _searchText = searchText;
+        UpdateFilteredRows();
+        Snackbar.Add(L("database-refreshed"), Severity.Success);
     }
 
     private async Task OpenTraderAssort(DatabaseRow row)
     {
-        if (!_traderAssortFactories.TryGetValue(GetRowKey(_selectedTableId, row.Id), out var buildAssort))
+        if (row.Assort is null)
         {
             return;
         }
 
+        _selectedTraderAssort = null;
+        _isAssortOpen = true;
+        _isAssortLoading = !row.Assort.IsValueCreated;
+        _loadingMessage = string.Format(L("database-preparing-assort-items"), row.Title);
+        await InvokeAsync(StateHasChanged);
+
         try
         {
-            var cacheKey = GetRowKey(_selectedTableId, row.Id);
-            if (!_traderAssortCache.TryGetValue(cacheKey, out var assort))
-            {
-                _selectedTraderAssort = null;
-                _isAssortOpen = true;
-                _isAssortLoading = true;
-                _loadingMessage = string.Format(L("database-preparing-assort-items"), row.Title);
-                await RenderLoadingOverlayAsync();
-
-                assort = buildAssort();
-                _traderAssortCache[cacheKey] = assort;
-            }
-
-            _selectedTraderAssort = assort;
-            _isAssortOpen = true;
+            _selectedTraderAssort = await Task.Run(() => row.Assort.Value);
         }
         catch (Exception exception)
         {
-            _loadError = GetLoadErrorMessage(exception);
+            _isAssortOpen = false;
+            Snackbar.Add(GetLoadErrorMessage(exception), Severity.Error);
         }
         finally
         {
@@ -260,15 +279,17 @@ public partial class DatabasePage
         _isAssortLoading = false;
     }
 
-    private async Task RenderLoadingOverlayAsync()
+    private async Task CopyAsync(string text)
     {
-        await InvokeAsync(StateHasChanged);
-        await Task.Delay(75);
-    }
-
-    private static string GetRowKey(string tableId, string rowId)
-    {
-        return $"{tableId}:{rowId}";
+        try
+        {
+            await JsRuntime.InvokeVoidAsync("navigator.clipboard.writeText", text);
+            Snackbar.Add(L("database-copied"), Severity.Normal);
+        }
+        catch (JSException)
+        {
+            Snackbar.Add(L("database-copy-failed"), Severity.Warning);
+        }
     }
 
     private static string GetLoadErrorMessage(Exception exception)
@@ -280,4 +301,6 @@ public partial class DatabasePage
     {
         return WebLocalizationService.GetText(key);
     }
+
+    private sealed record SelectedRowDetails(IReadOnlyList<DatabaseProperty> Properties, IReadOnlyList<DatabaseRelation> Relations);
 }

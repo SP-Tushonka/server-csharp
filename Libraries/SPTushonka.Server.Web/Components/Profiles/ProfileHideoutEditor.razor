@@ -1,0 +1,117 @@
+@using SPTarkov.Server.Web.Components.Shell
+@using SPTarkov.Server.Web.Models.Profiles
+@using SPTarkov.Server.Web.Services
+@inject WebLocalizationService WebLocalizationService
+
+<div class="profiles-editor">
+    <div class="sic-alert sic-alert-info profiles-editor-note">@L("profiles-hideout-note")</div>
+
+    <div class="spt-rows profiles-cols">
+        <div class="spt-row profiles-cols-head">
+            <span class="profiles-col">@L("profiles-hideout-area")</span>
+            <div class="spt-row-controls">
+                <span class="profiles-col profiles-col-sm">@L("profiles-level")</span>
+                <span class="profiles-col profiles-col-switch">@L("profiles-hideout-active")</span>
+            </div>
+        </div>
+        @foreach (var area in Model.HideoutAreas)
+        {
+            var original = Original.HideoutAreas.FirstOrDefault(originalArea => originalArea.Type == area.Type);
+
+            <div class="@RowClass(area, original)" @key="area.Type">
+                <div class="spt-row-titles">
+                    <span class="spt-row-label">@area.Label</span>
+                    <span class="spt-row-sub">@GetStatus(area)</span>
+                </div>
+                <div class="spt-row-controls">
+                    @if (area.Constructing)
+                    {
+                        <MudButton Variant="@(area.CompleteConstruction ? Variant.Filled : Variant.Outlined)"
+                                   Color="Color.Warning"
+                                   Size="Size.Small"
+                                   StartIcon="@Icons.Material.Filled.DoneAll"
+                                   OnClick="() => ToggleFinish(area)">
+                            @(area.CompleteConstruction ? L("profiles-hideout-finishing") : L("profiles-hideout-finish"))
+                        </MudButton>
+                        <MudButton Variant="Variant.Text"
+                                   Color="Color.Default"
+                                   Size="Size.Small"
+                                   OnClick="() => CancelBuild(area)">
+                            @L("profiles-hideout-cancel-build")
+                        </MudButton>
+                    }
+                    <MudNumericField T="int"
+                                     Value="@area.Level"
+                                     ValueChanged="value => SetLevel(area, value)"
+                                     Min="0"
+                                     Max="@area.MaxLevel"
+                                     Variant="Variant.Outlined"
+                                     Margin="Margin.Dense"
+                                     Class="profiles-col-sm"
+                                     aria-label="@($"{area.Label} {L("profiles-level")}")" />
+                    <span class="profiles-col profiles-col-switch">
+                        <SicSwitch Value="@area.Active" ValueChanged="value => SetActive(area, value)" Label="@($"{area.Label} {L("profiles-hideout-active")}")" />
+                    </span>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+@code {
+    [Parameter]
+    public required ProfileEditModel Model { get; set; }
+
+    [Parameter]
+    public required ProfileEditModel Original { get; set; }
+
+    [Parameter]
+    public EventCallback Changed { get; set; }
+
+    private string GetStatus(ProfileHideoutAreaEditModel area)
+    {
+        var status = string.Format(L("profiles-hideout-level-of"), area.Level, area.MaxLevel);
+        return area.Constructing ? $"{status} · {L("profiles-hideout-building")}" : status;
+    }
+
+    private async Task SetLevel(ProfileHideoutAreaEditModel area, int level)
+    {
+        area.Level = Math.Clamp(level, 0, area.MaxLevel);
+        await Changed.InvokeAsync();
+    }
+
+    private async Task SetActive(ProfileHideoutAreaEditModel area, bool active)
+    {
+        area.Active = active;
+        await Changed.InvokeAsync();
+    }
+
+    private async Task ToggleFinish(ProfileHideoutAreaEditModel area)
+    {
+        area.CompleteConstruction = !area.CompleteConstruction;
+        await Changed.InvokeAsync();
+    }
+
+    private async Task CancelBuild(ProfileHideoutAreaEditModel area)
+    {
+        area.Constructing = false;
+        area.CompleteConstruction = false;
+        await Changed.InvokeAsync();
+    }
+
+    private static string RowClass(ProfileHideoutAreaEditModel area, ProfileHideoutAreaEditModel? original)
+    {
+        var modified = original is null
+            || original.Level != area.Level
+            || original.Active != area.Active
+            || original.Constructing != area.Constructing
+            || area.CompleteConstruction;
+
+        return modified ? "spt-row spt-row-modified" : "spt-row";
+    }
+
+    private string L(string key)
+    {
+        return WebLocalizationService.GetText(key);
+    }
+}

@@ -1,27 +1,59 @@
 @using SPTarkov.Server.Web.Models.Database
 
-<MudPaper Elevation="0" Class="database-header spt-panel pa-5">
-    <MudStack Row AlignItems="AlignItems.Center" Justify="Justify.SpaceBetween" Class="database-header-content">
-        <MudStack Spacing="1">
-            <MudStack Row AlignItems="AlignItems.Center" Spacing="3" Class="database-title-row">
-                <MudText Typo="Typo.h3">@Table.Name</MudText>
-            </MudStack>
-            <MudText Typo="Typo.body2" Color="Color.Secondary">@Table.Description</MudText>
-        </MudStack>
+<header class="database-topbar">
+    <h1 class="database-topbar-title">Database</h1>
 
-        <MudStack Row Spacing="2" Class="database-stat-stack">
-            @foreach (var stat in Table.Stats)
+    <div class="database-table-picker">
+        <MudSelect T="string"
+                   Value="@SelectedTableId"
+                   ValueChanged="SelectedTableIdChanged"
+                   Variant="Variant.Outlined"
+                   Margin="Margin.Dense"
+                   Dense="true"
+                   AnchorOrigin="Origin.BottomLeft"
+                   aria-label="Table">
+            @foreach (var table in Tables)
             {
-                <MudPaper Elevation="0" Class="database-stat spt-panel pa-3">
-                    <MudText Typo="Typo.caption">@stat.Label</MudText>
-                    <MudText Typo="Typo.h5">@stat.Value</MudText>
-                </MudPaper>
+                <MudSelectItem T="string" Value="@table.Id">@table.Name</MudSelectItem>
             }
-        </MudStack>
-    </MudStack>
-</MudPaper>
+        </MudSelect>
+    </div>
+
+    <span class="database-muted">@StatsLine</span>
+
+    <div class="database-spacer"></div>
+
+    <span class="database-muted">Cached since @CachedSince.ToString("HH:mm")</span>
+    <button type="button"
+            class="sic-btn database-icon-button database-refresh-button"
+            aria-label="Rebuild tables"
+            title="Rebuild the tables from the live database"
+            @onclick="OnRefresh">
+        <MudIcon Icon="@Icons.Material.Filled.Refresh" Size="Size.Small" />
+    </button>
+</header>
 
 @code {
     [Parameter]
     public DatabaseTableDefinition Table { get; set; } = DatabaseTableDefinition.Empty;
+
+    [Parameter]
+    public IReadOnlyList<DatabaseTableInfo> Tables { get; set; } = [];
+
+    [Parameter]
+    public string SelectedTableId { get; set; } = string.Empty;
+
+    [Parameter]
+    public EventCallback<string> SelectedTableIdChanged { get; set; }
+
+    [Parameter]
+    public DateTime CachedSince { get; set; }
+
+    [Parameter]
+    public EventCallback OnRefresh { get; set; }
+
+    private string StatsLine
+    {
+        get { return string.Join(" · ", Table.Stats.Select(stat => stat.Label == "Locale" ? stat.Value : $"{stat.Value} {stat.Label.ToLowerInvariant()}")); }
+    }
 }

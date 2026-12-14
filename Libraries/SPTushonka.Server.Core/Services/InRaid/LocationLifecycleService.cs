@@ -100,6 +100,7 @@ public class LocationLifecycleService(
         // Backup the profile on raid start
         await backupService.InitializeAsync(cancellationToken);
 
+        profileActivityService.SetInRaid(sessionId, true);
         logger.Debug($"Starting: {request.Location}");
 
         var playerProfile = profileHelper.GetFullProfile(sessionId);
@@ -434,6 +435,7 @@ public class LocationLifecycleService(
     {
         // Clear bot loot cache
         botLootCacheService.ClearCache();
+        profileActivityService.SetInRaid(sessionId, false);
 
         var fullProfile = profileHelper.GetFullProfile(sessionId);
         var pmcProfile = fullProfile.CharacterData.PmcData;

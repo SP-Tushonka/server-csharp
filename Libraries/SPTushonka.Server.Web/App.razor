@@ -6,15 +6,17 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex, nofollow" />
-    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&amp;family=Inter:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;0,800;1,300&amp;display=swap" rel="stylesheet" />
     <link href="/_content/MudBlazor/MudBlazor.min.css" rel="stylesheet" />
-    <link href="/SPTarkov.Server.Web/css/spt-theme.css" rel="stylesheet" />
-    <link href="/SPTarkov.Server.Web/SPTushonka.Server.Web.styles.css" rel="stylesheet" />
+    <link href="/SPTarkov.Server.Web/css/spt-theme.css?v=@AssetVersion" rel="stylesheet" />
+    <link href="/SPTarkov.Server.Web/css/sic.css?v=@AssetVersion" rel="stylesheet" />
+    <link href="/SPTarkov.Server.Web/SPTushonka.Server.Web.styles.css?v=@AssetVersion" rel="stylesheet" />
     <ImportMap />
 	<HeadOutlet @rendermode="PageRenderMode" />
 </head>
 <body>
 	<Routes @rendermode="PageRenderMode" />
+    <SPTarkov.Server.Web.Components.Shell.SicReconnectModal />
     <script src="/_content/MudBlazor/MudBlazor.min.js"></script>
     <script src="/_framework/blazor.web.js"></script>
 </body>
@@ -22,6 +24,8 @@
 </html>
 
 @code {
+	// Browsers would keep using their cached stylesheets after a server update
+	private static readonly string AssetVersion = typeof(App).Assembly.ManifestModule.ModuleVersionId.ToString("N")[..8];
 
 	[CascadingParameter]
 	private HttpContext HttpContext { get; set; } = default!;

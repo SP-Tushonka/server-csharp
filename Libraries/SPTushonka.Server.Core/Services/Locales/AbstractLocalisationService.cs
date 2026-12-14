@@ -15,14 +15,29 @@ public abstract class AbstractLocalisationService<T>(ISptLogger<T> logger, Local
     private const string DefaultLocale = "en";
     private readonly FrozenDictionary<string, string> _localeFallbacks = localeService.GetLocaleFallbacks().ToFrozenDictionary();
 
+    private readonly Lock _loadLock = new();
+
     protected abstract void LoadLocales();
+
+    private void EnsureLocalesLoaded()
+    {
+        if (LocalesHydrated)
+        {
+            return;
+        }
+
+        lock (_loadLock)
+        {
+            if (!LocalesHydrated)
+            {
+                LoadLocales();
+            }
+        }
+    }
 
     public void SetServerLocaleByKey(string locale)
     {
-        if (!LocalesHydrated)
-        {
-            LoadLocales();
-        }
+        EnsureLocalesLoaded();
 
         if (LoadedLocales.ContainsKey(locale))
         {
@@ -78,20 +93,14 @@ public abstract class AbstractLocalisationService<T>(ISptLogger<T> logger, Local
     /// <returns> Generic collection of keys </returns>
     public IEnumerable<string> GetLocaleKeys()
     {
-        if (!LocalesHydrated)
-        {
-            LoadLocales();
-        }
+        EnsureLocalesLoaded();
 
         return LoadedLocales["en"].Value?.Keys ?? Enumerable.Empty<string>();
     }
 
     public string GetLocalisedValue(string key)
     {
-        if (!LocalesHydrated)
-        {
-            LoadLocales();
-        }
+        EnsureLocalesLoaded();
 
         // get loaded locales for set key
         if (!LoadedLocales.TryGetValue(ServerLocale, out var locales))

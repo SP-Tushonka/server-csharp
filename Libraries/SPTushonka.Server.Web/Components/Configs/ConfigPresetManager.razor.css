@@ -1,0 +1,299 @@
+.config-preset-manager {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 28px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.config-preset-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 12px;
+}
+
+.config-preset-header-text {
+    flex: 1 1 360px;
+}
+
+.config-preset-title {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 800;
+}
+
+.config-preset-subtitle {
+    max-width: 640px;
+    margin: 6px 0 0;
+    color: #a1a1aa;
+    font-size: 13px;
+}
+
+.config-preset-filter-count {
+    margin-left: 4px;
+    color: #8b8b94;
+    font-weight: 500;
+}
+
+.config-preset-import[aria-disabled="true"],
+.config-preset-actions a[aria-disabled="true"] {
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+.config-preset-create,
+.config-preset-rename {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.config-preset-name-input {
+    width: 220px;
+    background: #16161b;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.config-preset-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
+    align-items: stretch;
+    gap: 14px;
+}
+
+.config-preset-card {
+    min-width: 0;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    border: 1px solid #26262c;
+    border-radius: 12px;
+    background: #111115;
+}
+
+.config-preset-card-on {
+    border-color: #3f3a1e;
+}
+
+.config-preset-card-drift {
+    border-color: #5c2d12;
+}
+
+.config-preset-card-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.config-preset-card-titles {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.config-preset-card-name {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.config-preset-card-name-button {
+    display: block;
+    max-width: 100%;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    background: transparent;
+    color: #ececf1;
+    font: inherit;
+    text-align: left;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    cursor: text;
+}
+
+.config-preset-card-name-button:hover {
+    color: #fde68a;
+}
+
+.config-preset-card-meta {
+    margin: 4px 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    color: #a1a1aa;
+    font-size: 12px;
+}
+
+.config-preset-card-separator {
+    color: #3f3f46;
+}
+
+.config-preset-order {
+    display: inline-flex;
+    gap: 2px;
+}
+
+.config-preset-icon-button {
+    width: 28px;
+    height: 28px;
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: #a1a1aa;
+    cursor: pointer;
+}
+
+.config-preset-icon-button:hover:not(:disabled) {
+    background: #1f1f25;
+    color: #ececf1;
+}
+
+.config-preset-icon-button:disabled {
+    color: #3f3f46;
+    cursor: default;
+}
+
+.config-preset-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.config-preset-chip {
+    height: 26px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0 10px;
+    border: 1px solid #2e2e35;
+    border-radius: 999px;
+    background: #16161b;
+    color: #ececf1;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.config-preset-chip:hover:not(:disabled) {
+    border-color: #a16207;
+    color: #fde68a;
+}
+
+.config-preset-chip-count {
+    color: #8b8b94;
+    font-weight: 500;
+}
+
+.config-preset-none {
+    margin: 0;
+    color: #8b8b94;
+    font-size: 13px;
+}
+
+.config-preset-changes {
+    margin: 0;
+    padding: 10px 12px;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    border: 1px solid #1f1f25;
+    border-radius: 8px;
+    background: #0e0e12;
+    font-family: Consolas, "JetBrains Mono", "Liberation Mono", monospace;
+    font-size: 12px;
+}
+
+.config-preset-change {
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.config-preset-change-path {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    color: #c4c4cc;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.config-preset-change-from,
+.config-preset-change-arrow {
+    color: #8b8b94;
+}
+
+.config-preset-change-from,
+.config-preset-change-to {
+    max-width: 30%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.config-preset-change-to {
+    color: #fde68a;
+}
+
+.config-preset-remove {
+    width: 24px;
+    height: 24px;
+}
+
+.config-preset-remove:hover:not(:disabled) {
+    color: #fca5a5;
+}
+
+.config-preset-change ::deep .config-preset-drift-icon {
+    color: #fdba74;
+}
+
+.config-preset-more {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #8b8b94;
+    font: inherit;
+    font-family: Inter, system-ui, sans-serif;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.config-preset-more:hover {
+    color: #fde68a;
+}
+
+.config-preset-drift {
+    padding: 8px 12px;
+    border: 1px solid #5c2d12;
+    border-radius: 8px;
+    background: #1a0f08;
+    color: #fdba74;
+    font-size: 12px;
+}
+
+.config-preset-actions {
+    margin-top: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+@media (max-width: 700px) {
+    .config-preset-cards {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

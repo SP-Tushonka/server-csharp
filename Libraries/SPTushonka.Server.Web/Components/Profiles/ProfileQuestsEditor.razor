@@ -1,0 +1,652 @@
+@using SPTarkov.Server.Core.Models.Enums
+@using SPTarkov.Server.Web.Models.Profiles
+@using SPTarkov.Server.Web.Services
+@inject QuestCatalogService QuestCatalogService
+@inject WebLocalizationService WebLocalizationService
+
+<div class="quests">
+    <div class="quests-main">
+        <div class="quests-toolbar">
+            <label class="sic-search quests-search">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+                <span class="sic-visually-hidden">@L("profiles-quests-find")</span>
+                <input type="search" placeholder="@L("profiles-quests-find")" @bind="_search" @bind:event="oninput" />
+            </label>
+            <button type="button" class="quests-switch" role="switch" aria-checked="@(_showUnseen ? "true" : "false")" @onclick="() => _showUnseen = !_showUnseen">
+                <span class="quests-switch-track" aria-hidden="true"><span class="quests-switch-thumb"></span></span>
+                @L("profiles-quests-unseen")
+            </button>
+        </div>
+
+        <div class="quests-traders" role="group" aria-label="@L("profiles-quests-traders")">
+            @foreach (var trader in TraderSummaries)
+            {
+                var active = _trader == trader.Info.Id;
+                <button type="button" class="@(active ? "quests-trader quests-trader-active" : "quests-trader")" aria-pressed="@(active ? "true" : "false")" @key="trader.Info.Id" @onclick="() => ToggleTrader(trader.Info.Id)">
+                    @if (trader.Info.Avatar != null)
+                    {
+                        <img src="@trader.Info.Avatar.TrimStart('/')" alt="" loading="lazy" />
+                    }
+                    <span class="quests-trader-name">@trader.Info.Name</span>
+                    <span class="quests-bar" aria-hidden="true"><span style="@($"width: {Percent(trader.Done, trader.Total)}%")"></span></span>
+                    <span class="quests-trader-count">@($"{trader.Done} / {trader.Total}")</span>
+                </button>
+            }
+        </div>
+
+        <div class="quests-statuses" role="group" aria-label="@L("profiles-quests-status")">
+            @foreach (var status in StatusFilters)
+            {
+                var active = _status == status;
+                <button type="button" class="@(active ? "quests-chip quests-chip-active" : "quests-chip")" aria-pressed="@(active ? "true" : "false")" @key="status" @onclick="() => _status = status">
+                    <span class="@($"quests-dot quests-dot-{status?.ToString().ToLowerInvariant()}")" aria-hidden="true"></span>
+                    @StatusLabel(status)
+                    <span class="quests-chip-count">@StatusCount(status).ToString("N0")</span>
+                </button>
+            }
+        </div>
+
+        @if (Groups.Count == 0)
+        {
+            <p class="sic-muted">@L("profiles-quest-no-match")</p>
+        }
+
+        @foreach (var group in Groups)
+        {
+            var open = IsOpen(group.Trader.Id);
+            <section class="quests-group" @key="group.Trader.Id" aria-label="@group.Trader.Name">
+                <div class="quests-group-head">
+                    <button type="button" class="quests-group-toggle" aria-expanded="@(open ? "true" : "false")" @onclick="() => ToggleGroup(group.Trader.Id)">
+                        @if (group.Trader.Avatar != null)
+                        {
+                            <img src="@group.Trader.Avatar.TrimStart('/')" alt="" loading="lazy" />
+                        }
+                        <strong>@group.Trader.Name</strong>
+                        <span class="sic-faint">@string.Format(L("profiles-quests-group-meta"), group.Quests.Count(quest => quest.Status == QuestStatusEnum.Success), group.Quests.Count, group.Quests.Count(quest => quest.Status is QuestStatusEnum.Started or QuestStatusEnum.AvailableForFinish))</span>
+                        <svg class="@(open ? "quests-chevron quests-chevron-open" : "quests-chevron")" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+                    </button>
+                    @if (open)
+                    {
+                        <button type="button" class="sic-btn sic-btn-small" @onclick="() => PickAll(group.Quests)">@L("profiles-quests-select-all")</button>
+                    }
+                </div>
+                @if (open)
+                {
+                    @foreach (var quest in group.Quests)
+                    {
+                        var info = Info(quest);
+                        var picked = _picked.Contains(quest.Id);
+                        <div class="@RowClass(quest)" @key="quest.Id">
+                            <button type="button" class="@(picked ? "quests-check quests-check-on" : "quests-check")" role="checkbox" aria-checked="@(picked ? "true" : "false")" aria-label="@string.Format(L("profiles-quests-pick"), quest.Label)" @onclick="() => TogglePick(quest.Id)">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>
+                            </button>
+                            <button type="button" class="quests-row-main" @onclick="() => Select(quest.Id)">
+                                <span class="quests-row-text">
+                                    <span class="quests-row-name">@quest.Label</span>
+                                    <span class="quests-row-sub">@RowSubtitle(quest, info)</span>
+                                </span>
+                                <span class="quests-row-map">@(string.IsNullOrEmpty(info?.Location) ? L("profiles-quests-any-map") : info.Location)</span>
+                                <span class="quests-row-level">@string.Format(L("profiles-quests-level-short"), info?.MinLevel ?? 1)</span>
+                                <span class="quests-row-progress">
+                                    <span class="quests-bar" aria-hidden="true"><span class="@(Display(quest.Status) == QuestDisplay.Failed ? "quests-bar-failed" : null)" style="@($"width: {ProgressPercent(quest, info)}%")"></span></span>
+                                    <span class="sic-faint">@ProgressText(quest, info)</span>
+                                </span>
+                                <span class="@($"quests-pill quests-pill-{Display(quest.Status).ToString().ToLowerInvariant()}")">@StatusLabel(Display(quest.Status))</span>
+                            </button>
+                        </div>
+                    }
+                }
+            </section>
+        }
+
+        @if (_picked.Count > 0)
+        {
+            <div class="quests-bulk" role="region" aria-label="@L("profiles-quests-selected-region")">
+                <strong>@string.Format(L("profiles-quests-selected"), _picked.Count)</strong>
+                <span class="quests-bulk-space"></span>
+                <button type="button" class="sic-btn" @onclick="() => Bulk(QuestStatusEnum.AvailableForStart)">@L("profiles-quests-make-available")</button>
+                <button type="button" class="sic-btn" @onclick="() => Bulk(QuestStatusEnum.AvailableForFinish)">@L("profiles-quests-mark-ready")</button>
+                <button type="button" class="sic-btn sic-btn-primary" @onclick="() => Bulk(QuestStatusEnum.Success)">@L("profiles-quests-complete")</button>
+                <button type="button" class="sic-btn" @onclick="() => Bulk(QuestStatusEnum.Started)">@L("profiles-quests-reset")</button>
+                <button type="button" class="quests-icon-btn" aria-label="@L("profiles-quests-clear-selection")" @onclick="() => _picked.Clear()">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+                </button>
+            </div>
+        }
+    </div>
+
+    <aside class="quests-panel" aria-label="@L("profiles-quests-details")">
+        @if (Selected == null || SelectedInfo == null)
+        {
+            <p class="sic-muted">@L("profiles-quests-pick-hint")</p>
+        }
+        else
+        {
+            var quest = Selected;
+            var info = SelectedInfo;
+            var trader = QuestCatalogService.Trader(info.TraderId);
+            <div class="quests-hero">
+                @if (info.Image != null)
+                {
+                    <img class="quests-hero-image" src="@info.Image" alt="" onerror="this.style.display='none'" />
+                }
+                <span class="quests-hero-trader">
+                    @if (trader.Avatar != null)
+                    {
+                        <img src="@trader.Avatar.TrimStart('/')" alt="" />
+                    }
+                    @trader.Name
+                </span>
+            </div>
+            <div class="quests-panel-title">
+                <h2>@quest.Label</h2>
+                <span class="sic-faint">@PanelSubtitle(info)</span>
+            </div>
+
+            <div class="quests-states" role="radiogroup" aria-label="@L("profiles-quests-status")">
+                @foreach (var state in PanelStates)
+                {
+                    var on = Display(quest.Status) == state;
+                    <button type="button" role="radio" aria-checked="@(on ? "true" : "false")" class="@(on ? "quests-state quests-state-on" : "quests-state")" @key="state" @onclick="() => SetStatus(quest, Status(state))">@StatusLabel(state)</button>
+                }
+            </div>
+
+            @if (info.Objectives.Count > 0)
+            {
+                <section class="quests-section">
+                    <h3 class="sic-section-title">@L("profiles-quests-objectives")</h3>
+                    @foreach (var objective in info.Objectives)
+                    {
+                        var value = Value(quest, objective);
+                        var done = quest.Done.Contains(objective.Id);
+                        <div class="quests-objective" @key="objective.Id">
+                            <button type="button" class="@(done ? "quests-check quests-check-done" : "quests-check")" role="checkbox" aria-checked="@(done ? "true" : "false")" aria-label="@L("profiles-quests-objective-done")" @onclick="() => ToggleDone(quest, objective)">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>
+                            </button>
+                            <span class="quests-objective-text">
+                                <span>@objective.Text</span>
+                                <span class="quests-bar" aria-hidden="true"><span style="@($"width: {Percent(done ? objective.Target : value, objective.Target)}%")"></span></span>
+                            </span>
+                            @if (objective.Target > 1)
+                            {
+                                <span class="quests-stepper">
+                                    <button type="button" aria-label="@L("profiles-quests-less")" @onclick="() => SetProgress(quest, objective, value - 1)">−</button>
+                                    <span>@($"{value} / {objective.Target}")</span>
+                                    <button type="button" aria-label="@L("profiles-quests-more")" @onclick="() => SetProgress(quest, objective, value + 1)">+</button>
+                                </span>
+                            }
+                        </div>
+                    }
+                </section>
+            }
+
+            <section class="quests-section">
+                <h3 class="sic-section-title">@L("profiles-quests-rewards")</h3>
+                <div class="quests-reward-chips">
+                    @if (info.Rewards.Experience > 0)
+                    {
+                        <span class="quests-reward-chip quests-reward-xp">@string.Format(L("profiles-quests-reward-xp"), info.Rewards.Experience.ToString("N0"))</span>
+                    }
+                    @foreach (var standing in info.Rewards.Standing)
+                    {
+                        <span class="quests-reward-chip quests-reward-standing">@($"{QuestCatalogService.Trader(standing.TraderId).Name} {standing.Value:+0.##;-0.##}")</span>
+                    }
+                    @if (info.Rewards.OfferUnlocks > 0)
+                    {
+                        <span class="quests-reward-chip">@string.Format(L("profiles-quests-reward-offers"), info.Rewards.OfferUnlocks, trader.Name)</span>
+                    }
+                </div>
+                @if (info.Rewards.Items.Count > 0)
+                {
+                    <div class="quests-reward-items">
+                        @foreach (var item in info.Rewards.Items)
+                        {
+                            <span class="@($"quests-reward-item inv-bg-{item.Background.ToLowerInvariant()}")" title="@item.Name" style="@($"width: {item.Width * RewardCell + 1}px; height: {item.Height * RewardCell + 1}px")">
+                                @if (item.IconUrl != null)
+                                {
+                                    <img src="@item.IconUrl" alt="@item.Name" loading="lazy" />
+                                }
+                                else
+                                {
+                                    <span class="quests-reward-name">@(string.IsNullOrWhiteSpace(item.ShortName) ? item.Name : item.ShortName)</span>
+                                }
+                                @if (item.Count > 1)
+                                {
+                                    <span class="quests-reward-count">@item.Count.ToString("N0")</span>
+                                }
+                            </span>
+                        }
+                    </div>
+                }
+            </section>
+
+            @if (info.Needs.Count > 0 || info.Unlocks.Count > 0)
+            {
+                <div class="quests-chain">
+                    <section>
+                        <h3 class="sic-section-title">@L("profiles-quests-needs")</h3>
+                        @foreach (var id in info.Needs)
+                        {
+                            @ChainLink(id)
+                        }
+                    </section>
+                    <section>
+                        <h3 class="sic-section-title">@L("profiles-quests-unlocks")</h3>
+                        @foreach (var id in info.Unlocks)
+                        {
+                            @ChainLink(id)
+                        }
+                    </section>
+                </div>
+            }
+
+            <div class="quests-actions">
+                <button type="button" class="quests-switch quests-switch-wide" role="switch" aria-checked="@(Model.SendQuestRewards ? "true" : "false")" @onclick="ToggleRewards">
+                    <span class="quests-switch-text">
+                        <span>@L("profiles-quests-send-rewards")</span>
+                        <span class="sic-faint">@L("profiles-quests-send-rewards-hint")</span>
+                    </span>
+                    <span class="quests-switch-track" aria-hidden="true"><span class="quests-switch-thumb"></span></span>
+                </button>
+                <button type="button" class="sic-btn sic-btn-primary" disabled="@(quest.Status == QuestStatusEnum.Success)" @onclick="() => SetStatus(quest, QuestStatusEnum.Success)">@string.Format(L("profiles-quests-complete-one"), quest.Label)</button>
+                @if (info.Needs.Count > 0)
+                {
+                    <button type="button" class="sic-btn" @onclick="() => CompleteWithNeeds(quest)">@L("profiles-quests-complete-chain")</button>
+                }
+                <div class="quests-actions-row">
+                    <button type="button" class="sic-btn" @onclick="() => SetStatus(quest, QuestStatusEnum.Started)">@L("profiles-quests-reset-progress")</button>
+                    @if (quest.Removed)
+                    {
+                        <button type="button" class="sic-btn" @onclick="() => SetRemoved(quest, false)">@L("profiles-quests-undo-remove")</button>
+                    }
+                    else
+                    {
+                        <button type="button" class="sic-btn sic-btn-danger" disabled="@(!quest.InProfile)" @onclick="() => SetRemoved(quest, true)">@L("profiles-quests-remove")</button>
+                    }
+                </div>
+            </div>
+        }
+    </aside>
+</div>
+
+@code {
+    private const int RewardCell = 40;
+    private static readonly QuestDisplay?[] StatusFilters = [null, QuestDisplay.Locked, QuestDisplay.Available, QuestDisplay.Started, QuestDisplay.Ready, QuestDisplay.Completed, QuestDisplay.Failed];
+    private static readonly QuestDisplay[] PanelStates = [QuestDisplay.Locked, QuestDisplay.Available, QuestDisplay.Started, QuestDisplay.Ready, QuestDisplay.Completed, QuestDisplay.Failed];
+
+    private string? _search;
+    private string? _trader;
+    private QuestDisplay? _status;
+    private bool _showUnseen;
+    private string? _selectedId;
+    private readonly HashSet<string> _picked = [];
+    private readonly HashSet<string> _opened = [];
+    private readonly HashSet<string> _closed = [];
+
+    [Parameter]
+    public required ProfileEditModel Model { get; set; }
+
+    [Parameter]
+    public EventCallback Changed { get; set; }
+
+    private enum QuestDisplay
+    {
+        Locked,
+        Available,
+        Started,
+        Ready,
+        Completed,
+        Failed,
+    }
+
+    private sealed record TraderSummary(QuestTraderInfo Info, int Done, int Total);
+
+    private sealed record QuestGroup(QuestTraderInfo Trader, List<ProfileQuestEditModel> Quests);
+
+    // The list would be empty for a profile that has no quests yet
+    protected override void OnInitialized()
+    {
+        _showUnseen = !Model.Quests.Any(quest => quest.InProfile);
+    }
+
+    private ProfileQuestEditModel? Selected => _selectedId == null ? null : Model.Quests.FirstOrDefault(quest => quest.Id == _selectedId);
+
+    private QuestInfo? SelectedInfo => Selected == null ? null : Info(Selected);
+
+    private IEnumerable<TraderSummary> TraderSummaries =>
+        Model
+            .Quests.GroupBy(quest => Info(quest)?.TraderId ?? string.Empty)
+            .Where(group => group.Key.Length > 0)
+            .Select(group => new TraderSummary(QuestCatalogService.Trader(group.Key), group.Count(quest => quest.Status == QuestStatusEnum.Success), group.Count()))
+            .OrderBy(trader => trader.Info.Name);
+
+    // The status chips count these, so the chosen status must not filter here
+    private IEnumerable<ProfileQuestEditModel> Scoped =>
+        Model.Quests.Where(quest =>
+            (_showUnseen || quest.InProfile || IsTouched(quest))
+            && (_trader == null || Info(quest)?.TraderId == _trader)
+            && Matches(quest)
+        );
+
+    private List<QuestGroup> Groups =>
+        Scoped
+            .Where(quest => _status == null || Display(quest.Status) == _status)
+            .GroupBy(quest => Info(quest)?.TraderId ?? string.Empty)
+            .Select(group => new QuestGroup(QuestCatalogService.Trader(group.Key), group.OrderBy(quest => Info(quest)?.MinLevel ?? 0).ThenBy(quest => quest.Label).ToList()))
+            .OrderBy(group => group.Trader.Name)
+            .ToList();
+
+    private bool Matches(ProfileQuestEditModel quest)
+    {
+        if (string.IsNullOrWhiteSpace(_search))
+        {
+            return true;
+        }
+
+        var search = _search.Trim();
+        var info = Info(quest);
+        return quest.Label.Contains(search, StringComparison.OrdinalIgnoreCase)
+            || quest.Id == search
+            || info?.Location.Contains(search, StringComparison.OrdinalIgnoreCase) == true
+            || info?.Objectives.Any(objective => objective.Text.Contains(search, StringComparison.OrdinalIgnoreCase)) == true;
+    }
+
+    private bool IsOpen(string traderId)
+    {
+        if (_closed.Contains(traderId))
+        {
+            return false;
+        }
+
+        if (_opened.Contains(traderId) || _trader == traderId || _status != null || !string.IsNullOrWhiteSpace(_search))
+        {
+            return true;
+        }
+
+        return Model.Quests.Any(quest => Info(quest)?.TraderId == traderId && quest.Status is QuestStatusEnum.Started or QuestStatusEnum.AvailableForFinish);
+    }
+
+    private void ToggleGroup(string traderId)
+    {
+        if (IsOpen(traderId))
+        {
+            _opened.Remove(traderId);
+            _closed.Add(traderId);
+        }
+        else
+        {
+            _closed.Remove(traderId);
+            _opened.Add(traderId);
+        }
+    }
+
+    private void ToggleTrader(string traderId)
+    {
+        _trader = _trader == traderId ? null : traderId;
+    }
+
+    private void TogglePick(string questId)
+    {
+        if (!_picked.Remove(questId))
+        {
+            _picked.Add(questId);
+        }
+    }
+
+    private void PickAll(IEnumerable<ProfileQuestEditModel> quests)
+    {
+        _picked.UnionWith(quests.Select(quest => quest.Id));
+    }
+
+    private void Select(string questId)
+    {
+        _selectedId = questId;
+    }
+
+    private async Task Bulk(QuestStatusEnum status)
+    {
+        foreach (var quest in Model.Quests.Where(quest => _picked.Contains(quest.Id)))
+        {
+            Apply(quest, status);
+        }
+
+        _picked.Clear();
+        await Changed.InvokeAsync();
+    }
+
+    private async Task SetStatus(ProfileQuestEditModel quest, QuestStatusEnum status)
+    {
+        Apply(quest, status);
+        await Changed.InvokeAsync();
+    }
+
+    private void Apply(ProfileQuestEditModel quest, QuestStatusEnum status)
+    {
+        quest.Status = status;
+        quest.Removed = false;
+        var info = Info(quest);
+        if (info == null)
+        {
+            return;
+        }
+
+        if (status is QuestStatusEnum.AvailableForFinish or QuestStatusEnum.Success)
+        {
+            quest.Done = [.. info.Objectives.Select(objective => objective.Id)];
+            quest.Progress = info.Objectives.Where(objective => objective.Target > 1).ToDictionary(objective => objective.Id, objective => objective.Target);
+        }
+        else if (status is QuestStatusEnum.Started or QuestStatusEnum.AvailableForStart or QuestStatusEnum.Locked)
+        {
+            quest.Done = [];
+            quest.Progress = [];
+        }
+    }
+
+    private async Task CompleteWithNeeds(ProfileQuestEditModel quest)
+    {
+        var pending = new Stack<string>([quest.Id]);
+        var seen = new HashSet<string>();
+        while (pending.Count > 0)
+        {
+            var id = pending.Pop();
+            if (!seen.Add(id))
+            {
+                continue;
+            }
+
+            var target = Model.Quests.FirstOrDefault(entry => entry.Id == id);
+            if (target == null || target.Status == QuestStatusEnum.Success)
+            {
+                continue;
+            }
+
+            Apply(target, QuestStatusEnum.Success);
+            foreach (var need in Info(target)?.Needs ?? [])
+            {
+                pending.Push(need);
+            }
+        }
+
+        await Changed.InvokeAsync();
+    }
+
+    private async Task SetRemoved(ProfileQuestEditModel quest, bool removed)
+    {
+        quest.Removed = removed;
+        await Changed.InvokeAsync();
+    }
+
+    private async Task ToggleRewards()
+    {
+        Model.SendQuestRewards = !Model.SendQuestRewards;
+        await Changed.InvokeAsync();
+    }
+
+    private async Task SetProgress(ProfileQuestEditModel quest, QuestObjectiveInfo objective, int value)
+    {
+        value = Math.Clamp(value, 0, objective.Target);
+        quest.Progress[objective.Id] = value;
+        if (value >= objective.Target)
+        {
+            quest.Done.Add(objective.Id);
+        }
+        else
+        {
+            quest.Done.Remove(objective.Id);
+        }
+
+        await Changed.InvokeAsync();
+    }
+
+    private async Task ToggleDone(ProfileQuestEditModel quest, QuestObjectiveInfo objective)
+    {
+        if (quest.Done.Remove(objective.Id))
+        {
+            if (objective.Target > 1)
+            {
+                quest.Progress[objective.Id] = Math.Min(Value(quest, objective), objective.Target - 1);
+            }
+        }
+        else
+        {
+            quest.Done.Add(objective.Id);
+            if (objective.Target > 1)
+            {
+                quest.Progress[objective.Id] = objective.Target;
+            }
+        }
+
+        await Changed.InvokeAsync();
+    }
+
+    private RenderFragment ChainLink(string questId) => __builder =>
+    {
+        var linked = Model.Quests.FirstOrDefault(quest => quest.Id == questId);
+        var label = linked?.Label ?? QuestCatalogService.Quests.GetValueOrDefault(questId)?.Name ?? questId;
+        var display = linked == null ? QuestDisplay.Locked : Display(linked.Status);
+        <button type="button" class="quests-link" @key="questId" @onclick="() => Select(questId)">
+            <span class="@($"quests-dot quests-dot-{display.ToString().ToLowerInvariant()}")" aria-hidden="true"></span>
+            @label
+        </button>
+    };
+
+    private QuestInfo? Info(ProfileQuestEditModel quest)
+    {
+        return QuestCatalogService.Quests.GetValueOrDefault(quest.Id);
+    }
+
+    private static int Value(ProfileQuestEditModel quest, QuestObjectiveInfo objective)
+    {
+        return quest.Progress.GetValueOrDefault(objective.Id);
+    }
+
+    private bool IsTouched(ProfileQuestEditModel quest)
+    {
+        return quest.Status != QuestStatusEnum.Locked || quest.Progress.Count > 0 || quest.Done.Count > 0;
+    }
+
+    private int StatusCount(QuestDisplay? status)
+    {
+        return status == null ? Scoped.Count() : Scoped.Count(quest => Display(quest.Status) == status);
+    }
+
+    private static QuestDisplay Display(QuestStatusEnum status)
+    {
+        return status switch
+        {
+            QuestStatusEnum.AvailableForStart => QuestDisplay.Available,
+            QuestStatusEnum.Started => QuestDisplay.Started,
+            QuestStatusEnum.AvailableForFinish => QuestDisplay.Ready,
+            QuestStatusEnum.Success => QuestDisplay.Completed,
+            QuestStatusEnum.Fail or QuestStatusEnum.FailRestartable or QuestStatusEnum.MarkedAsFailed or QuestStatusEnum.Expired => QuestDisplay.Failed,
+            _ => QuestDisplay.Locked,
+        };
+    }
+
+    private static QuestStatusEnum Status(QuestDisplay display)
+    {
+        return display switch
+        {
+            QuestDisplay.Available => QuestStatusEnum.AvailableForStart,
+            QuestDisplay.Started => QuestStatusEnum.Started,
+            QuestDisplay.Ready => QuestStatusEnum.AvailableForFinish,
+            QuestDisplay.Completed => QuestStatusEnum.Success,
+            QuestDisplay.Failed => QuestStatusEnum.Fail,
+            _ => QuestStatusEnum.Locked,
+        };
+    }
+
+    private string StatusLabel(QuestDisplay? status)
+    {
+        return L(status == null ? "profiles-quest-all" : $"profiles-quests-state-{status.Value.ToString().ToLowerInvariant()}");
+    }
+
+    private string RowSubtitle(ProfileQuestEditModel quest, QuestInfo? info)
+    {
+        if (quest.Removed)
+        {
+            return L("profiles-quests-removed-on-save");
+        }
+
+        if (!quest.InProfile && IsTouched(quest))
+        {
+            return L("profiles-quests-added-on-save");
+        }
+
+        if (!quest.InProfile)
+        {
+            return L("profiles-quests-not-in-profile");
+        }
+
+        return info?.Objectives.FirstOrDefault()?.Text ?? quest.Id;
+    }
+
+    private string PanelSubtitle(QuestInfo info)
+    {
+        var map = string.IsNullOrEmpty(info.Location) ? L("profiles-quests-any-map") : info.Location;
+        return string.Format(L("profiles-quests-panel-meta"), map, info.MinLevel, info.Side);
+    }
+
+    private static int ProgressPercent(ProfileQuestEditModel quest, QuestInfo? info)
+    {
+        var total = info?.Objectives.Sum(objective => objective.Target) ?? 0;
+        return total == 0 ? 0 : Percent(Achieved(quest, info!), total);
+    }
+
+    private static string ProgressText(ProfileQuestEditModel quest, QuestInfo? info)
+    {
+        var total = info?.Objectives.Sum(objective => objective.Target) ?? 0;
+        return total == 0 ? string.Empty : $"{Achieved(quest, info!)} / {total}";
+    }
+
+    private static int Achieved(ProfileQuestEditModel quest, QuestInfo info)
+    {
+        return info.Objectives.Sum(objective => quest.Done.Contains(objective.Id) ? objective.Target : Math.Min(Value(quest, objective), objective.Target));
+    }
+
+    private static int Percent(int value, int total)
+    {
+        return total <= 0 ? 0 : Math.Clamp(value * 100 / total, 0, 100);
+    }
+
+    private string RowClass(ProfileQuestEditModel quest)
+    {
+        var classes = "quests-row";
+        if (quest.Id == _selectedId)
+        {
+            classes += " quests-row-selected";
+        }
+
+        if (quest.Removed)
+        {
+            classes += " quests-row-removed";
+        }
+
+        return classes;
+    }
+
+    private string L(string key)
+    {
+        return WebLocalizationService.GetText(key);
+    }
+}

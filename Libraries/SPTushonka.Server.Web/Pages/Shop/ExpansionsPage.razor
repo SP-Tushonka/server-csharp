@@ -12,6 +12,9 @@
 @inject IJSRuntime JS
 
 @layout EmptyLayout
+@* The game opens this page without signing in. The token in the address identifies the player. *@
+@attribute [AllowAnonymous]
+@attribute [AllowStartingPassword]
 
 <HeadContent>
     @* The shop stylesheet, extracted and de-scoped by Tools/import-shop-styles.py. The components

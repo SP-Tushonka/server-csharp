@@ -10,9 +10,25 @@ public sealed class ProfileQuestEditModel
 
     public QuestStatusEnum Status { get; set; }
 
-    public bool IsNew { get; set; }
+    /// <summary>
+    ///     False for quests the profile has never seen, which are listed as locked
+    /// </summary>
+    public bool InProfile { get; set; }
 
-    public ProfileQuestEditAction PendingAction { get; set; }
+    /// <summary>
+    ///     Remove the quest from the profile on save
+    /// </summary>
+    public bool Removed { get; set; }
+
+    /// <summary>
+    ///     Counter value per objective condition id
+    /// </summary>
+    public Dictionary<string, int> Progress { get; set; } = [];
+
+    /// <summary>
+    ///     Objective condition ids the profile marks complete
+    /// </summary>
+    public HashSet<string> Done { get; set; } = [];
 
     public ProfileQuestEditModel Clone()
     {
@@ -21,15 +37,10 @@ public sealed class ProfileQuestEditModel
             Id = Id,
             Label = Label,
             Status = Status,
-            IsNew = IsNew,
-            PendingAction = PendingAction,
+            InProfile = InProfile,
+            Removed = Removed,
+            Progress = new Dictionary<string, int>(Progress),
+            Done = [.. Done],
         };
     }
-}
-
-public enum ProfileQuestEditAction
-{
-    None,
-    AvailableForFinish,
-    Restart,
 }

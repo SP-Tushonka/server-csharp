@@ -1,0 +1,50 @@
+@using SPTarkov.Server.Web.Services
+@inject WebLocalizationService WebLocalizationService
+
+@* Blazor finds this dialog by its id and replaces its own connection overlay with it. Its state classes pick which block shows *@
+<script type="module" src="/SPTarkov.Server.Web/js/sic-reconnect.js"></script>
+
+<dialog id="components-reconnect-modal" class="sic-reconnect" aria-labelledby="sic-reconnect-title" data-nosnippet>
+    <div class="sic-reconnect-card">
+        <span class="sic-reconnect-logo" aria-hidden="true">SIC</span>
+
+        <div class="sic-reconnect-state sic-reconnect-when-trying">
+            <span class="sic-reconnect-spinner" aria-hidden="true"></span>
+            <h2 id="sic-reconnect-title" class="sic-reconnect-title">@L("reconnect-trying-title")</h2>
+            <p class="sic-reconnect-text">@L("reconnect-trying-text")</p>
+            <p class="sic-reconnect-text sic-reconnect-when-retrying">@L("reconnect-retrying-before")<span id="components-seconds-to-next-attempt"></span>@L("reconnect-retrying-after")</p>
+        </div>
+
+        <div class="sic-reconnect-state sic-reconnect-when-failed">
+            <h2 class="sic-reconnect-title">@L("reconnect-failed-title")</h2>
+            <p class="sic-reconnect-text">@L("reconnect-failed-text")</p>
+            <div class="sic-reconnect-actions">
+                <button type="button" id="components-reconnect-button" class="sic-btn sic-btn-primary">@L("reconnect-retry")</button>
+                <button type="button" class="sic-btn sic-reconnect-reload">@L("reconnect-reload")</button>
+            </div>
+        </div>
+
+        <div class="sic-reconnect-state sic-reconnect-when-paused">
+            <h2 class="sic-reconnect-title">@L("reconnect-paused-title")</h2>
+            <p class="sic-reconnect-text">@L("reconnect-paused-text")</p>
+            <div class="sic-reconnect-actions">
+                <button type="button" id="components-resume-button" class="sic-btn sic-btn-primary">@L("reconnect-resume")</button>
+            </div>
+        </div>
+
+        <div class="sic-reconnect-state sic-reconnect-when-ended">
+            <h2 class="sic-reconnect-title">@L("reconnect-ended-title")</h2>
+            <p class="sic-reconnect-text">@L("reconnect-ended-text")</p>
+            <div class="sic-reconnect-actions">
+                <button type="button" class="sic-btn sic-btn-primary sic-reconnect-reload">@L("reconnect-reload")</button>
+            </div>
+        </div>
+    </div>
+</dialog>
+
+@code {
+    private string L(string key)
+    {
+        return WebLocalizationService.GetText(key);
+    }
+}

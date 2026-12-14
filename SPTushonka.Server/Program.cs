@@ -178,7 +178,7 @@ public static class Program
     {
         Console.OutputEncoding = Encoding.UTF8;
 
-        var configuration = await ConfigLoader.Initialize(_earlyLogger!, startupCancellation.Token);
+        var configuration = await ConfigLoader.Initialize(true, _earlyLogger!, startupCancellation.Token);
         var earlyServiceProvider = ProgramHelpers.CreateEarlySptProvider(loggerFactory, configuration, ProgramStatics.MODS());
 
         if (!ProgramStatics.DEBUG())
@@ -242,6 +242,8 @@ public static class Program
 
         // Configure Kestrel WS options and Handle fallback requests
         ConfigureWebApp(app);
+
+        app.ApplyConfigPresetsBeforeModsLoad();
 
         await app.Services.RunPreSptLoadCallbacks(_earlyLogger!, cancellationToken);
 

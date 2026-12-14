@@ -1,0 +1,154 @@
+@using SPTarkov.Server.Web.Components.Shell
+@using SPTarkov.Server.Web.Models.Profiles
+@using SPTarkov.Server.Web.Services
+@inject WebLocalizationService WebLocalizationService
+
+<div class="profiles-editor">
+    <div class="sic-alert sic-alert-info profiles-editor-note">@L("profiles-traders-note")</div>
+
+    <div class="spt-rows profiles-cols">
+        <div class="spt-row profiles-cols-head">
+            <span class="profiles-col">@L("profiles-trader")</span>
+            <div class="spt-row-controls">
+                <span class="profiles-col profiles-col-sm">@L("profiles-trader-loyalty")</span>
+                <span class="profiles-col profiles-col-md">@L("profiles-trader-standing")</span>
+                <span class="profiles-col profiles-col-md">@L("profiles-trader-sales")</span>
+                <span class="profiles-col profiles-col-icon"></span>
+                <span class="profiles-col profiles-col-switch">@L("profiles-trader-unlocked")</span>
+            </div>
+        </div>
+        @foreach (var trader in Model.Traders.Where(trader => WasUnlocked(trader)))
+        {
+            @TraderRow(trader)
+        }
+    </div>
+
+    @if (LockedTraders.Count > 0)
+    {
+        <button type="button" class="profiles-locked-toggle" aria-expanded="@(_showLocked ? "true" : "false")" @onclick="() => _showLocked = !_showLocked">
+            <MudIcon Icon="@(_showLocked ? Icons.Material.Filled.ExpandLess : Icons.Material.Filled.ExpandMore)" Size="Size.Small" />
+            @string.Format(L("profiles-traders-locked"), LockedTraders.Count)
+        </button>
+
+        @if (_showLocked)
+        {
+            <div class="spt-rows profiles-cols">
+                @foreach (var trader in LockedTraders)
+                {
+                    @TraderRow(trader)
+                }
+            </div>
+        }
+    }
+</div>
+
+@code {
+    private bool _showLocked;
+
+    // Grouping by the current state would move a row away as soon as its switch is clicked
+    private bool WasUnlocked(ProfileTraderEditModel trader)
+    {
+        return Original.Traders.FirstOrDefault(originalTrader => originalTrader.Id == trader.Id)?.Unlocked ?? trader.Unlocked;
+    }
+
+    private List<ProfileTraderEditModel> LockedTraders
+    {
+        get { return Model.Traders.Where(trader => !WasUnlocked(trader)).ToList(); }
+    }
+
+    private RenderFragment TraderRow(ProfileTraderEditModel trader)
+    {
+        var original = Original.Traders.FirstOrDefault(originalTrader => originalTrader.Id == trader.Id);
+
+        return @<div class="@RowClass(trader, original)" @key="trader.Id">
+                <div class="profiles-trader-title">
+                    @if (!string.IsNullOrWhiteSpace(trader.Avatar))
+                    {
+                        <img class="profiles-trader-avatar" src="@trader.Avatar.TrimStart('/')" alt="" onerror="this.style.visibility='hidden'" />
+                    }
+                    <div class="spt-row-titles">
+                        <span class="spt-row-label">@trader.Label</span>
+                        <span class="spt-row-sub">@string.Format(L("profiles-trader-resupply"), FormatTimestamp(trader.NextResupply))</span>
+                    </div>
+                </div>
+                <div class="spt-row-controls">
+                    <MudNumericField T="int"
+                                     Value="@trader.LoyaltyLevel"
+                                     ValueChanged="value => Set(() => trader.LoyaltyLevel = Math.Clamp(value, 1, trader.MaxLoyaltyLevel))"
+                                     Min="1"
+                                     Max="@trader.MaxLoyaltyLevel"
+                                     Variant="Variant.Outlined"
+                                     Margin="Margin.Dense"
+                                     Class="profiles-col-sm"
+                                     aria-label="@($"{trader.Label} {L("profiles-trader-loyalty")}")" />
+                    <MudNumericField T="double"
+                                     Value="@trader.Standing"
+                                     ValueChanged="value => Set(() => trader.Standing = Math.Round(value, 2))"
+                                     Step="0.01"
+                                     Format="F2"
+                                     Variant="Variant.Outlined"
+                                     Margin="Margin.Dense"
+                                     Class="profiles-col-md"
+                                     aria-label="@($"{trader.Label} {L("profiles-trader-standing")}")" />
+                    <MudNumericField T="double"
+                                     Value="@trader.SalesSum"
+                                     ValueChanged="value => Set(() => trader.SalesSum = Math.Max(0d, value))"
+                                     Min="0"
+                                     Step="10000"
+                                     Variant="Variant.Outlined"
+                                     Margin="Margin.Dense"
+                                     Class="profiles-col-md"
+                                     aria-label="@($"{trader.Label} {L("profiles-trader-sales")}")" />
+                    <span class="profiles-col profiles-col-icon">
+                        <MudTooltip Text="@L("profiles-trader-resupply-now")">
+                            <MudIconButton Icon="@Icons.Material.Filled.Update"
+                                           Size="Size.Small"
+                                           Color="Color.Secondary"
+                                           OnClick="() => Set(() => trader.NextResupply = DateTimeOffset.UtcNow.ToUnixTimeSeconds())"
+                                           aria-label="@L("profiles-trader-resupply-now")" />
+                        </MudTooltip>
+                    </span>
+                    <span class="profiles-col profiles-col-switch">
+                        <SicSwitch Value="@trader.Unlocked" ValueChanged="value => Set(() => trader.Unlocked = value)" Label="@($"{trader.Label} {L("profiles-trader-unlocked")}")" />
+                    </span>
+                </div>
+            </div>;
+    }
+
+    [Parameter]
+    public required ProfileEditModel Model { get; set; }
+
+    [Parameter]
+    public required ProfileEditModel Original { get; set; }
+
+    [Parameter]
+    public EventCallback Changed { get; set; }
+
+    private async Task Set(Action change)
+    {
+        change();
+        await Changed.InvokeAsync();
+    }
+
+    private static string FormatTimestamp(double value)
+    {
+        return value <= 0d ? "n/a" : DateTimeOffset.FromUnixTimeSeconds((long)value).ToLocalTime().ToString("yyyy-MM-dd HH:mm");
+    }
+
+    private static string RowClass(ProfileTraderEditModel trader, ProfileTraderEditModel? original)
+    {
+        var modified = original is null
+            || original.LoyaltyLevel != trader.LoyaltyLevel
+            || original.Standing != trader.Standing
+            || original.SalesSum != trader.SalesSum
+            || original.NextResupply != trader.NextResupply
+            || original.Unlocked != trader.Unlocked;
+
+        return modified ? "spt-row spt-row-modified" : "spt-row";
+    }
+
+    private string L(string key)
+    {
+        return WebLocalizationService.GetText(key);
+    }
+}

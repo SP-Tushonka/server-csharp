@@ -1,0 +1,43 @@
+.sic-switch {
+    position: relative;
+    width: 40px;
+    height: 22px;
+    flex: 0 0 auto;
+    padding: 0;
+    border: 1px solid #3f3f46;
+    border-radius: 999px;
+    background: #222228;
+    cursor: pointer;
+    transition: background 120ms ease, border-color 120ms ease;
+}
+
+.sic-switch-knob {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #a1a1aa;
+    transition: transform 120ms ease, background 120ms ease;
+}
+
+.sic-switch-on {
+    border-color: #facc15;
+    background: #facc15;
+}
+
+.sic-switch-on .sic-switch-knob {
+    background: #0b0b0e;
+    transform: translateX(18px);
+}
+
+.sic-switch:focus-visible {
+    outline: 2px solid #38bdf8;
+    outline-offset: 2px;
+}
+
+.sic-switch:disabled {
+    opacity: 0.45;
+    cursor: default;
+}

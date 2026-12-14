@@ -1,0 +1,82 @@
+@using SPTarkov.Server.Web.Models.Database
+
+@if (_values.Count > 0)
+{
+    <div class="database-detail-section">
+        @if (!string.IsNullOrWhiteSpace(Section.Title))
+        {
+            <div class="database-detail-section-title">@Section.Title</div>
+        }
+
+        @if (Section.IsList)
+        {
+            <div class="database-detail-list">
+                @foreach (var value in _values)
+                {
+                    var link = GetLink(value);
+                    <div class="database-detail-line">
+                        <span class="database-detail-line-label">@value.Label</span>
+                        @if (link is null)
+                        {
+                            <span class="database-detail-line-text">@value.Value</span>
+                        }
+                        else
+                        {
+                            <a class="database-link database-detail-line-text" href="@link.Href">@GetText(value, link)</a>
+                        }
+                    </div>
+                }
+            </div>
+        }
+        else
+        {
+            <dl class="database-facts">
+                @foreach (var value in _values)
+                {
+                    var link = GetLink(value);
+                    <div class="database-fact">
+                        <dt>@value.Label</dt>
+                        <dd class="@(value.IsMono && link is null ? "database-mono" : null)">
+                            @if (link is null)
+                            {
+                                @value.Value
+                            }
+                            else
+                            {
+                                <a class="database-link" href="@link.Href" title="@value.Value">@GetText(value, link)</a>
+                            }
+                        </dd>
+                    </div>
+                }
+            </dl>
+        }
+    </div>
+}
+
+@code {
+    [Parameter]
+    public DatabaseDetailSection Section { get; set; } = new(string.Empty, []);
+
+    /// <summary>
+    ///     Finds the record behind an id that is shown as a plain value
+    /// </summary>
+    [Parameter]
+    public Func<string?, DatabaseLink?> Resolve { get; set; } = _ => null;
+
+    private List<DatabaseDetailValue> _values = [];
+
+    protected override void OnParametersSet()
+    {
+        _values = Section.Values.Where(value => !string.IsNullOrWhiteSpace(value.Value) && value.Value != "n/a").ToList();
+    }
+
+    private DatabaseLink? GetLink(DatabaseDetailValue value)
+    {
+        return value.Link ?? (value.IsMono ? Resolve(value.Value) : null);
+    }
+
+    private static string GetText(DatabaseDetailValue value, DatabaseLink link)
+    {
+        return value.Link is null ? link.Title : value.Value;
+    }
+}

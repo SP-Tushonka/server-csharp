@@ -13,298 +13,381 @@
 
 <PageTitle>@L("configs-page-title")</PageTitle>
 
-<div class="config-editor-page spt-page">
+<div class="sic-page config-page">
     <DatabaseLoadingOverlay Visible="@IsLoadingOverlayVisible"
                             Error="@_loadError"
                             LoadingTitle="@_loadingTitle"
                             LoadingMessage="@_loadingMessage"
                             ErrorTitle="@L("configs-load-failed")" />
 
-    <MudContainer MaxWidth="MaxWidth.False" Class="config-editor-container pa-6">
-        <MudStack Spacing="4">
-            <MudPaper Elevation="0" Class="config-editor-header spt-panel pa-5">
-                <MudStack Row AlignItems="AlignItems.Center" Justify="Justify.SpaceBetween" Class="config-editor-header-content">
-                    <MudStack Spacing="1">
-                        <MudStack Row AlignItems="AlignItems.Center" Spacing="3" Class="config-editor-title-row">
-                            <MudIcon Icon="@Icons.Material.Filled.Tune" Color="Color.Warning" Size="Size.Large" />
-                            <MudText Typo="Typo.h3">@L("configs-heading")</MudText>
-                        </MudStack>
-                        <MudText Typo="Typo.body2">@L("configs-subtitle")</MudText>
-                    </MudStack>
+    <aside class="sic-sidepanel config-sidepanel" aria-label="@L("configs-heading")">
+        <div class="sic-sidepanel-head">
+            <h1 class="config-sidepanel-title">@L("configs-heading")</h1>
 
-                    <MudStack Row Spacing="2" Class="config-editor-stat-stack">
-                        <MudPaper Elevation="0" Class="config-editor-stat spt-panel pa-3">
-                            <MudText Typo="Typo.caption">@L("configs-count-label")</MudText>
-                            <MudText Typo="Typo.h5">@_configs.Count.ToString("N0")</MudText>
-                        </MudPaper>
-                        <MudPaper Elevation="0" Class="config-editor-stat spt-panel pa-3">
-                            <MudText Typo="Typo.caption">@L("configs-runtime-diffs")</MudText>
-                            <MudText Typo="Typo.h5">@_configs.Count(config => config.ModifiedByMods).ToString("N0")</MudText>
-                        </MudPaper>
-                        <MudPaper Elevation="0" Class="config-editor-stat spt-panel pa-3">
-                            <MudText Typo="Typo.caption">@L("configs-presets")</MudText>
-                            <MudText Typo="Typo.h5">@_presetCount.ToString("N0")</MudText>
-                        </MudPaper>
-                    </MudStack>
-                </MudStack>
-            </MudPaper>
+            <div class="sic-segment config-source" role="tablist" aria-label="@L("configs-source")">
+                <button type="button"
+                        role="tab"
+                        class="@GetSegmentClass(!ShowingModConfigs)"
+                        aria-selected="@((_selectedConfigSource == ConfigEditorConfigSource.Server).ToString().ToLowerInvariant())"
+                        disabled="@_isWorking"
+                        @onclick="() => SelectConfigSource(ConfigEditorConfigSource.Server)">
+                    @L("configs-server") <span class="config-source-count">@ServerConfigCount</span>
+                </button>
+                <button type="button"
+                        role="tab"
+                        class="@GetSegmentClass(ShowingModConfigs)"
+                        aria-selected="@((_selectedConfigSource == ConfigEditorConfigSource.Mod).ToString().ToLowerInvariant())"
+                        disabled="@_isWorking"
+                        @onclick="() => SelectConfigSource(ConfigEditorConfigSource.Mod)">
+                    @L("configs-mods") <span class="config-source-count">@ModConfigCount</span>
+                </button>
+            </div>
 
-            @if (!string.IsNullOrWhiteSpace(_loadError))
+            <label class="sic-search">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+                <span class="sic-visually-hidden">@L("configs-filter")</span>
+                <input type="search" placeholder="@L("configs-filter")" @bind="_searchText" @bind:event="oninput" />
+            </label>
+        </div>
+
+        <section class="config-presets-panel" aria-labelledby="config-presets-head">
+            <div class="config-presets-head">
+                <button type="button"
+                        id="config-presets-head"
+                        class="@(_activeTab == 1 ? "config-presets-title config-presets-title-active" : "config-presets-title")"
+                        title="@L("configs-presets-manage")"
+                        aria-current="@(_activeTab == 1 ? "page" : null)"
+                        @onclick="() => _activeTab = 1">
+                    @L("presets-heading")
+                    <span class="config-presets-title-count">@string.Format(L("configs-presets-active"), ActivePresetCount)</span>
+                </button>
+                <button type="button" class="config-presets-new" disabled="@_isWorking" @onclick="StartNewPreset">@L("configs-preset-new-short")</button>
+            </div>
+
+            @if (_presets.Count == 0)
             {
-                <MudAlert Severity="Severity.Error" Variant="Variant.Outlined">@_loadError</MudAlert>
+                <p class="config-presets-none">@L("configs-presets-none")</p>
             }
-            else if (!_isLoading)
+
+            <ul class="config-presets-rows">
+                @foreach (var preset in OrderedPresets)
+                {
+                    var active = ConfigEditorService.IsPresetActive(preset.Id);
+                    var editing = IsEditingPreset(preset.Id);
+
+                    <li class="@(editing ? "config-presets-row config-presets-row-editing" : "config-presets-row")" @key="preset.Id">
+                        <button type="button"
+                                role="switch"
+                                class="sic-switch sic-switch-small"
+                                aria-checked="@active.ToString().ToLowerInvariant()"
+                                aria-label="@string.Format(L("configs-preset-toggle"), preset.Name)"
+                                title="@(active ? L("configs-deactivate-preset") : L("configs-activate-preset"))"
+                                disabled="@_isWorking"
+                                @onclick="() => TogglePreset(preset.Id, !active)">
+                            <span class="sic-switch-track"></span>
+                        </button>
+                        <button type="button" class="config-presets-row-main" title="@L("configs-preset-edit-tooltip")" disabled="@_isWorking" @onclick="() => EditPreset(preset.Id)">
+                            <span class="config-presets-row-name">@preset.Name</span>
+                            <span class="config-presets-row-meta">@FormatPresetSummary(preset)</span>
+                        </button>
+                        @if (editing)
+                        {
+                            <span class="config-presets-row-editing-label">@L("configs-preset-editing")</span>
+                        }
+                    </li>
+                }
+            </ul>
+        </section>
+
+        <ul class="sic-sidepanel-list config-list">
+            @if (FilteredConfigs.Count == 0)
             {
-                <div class="config-editor-grid">
-                    <MudPaper Elevation="0" Class="config-editor-sidebar spt-panel pa-4">
-                        <MudStack Spacing="3">
-                            <MudText Typo="Typo.h6">@ConfigListTitle</MudText>
+                <li class="sic-muted config-list-empty">@L("common-no") @(ConfigListTitle.ToLowerInvariant())</li>
+            }
+            @foreach (var config in FilteredConfigs)
+            {
+                var presetLabel = GetConfigPresetLabel(config.Id);
 
-                            <div class="config-editor-source-toggle" role="tablist" aria-label="@L("configs-source")">
-                                <button type="button"
-                                        class="@GetConfigSourceButtonClass(ConfigEditorConfigSource.Server)"
-                                        aria-selected="@(_selectedConfigSource == ConfigEditorConfigSource.Server)"
-                                        disabled="@_isWorking"
-                                        @onclick="() => SelectConfigSource(ConfigEditorConfigSource.Server)">
-                                    <span>@L("configs-server")</span>
-                                    <span>@ServerConfigCount.ToString("N0")</span>
-                                </button>
-                                <button type="button"
-                                        class="@GetConfigSourceButtonClass(ConfigEditorConfigSource.Mod)"
-                                        aria-selected="@(_selectedConfigSource == ConfigEditorConfigSource.Mod)"
-                                        disabled="@_isWorking"
-                                        @onclick="() => SelectConfigSource(ConfigEditorConfigSource.Mod)">
-                                    <span>@L("configs-mods")</span>
-                                    <span>@ModConfigCount.ToString("N0")</span>
-                                </button>
-                            </div>
+                <li @key="config.Id">
+                    <button type="button" class="@GetConfigButtonClass(config)" title="@config.FileName" @onclick="() => SelectConfig(config.Id)">
+                        <span class="config-list-name">@config.DisplayName</span>
+                        @if (presetLabel is not null)
+                        {
+                            <span class="config-list-preset" title="@L("configs-preset-chip-tooltip")">@presetLabel</span>
+                        }
+                        @if (config.ModifiedByMods)
+                        {
+                            <span class="config-list-dot" title="@L("configs-runtime-diff-tooltip")"></span>
+                        }
+                    </button>
+                </li>
+            }
+        </ul>
+    </aside>
 
-                            <MudTextField T="string"
-                                          Label="@L("configs-filter")"
-                                          Variant="Variant.Outlined"
-                                          Adornment="Adornment.Start"
-                                          AdornmentIcon="@Icons.Material.Filled.Search"
-                                          Immediate="true"
-                                          @bind-Value="_searchText" />
-
-                            <div class="config-editor-config-list">
-                                @if (FilteredConfigs.Count == 0)
-                                {
-                                    <MudPaper Elevation="0" Class="config-editor-empty-list pa-4">
-                                        <MudStack AlignItems="AlignItems.Center" Justify="Justify.Center" Spacing="1">
-                                            <MudIcon Icon="@Icons.Material.Filled.FolderOff" Color="Color.Warning" Size="Size.Medium" />
-                                            <MudText Typo="Typo.subtitle2">@L("common-no") @(ConfigListTitle.ToLowerInvariant())</MudText>
-                                        </MudStack>
-                                    </MudPaper>
-                                }
-                                else
-                                {
-                                    <Virtualize Items="@FilteredConfigs" Context="config" ItemSize="66" OverscanCount="8">
-                                        <button type="button"
-                                                class="@GetConfigButtonClass(config)"
-                                                @key="config.Id"
-                                                @onclick="() => SelectConfig(config.Id)">
-                                            <span class="config-editor-config-main">
-                                                <span class="config-editor-config-title">@config.DisplayName</span>
-                                                <span class="config-editor-config-file">@config.FileName</span>
-                                            </span>
-                                            @if (config.ModifiedByMods)
-                                            {
-                                                <MudTooltip Text="@L("configs-runtime-diff-tooltip")">
-                                                    <MudIcon Icon="@Icons.Material.Filled.Extension" Color="Color.Warning" Size="Size.Small" />
-                                                </MudTooltip>
-                                            }
-                                        </button>
-                                    </Virtualize>
-                                }
-                            </div>
-                        </MudStack>
-                    </MudPaper>
-
-                    <MudPaper Elevation="0" Class="config-editor-main spt-panel pa-4">
-                        <MudStack Spacing="3" Class="config-editor-main-stack">
-                            <MudStack Row AlignItems="AlignItems.Center" Justify="Justify.SpaceBetween" Class="config-editor-toolbar">
-                                <MudStack Spacing="1">
-                                    <MudStack Row AlignItems="AlignItems.Center" Spacing="2" Class="config-editor-heading-row">
-                                        <MudText Typo="Typo.h5">@SelectedConfig?.DisplayName</MudText>
-                                        @if (SelectedConfig?.IsRegisteredConfig == true)
-                                        {
-                                            <MudChip T="string" Size="Size.Small" Color="Color.Info">@L("configs-registered")</MudChip>
-                                        }
-                                        @if (_snapshot?.ModifiedByMods == true)
-                                        {
-                                            <MudChip T="string" Size="Size.Small" Color="Color.Warning">@L("configs-runtime-diff-chip")</MudChip>
-                                        }
-                                        @if (EditorModified)
-                                        {
-                                            <MudChip T="string" Size="Size.Small" Color="Color.Info">@L("configs-editor-modified")</MudChip>
-                                        }
-                                    </MudStack>
-                                    <MudText Typo="Typo.caption">@_sourceLabel</MudText>
-                                </MudStack>
-
-                                <MudStack Row Spacing="2" Class="config-editor-actions">
-                                    <MudTooltip Text="@L("configs-load-current-di")">
-                                        <MudIconButton Variant="Variant.Outlined"
-                                                   Color="Color.Secondary"
-                                                   Icon="@Icons.Material.Filled.Memory"
-                                                   Disabled="@_isWorking"
-                                                   aria-label="@L("configs-load-current-di")"
-                                                   OnClick="LoadCurrentServer">
-                                        </MudIconButton>
-                                    </MudTooltip>
-                                    <MudTooltip Text="@L("configs-load-clean-disk")">
-                                        <MudIconButton Variant="Variant.Outlined"
-                                                   Color="Color.Secondary"
-                                                   Icon="@Icons.Material.Filled.FolderOpen"
-                                                   Disabled="@_isWorking"
-                                                   aria-label="@L("configs-load-clean-disk")"
-                                                   OnClick="LoadCleanFromDisk">
-                                        </MudIconButton>
-                                    </MudTooltip>
-                                    <MudTooltip Text="@L("configs-format-json")">
-                                        <MudIconButton Icon="@Icons.Material.Filled.FormatAlignLeft"
-                                                       Variant="Variant.Outlined"
-                                                       Color="Color.Secondary"
-                                                       Disabled="@_isWorking"
-                                                       aria-label="@L("configs-format-json")"
-                                                       OnClick="FormatEditor"/>
-                                    </MudTooltip>
-                                    <MudTooltip Text="@L("configs-validate-json")">
-                                        <MudIconButton Icon="@Icons.Material.Filled.Rule"
-                                                       Variant="Variant.Outlined"
-                                                       Color="Color.Secondary"
-                                                       Disabled="@_isWorking"
-                                                       aria-label="@L("configs-validate-json")"
-                                                       OnClick="ValidateEditor"/>
-                                    </MudTooltip>
-                                </MudStack>
-                            </MudStack>
-
+    <main class="config-main">
+        @if (!string.IsNullOrWhiteSpace(_loadError))
+        {
+            <div class="sic-alert">@_loadError</div>
+        }
+        else if (_isLoading)
+        {
+        }
+        else if (_activeTab == 1)
+        {
+            <div class="config-presets">
+                <ConfigPresetManager OnOpenInEditor="OpenPresetInEditor"
+                                     OnPresetsChanged="OnPresetsChanged" />
+            </div>
+        }
+        else
+        {
+            <header class="config-header">
+                <div class="config-header-row">
+                    <div class="sic-header-text">
+                        <h2 class="config-title">@SelectedConfig?.DisplayName</h2>
+                        <div class="config-meta">
+                            <span class="sic-mono">@SelectedConfig?.FileName</span>
+                            <span class="config-meta-separator">·</span>
+                            <span>@_sourceLabel</span>
+                            @if (SelectedConfig?.IsRegisteredConfig == true)
+                            {
+                                <span class="config-meta-separator">·</span>
+                                <span>@L("configs-registered")</span>
+                            }
                             @if (_snapshot?.ModifiedByMods == true)
                             {
-                                <MudAlert Severity="Severity.Warning" Variant="Variant.Outlined" Dense="true">
-                                    @L("configs-runtime-values-differ")
-                                </MudAlert>
+                                <span class="config-meta-separator">·</span>
+                                <span class="config-meta-warning" title="@L("configs-runtime-values-differ")">@L("configs-runtime-diff-chip")</span>
                             }
+                        </div>
+                    </div>
 
-                            <div class="config-editor-meta-grid">
-                                <MudPaper Elevation="0" Class="config-editor-meta spt-panel pa-3">
-                                    <MudText Typo="Typo.caption">@L("configs-runtime-size")</MudText>
-                                    <MudText Typo="Typo.subtitle2">@((SelectedConfig?.RuntimeCharacterCount ?? 0).ToString("N0")) @L("configs-chars")</MudText>
-                                </MudPaper>
-                                <MudPaper Elevation="0" Class="config-editor-meta spt-panel pa-3">
-                                    <MudText Typo="Typo.caption">@L("configs-disk-size")</MudText>
-                                    <MudText Typo="Typo.subtitle2">@((SelectedConfig?.CleanCharacterCount ?? 0).ToString("N0")) @L("configs-chars")</MudText>
-                                </MudPaper>
-                                <MudPaper Elevation="0" Class="config-editor-meta spt-panel pa-3">
-                                    <MudText Typo="Typo.caption">@L("configs-top-level-props")</MudText>
-                                    <MudText Typo="Typo.subtitle2">@((SelectedConfig?.TopLevelPropertyCount ?? 0).ToString("N0"))</MudText>
-                                </MudPaper>
-                            </div>
-
-                            <MudPaper Elevation="0" Class="config-editor-tabs-panel spt-panel">
-                                <MudTabs Class="config-editor-tabs" PanelClass="config-editor-tab-panel" Rounded="false" Elevation="0">
-                                    <MudTabPanel Text="@L("configs-controls")" Icon="@Icons.Material.Filled.Tune">
-                                        @if (!string.IsNullOrWhiteSpace(_editorParseError))
-                                        {
-                                            <MudAlert Severity="Severity.Error" Variant="Variant.Outlined" Dense="true">@_editorParseError</MudAlert>
-                                        }
-                                        else
-                                        {
-                                            <ConfigStructuredEditor Title="@(SelectedConfig?.DisplayName ?? L("configs-config"))"
-                                                                    Value="@_editorNode"
-                                                                    AddableObjectPaths="@(_snapshot?.AddableObjectPaths ?? _emptyAddableObjectPaths)"
-                                                                    IgnoredSectionPaths="@(_snapshot?.IgnoredSectionPaths ?? _emptyIgnoredSectionPaths)"
-                                                                    ValueChanged="OnStructuredEditorChanged" />
-                                        }
-                                    </MudTabPanel>
-                                    <MudTabPanel Text="@L("configs-raw-json")" Icon="@Icons.Material.Filled.DataObject">
-                                        <MudTextField T="string"
-                                                      Value="@_editorJson"
-                                                      ValueChanged="OnEditorJsonChanged"
-                                                      Immediate="true"
-                                                      Lines="28"
-                                                      Variant="Variant.Outlined"
-                                                      Class="config-editor-json spt-mono" />
-                                    </MudTabPanel>
-                                </MudTabs>
-                            </MudPaper>
-
-                            <MudStack Row AlignItems="AlignItems.End" Justify="Justify.SpaceBetween" Class="config-editor-footer">
-                                <MudStack Row Spacing="2" Class="config-editor-preset-actions">
-                                    <MudSelect T="string"
-                                               Label="@L("configs-preset")"
-                                               Variant="Variant.Outlined"
-                                               Dense="true"
-                                               Value="@_selectedPresetId"
-                                               ValueChanged="OnSelectedPresetChanged"
-                                               Class="config-editor-preset-select">
-                                        @foreach (var preset in _presets)
-                                        {
-                                            <MudSelectItem T="string" Value="@preset.Id">@preset.Name (@preset.ConfigJsonById.Count @L("configs-count-label").ToLowerInvariant())</MudSelectItem>
-                                        }
-                                    </MudSelect>
-
-                                    <MudTextField T="string"
-                                                  Label="@L("configs-preset-name")"
-                                                  Variant="Variant.Outlined"
-                                                  Dense="true"
-                                                  @bind-Value="_presetName"
-                                                  Class="config-editor-preset-name" />
-
-                                    <MudTooltip Text="@L("configs-save-preset")">
-                                        <MudIconButton Icon="@Icons.Material.Filled.BookmarkAdd"
-                                                       Variant="Variant.Outlined"
-                                                       Color="Color.Secondary"
-                                                       Disabled="@_isWorking"
-                                                       OnClick="SavePreset"
-                                                       aria-label="@L("configs-save-preset")" />
-                                    </MudTooltip>
-                                    <MudTooltip Text="@L("configs-delete-preset")">
-                                        <MudIconButton Icon="@Icons.Material.Filled.Delete"
-                                                       Variant="Variant.Outlined"
-                                                       Color="Color.Secondary"
-                                                       Disabled="@(_isWorking || string.IsNullOrWhiteSpace(_selectedPresetId))"
-                                                       OnClick="DeletePreset"
-                                                       aria-label="@L("configs-delete-preset")" />
-                                    </MudTooltip>
-                                    <MudTooltip Text="@L("configs-apply-preset-tooltip")">
-                                        <MudIconButton Icon="@Icons.Material.Filled.PlaylistAddCheck"
-                                                       Variant="Variant.Outlined"
-                                                       Color="Color.Secondary"
-                                                       Disabled="@(_isWorking || string.IsNullOrWhiteSpace(_selectedPresetId))"
-                                                       OnClick="ApplySelectedPreset"
-                                                       aria-label="@L("configs-apply-preset")" />
-                                    </MudTooltip>
-                                </MudStack>
-
-                                <MudStack Row Spacing="2" Class="config-editor-apply-actions">
-                                    @if (SelectedConfig?.IsRegisteredConfig == true)
-                                    {
-                                        <MudButton Variant="Variant.Outlined"
-                                                   Color="Color.Secondary"
-                                                   Class="config-editor-save-button"
-                                                   StartIcon="@Icons.Material.Filled.Save"
-                                                   Disabled="@_isWorking"
-                                                   OnClick="SaveToDisk">
-                                            @L("common-save")
-                                        </MudButton>
-                                    }
-                                    <MudButton Variant="Variant.Filled"
-                                               Color="Color.Warning"
-                                               Class="config-editor-apply-button"
-                                               StartIcon="@Icons.Material.Filled.PublishedWithChanges"
-                                               Disabled="@_isWorking"
-                                               OnClick="ApplyToRuntime">
-                                        @L("common-apply")
-                                    </MudButton>
-                                </MudStack>
-                            </MudStack>
-                        </MudStack>
-                    </MudPaper>
+                    @if (EditedPreset is null)
+                    {
+                        <div class="sic-segment" role="tablist" aria-label="@L("configs-values-shown")">
+                            <button type="button" role="tab" class="@GetSegmentClass(!_viewingDisk)" aria-selected="@((!_viewingDisk).ToString().ToLowerInvariant())" title="@L("configs-load-current-di")" disabled="@_isWorking" @onclick="LoadCurrentServer">@L("configs-show-running")</button>
+                            <button type="button" role="tab" class="@GetSegmentClass(_viewingDisk)" aria-selected="@(_viewingDisk.ToString().ToLowerInvariant())" title="@L("configs-load-clean-disk")" disabled="@_isWorking" @onclick="LoadCleanFromDisk">@L("configs-show-disk")</button>
+                        </div>
+                    }
+                    <div class="sic-segment" role="tablist" aria-label="@L("configs-editor-view")">
+                        <button type="button" role="tab" class="@GetSegmentClass(!_showJsonEditor)" aria-selected="@((!_showJsonEditor).ToString().ToLowerInvariant())" @onclick="() => _showJsonEditor = false">@L("configs-controls")</button>
+                        <button type="button" role="tab" class="@GetSegmentClass(_showJsonEditor)" aria-selected="@(_showJsonEditor.ToString().ToLowerInvariant())" @onclick="() => _showJsonEditor = true">@L("configs-raw-json")</button>
+                    </div>
                 </div>
-            }
-        </MudStack>
-    </MudContainer>
+
+                @if (PresetsAvailable)
+                {
+                    <div class="config-targets" role="tablist" aria-label="@L("configs-editing-target")">
+                        <span class="config-targets-label">@L("configs-editing")</span>
+                        <button type="button"
+                                role="tab"
+                                class="@GetTargetClass(EditedPreset is null)"
+                                aria-selected="@((EditedPreset is null).ToString().ToLowerInvariant())"
+                                title="@L("configs-editing-running-tooltip")"
+                                disabled="@_isWorking"
+                                @onclick="EditRunningConfig">
+                            <span class="config-target-dot config-target-dot-running" aria-hidden="true"></span>
+                            @L("configs-editing-running")
+                        </button>
+                        @foreach (var preset in OrderedPresets)
+                        {
+                            var active = ConfigEditorService.IsPresetActive(preset.Id);
+                            var keyCount = CountPresetKeys(preset, _selectedConfigId);
+                            var selected = preset.Id == _previewPresetId;
+
+                            <button type="button"
+                                    role="tab"
+                                    class="@GetTargetClass(selected)"
+                                    aria-selected="@selected.ToString().ToLowerInvariant()"
+                                    title="@L("configs-preset-edit-tooltip")"
+                                    disabled="@_isWorking"
+                                    @key="preset.Id"
+                                    @onclick="() => EditPreset(preset.Id)">
+                                <span class="@(active ? "config-target-dot config-target-dot-on" : "config-target-dot")" aria-hidden="true"></span>
+                                @preset.Name
+                                <span class="config-target-meta">@(active ? L("configs-preset-on") : L("configs-preset-off"))</span>
+                                @if (keyCount > 0)
+                                {
+                                    <span class="config-target-count" title="@string.Format(L("configs-preset-keys-here"), keyCount)">@keyCount</span>
+                                }
+                            </button>
+                        }
+
+                        @if (_creatingPreset)
+                        {
+                            <span class="config-target-create">
+                                <label class="sic-visually-hidden" for="config-create-preset">@L("configs-preset-name")</label>
+                                <input id="config-create-preset"
+                                       class="sic-input config-preset-name"
+                                       placeholder="@L("configs-preset-name")"
+                                       @bind="_createPresetName"
+                                       @bind:event="oninput"
+                                       @onkeyup="OnCreatePresetKeyUp" />
+                                <button type="button" class="sic-btn sic-btn-small sic-btn-primary" disabled="@(_isWorking || string.IsNullOrWhiteSpace(_createPresetName))" @onclick="CreatePreset">@L("configs-preset-create")</button>
+                                <button type="button" class="sic-btn sic-btn-small sic-btn-ghost" @onclick="CancelNewPreset">@L("presets-cancel")</button>
+                            </span>
+                        }
+                        else
+                        {
+                            <button type="button" class="sic-tab config-target config-target-new" disabled="@_isWorking" @onclick="StartNewPreset">@L("configs-new-preset-tab")</button>
+                        }
+                    </div>
+                }
+            </header>
+
+            <div class="config-body">
+                @if (EditedPreset is not null)
+                {
+                    var editedActive = ConfigEditorService.IsPresetActive(EditedPreset.Id);
+
+                    <div class="config-preset-status" role="status">
+                        <strong>@string.Format(L("configs-preset-editing-title"), EditedPreset.Name)</strong>
+                        <span class="config-preset-status-text">
+                            @string.Format(editedActive ? L("configs-preset-editing-on") : L("configs-preset-editing-off"), SelectedConfig?.FileName)
+                        </span>
+                        <span class="sic-spacer"></span>
+                        <button type="button"
+                                role="switch"
+                                class="sic-switch"
+                                aria-checked="@_presetOnly.ToString().ToLowerInvariant()"
+                                @onclick="() => _presetOnly = !_presetOnly">
+                            <span class="sic-switch-track"></span>
+                            @L("configs-preset-only")
+                        </button>
+                    </div>
+                }
+
+                @if (SelectedPresetDrift.Count > 0)
+                {
+                    <div class="sic-alert">
+                        <strong>@L("configs-preset-drift-title")</strong>
+                        @foreach (var entry in SelectedPresetDrift)
+                        {
+                            <div class="sic-mono config-drift">@FormatPresetDrift(entry)</div>
+                        }
+                    </div>
+                }
+
+                @if (_showJsonEditor)
+                {
+                    <div class="config-json-toolbar">
+                        <span class="sic-muted">@L("configs-raw-json-hint")</span>
+                        <div class="sic-spacer"></div>
+                        <button type="button" class="sic-btn sic-btn-small" disabled="@_isWorking" @onclick="FormatEditor">@L("configs-format-json")</button>
+                        <button type="button" class="sic-btn sic-btn-small" disabled="@_isWorking" @onclick="ValidateEditor">@L("configs-validate-json")</button>
+                    </div>
+                    <label class="sic-visually-hidden" for="config-json">@L("configs-raw-json")</label>
+                    <textarea id="config-json" class="config-json sic-mono" spellcheck="false" value="@_editorJson" @oninput="args => OnEditorJsonChanged(args.Value as string ?? string.Empty)"></textarea>
+                }
+                else if (!string.IsNullOrWhiteSpace(_editorParseError))
+                {
+                    <div class="sic-alert">@_editorParseError</div>
+                }
+                else
+                {
+                    <ConfigStructuredEditor Title="@(SelectedConfig?.DisplayName ?? L("configs-config"))"
+                                            Value="@_editorNode"
+                                            Original="@_presetOriginNode"
+                                            PresetPatch="@_presetPatch"
+                                            PresetBase="@_presetBaseNode"
+                                            PresetName="@EditedPreset?.Name"
+                                            PresetOnly="@_presetOnly"
+                                            AddableObjectPaths="@(_snapshot?.AddableObjectPaths ?? _emptyAddableObjectPaths)"
+                                            IgnoredSectionPaths="@(_snapshot?.IgnoredSectionPaths ?? _emptyIgnoredSectionPaths)"
+                                            ValueChanged="OnStructuredEditorChanged" />
+                }
+
+                @if (_showPendingChanges)
+                {
+                    <section class="sic-section" aria-labelledby="config-pending-title">
+                        <h3 id="config-pending-title" class="sic-section-title">@L("configs-pending-heading") @(_pendingChanges.Count > 0 ? $"· {_pendingChanges.Count}" : string.Empty)</h3>
+                        @if (!string.IsNullOrWhiteSpace(_pendingChangesError))
+                        {
+                            <p class="config-error-text">@_pendingChangesError</p>
+                        }
+                        else if (_pendingChanges.Count == 0)
+                        {
+                            <p class="sic-muted">@L("configs-pending-none")</p>
+                        }
+                        else
+                        {
+                            <table class="sic-table">
+                                <thead>
+                                    <tr>
+                                        <th>@L("presets-column-key")</th>
+                                        <th>@L("configs-pending-loaded")</th>
+                                        <th>@L("configs-pending-edited")</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var change in _pendingChanges)
+                                    {
+                                        <tr @key="change.DisplayPath">
+                                            <td class="sic-mono">@change.DisplayPath</td>
+                                            <td class="sic-mono sic-muted" title="@change.PreviousValue?.ToJsonString()">@FormatDriftValue(change.PreviousValue)</td>
+                                            <td class="sic-mono config-pending-value" title="@change.Value?.ToJsonString()">@FormatDriftValue(change.Value)</td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        }
+                    </section>
+                }
+            </div>
+
+            <footer class="sic-savebar">
+                <button type="button" class="sic-btn sic-btn-ghost" @onclick="TogglePendingChanges">
+                    @(_showPendingChanges ? L("configs-hide-changes") : L("configs-review-changes"))
+                </button>
+                @if (EditorModified)
+                {
+                    <span class="config-modified">@L("configs-editor-modified")</span>
+                }
+                <div class="sic-spacer"></div>
+
+                @if (EditorModified)
+                {
+                    <button type="button" class="sic-btn" disabled="@_isWorking" @onclick="DiscardEdits">@L("configs-discard")</button>
+                }
+
+                @if (!PresetsAvailable)
+                {
+                    <span class="sic-faint">@L("configs-presets-server-only")</span>
+                }
+                else if (_savingAsNewPreset)
+                {
+                    <label class="sic-visually-hidden" for="config-new-preset">@L("configs-preset-name")</label>
+                    <input id="config-new-preset" class="sic-input config-preset-name" placeholder="@L("configs-preset-name")" @bind="_newPresetName" @bind:event="oninput" />
+                    <button type="button" class="sic-btn" disabled="@(_isWorking || string.IsNullOrWhiteSpace(_newPresetName))" @onclick="SaveAsNewPreset">@L("configs-save-new-preset")</button>
+                    <button type="button" class="sic-btn sic-btn-ghost" @onclick="() => _savingAsNewPreset = false">@L("presets-cancel")</button>
+                }
+                else
+                {
+                    <button type="button" class="sic-btn" title="@L("configs-save-as-new-preset-tooltip")" disabled="@_isWorking" @onclick="() => _savingAsNewPreset = true">@L("configs-save-as-new-preset")</button>
+                }
+
+                @if (EditedPreset is not null)
+                {
+                    <button type="button" class="sic-btn sic-btn-primary" title="@L("configs-save-preset-tooltip")" disabled="@_isWorking" @onclick="SaveToEditedPreset">
+                        @string.Format(L("configs-save-to-named-preset"), EditedPreset.Name)
+                    </button>
+                }
+                else
+                {
+                    @if (!PresetsAvailable)
+                    {
+                        <button type="button" class="sic-btn" disabled="@_isWorking" @onclick="SaveToDisk">@L("common-save")</button>
+                    }
+                    <button type="button"
+                            class="sic-btn sic-btn-primary"
+                            title="@(PresetsAvailable ? L("configs-apply-now-tooltip") : L("configs-apply-now-mod-tooltip"))"
+                            disabled="@_isWorking"
+                            @onclick="ApplyToRuntime">
+                        @L("configs-apply-now")
+                    </button>
+                }
+            </footer>
+        }
+    </main>
 </div>

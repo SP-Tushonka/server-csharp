@@ -50,6 +50,16 @@ public class ProfileActivityService(TimeUtil timeUtil, SaveServer saveServer)
     }
 
     /// <summary>
+    ///     Get when the profile last made a request
+    /// </summary>
+    /// <param name="sessionId">Profile id to check for</param>
+    /// <returns>Unix timestamp, null when the profile has not been seen since the server started</returns>
+    public long? GetLastActive(MongoId sessionId)
+    {
+        return _activeProfiles.TryGetValue(sessionId, out var profileActivity) ? profileActivity.LastActive : null;
+    }
+
+    /// <summary>
     /// TODO: Yes this is terrible, the other alternative is re-doing half of bot-gen which is currently doing guess-work anyway
     /// </summary>
     /// <returns>ProfileActivityRaidData</returns>
@@ -172,6 +182,29 @@ public class ProfileActivityService(TimeUtil timeUtil, SaveServer saveServer)
         // Older profiles start from the value the server sent before this was tracked
         var total = profile.ProfileInfo.TotalInGame ?? profile.CharacterData?.PmcData?.Stats?.Eft?.TotalInGameTime ?? 0;
         profile.ProfileInfo.TotalInGame = total + seconds;
+    }
+
+    /// <summary>
+    ///     Flag the profile as in a raid or back out of one
+    /// </summary>
+    /// <param name="sessionId"> Profile to update </param>
+    /// <param name="inRaid"> True when a raid starts, false when it ends </param>
+    public void SetInRaid(MongoId sessionId, bool inRaid)
+    {
+        if (_activeProfiles.TryGetValue(sessionId, out var currentActiveProfile))
+        {
+            currentActiveProfile.InRaid = inRaid;
+        }
+    }
+
+    /// <summary>
+    ///     Check whether the profile is in a raid. A client that crashed mid raid stays flagged until its next raid ends
+    /// </summary>
+    /// <param name="sessionId"> Profile to check </param>
+    /// <returns> True between the raid start and end requests </returns>
+    public bool IsInRaid(MongoId sessionId)
+    {
+        return _activeProfiles.TryGetValue(sessionId, out var currentActiveProfile) && currentActiveProfile.InRaid;
     }
 
     public IReadOnlyList<ProfileActiveClientMods> GetProfileActiveClientMods(MongoId sessionId)

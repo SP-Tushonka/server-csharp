@@ -1,0 +1,42 @@
+@using SPTarkov.Server.Web.Models.Database
+
+@if (Row is not null)
+{
+    @* Without the key the next record would open scrolled to where the last one was *@
+    <aside @key="@($"{TableId}:{Row.Id}")" class="database-details-panel" role="complementary" aria-label="Record details">
+        <DatabaseRecordDetails Row="Row"
+                               TableId="@TableId"
+                               Properties="Properties"
+                               Relations="Relations"
+                               Resolve="Resolve"
+                               OnClose="OnClose"
+                               OnBrowseTraderAssort="OnBrowseTraderAssort"
+                               OnCopy="OnCopy" />
+    </aside>
+}
+
+@code {
+    [Parameter]
+    public DatabaseRow? Row { get; set; }
+
+    [Parameter]
+    public string TableId { get; set; } = string.Empty;
+
+    [Parameter]
+    public IReadOnlyList<DatabaseProperty> Properties { get; set; } = [];
+
+    [Parameter]
+    public IReadOnlyList<DatabaseRelation> Relations { get; set; } = [];
+
+    [Parameter]
+    public Func<string?, DatabaseLink?> Resolve { get; set; } = _ => null;
+
+    [Parameter]
+    public EventCallback OnClose { get; set; }
+
+    [Parameter]
+    public EventCallback<DatabaseRow> OnBrowseTraderAssort { get; set; }
+
+    [Parameter]
+    public EventCallback<string> OnCopy { get; set; }
+}

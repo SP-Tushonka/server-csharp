@@ -1,0 +1,131 @@
+@using SPTarkov.Server.Web.Models.Profiles
+@using SPTarkov.Server.Web.Services
+@inject WebLocalizationService WebLocalizationService
+
+<div class="profiles-editor">
+    <div class="profiles-editor-toolbar">
+        <div class="sic-segment" role="tablist" aria-label="@L("profiles-skill-character")">
+            <button type="button" role="tab" class="@SegmentClass(!_scav)" aria-selected="@((!_scav).ToString().ToLowerInvariant())" @onclick="() => _scav = false">@L("profiles-group-pmc")</button>
+            <button type="button" role="tab" class="@SegmentClass(_scav)" aria-selected="@(_scav.ToString().ToLowerInvariant())" @onclick="() => _scav = true">@L("profiles-group-scav")</button>
+        </div>
+        <MudTextField T="string"
+                      @bind-Value="_search"
+                      Immediate="true"
+                      Placeholder="@L("profiles-filter-skills")"
+                      Variant="Variant.Outlined"
+                      Margin="Margin.Dense"
+                      Adornment="Adornment.Start"
+                      AdornmentIcon="@Icons.Material.Filled.Search"
+                      Clearable="true" />
+    </div>
+
+    @if (!FilteredSkills.Any())
+    {
+        <p class="profiles-editor-empty">@L("profiles-skill-no-match")</p>
+    }
+
+    <div class="spt-rows profiles-cols" hidden="@(!FilteredSkills.Any())">
+        <div class="spt-row profiles-cols-head">
+            <span class="profiles-col">@L("profiles-skill")</span>
+            <div class="spt-row-controls">
+                <span class="profiles-col profiles-col-sm">@L("profiles-level")</span>
+                <span class="profiles-col profiles-col-md">@L("profiles-skill-progress")</span>
+            </div>
+        </div>
+        @foreach (var skill in FilteredSkills)
+        {
+            <div class="@RowClass(skill)" @key="skill.Id">
+                <div class="spt-row-titles">
+                    <span class="spt-row-label">@skill.Label</span>
+                    <span class="spt-row-sub">@(skill.Level >= ProfileEditorService.MaxSkillLevel ? L("profiles-skill-elite") : string.Format(L("profiles-skill-total"), skill.TotalProgress.ToString("0.##")))</span>
+                </div>
+                <div class="spt-row-controls">
+                    <MudNumericField T="int"
+                                     Value="@skill.Level"
+                                     ValueChanged="value => SetLevel(skill, value)"
+                                     Min="0"
+                                     Max="@ProfileEditorService.MaxSkillLevel"
+                                     Variant="Variant.Outlined"
+                                     Margin="Margin.Dense"
+                                     Class="profiles-col-sm"
+                                     aria-label="@($"{skill.Label} {L("profiles-level")}")" />
+                    <MudNumericField T="double"
+                                     Value="@skill.ProgressInLevel"
+                                     ValueChanged="value => SetProgress(skill, value)"
+                                     Min="0"
+                                     Max="99.99"
+                                     Step="1"
+                                     Format="F2"
+                                     Disabled="@(skill.Level >= ProfileEditorService.MaxSkillLevel)"
+                                     Variant="Variant.Outlined"
+                                     Margin="Margin.Dense"
+                                     Class="profiles-col-md"
+                                     aria-label="@($"{skill.Label} {L("profiles-skill-progress")}")" />
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+@code {
+    private string? _search;
+    private bool _scav;
+
+    [Parameter]
+    public required ProfileEditModel Model { get; set; }
+
+    [Parameter]
+    public required ProfileEditModel Original { get; set; }
+
+    [Parameter]
+    public EventCallback Changed { get; set; }
+
+    private List<ProfileSkillEditModel> Skills
+    {
+        get { return _scav ? Model.ScavSkills : Model.Skills; }
+    }
+
+    private IEnumerable<ProfileSkillEditModel> FilteredSkills
+    {
+        get
+        {
+            return string.IsNullOrWhiteSpace(_search)
+                ? Skills
+                : Skills.Where(skill => skill.Label.Contains(_search.Trim(), StringComparison.OrdinalIgnoreCase));
+        }
+    }
+
+    private async Task SetLevel(ProfileSkillEditModel skill, int level)
+    {
+        skill.Level = Math.Clamp(level, 0, ProfileEditorService.MaxSkillLevel);
+
+        if (skill.Level >= ProfileEditorService.MaxSkillLevel)
+        {
+            skill.ProgressInLevel = 0d;
+        }
+
+        await Changed.InvokeAsync();
+    }
+
+    private async Task SetProgress(ProfileSkillEditModel skill, double progress)
+    {
+        skill.ProgressInLevel = Math.Round(Math.Clamp(progress, 0d, 99.99d), 2);
+        await Changed.InvokeAsync();
+    }
+
+    private string RowClass(ProfileSkillEditModel skill)
+    {
+        var original = (_scav ? Original.ScavSkills : Original.Skills).FirstOrDefault(originalSkill => originalSkill.Id == skill.Id);
+        return original is null || original.TotalProgress != skill.TotalProgress ? "spt-row spt-row-modified" : "spt-row";
+    }
+
+    private static string SegmentClass(bool active)
+    {
+        return active ? "sic-segment-item sic-segment-item-active" : "sic-segment-item";
+    }
+
+    private string L(string key)
+    {
+        return WebLocalizationService.GetText(key);
+    }
+}

@@ -1,68 +1,116 @@
 ﻿@page "/status"
 @attribute [Authorize]
-@using SPTarkov.Server.Core.Helpers
 @using SPTarkov.Server.Core.Helpers.Profile
 @using SPTarkov.Server.Core.Models.Spt.Config
-@using SPTarkov.Server.Core.Services
+@using SPTarkov.Server.Core.Models.Spt.Mod
 @using SPTarkov.Server.Core.Services.Profile
 @using SPTarkov.Server.Core.Utils
 @using SPTarkov.Server.Web.Layout
+@using SPTarkov.Server.Web.Utils
 
-@inject CoreConfig coreConfig
+@inject CoreConfig CoreConfig
 @inject TimeUtil TimeUtil
 @inject ProfileActivityService ProfileActivityService
+@inject ProfileEditorService ProfileEditorService
 @inject ProfileHelper ProfileHelper
+@inject IReadOnlyList<SptMod> LoadedMods
 @inject WebLocalizationService WebLocalizationService
 
 @layout BaseMudBlazorLayout
 
 <PageTitle>@L("status-page-title")</PageTitle>
 
-<div class="spt-page spt-page-centered">
-    <MudContainer MaxWidth="MaxWidth.Small" Class="spt-container">
-        <MudGrid Justify="Justify.Center">
-            <MudItem xs="12">
-                <MudCard Elevation="0" Class="spt-card pb-4">
-                <MudCardHeader>
-                    <CardHeaderContent>
-                        <MudText Typo="Typo.h4" Color="Color.Warning" Align="Align.Center">@L("status-heading")</MudText>
-                    </CardHeaderContent>
-                </MudCardHeader>
-                <MudCardContent>
-                    <MudList T="string" Class="mx-auto mt-4">
-                        <MudListItem Icon="@Icons.Material.Filled.Circle" IconColor="Color.Warning">@L("status-spt-version"): @_sptVersion</MudListItem>
-                        <MudListItem Icon="@Icons.Material.Filled.Circle" IconColor="Color.Warning">@L("status-mods") @(_modsEnabled ? L("common-enabled") : L("common-disabled"))</MudListItem>
-                        <MudListItem Icon="@Icons.Material.Filled.Circle" IconColor="Color.Warning">@L("status-debug") @(_debugEnabled ? L("common-enabled") : L("common-disabled"))</MudListItem>
-                        <MudListItem Icon="@Icons.Material.Filled.Circle" IconColor="Color.Warning">@L("status-time-started"): @_startTime</MudListItem>
-                        <MudListItem Icon="@Icons.Material.Filled.Circle" IconColor="Color.Warning">@L("status-uptime"): @_uptimeSeconds @L("common-seconds")</MudListItem>
-                        <MudListItem Icon="@Icons.Material.Filled.Circle" IconColor="Color.Warning">@L("status-total-profile-count"): @_totalProfileCount</MudListItem>
-                        <MudListItem Icon="@Icons.Material.Filled.Inbox"  IconColor="Color.Warning" Text="@L("status-active-profiles")" Expanded>
-                            <NestedList>
-                                @foreach (var profile in _activeProfiles)
-                                {
-                                    <MudListItem Icon="@Icons.Material.Filled.Circle" IconColor="Color.Warning">
-                                        @profile
-                                    </MudListItem>
-                                }
-                            </NestedList>
-                        </MudListItem>
-                    </MudList>
-                </MudCardContent>
-            </MudCard>
-        </MudItem>
-    </MudGrid>
-    </MudContainer>
+<div class="sic-page">
+    <main class="sic-main">
+        <header class="sic-header">
+            <div class="sic-header-text">
+                <h1 class="sic-h1">@L("status-heading")</h1>
+                <p class="sic-lead">@L("server-health-desc")</p>
+            </div>
+            <span class="sic-pill"><span class="sic-dot"></span>@L("landing-running")</span>
+        </header>
+
+        <section class="sic-grid sic-grid-3">
+            <div class="sic-card">
+                <div class="sic-stat-label">@L("status-spt-version")</div>
+                <div class="sic-stat-value">@_sptVersion</div>
+                <div class="sic-stat-note">@L(_modsEnabled ? "status-mods-enabled" : "status-mods-disabled")</div>
+            </div>
+            <div class="sic-card">
+                <div class="sic-stat-label">@L("status-uptime")</div>
+                <div class="sic-stat-value">@StatusFormatting.FormatUptime(_uptimeSeconds)</div>
+                <div class="sic-stat-note">@L("status-time-started") @_startTime.ToString("g")</div>
+            </div>
+            <div class="sic-card">
+                <div class="sic-stat-label">@L("status-build")</div>
+                <div class="sic-stat-value">@(_debugEnabled ? L("status-build-debug") : L("status-build-release"))</div>
+                <div class="sic-stat-note">@_buildNote</div>
+            </div>
+        </section>
+
+        <div class="sic-grid sic-grid-2 status-columns">
+            <section class="sic-section" aria-labelledby="status-profiles">
+                <h2 id="status-profiles" class="sic-section-title">@string.Format(L("status-profiles-heading"), _profiles.Count, _profiles.Count(profile => profile.Online))</h2>
+                @if (_profiles.Count == 0)
+                {
+                    <p class="sic-muted status-text">@L("common-none")</p>
+                }
+                else
+                {
+                    <table class="sic-table">
+                        <thead>
+                            <tr>
+                                <th>@L("status-profile")</th>
+                                <th class="status-col-fit">@L("status-state")</th>
+                                <th class="sic-number status-col-fit">@L("status-last-seen")</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var profile in _profiles)
+                            {
+                                <tr>
+                                    <td class="status-profile-name"><a href="@($"profiles?id={profile.Id}")">@profile.Name</a></td>
+                                    <td class="@(profile.Online ? "status-col-fit status-state-online" : "status-col-fit sic-muted")">@(profile.InRaid ? L("profiles-in-raid") : profile.Online ? L("status-online") : L("status-offline"))</td>
+                                    <td class="sic-number status-col-fit sic-muted">@profile.LastSeen</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                }
+            </section>
+
+            <section class="sic-section" aria-labelledby="status-mods">
+                <h2 id="status-mods" class="sic-section-title">@string.Format(L("status-mods-heading"), LoadedMods.Count)</h2>
+                @if (LoadedMods.Count == 0)
+                {
+                    <p class="sic-muted status-text">@L("common-none")</p>
+                }
+                @foreach (var mod in LoadedMods.OrderBy(mod => mod.ModMetadata.Name))
+                {
+                    <div class="sic-card status-mod">
+                        <span class="sic-link-card-icon sic-link-card-icon-mod status-mod-badge">@ModPageLabels.GetInitials(mod.ModMetadata.Name)</span>
+                        <span class="status-mod-text">
+                            <span class="status-mod-name">@mod.ModMetadata.Name</span>
+                            <span class="sic-faint">@mod.ModMetadata.Version · @mod.ModMetadata.Author</span>
+                        </span>
+                        <span class="status-online">@L("status-loaded")</span>
+                    </div>
+                }
+                <p class="sic-faint status-text">@L("status-mod-pages-hint")</p>
+            </section>
+        </div>
+    </main>
 </div>
 
 @code
 {
     private string _sptVersion = string.Empty;
-    private bool _debugEnabled = false;
-    private bool _modsEnabled = false;
+    private string _buildNote = string.Empty;
+    private bool _debugEnabled;
+    private bool _modsEnabled;
     private DateTime _startTime = DateTime.Now;
-    private long _uptimeSeconds = 0;
-    private readonly List<string> _activeProfiles = [];
-    private int _totalProfileCount = 0;
+    private long _uptimeSeconds;
+    private List<StatusProfile> _profiles = [];
 
     protected override void OnInitialized()
     {
@@ -71,24 +119,47 @@
         _sptVersion = ProgramStatics.SPT_VERSION().ToString();
         _debugEnabled = ProgramStatics.DEBUG();
         _modsEnabled = ProgramStatics.MODS();
-        _startTime = TimeUtil.GetDateTimeFromTimeStamp(coreConfig.ServerStartTime.Value).ToLocalTime();
-        _uptimeSeconds = DateTimeOffset.Now.ToUnixTimeSeconds() - coreConfig.ServerStartTime.Value;
+        _buildNote = GetBuildNote();
+        _startTime = TimeUtil.GetDateTimeFromTimeStamp(CoreConfig.ServerStartTime!.Value).ToLocalTime();
+        _uptimeSeconds = DateTimeOffset.Now.ToUnixTimeSeconds() - CoreConfig.ServerStartTime.Value;
 
-        var activeProfileIds = ProfileActivityService.GetActiveProfileIdsWithinMinutes(30);
-        if (activeProfileIds.Count == 0)
-        {
-            _activeProfiles.Add(L("common-none"));
-        }
-        else
-        {
-            foreach (var activeProfileId in activeProfileIds)
+        _profiles = ProfileHelper
+            .GetProfiles()
+            .Select(pair =>
             {
-                var profileNickname = ProfileHelper.GetPmcProfile(activeProfileId)?.Info?.Nickname ?? L("common-none");
-                _activeProfiles.Add($"{activeProfileId} ({profileNickname})");
-            }
+                var lastActive = ProfileActivityService.GetLastActive(pair.Key);
+                var name = pair.Value.CharacterData?.PmcData?.Info?.Nickname ?? pair.Value.ProfileInfo?.Username ?? pair.Key.ToString();
+                return new StatusProfile(
+                    pair.Key.ToString(),
+                    name,
+                    ProfileEditorService.IsOnline(pair.Key),
+                    ProfileEditorService.IsInRaid(pair.Key),
+                    lastActive is null ? "-" : StatusFormatting.FormatAgo(TimeUtil.GetDateTimeFromTimeStamp(lastActive.Value).ToLocalTime())
+                );
+            })
+            .OrderByDescending(profile => profile.Online)
+            .ThenBy(profile => profile.Name, StringComparer.OrdinalIgnoreCase)
+            .ToList();
+    }
+
+    // Local builds have a placeholder commit and a build time of zero
+    private string GetBuildNote()
+    {
+        var parts = new List<string>();
+
+        var commit = ProgramStatics.COMMIT();
+        if (commit.Length >= 7 && commit.All(char.IsAsciiHexDigit))
+        {
+            parts.Add(string.Format(L("status-commit"), commit[..Math.Min(commit.Length, 9)]));
         }
 
-        _totalProfileCount = ProfileHelper.GetProfiles().Count;
+        var buildTime = (long)ProgramStatics.BUILD_TIME();
+        if (buildTime > 0)
+        {
+            parts.Add(string.Format(L("status-built"), TimeUtil.GetDateTimeFromTimeStamp(buildTime).ToLocalTime().ToString("g")));
+        }
+
+        return parts.Count == 0 ? L("status-build-local") : string.Join(" · ", parts);
     }
 
     private string L(string key)
@@ -96,4 +167,5 @@
         return WebLocalizationService.GetText(key);
     }
 
+    private sealed record StatusProfile(string Id, string Name, bool Online, bool InRaid, string LastSeen);
 }

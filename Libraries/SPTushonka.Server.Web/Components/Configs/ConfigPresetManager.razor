@@ -1,0 +1,206 @@
+@using Microsoft.AspNetCore.Components.Forms
+@using SPTarkov.Server.Core.Models.Spt.Config
+@using SPTarkov.Server.Core.Utils.Json
+@using SPTarkov.Server.Web.Models.Configs
+@using SPTarkov.Server.Web.Services
+@inject ConfigEditorService ConfigEditorService
+@inject ISnackbar Snackbar
+@inject IDialogService DialogService
+@inject WebLocalizationService WebLocalizationService
+
+<div class="config-preset-manager">
+    <header class="config-preset-header">
+        <div class="config-preset-header-text">
+            <h2 class="config-preset-title">@L("presets-heading")</h2>
+            <p class="config-preset-subtitle">@L("presets-page-subtitle")</p>
+        </div>
+
+        <div class="sic-segment" role="group" aria-label="@L("presets-filter")">
+            <button type="button" class="@GetFilterClass(PresetFilter.All)" aria-pressed="@(_filter == PresetFilter.All ? "true" : "false")" @onclick="() => _filter = PresetFilter.All">@L("presets-filter-all") <span class="config-preset-filter-count">@AllPresets.Count</span></button>
+            <button type="button" class="@GetFilterClass(PresetFilter.On)" aria-pressed="@(_filter == PresetFilter.On ? "true" : "false")" @onclick="() => _filter = PresetFilter.On">@L("configs-preset-on-label") <span class="config-preset-filter-count">@ActivePresets.Count</span></button>
+            <button type="button" class="@GetFilterClass(PresetFilter.Off)" aria-pressed="@(_filter == PresetFilter.Off ? "true" : "false")" @onclick="() => _filter = PresetFilter.Off">@L("configs-preset-off-label") <span class="config-preset-filter-count">@(AllPresets.Count - ActivePresets.Count)</span></button>
+        </div>
+
+        <label class="sic-btn config-preset-import" for="config-preset-import-input" aria-disabled="@(_isBusy ? "true" : null)">
+            <MudIcon Icon="@Icons.Material.Filled.FileUpload" Size="Size.Small" />
+            @L("presets-import")
+        </label>
+        <InputFile id="config-preset-import-input" OnChange="ImportPreset" accept=".json,application/json" disabled="@_isBusy" hidden />
+
+        @if (_creating)
+        {
+            <span class="config-preset-create">
+                <label class="sic-visually-hidden" for="config-preset-create-name">@L("configs-preset-name")</label>
+                <input id="config-preset-create-name"
+                       class="sic-input config-preset-name-input"
+                       placeholder="@L("configs-preset-name")"
+                       @bind="_createName"
+                       @bind:event="oninput"
+                       @onkeyup="OnCreateKeyUp" />
+                <button type="button" class="sic-btn sic-btn-primary" disabled="@(_isBusy || string.IsNullOrWhiteSpace(_createName))" @onclick="CreatePreset">@L("configs-preset-create")</button>
+                <button type="button" class="sic-btn sic-btn-ghost" @onclick="() => _creating = false">@L("presets-cancel")</button>
+            </span>
+        }
+        else
+        {
+            <button type="button" class="sic-btn sic-btn-primary" disabled="@_isBusy" @onclick="StartCreate">@L("configs-new-preset-tab")</button>
+        }
+    </header>
+
+    @if (AllPresets.Count == 0)
+    {
+        <div class="sic-empty">
+            <span class="sic-empty-title">@L("presets-none")</span>
+            <span class="sic-faint">@L("presets-create-hint")</span>
+        </div>
+    }
+    else if (ShownPresets.Count == 0)
+    {
+        <div class="sic-empty">
+            <span class="sic-empty-title">@(_filter == PresetFilter.On ? L("presets-none-active") : L("presets-none-inactive"))</span>
+        </div>
+    }
+
+    <div class="config-preset-cards">
+        @foreach (var preset in ShownPresets)
+        {
+            var isActive = ConfigEditorService.IsPresetActive(preset.Id);
+            var hasDrift = HasDrift(preset);
+            var entries = GetEntries(preset.Id);
+            var expanded = _expanded.Contains(preset.Id);
+            var shownEntries = expanded ? entries : entries.Take(PreviewEntryCount).ToList();
+            var priority = isActive ? GetPriority(preset.Id) : 0;
+
+            <article class="@GetCardClass(isActive, hasDrift)" aria-label="@preset.Name" @key="preset.Id">
+                <div class="config-preset-card-head">
+                    <div class="config-preset-card-titles">
+                        @if (_renamingId == preset.Id)
+                        {
+                            <span class="config-preset-rename">
+                                <label class="sic-visually-hidden" for="config-preset-rename">@L("configs-preset-name")</label>
+                                <input id="config-preset-rename"
+                                       class="sic-input config-preset-name-input"
+                                       @bind="_renameText"
+                                       @bind:event="oninput"
+                                       @onkeyup="args => OnRenameKeyUp(args, preset.Id)" />
+                                <button type="button" class="sic-btn sic-btn-small" disabled="@(_isBusy || !CanRename(preset))" @onclick="() => RenamePreset(preset.Id)">@L("presets-rename")</button>
+                                <button type="button" class="sic-btn sic-btn-small sic-btn-ghost" @onclick="() => _renamingId = null">@L("presets-cancel")</button>
+                            </span>
+                        }
+                        else
+                        {
+                            <h3 class="config-preset-card-name">
+                                <button type="button" class="config-preset-card-name-button" title="@L("presets-rename-tooltip")" @onclick="() => StartRename(preset)">@preset.Name</button>
+                            </h3>
+                        }
+                        <p class="config-preset-card-meta">
+                            @if (isActive)
+                            {
+                                <span>@string.Format(L("presets-priority"), priority)</span>
+                                <span class="config-preset-card-separator">·</span>
+                            }
+                            <span>@string.Format(L("presets-updated"), preset.UpdatedAt.LocalDateTime.ToString("g"))</span>
+                        </p>
+                    </div>
+
+                    @if (isActive && ActivePresets.Count > 1)
+                    {
+                        <span class="config-preset-order">
+                            <button type="button" class="config-preset-icon-button" disabled="@(_isBusy || priority == 1)" title="@L("presets-raise-priority")" aria-label="@L("presets-raise-priority")" @onclick="() => MovePreset(preset.Id, 1)">
+                                <MudIcon Icon="@Icons.Material.Filled.ArrowUpward" Size="Size.Small" />
+                            </button>
+                            <button type="button" class="config-preset-icon-button" disabled="@(_isBusy || priority == ActivePresets.Count)" title="@L("presets-lower-priority")" aria-label="@L("presets-lower-priority")" @onclick="() => MovePreset(preset.Id, -1)">
+                                <MudIcon Icon="@Icons.Material.Filled.ArrowDownward" Size="Size.Small" />
+                            </button>
+                        </span>
+                    }
+
+                    <button type="button"
+                            role="switch"
+                            class="sic-switch"
+                            aria-checked="@isActive.ToString().ToLowerInvariant()"
+                            aria-label="@string.Format(L("configs-preset-toggle"), preset.Name)"
+                            disabled="@_isBusy"
+                            @onclick="() => SetActive(preset.Id, !isActive)">
+                        @(isActive ? L("configs-preset-on-label") : L("configs-preset-off-label"))
+                        <span class="sic-switch-track"></span>
+                    </button>
+                </div>
+
+                @if (preset.Configs.Count > 0)
+                {
+                    <div class="config-preset-chips">
+                        @foreach (var (configId, patch) in preset.Configs.OrderBy(config => ConfigEditorService.GetConfigDisplayName(config.Key), StringComparer.OrdinalIgnoreCase))
+                        {
+                            <button type="button"
+                                    class="config-preset-chip"
+                                    title="@L("presets-open-in-editor")"
+                                    disabled="@_isBusy"
+                                    @key="configId"
+                                    @onclick="() => OnOpenInEditor.InvokeAsync(new ConfigPresetEditRequest(preset.Id, configId))">
+                                @ConfigEditorService.GetConfigDisplayName(configId)
+                                <span class="config-preset-chip-count">@JsonMergePatch.CountKeys(patch)</span>
+                            </button>
+                        }
+                    </div>
+                }
+
+                @if (entries.Count == 0)
+                {
+                    <p class="config-preset-none">@L("presets-no-changes")</p>
+                }
+                else
+                {
+                    <ul class="config-preset-changes">
+                        @foreach (var entry in shownEntries)
+                        {
+                            var drift = FindDrift(preset.Id, entry);
+
+                            <li class="config-preset-change" @key="@(entry.ConfigId + entry.DisplayPath)">
+                                <span class="config-preset-change-path" title="@($"{ConfigEditorService.GetConfigDisplayName(entry.ConfigId)} {entry.DisplayPath}")">@FormatPath(preset, entry)</span>
+                                @if (drift is not null)
+                                {
+                                    <MudTooltip Text="@FormatDrift(drift)">
+                                        <MudIcon Icon="@Icons.Material.Filled.Warning" Size="Size.Small" Class="config-preset-drift-icon" />
+                                    </MudTooltip>
+                                }
+                                <span class="config-preset-change-from" title="@entry.PreviousValue?.ToJsonString()">@FormatValue(entry.PreviousValue)</span>
+                                <span class="config-preset-change-arrow" aria-hidden="true">→</span>
+                                <span class="config-preset-change-to" title="@entry.Value?.ToJsonString()">@(entry.Value is null ? L("presets-value-removed") : FormatValue(entry.Value))</span>
+                                @if (expanded)
+                                {
+                                    <button type="button"
+                                            class="config-preset-icon-button config-preset-remove"
+                                            disabled="@_isBusy"
+                                            title="@L("presets-remove-key")"
+                                            aria-label="@($"{L("presets-remove-key")} {entry.DisplayPath}")"
+                                            @onclick="() => RemoveKey(preset.Id, entry)">
+                                        <MudIcon Icon="@Icons.Material.Filled.Close" Size="Size.Small" />
+                                    </button>
+                                }
+                            </li>
+                        }
+                        <li>
+                            <button type="button" class="config-preset-more" aria-expanded="@expanded.ToString().ToLowerInvariant()" @onclick="() => ToggleExpanded(preset.Id)">
+                                @GetMoreLabel(preset, entries.Count, expanded)
+                            </button>
+                        </li>
+                    </ul>
+                }
+
+                @if (hasDrift)
+                {
+                    <div class="config-preset-drift" role="status">@string.Format(L("presets-drift-card"), ConfigEditorService.GetPresetDrift(preset.Id).Count)</div>
+                }
+
+                <div class="config-preset-actions">
+                    <button type="button" class="sic-btn sic-btn-accent" disabled="@_isBusy" @onclick="() => OnOpenInEditor.InvokeAsync(new ConfigPresetEditRequest(preset.Id, preset.Configs.Keys.FirstOrDefault() ?? string.Empty))">@L("presets-edit-in-editor")</button>
+                    <button type="button" class="sic-btn" disabled="@_isBusy" @onclick="() => DuplicatePreset(preset.Id)">@L("presets-duplicate")</button>
+                    <a class="sic-btn" href="@(_isBusy ? null : $"/configs/presets/{preset.Id}/export")" aria-disabled="@(_isBusy ? "true" : null)">@L("presets-export")</a>
+                    <span class="sic-spacer"></span>
+                    <button type="button" class="sic-btn sic-btn-danger-outline" disabled="@_isBusy" @onclick="() => DeletePreset(preset)">@L("configs-delete-preset")</button>
+                </div>
+            </article>
+        }
+    </div>
+</div>

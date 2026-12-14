@@ -1,26 +1,38 @@
 ﻿@using SPTarkov.Server.Web.Layout
+@using SPTarkov.Server.Web.Pages
 
 @using SPTarkov.Server.Web.Components.Auth
 
 <CascadingAuthenticationState>
     <Router AppAssembly="@typeof(SPTWeb).Assembly" AdditionalAssemblies="SPTWeb._sptWebModsAssemblies">
         <Found Context="routeData">
-            <AuthorizeRouteView RouteData="@routeData" DefaultLayout="@typeof(BaseMainLayout)">
-                <NotAuthorized Context="authenticationState">
-                    @if (authenticationState.User.Identity?.IsAuthenticated == true)
+            <PageGate PageType="@routeData.PageType">
+                <Authorized Context="authenticationState">
+                    @if (PageAccess.IsOpenTo(authenticationState.User, routeData.PageType))
                     {
-                        <LoginBox Message="No permissions" ShowForm="false" />
+                        <RouteView RouteData="@routeData" DefaultLayout="@typeof(BaseMainLayout)" />
                     }
                     else
                     {
-                        <LoginBox />
+                        <LayoutView Layout="@typeof(BaseMudBlazorLayout)">
+                            <ChangePassword />
+                        </LayoutView>
+                    }
+                </Authorized>
+                <NotAuthorized Context="authenticationState">
+                    @if (authenticationState.User.Identity?.IsAuthenticated == true)
+                    {
+                        <LayoutView Layout="@typeof(BaseMudBlazorLayout)">
+                            <LoginBox Message="No permissions" ShowForm="false" />
+                        </LayoutView>
+                    }
+                    else
+                    {
+                        <ReloadPage />
                     }
                 </NotAuthorized>
-            </AuthorizeRouteView>
+            </PageGate>
             <FocusOnNavigate RouteData="@routeData" Selector="h1" />
         </Found>
     </Router>
 </CascadingAuthenticationState>
-
-@code {
-}
