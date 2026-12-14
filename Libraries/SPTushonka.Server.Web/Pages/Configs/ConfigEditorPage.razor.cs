@@ -1,7 +1,11 @@
 using System.Text.Encodings.Web;
 using System.Text.Json;
 using System.Text.Json.Nodes;
+using Microsoft.AspNetCore.Components.Web;
 using MudBlazor;
+using SPTarkov.Server.Core.Loaders;
+using SPTarkov.Server.Core.Models.Spt.Config;
+using SPTarkov.Server.Core.Utils.Json;
 using SPTarkov.Server.Web.Models.Configs;
 
 namespace SPTarkov.Server.Web.Pages.Configs;
@@ -17,7 +21,7 @@ public partial class ConfigEditorPage
     private static readonly IReadOnlySet<string> _emptyIgnoredSectionPaths = new HashSet<string>();
 
     private List<ConfigEditorConfigSummary> _configs = [];
-    private List<ConfigEditorPreset> _presets = [];
+    private List<ConfigPreset> _presets = [];
     private ConfigEditorSnapshot? _snapshot;
     private JsonNode? _editorNode;
     private ConfigEditorConfigSource _selectedConfigSource = ConfigEditorConfigSource.Server;
@@ -25,16 +29,34 @@ public partial class ConfigEditorPage
     private string _searchText = string.Empty;
     private string _editorJson = string.Empty;
     private string _lastLoadedJson = string.Empty;
+
+    // What a preset save diffs against. Unlike _lastLoadedJson it survives applying to runtime
+    private string _presetOriginJson = string.Empty;
+    private JsonNode? _presetOriginNode;
     private string _sourceLabel = string.Empty;
     private string? _editorParseError;
-    private string? _selectedPresetId;
-    private string? _presetName;
+
+    private string? _newPresetName;
+    private bool _savingAsNewPreset;
+    private string? _createPresetName;
+    private bool _creatingPreset;
+
+    // Preset being edited, null while the running config is edited
+    private string? _previewPresetId;
+    private JsonObject? _presetPatch;
+    private JsonNode? _presetBaseNode;
+    private bool _presetOnly;
+    private int _activeTab;
+    private bool _viewingDisk;
+    private bool _showJsonEditor;
+    private bool _showPendingChanges;
+    private IReadOnlyList<ConfigPresetEntry> _pendingChanges = [];
+    private string? _pendingChangesError;
     private string? _loadError;
     private string _loadingTitle = string.Empty;
     private string _loadingMessage = string.Empty;
     private bool _isLoading = true;
     private bool _isWorking;
-    private int _presetCount;
 
     private bool IsLoadingOverlayVisible
     {
@@ -87,6 +109,48 @@ public partial class ConfigEditorPage
         }
     }
 
+    private bool PresetsAvailable
+    {
+        get { return SelectedConfig?.SupportsPresets == true; }
+    }
+
+    private IReadOnlyList<ConfigPresetDrift> SelectedPresetDrift
+    {
+        get
+        {
+            return PresetsAvailable && !string.IsNullOrWhiteSpace(_previewPresetId)
+                ? ConfigEditorService.GetPresetDrift(_previewPresetId, _selectedConfigId)
+                : [];
+        }
+    }
+
+    private ConfigPreset? EditedPreset
+    {
+        get { return _previewPresetId is null ? null : ConfigEditorService.GetPreset(_previewPresetId); }
+    }
+
+    private IReadOnlyList<ConfigPreset> OrderedPresets
+    {
+        get
+        {
+            var active = ActivePresets;
+            return active.Concat(_presets.Where(preset => !ConfigEditorService.IsPresetActive(preset.Id))).ToList();
+        }
+    }
+
+    private IReadOnlyList<ConfigPreset> ActivePresets
+    {
+        get
+        {
+            return ConfigEditorService.GetActivePresetIds().Reverse().Select(ConfigEditorService.GetPreset).OfType<ConfigPreset>().ToList();
+        }
+    }
+
+    private int ActivePresetCount
+    {
+        get { return ConfigEditorService.GetActivePresetIds().Count; }
+    }
+
     private bool EditorModified
     {
         get { return !string.Equals(_editorJson, _lastLoadedJson, StringComparison.Ordinal); }
@@ -110,6 +174,7 @@ public partial class ConfigEditorPage
         {
             InitializeLocalizedText();
             await Task.Yield();
+            await ConfigEditorService.EnsurePresetsLoadedAsync();
             await RefreshSummariesAsync();
             SelectFirstConfigInCurrentSource();
 
@@ -169,13 +234,21 @@ public partial class ConfigEditorPage
 
     private async Task SelectConfig(string configId)
     {
-        if (_isWorking || string.Equals(_selectedConfigId, configId, StringComparison.Ordinal))
+        if (_isWorking)
         {
+            return;
+        }
+
+        if (string.Equals(_selectedConfigId, configId, StringComparison.Ordinal))
+        {
+            _activeTab = 0;
             return;
         }
 
         var previousConfigId = _selectedConfigId;
         _selectedConfigId = configId;
+        _viewingDisk = false;
+        _activeTab = 0;
         _loadingTitle = L("configs-loading-config");
         _loadingMessage = string.Format(L("configs-preparing-config"), SelectedConfig?.DisplayName ?? L("configs-selected-config"));
         _isWorking = true;
@@ -183,7 +256,14 @@ public partial class ConfigEditorPage
 
         try
         {
-            await LoadSnapshotAsync(loadCleanDisk: false);
+            if (_previewPresetId is not null && PresetsAvailable && EditedPreset is not null)
+            {
+                await LoadPresetViewAsync(_previewPresetId);
+            }
+            else
+            {
+                await LoadSnapshotAsync(loadCleanDisk: false);
+            }
         }
         catch (Exception exception)
         {
@@ -198,6 +278,7 @@ public partial class ConfigEditorPage
 
     private async Task LoadCurrentServer()
     {
+        _viewingDisk = false;
         await RunEditorActionAsync(
             async () => await LoadSnapshotAsync(loadCleanDisk: false),
             L("configs-loaded-current-runtime"),
@@ -208,6 +289,7 @@ public partial class ConfigEditorPage
 
     private async Task LoadCleanFromDisk()
     {
+        _viewingDisk = true;
         await RunEditorActionAsync(
             async () => await LoadSnapshotAsync(loadCleanDisk: true),
             L("configs-loaded-clean-disk"),
@@ -220,6 +302,7 @@ public partial class ConfigEditorPage
     {
         _editorJson = value;
         TryRefreshStructuredEditor(value);
+        RefreshPendingChanges();
     }
 
     private void OnStructuredEditorChanged(JsonNode? value)
@@ -227,32 +310,268 @@ public partial class ConfigEditorPage
         _editorNode = value;
         _editorJson = SerializeEditorNode(value);
         _editorParseError = null;
+        RefreshPendingChanges();
     }
 
-    private void OnSelectedPresetChanged(string? presetId)
+    // Unsaved edits move along, so they can be saved to the opened preset
+    private async Task OpenPresetInEditor(ConfigPresetEditRequest request)
     {
-        _selectedPresetId = presetId;
+        var preset = ConfigEditorService.GetPreset(request.PresetId);
 
-        if (string.IsNullOrWhiteSpace(presetId))
-        {
-            return;
-        }
-
-        var preset = ConfigEditorService.GetPreset(presetId);
         if (preset is null)
         {
             return;
         }
 
-        if (!preset.ConfigJsonById.TryGetValue(_selectedConfigId, out var presetJson))
+        var configId = FindPresetConfig(request.ConfigId) is null ? GetConfigFor(preset) : request.ConfigId;
+
+        if (string.IsNullOrWhiteSpace(configId))
         {
-            Snackbar.Add(L("configs-preset-missing-selected-config"), Severity.Warning);
             return;
         }
 
-        SetEditorJson(presetJson, resetModified: true);
-        _presetName = preset.Name;
+        var carriedEdits = configId == _selectedConfigId ? GetUnsavedEdits() : null;
+        _activeTab = 0;
+        _creatingPreset = false;
+        _savingAsNewPreset = false;
+        _selectedConfigId = configId;
+        _selectedConfigSource = SelectedConfig?.IsRegisteredConfig == true ? ConfigEditorConfigSource.Mod : ConfigEditorConfigSource.Server;
+
+        await RunEditorActionAsync(
+            async () =>
+            {
+                await LoadPresetViewAsync(preset.Id);
+                ApplyUnsavedEdits(carriedEdits);
+            },
+            string.Format(L("configs-preset-opened"), preset.Name),
+            L("configs-loading-config"),
+            string.Format(L("configs-preparing-config"), ConfigEditorService.GetConfigDisplayName(configId))
+        );
+    }
+
+    private async Task EditPreset(string presetId)
+    {
+        await OpenPresetInEditor(new ConfigPresetEditRequest(presetId, string.Empty));
+    }
+
+    private async Task EditRunningConfig()
+    {
+        if (_previewPresetId is null && !_viewingDisk)
+        {
+            return;
+        }
+
+        var carriedEdits = GetUnsavedEdits();
+        _viewingDisk = false;
+
+        await RunEditorActionAsync(
+            async () =>
+            {
+                await LoadSnapshotAsync(loadCleanDisk: false);
+                ApplyUnsavedEdits(carriedEdits);
+            },
+            L("configs-loaded-current-runtime"),
+            L("configs-loading-runtime"),
+            L("configs-preparing-current-runtime")
+        );
+    }
+
+    private async Task LoadPresetViewAsync(string presetId)
+    {
+        var preset = ConfigEditorService.GetPreset(presetId) ?? throw new InvalidOperationException("Preset was not found.");
+        var view = await ConfigEditorService.GetPresetEditViewAsync(presetId, _selectedConfigId);
+
+        _snapshot = await ConfigEditorService.GetSnapshotAsync(_selectedConfigId);
+        SetEditorJson(view.PreviewJson, resetModified: true);
+        SetPresetOrigin(view.PreviewJson);
+        _presetPatch = view.Patch;
+        _presetBaseNode = JsonNode.Parse(view.BaseJson);
+        _previewPresetId = preset.Id;
+        _viewingDisk = false;
         _sourceLabel = string.Format(L("configs-preset-source"), preset.Name);
+        RefreshPresets();
+        RefreshPendingChanges();
+    }
+
+    private async Task ReloadTargetAsync()
+    {
+        if (_previewPresetId is not null && EditedPreset is not null && PresetsAvailable)
+        {
+            await LoadPresetViewAsync(_previewPresetId);
+        }
+        else
+        {
+            await LoadSnapshotAsync(_viewingDisk);
+        }
+    }
+
+    private JsonNode? GetUnsavedEdits()
+    {
+        if (!EditorModified || string.IsNullOrWhiteSpace(_presetOriginJson))
+        {
+            return null;
+        }
+
+        try
+        {
+            // A merge patch replaces lists whole, so an edited list is its own patch
+            if (JsonNode.Parse(_editorJson) is JsonArray editedList)
+            {
+                return editedList;
+            }
+
+            var edits = JsonMergePatch.Create(JsonNode.Parse(_presetOriginJson)!.AsObject(), JsonNode.Parse(_editorJson)!.AsObject());
+            return edits.Count == 0 ? null : edits;
+        }
+        catch (Exception exception) when (exception is JsonException or InvalidOperationException)
+        {
+            return null;
+        }
+    }
+
+    private void ApplyUnsavedEdits(JsonNode? edits)
+    {
+        if (edits is null)
+        {
+            return;
+        }
+
+        var edited = JsonMergePatch.Apply(JsonNode.Parse(_editorJson), edits);
+        SetEditorJson(SerializeEditorNode(edited), resetModified: false);
+        RefreshPendingChanges();
+    }
+
+    private async Task TogglePreset(string presetId, bool active)
+    {
+        await RunEditorActionAsync(
+            async () =>
+            {
+                await ConfigEditorService.SetPresetActiveAsync(presetId, active);
+                await OnPresetsChanged();
+            },
+            active ? L("configs-activated-preset") : L("configs-deactivated-preset"),
+            L("configs-applying-runtime"),
+            L("configs-copying-runtime-values")
+        );
+    }
+
+    private async Task StartNewPreset()
+    {
+        if (!PresetsAvailable)
+        {
+            await SelectConfigSource(ConfigEditorConfigSource.Server);
+        }
+
+        _activeTab = 0;
+        _creatingPreset = true;
+        _createPresetName = null;
+    }
+
+    private void CancelNewPreset()
+    {
+        _creatingPreset = false;
+        _createPresetName = null;
+    }
+
+    private async Task OnCreatePresetKeyUp(KeyboardEventArgs args)
+    {
+        if (args.Key == "Enter")
+        {
+            await CreatePreset();
+        }
+        else if (args.Key == "Escape")
+        {
+            CancelNewPreset();
+        }
+    }
+
+    private async Task CreatePreset()
+    {
+        if (_isWorking || string.IsNullOrWhiteSpace(_createPresetName))
+        {
+            return;
+        }
+
+        ConfigPreset preset;
+
+        try
+        {
+            preset = await ConfigEditorService.CreatePresetAsync(_createPresetName);
+        }
+        catch (InvalidOperationException exception)
+        {
+            Snackbar.Add(exception.Message, Severity.Error);
+            return;
+        }
+
+        RefreshPresets();
+        await OpenPresetInEditor(new ConfigPresetEditRequest(preset.Id, _selectedConfigId));
+    }
+
+    private async Task OnPresetsChanged()
+    {
+        RefreshPresets();
+        await RefreshSummariesAsync();
+
+        if (_previewPresetId is not null && EditedPreset is null)
+        {
+            _previewPresetId = null;
+            await LoadSnapshotAsync(loadCleanDisk: false);
+            return;
+        }
+
+        if (!EditorModified && !string.IsNullOrWhiteSpace(_selectedConfigId))
+        {
+            await ReloadTargetAsync();
+        }
+    }
+
+    private void TogglePendingChanges()
+    {
+        _showPendingChanges = !_showPendingChanges;
+        RefreshPendingChanges();
+    }
+
+    private void RefreshPendingChanges()
+    {
+        if (!_showPendingChanges || string.IsNullOrWhiteSpace(_selectedConfigId) || string.IsNullOrWhiteSpace(_presetOriginJson))
+        {
+            _pendingChanges = [];
+            _pendingChangesError = null;
+            return;
+        }
+
+        try
+        {
+            _pendingChanges = ConfigEditorService.GetPendingChanges(_selectedConfigId, _presetOriginJson, _editorJson);
+            _pendingChangesError = null;
+        }
+        catch (Exception exception)
+        {
+            _pendingChanges = [];
+            _pendingChangesError = GetErrorMessage(exception);
+        }
+    }
+
+    private string FormatPresetDrift(ConfigPresetDrift entry)
+    {
+        if (entry.Current is null)
+        {
+            return string.Format(L("configs-preset-drift-removed"), entry.Path);
+        }
+
+        return string.Format(
+            L("configs-preset-drift-changed"),
+            entry.Path,
+            FormatDriftValue(entry.Baseline),
+            FormatDriftValue(entry.Current)
+        );
+    }
+
+    private string FormatDriftValue(JsonNode? value)
+    {
+        var json = value?.ToJsonString() ?? L("configs-preset-drift-unset");
+        return json.Length > 60 ? $"{json[..57]}..." : json;
     }
 
     private async Task FormatEditor()
@@ -323,17 +642,57 @@ public partial class ConfigEditorPage
         );
     }
 
-    private async Task SavePreset()
+    private async Task SaveToEditedPreset()
+    {
+        var preset = EditedPreset;
+
+        if (preset is null)
+        {
+            return;
+        }
+
+        await SavePresetAsync(preset.Name);
+    }
+
+    // The new preset holds only the unsaved edits, not the keys of the preset being edited
+    private async Task SaveAsNewPreset()
+    {
+        var name = _newPresetName?.Trim() ?? string.Empty;
+
+        if (_presets.Any(preset => string.Equals(preset.Name, name, StringComparison.OrdinalIgnoreCase)))
+        {
+            Snackbar.Add(string.Format(L("configs-preset-name-taken"), name), Severity.Error);
+            return;
+        }
+
+        await SavePresetAsync(name);
+        _savingAsNewPreset = false;
+        _newPresetName = null;
+    }
+
+    private async Task SavePresetAsync(string presetName)
     {
         await RunEditorActionAsync(
-            () =>
+            async () =>
             {
-                var preset = ConfigEditorService.SavePreset(_selectedConfigId, _presetName ?? string.Empty, _editorJson);
-                _selectedPresetId = preset.Id;
-                _presetName = preset.Name;
-                RefreshPresets();
-                _presetCount = ConfigEditorService.GetPresetCount();
-                return Task.CompletedTask;
+                var preset = await ConfigEditorService.SavePresetAsync(_selectedConfigId, presetName, _presetOriginJson, _editorJson);
+                await RefreshSummariesAsync();
+                await LoadPresetViewAsync(preset.Id);
+
+                if (!ConfigEditorService.IsPresetActive(preset.Id))
+                {
+                    var presetId = preset.Id;
+                    Snackbar.Add(
+                        string.Format(L("configs-saved-inactive-preset"), preset.Name),
+                        Severity.Info,
+                        options =>
+                        {
+                            options.Action = L("configs-activate-preset");
+                            options.ActionColor = Color.Warning;
+                            options.OnClick = _ => TogglePreset(presetId, true);
+                        }
+                    );
+                }
             },
             L("configs-saved-preset"),
             L("configs-saving-preset"),
@@ -341,44 +700,13 @@ public partial class ConfigEditorPage
         );
     }
 
-    private async Task ApplySelectedPreset()
+    private async Task DiscardEdits()
     {
         await RunEditorActionAsync(
-            async () =>
-            {
-                if (string.IsNullOrWhiteSpace(_selectedPresetId))
-                {
-                    return;
-                }
-
-                await ConfigEditorService.ApplyPresetToRuntimeAsync(_selectedPresetId);
-                await RefreshSummariesAsync();
-                await LoadSnapshotAsync(loadCleanDisk: false);
-            },
-            L("configs-applied-preset"),
-            L("configs-applying-preset"),
-            L("configs-copying-preset-values")
-        );
-    }
-
-    private async Task DeletePreset()
-    {
-        await RunEditorActionAsync(
-            () =>
-            {
-                if (!string.IsNullOrWhiteSpace(_selectedPresetId))
-                {
-                    ConfigEditorService.DeletePreset(_selectedPresetId);
-                }
-
-                _selectedPresetId = null;
-                RefreshPresets();
-                _presetCount = ConfigEditorService.GetPresetCount();
-                return Task.CompletedTask;
-            },
-            L("configs-deleted-preset"),
-            L("configs-deleting-preset"),
-            L("configs-removing-preset")
+            ReloadTargetAsync,
+            L("configs-discarded"),
+            L("configs-loading-config"),
+            L("configs-preparing-snapshots")
         );
     }
 
@@ -391,16 +719,16 @@ public partial class ConfigEditorPage
 
         _snapshot = await ConfigEditorService.GetSnapshotAsync(_selectedConfigId);
         SetEditorJson(loadCleanDisk ? _snapshot.CleanJson : _snapshot.RuntimeJson, resetModified: true);
+        SetPresetOrigin(_editorJson);
         _sourceLabel = GetLoadedSourceLabel(loadCleanDisk);
-        _selectedPresetId = null;
-        _presetName = null;
+        ClearPresetMode();
         RefreshPresets();
+        RefreshPendingChanges();
     }
 
     private async Task RefreshSummariesAsync()
     {
         _configs = (await ConfigEditorService.GetConfigSummariesAsync()).ToList();
-        _presetCount = ConfigEditorService.GetPresetCount();
     }
 
     private void RefreshPresets()
@@ -419,11 +747,33 @@ public partial class ConfigEditorPage
         _editorNode = null;
         _editorJson = string.Empty;
         _lastLoadedJson = string.Empty;
+        SetPresetOrigin(string.Empty);
         _editorParseError = null;
-        _selectedPresetId = null;
-        _presetName = null;
+        ClearPresetMode();
         _sourceLabel = L("configs-no-config-selected");
         RefreshPresets();
+        RefreshPendingChanges();
+    }
+
+    private void ClearPresetMode()
+    {
+        _previewPresetId = null;
+        _presetPatch = null;
+        _presetBaseNode = null;
+    }
+
+    private void SetPresetOrigin(string json)
+    {
+        _presetOriginJson = json;
+
+        try
+        {
+            _presetOriginNode = string.IsNullOrWhiteSpace(json) ? null : JsonNode.Parse(json);
+        }
+        catch (JsonException)
+        {
+            _presetOriginNode = null;
+        }
     }
 
     private void SetEditorJson(string json, bool resetModified)
@@ -491,26 +841,77 @@ public partial class ConfigEditorPage
 
     private string GetConfigButtonClass(ConfigEditorConfigSummary config)
     {
-        var cssClass = "config-editor-config-button";
-
-        if (string.Equals(config.Id, _selectedConfigId, StringComparison.Ordinal))
-        {
-            cssClass += " config-editor-config-button-selected";
-        }
-
-        if (config.ModifiedByMods)
-        {
-            cssClass += " config-editor-config-button-modified";
-        }
-
-        return cssClass;
+        return _activeTab == 0 && string.Equals(config.Id, _selectedConfigId, StringComparison.Ordinal)
+            ? "sic-list-item sic-list-item-accent config-list-item"
+            : "sic-list-item config-list-item";
     }
 
-    private string GetConfigSourceButtonClass(ConfigEditorConfigSource configSource)
+    private static string GetTargetClass(bool selected)
     {
-        return _selectedConfigSource == configSource
-            ? "config-editor-source-button config-editor-source-button-selected"
-            : "config-editor-source-button";
+        return selected ? "sic-tab sic-tab-active config-target" : "sic-tab config-target";
+    }
+
+    private bool IsEditingPreset(string presetId)
+    {
+        return _activeTab == 0 && presetId == _previewPresetId;
+    }
+
+    private ConfigEditorConfigSummary? FindPresetConfig(string configId)
+    {
+        return _configs.FirstOrDefault(config => config.Id == configId && config.SupportsPresets);
+    }
+
+    private string GetConfigFor(ConfigPreset preset)
+    {
+        if (PresetsAvailable)
+        {
+            return _selectedConfigId;
+        }
+
+        var presetConfig = preset.Configs.Keys.FirstOrDefault(configId => FindPresetConfig(configId) is not null);
+        return presetConfig ?? _configs.FirstOrDefault(config => !config.IsRegisteredConfig)?.Id ?? string.Empty;
+    }
+
+    private string? GetConfigPresetLabel(string configId)
+    {
+        if (FindPresetConfig(configId) is null)
+        {
+            return null;
+        }
+
+        var presets = ActivePresets.Where(preset => preset.Configs.ContainsKey(configId)).ToList();
+
+        return presets.Count switch
+        {
+            0 => null,
+            1 => presets[0].Name,
+            _ => $"{presets[0].Name} +{presets.Count - 1}",
+        };
+    }
+
+    private string FormatPresetSummary(ConfigPreset preset)
+    {
+        var keyCount = preset.Configs.Values.Sum(JsonMergePatch.CountKeys);
+
+        if (keyCount == 0)
+        {
+            return L("configs-preset-empty");
+        }
+
+        var keys = keyCount == 1 ? L("presets-key-count-one") : string.Format(L("presets-key-count"), keyCount);
+        var configs =
+            preset.Configs.Count == 1 ? L("presets-config-count-one") : string.Format(L("presets-config-count"), preset.Configs.Count);
+        return $"{keys} · {configs}";
+    }
+
+    private static int CountPresetKeys(ConfigPreset preset, string configId)
+    {
+        return preset.Configs.TryGetValue(configId, out var patch) ? JsonMergePatch.CountKeys(patch) : 0;
+    }
+
+    private static string GetSegmentClass(bool active)
+    {
+        return active ? "sic-segment-item sic-segment-item-active" : "sic-segment-item";
     }
 
     private string GetLoadedSourceLabel(bool loadCleanDisk)

@@ -1,0 +1,248 @@
+.config-field {
+    padding: 6px 14px;
+    border-bottom: 1px solid #1c1c21;
+    transition: background 120ms ease;
+}
+
+.config-field:last-child {
+    border-bottom: 0;
+}
+
+.config-field:hover,
+.config-field:focus-within {
+    background: #15151a;
+}
+
+.config-field-modified,
+.config-field-modified:hover {
+    background: rgba(56, 189, 248, 0.06);
+    box-shadow: inset 3px 0 0 #38bdf8;
+}
+
+.config-field-preset,
+.config-field-preset:hover {
+    background: rgba(250, 204, 21, 0.05);
+    box-shadow: inset 3px 0 0 #facc15;
+}
+
+.config-field-base-only .config-field-titles {
+    opacity: 0.6;
+}
+
+.config-field-base-only:hover .config-field-titles,
+.config-field-base-only:focus-within .config-field-titles {
+    opacity: 1;
+}
+
+.config-field-label-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.config-field-preset-chip {
+    height: 20px;
+    display: inline-flex;
+    align-items: center;
+    padding: 0 8px;
+    border-radius: 999px;
+    background: #221d0a;
+    color: #fde68a;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.config-field-base {
+    color: #8b8b94;
+    font-size: 12px;
+}
+
+.config-field-take-out {
+    flex: 0 0 32px;
+    width: 32px;
+    height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: #facc15;
+    cursor: pointer;
+}
+
+.config-field-take-out:hover:not(:disabled) {
+    background: #221d0a;
+}
+
+.config-field-take-out:disabled {
+    color: #3f3f46;
+    cursor: default;
+}
+
+.config-field-main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(200px, 320px);
+    gap: 24px;
+    align-items: center;
+    min-height: 34px;
+}
+
+.config-field-titles {
+    display: grid;
+    min-width: 0;
+    gap: 1px;
+}
+
+.config-field-label {
+    color: #ececf1;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+
+.config-field-key,
+.config-field-location {
+    overflow: hidden;
+    color: #8b8b94;
+    font-size: 11px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.config-field-key {
+    font-family: Consolas, "JetBrains Mono", "Liberation Mono", monospace;
+}
+
+.config-field-control {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+    min-width: 0;
+}
+
+.config-field-control ::deep .config-field-input {
+    flex: 1;
+}
+
+.config-field-switch-label {
+    color: #a1a1aa;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.config-field-list-toggle {
+    height: 30px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 0 8px 0 12px;
+    border: 1px solid #33333a;
+    border-radius: 8px;
+    background: #16161b;
+    color: #c4c4cc;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.config-field-list-toggle:hover {
+    border-color: #52525b;
+    color: #ececf1;
+}
+
+.config-field-list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    max-height: 220px;
+    margin: 6px 0 4px;
+    overflow: auto;
+}
+
+.config-field-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    max-width: 100%;
+    padding: 2px 2px 2px 8px;
+    border: 1px solid #33333a;
+    border-radius: 6px;
+    background: #16161b;
+    color: #ececf1;
+    font-size: 12px;
+}
+
+.config-field-chip-text {
+    overflow: hidden;
+    color: #ececf1;
+    text-decoration: none;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+a.config-field-chip-text:hover {
+    color: #7dd3fc;
+}
+
+.config-field-chip-raw {
+    font-family: Consolas, "JetBrains Mono", "Liberation Mono", monospace;
+}
+
+.config-field-resolved {
+    overflow: hidden;
+    color: #7dd3fc;
+    font-size: 11px;
+    text-decoration: none;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.config-field-resolved:hover {
+    color: #bae6fd;
+}
+
+.config-field-chip-remove {
+    display: inline-flex;
+    padding: 2px;
+    border: 0;
+    border-radius: 4px;
+    background: none;
+    color: #71717a;
+    cursor: pointer;
+}
+
+.config-field-chip-remove:hover {
+    background: rgba(248, 113, 113, 0.12);
+    color: #f87171;
+}
+
+.config-field-list-add {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+}
+
+.config-field-list-input {
+    width: 220px;
+    height: 30px;
+    font-size: 12px;
+}
+
+@media (max-width: 760px) {
+    .config-field-main {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 8px;
+    }
+
+    .config-field-control {
+        justify-content: flex-start;
+    }
+}

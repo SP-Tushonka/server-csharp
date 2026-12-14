@@ -1,0 +1,466 @@
+@using System.Globalization
+@using System.Text.Json
+@using System.Text.Json.Nodes
+@using SPTarkov.Server.Core.Extensions
+@using SPTarkov.Server.Web.Models.Database
+@using SPTarkov.Server.Web.Services.DatabaseBrowser
+@using SPTarkov.Server.Web.Utils
+@inject DatabaseBrowserService DatabaseBrowserService
+
+<div class="@RowClass">
+    <div class="config-field-main">
+        <div class="config-field-titles">
+            <span class="config-field-label-row">
+                <span class="config-field-label" title="@Key">@Label</span>
+                @if (PresetChip is not null)
+                {
+                    <span class="config-field-preset-chip">@PresetChip</span>
+                    @if (HasBase)
+                    {
+                        <span class="config-field-base" title="@FormatValue(BaseValue)">base @FormatShortValue(BaseValue)</span>
+                    }
+                }
+            </span>
+            @if (ShowKey)
+            {
+                <span class="config-field-key">@Key</span>
+            }
+            @if (TryGetString(Value, out var valueText) && ResolveId(valueText) is DatabaseLink valueLink)
+            {
+                <a class="config-field-resolved" href="@valueLink.Href" target="_blank">@valueLink.Title</a>
+            }
+            @if (!string.IsNullOrEmpty(Location))
+            {
+                <span class="config-field-location">@Location</span>
+            }
+        </div>
+
+        <div class="config-field-control">
+            @if (IsModified)
+            {
+                <MudTooltip Text="@($"Reset to {FormatValue(Original)}")">
+                    <MudIconButton Icon="@Icons.Material.Filled.Undo"
+                                   Size="Size.Small"
+                                   Color="Color.Info"
+                                   OnClick="Reset"
+                                   aria-label="Reset to loaded value" />
+                </MudTooltip>
+            }
+
+            @if (Value is JsonArray listValue)
+            {
+                <button type="button" class="config-field-list-toggle" aria-expanded="@_listOpen" @onclick="() => _listOpen = !_listOpen">
+                    <span>@(listValue.Count switch { 0 => "Empty list", 1 => "1 item", _ => $"{listValue.Count} items" })</span>
+                    <MudIcon Icon="@(_listOpen ? Icons.Material.Filled.ExpandLess : Icons.Material.Filled.ExpandMore)" Size="Size.Small" />
+                </button>
+            }
+            else if (TryGetBoolean(Value, out var boolValue))
+            {
+                <span class="config-field-switch-label">@(boolValue ? "On" : "Off")</span>
+                <MudSwitch T="bool" Value="@boolValue" ValueChanged="SetBoolean" Color="Color.Warning" Size="Size.Small" />
+            }
+            else
+            {
+                <MudTextField T="string"
+                              Value="@PrimitiveText"
+                              ValueChanged="SetPrimitiveText"
+                              DebounceInterval="250"
+                              Error="@_hasUnappliedText"
+                              ErrorText="Not a valid number, the previous value is still in use"
+                              Placeholder="@(Value is null ? "null" : null)"
+                              Variant="Variant.Outlined"
+                              Margin="Margin.Dense"
+                              Class="config-field-input" />
+            }
+
+            @if (InPresetMode)
+            {
+                var canTakeOut = PresetChip is not null && HasBase && !JsonNode.DeepEquals(Value, BaseValue);
+                <button type="button"
+                        class="config-field-take-out"
+                        title="Use the base value, saving takes the key out of the preset"
+                        aria-label="@($"Take {Label} out of the preset")"
+                        disabled="@(!canTakeOut)"
+                        @onclick="ResetToBase">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a8 8 0 1 1 2.3 5.7"></path><path d="M4 4v7h7"></path></svg>
+                </button>
+            }
+        </div>
+    </div>
+
+    @if (Value is JsonArray list && _listOpen)
+    {
+        <div class="config-field-list">
+            @for (var index = 0; index < list.Count; index++)
+            {
+                var itemIndex = index;
+                var itemText = FormatValue(list[itemIndex]);
+                var itemLink = ResolveId(itemText);
+                <span class="config-field-chip" @key="itemIndex" title="@itemText">
+                    @if (itemLink is null)
+                    {
+                        <span class="config-field-chip-text config-field-chip-raw">@itemText</span>
+                    }
+                    else
+                    {
+                        <a class="config-field-chip-text" href="@itemLink.Href" target="_blank">@itemLink.Title</a>
+                    }
+                    <button type="button" class="config-field-chip-remove" aria-label="@($"Remove {itemLink?.Title ?? itemText}")" @onclick="() => RemoveListItem(list, itemIndex)">
+                        <MudIcon Icon="@Icons.Material.Filled.Close" Size="Size.Small" />
+                    </button>
+                </span>
+            }
+            <span class="config-field-list-add">
+                <input class="sic-input config-field-list-input"
+                       placeholder="@(ListTableId(list) is null ? "Add item" : "Add by name or id")"
+                       aria-label="Add item"
+                       list="@_suggestionsId"
+                       @bind="_newListItem"
+                       @bind:event="oninput"
+                       @onkeyup="args => OnListKeyUp(args, list)" />
+                <datalist id="@_suggestionsId">
+                    @foreach (var suggestion in GetSuggestions(list))
+                    {
+                        <option value="@suggestion.RowId">@suggestion.Title</option>
+                    }
+                </datalist>
+                <MudIconButton Icon="@Icons.Material.Filled.Add"
+                               Size="Size.Small"
+                               Color="Color.Secondary"
+                               Disabled="@string.IsNullOrWhiteSpace(_newListItem)"
+                               OnClick="() => AddListItem(list)"
+                               aria-label="Add item" />
+            </span>
+        </div>
+    }
+</div>
+
+@code {
+    private string? _pendingText;
+    private JsonNode? _emittedValue;
+    private bool _hasUnappliedText;
+    private string? _newListItem;
+    private readonly string _suggestionsId = $"config-suggestions-{Guid.NewGuid():N}";
+
+    private bool _listOpen;
+
+    /// <summary>
+    ///     Property name or [index] of the value in its parent
+    /// </summary>
+    [Parameter]
+    public string Key { get; set; } = string.Empty;
+
+    [Parameter]
+    public JsonNode? Value { get; set; }
+
+    /// <summary>
+    ///     Value the editor was loaded with, for the edited marker and reset
+    /// </summary>
+    [Parameter]
+    public JsonNode? Original { get; set; }
+
+    [Parameter]
+    public bool HasOriginal { get; set; }
+
+    /// <summary>
+    ///     True while a preset is being edited
+    /// </summary>
+    [Parameter]
+    public bool InPresetMode { get; set; }
+
+    /// <summary>
+    ///     Name of the edited preset when it sets this value
+    /// </summary>
+    [Parameter]
+    public string? PresetChip { get; set; }
+
+    /// <summary>
+    ///     Value without the edited preset
+    /// </summary>
+    [Parameter]
+    public JsonNode? BaseValue { get; set; }
+
+    [Parameter]
+    public bool HasBase { get; set; }
+
+    /// <summary>
+    ///     Where the field lives, shown in search results
+    /// </summary>
+    [Parameter]
+    public string? Location { get; set; }
+
+    [Parameter]
+    public EventCallback<JsonNode?> ValueChanged { get; set; }
+
+    private string Label
+    {
+        get { return ConfigJsonLabels.Humanize(Key); }
+    }
+
+    private bool ShowKey
+    {
+        get { return !string.Equals(Label, Key, StringComparison.Ordinal); }
+    }
+
+    private bool IsModified
+    {
+        get { return HasOriginal && !JsonNode.DeepEquals(Value, Original); }
+    }
+
+    private string RowClass
+    {
+        get
+        {
+            if (IsModified)
+            {
+                return "config-field config-field-modified";
+            }
+
+            if (PresetChip is not null)
+            {
+                return "config-field config-field-preset";
+            }
+
+            return InPresetMode ? "config-field config-field-base-only" : "config-field";
+        }
+    }
+
+    private string PrimitiveText
+    {
+        get
+        {
+            if (_pendingText is not null)
+            {
+                return _pendingText;
+            }
+
+            if (TryGetString(Value, out var stringValue))
+            {
+                return stringValue;
+            }
+
+            return Value is null ? string.Empty : Value.ToJsonString();
+        }
+    }
+
+    protected override void OnInitialized()
+    {
+        _listOpen = Value is JsonArray list && list.Count is > 0 and <= 8;
+    }
+
+    protected override void OnParametersSet()
+    {
+        if (ReferenceEquals(Value, _emittedValue))
+        {
+            return;
+        }
+
+        _pendingText = null;
+        _emittedValue = null;
+        _hasUnappliedText = false;
+    }
+
+    private async Task Reset()
+    {
+        _pendingText = null;
+        _hasUnappliedText = false;
+        await ValueChanged.InvokeAsync(Original?.DeepClone());
+    }
+
+    private async Task ResetToBase()
+    {
+        _pendingText = null;
+        _hasUnappliedText = false;
+        await ValueChanged.InvokeAsync(BaseValue?.DeepClone());
+    }
+
+    private async Task SetBoolean(bool value)
+    {
+        await ValueChanged.InvokeAsync(JsonValue.Create(value));
+    }
+
+    // Pushing a half typed number such as "-" or "1." would turn the value into a string
+    private async Task SetPrimitiveText(string text)
+    {
+        _pendingText = text;
+
+        if (!TryConvertPrimitiveText(text, out var value))
+        {
+            _hasUnappliedText = true;
+            return;
+        }
+
+        _hasUnappliedText = false;
+        _emittedValue = value;
+        await ValueChanged.InvokeAsync(value);
+    }
+
+    private async Task OnListKeyUp(KeyboardEventArgs args, JsonArray list)
+    {
+        if (args.Key == "Enter")
+        {
+            await AddListItem(list);
+        }
+    }
+
+    private async Task AddListItem(JsonArray list)
+    {
+        if (string.IsNullOrWhiteSpace(_newListItem))
+        {
+            return;
+        }
+
+        var text = _newListItem.Trim();
+        if (ResolveId(text) is null && GetSuggestions(list).FirstOrDefault(link => string.Equals(link.Title, text, StringComparison.OrdinalIgnoreCase)) is DatabaseLink named)
+        {
+            text = named.RowId;
+        }
+
+        var useNumber = list.Count > 0 && list.All(item => item is JsonValue itemValue && IsNumberValue(itemValue));
+        list.Add(useNumber && TryParseNumber(text, out var number) ? number : JsonValue.Create(text));
+        _newListItem = null;
+        await ValueChanged.InvokeAsync(list);
+    }
+
+    private async Task RemoveListItem(JsonArray list, int index)
+    {
+        list.RemoveAt(index);
+        await ValueChanged.InvokeAsync(list);
+    }
+
+    private DatabaseLink? ResolveId(string text)
+    {
+        return text.IsValidMongoId() ? DatabaseBrowserService.Resolve(text) : null;
+    }
+
+    private string? ListTableId(JsonArray list)
+    {
+        return list.Select(item => ResolveId(FormatValue(item))).FirstOrDefault(link => link is not null)?.TableId;
+    }
+
+    private IReadOnlyList<DatabaseLink> GetSuggestions(JsonArray list)
+    {
+        if (_newListItem is null || _newListItem.Trim().Length < 2 || _newListItem.Trim().IsValidMongoId())
+        {
+            return [];
+        }
+
+        var listTableId = ListTableId(list);
+        if (listTableId is null && list.Count > 0)
+        {
+            return [];
+        }
+
+        return DatabaseBrowserService.Search(_newListItem, listTableId, 25);
+    }
+
+    private bool TryConvertPrimitiveText(string text, out JsonNode? value)
+    {
+        if (TryGetString(Value, out _))
+        {
+            value = JsonValue.Create(text);
+            return true;
+        }
+
+        if (Value is JsonValue jsonValue && IsNumberValue(jsonValue))
+        {
+            return TryParseNumber(text, out value);
+        }
+
+        value = ParsePrimitiveText(text);
+        return true;
+    }
+
+    private static string FormatValue(JsonNode? value)
+    {
+        return value switch
+        {
+            null => "null",
+            JsonValue jsonValue when jsonValue.TryGetValue(out string? text) => text ?? string.Empty,
+            _ => value.ToJsonString(),
+        };
+    }
+
+    private static string FormatShortValue(JsonNode? value)
+    {
+        var text = value is JsonArray array ? $"{array.Count} items" : FormatValue(value);
+        return text.Length > 24 ? $"{text[..21]}..." : text;
+    }
+
+    // Only reached for null valued fields, where clearing the text keeps the field null
+    private static JsonNode? ParsePrimitiveText(string text)
+    {
+        if (string.IsNullOrWhiteSpace(text))
+        {
+            return null;
+        }
+
+        try
+        {
+            using var document = JsonDocument.Parse(text);
+            return JsonNode.Parse(document.RootElement.GetRawText());
+        }
+        catch (JsonException)
+        {
+            return TryParseNumber(text, out var numberValue) ? numberValue : JsonValue.Create(text);
+        }
+    }
+
+    private static bool TryParseNumber(string text, out JsonNode? value)
+    {
+        if (long.TryParse(text, NumberStyles.Integer, CultureInfo.InvariantCulture, out var longValue))
+        {
+            value = JsonValue.Create(longValue);
+            return true;
+        }
+
+        // double.TryParse accepts NaN and Infinity, which JSON cannot hold
+        if (double.TryParse(text, NumberStyles.Float, CultureInfo.InvariantCulture, out var doubleValue) && double.IsFinite(doubleValue))
+        {
+            value = JsonValue.Create(doubleValue);
+            return true;
+        }
+
+        value = null;
+        return false;
+    }
+
+    private static bool TryGetBoolean(JsonNode? node, out bool value)
+    {
+        if (node is JsonValue jsonValue && jsonValue.TryGetValue(out bool boolValue))
+        {
+            value = boolValue;
+            return true;
+        }
+
+        value = false;
+        return false;
+    }
+
+    private static bool TryGetString(JsonNode? node, out string value)
+    {
+        if (node is JsonValue jsonValue && jsonValue.TryGetValue(out string? stringValue))
+        {
+            value = stringValue ?? string.Empty;
+            return true;
+        }
+
+        value = string.Empty;
+        return false;
+    }
+
+    private static bool IsNumberValue(JsonValue jsonValue)
+    {
+        return jsonValue.TryGetValue(out byte _)
+            || jsonValue.TryGetValue(out sbyte _)
+            || jsonValue.TryGetValue(out short _)
+            || jsonValue.TryGetValue(out ushort _)
+            || jsonValue.TryGetValue(out int _)
+            || jsonValue.TryGetValue(out uint _)
+            || jsonValue.TryGetValue(out long _)
+            || jsonValue.TryGetValue(out ulong _)
+            || jsonValue.TryGetValue(out float _)
+            || jsonValue.TryGetValue(out double _)
+            || jsonValue.TryGetValue(out decimal _);
+    }
+}

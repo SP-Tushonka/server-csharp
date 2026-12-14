@@ -9,8 +9,11 @@ public sealed record ConfigEditorConfigSummary(
     ConfigTypes? ConfigType,
     Type RuntimeType,
     bool ModifiedByMods,
-    int RuntimeCharacterCount,
-    int CleanCharacterCount,
-    int TopLevelPropertyCount,
     bool IsRegisteredConfig
-);
+)
+{
+    /// <summary>
+    ///     True for server configs and for mod configs that turned presets on
+    /// </summary>
+    public bool SupportsPresets { get; init; }
+}

@@ -243,6 +243,8 @@ public static class Program
         // Configure Kestrel WS options and Handle fallback requests
         ConfigureWebApp(app);
 
+        app.ApplyConfigPresetsBeforeModsLoad();
+
         await app.Services.RunPreSptLoadCallbacks(_earlyLogger!, cancellationToken);
 
         var httpConfig = app.Services.GetRequiredService<HttpConfig>();

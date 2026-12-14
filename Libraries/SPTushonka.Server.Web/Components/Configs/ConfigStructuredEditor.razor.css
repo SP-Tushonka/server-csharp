@@ -1,0 +1,264 @@
+.config-structured-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.config-structured-editor {
+    flex: 1 1 auto;
+    min-height: 420px;
+    display: grid;
+    grid-template-columns: minmax(200px, 240px) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+}
+
+.config-structured-rail {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-height: 0;
+    padding-right: 16px;
+    border-right: 1px solid #26262c;
+}
+
+/* MudTextField grows in a flex column, which would push the section list to the bottom */
+.config-structured-rail ::deep .config-structured-search {
+    flex: 0 0 auto;
+}
+
+/* An automatic column would be as wide as the longest name and push the counts out of view */
+.config-structured-sections {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: 1px;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+.config-structured-section {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    padding: 7px 10px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: #c4c4cc;
+    font: inherit;
+    font-size: 13px;
+    text-align: left;
+    cursor: pointer;
+}
+
+.config-structured-section:hover {
+    background: #17171c;
+    color: #ececf1;
+}
+
+.config-structured-section-selected,
+.config-structured-section-selected:hover {
+    background: #221d0a;
+    color: #facc15;
+}
+
+.config-structured-section-name {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.config-structured-section-count {
+    color: #8b8b94;
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+}
+
+.config-structured-preset-count {
+    color: #facc15;
+    font-weight: 700;
+}
+
+.config-structured-modified-dot {
+    flex-shrink: 0;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #38bdf8;
+}
+
+.config-structured-content {
+    min-width: 0;
+    min-height: 0;
+    overflow: auto;
+    padding: 0 4px 4px 24px;
+}
+
+.config-structured-heading {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    min-height: 36px;
+    padding-bottom: 12px;
+    background: #0b0b0e;
+}
+
+.config-structured-breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px;
+}
+
+.config-structured-breadcrumb button {
+    padding: 2px 4px;
+    border: 0;
+    border-radius: 4px;
+    background: none;
+    color: #a1a1aa;
+    font: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.config-structured-breadcrumb button:hover {
+    color: #facc15;
+}
+
+.config-structured-breadcrumb button:last-child {
+    color: #ececf1;
+    font-weight: 700;
+}
+
+.config-structured-breadcrumb-separator {
+    color: #52525b;
+}
+
+.config-structured-title {
+    color: #ececf1;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.config-structured-subtitle {
+    color: #a1a1aa;
+    font-size: 12px;
+}
+
+.config-field-rows,
+.config-structured-subsections {
+    overflow: hidden;
+    border: 1px solid #26262c;
+    border-radius: 10px;
+    background: #111115;
+}
+
+.config-structured-group-label {
+    margin: 24px 0 8px;
+    color: #a1a1aa;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.config-structured-subsection {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding-right: 8px;
+    border-bottom: 1px solid #1c1c21;
+}
+
+.config-structured-subsection:last-child {
+    border-bottom: 0;
+}
+
+.config-structured-subsection:hover {
+    background: #17171c;
+}
+
+.config-structured-subsection-link {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    padding: 10px 14px;
+    border: 0;
+    background: transparent;
+    color: #ececf1;
+    font: inherit;
+    font-size: 13px;
+    text-align: left;
+    cursor: pointer;
+}
+
+.config-structured-subsection-link:hover .config-structured-section-name {
+    color: #facc15;
+}
+
+.config-structured-add-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.config-structured-add-name {
+    flex: 0 1 260px;
+    min-width: 160px;
+    height: 30px;
+    background: #16161b;
+}
+
+.config-structured-add-type {
+    width: 120px;
+    height: 30px;
+    background: #16161b;
+}
+
+.config-structured-empty-section {
+    padding: 24px;
+    border: 1px dashed #33333a;
+    border-radius: 10px;
+    color: #8b8b94;
+    text-align: center;
+}
+
+@media (max-width: 1000px) {
+    .config-structured-editor {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: none;
+        gap: 16px;
+        min-height: 0;
+    }
+
+    .config-structured-rail {
+        padding-right: 0;
+        border-right: 0;
+    }
+
+    .config-structured-sections {
+        max-height: 220px;
+    }
+
+    .config-structured-content {
+        max-height: 70vh;
+        padding-left: 0;
+    }
+}

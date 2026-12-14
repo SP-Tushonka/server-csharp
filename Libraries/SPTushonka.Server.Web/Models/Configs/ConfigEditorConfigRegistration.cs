@@ -24,6 +24,12 @@ public sealed record ConfigEditorConfigRegistration
 
     public Func<object, CancellationToken, ValueTask>? OnAppliedToRuntimeAsync { get; init; }
 
+    /// <summary>
+    ///     Save changes made in the editor to a config preset instead of the config file.
+    ///     This has no effect on configs that are a list.
+    /// </summary>
+    public bool UsePresets { get; init; }
+
     public static ConfigEditorConfigRegistration Create<TConfig>(
         string id,
         string displayName,

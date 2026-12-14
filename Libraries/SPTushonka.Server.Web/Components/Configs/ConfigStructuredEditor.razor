@@ -1,53 +1,219 @@
 @using System.Text.Json.Nodes
+@using SPTarkov.Server.Web.Utils
 
-@if (Value is null)
+@if (Value is not JsonNode root || root is JsonValue)
 {
-    <MudPaper Elevation="0" Class="config-structured-empty pa-4">
-        <MudStack AlignItems="AlignItems.Center" Justify="Justify.Center" Spacing="1">
-            <MudIcon Icon="@Icons.Material.Filled.DataObject" Color="Color.Warning" Size="Size.Large" />
-            <MudText Typo="Typo.h6">No structured JSON loaded</MudText>
-        </MudStack>
-    </MudPaper>
+    <div class="config-structured-empty">
+        <MudIcon Icon="@Icons.Material.Filled.DataObject" Size="Size.Large" />
+        <span>No structured JSON loaded</span>
+    </div>
 }
 else
 {
     <div class="config-structured-editor">
-        <ConfigJsonValueEditor Name="@Title"
-                               Value="@Value"
-                               Depth="0"
-                               Path=""
-                               IsRoot="true"
-                               AddableObjectPaths="@AddableObjectPaths"
-                               IgnoredSectionPaths="@IgnoredSectionPaths"
-                               ValueChanged="OnRootValueChanged"
-                               Changed="OnChanged" />
+        <nav class="config-structured-rail">
+            <MudTextField T="string"
+                          Value="@_search"
+                          ValueChanged="OnSearchChanged"
+                          DebounceInterval="200"
+                          Placeholder="Search settings"
+                          Variant="Variant.Outlined"
+                          Margin="Margin.Dense"
+                          Adornment="Adornment.Start"
+                          AdornmentIcon="@Icons.Material.Filled.Search"
+                          Clearable="true"
+                          Class="config-structured-search" />
+
+            <div class="config-structured-sections">
+                @if (root is JsonArray rootList)
+                {
+                    <button type="button" class="@GetSectionClass(null)" @onclick="() => Navigate([])">
+                        <span class="config-structured-section-name">All items</span>
+                        <span class="config-structured-section-count">@rootList.Count</span>
+                        @if (IsModified([]))
+                        {
+                            <span class="config-structured-modified-dot" title="Edited"></span>
+                        }
+                    </button>
+                }
+                else if (RootLeafCount > 0)
+                {
+                    <button type="button" class="@GetSectionClass(null)" @onclick="() => Navigate([])">
+                        <span class="config-structured-section-name">General</span>
+                        @if (PresetPatch is null)
+                        {
+                            <span class="config-structured-section-count">@RootLeafCount</span>
+                        }
+                        else
+                        {
+                            <span class="config-structured-section-count config-structured-preset-count">@(RootPresetKeyCount == 0 ? string.Empty : RootPresetKeyCount)</span>
+                        }
+                        @if (IsGeneralModified)
+                        {
+                            <span class="config-structured-modified-dot" title="Edited"></span>
+                        }
+                    </button>
+                }
+                @foreach (var section in GetChildren(root, []).Where(child => !IsLeaf(child.Value)))
+                {
+                    <button type="button" class="@GetSectionClass(section.Key)" @key="section.Key" @onclick="() => Navigate(section.Path)">
+                        <span class="config-structured-section-name" title="@(section.Key)">@GetSectionLabel(section)</span>
+                        <span class="@(PresetPatch is null ? "config-structured-section-count" : "config-structured-section-count config-structured-preset-count")">@GetSectionCount(section)</span>
+                        @if (IsModified(section.Path))
+                        {
+                            <span class="config-structured-modified-dot" title="Edited"></span>
+                        }
+                    </button>
+                }
+            </div>
+        </nav>
+
+        <section class="config-structured-content">
+            @if (!string.IsNullOrWhiteSpace(_search))
+            {
+                var results = SearchLeaves(root);
+
+                <div class="config-structured-heading">
+                    <span class="config-structured-title">@($"{results.Count} matching settings")</span>
+                    @if (results.Count == MaxSearchResults)
+                    {
+                        <span class="config-structured-subtitle">Showing the first @MaxSearchResults, refine the search to see more</span>
+                    }
+                </div>
+
+                <div class="config-field-rows">
+                    @foreach (var field in results)
+                    {
+                        <ConfigJsonField @key="FormatPointer(field.Path)"
+                                         Key="@field.Key"
+                                         Value="@field.Value"
+                                         Original="@GetOriginal(field.Path)"
+                                         HasOriginal="@HasOriginalAt(field.Path)"
+                                         InPresetMode="@(PresetPatch is not null)"
+                                         PresetChip="@GetPresetChip(field.Path)"
+                                         BaseValue="@GetBase(field.Path)"
+                                         HasBase="@HasBaseAt(field.Path)"
+                                         Location="@FormatLocation(field.Path)"
+                                         ValueChanged="value => SetChild(field, value)" />
+                    }
+                </div>
+            }
+            else
+            {
+                var node = Resolve(root, _path);
+
+                <div class="config-structured-heading">
+                    @if (_path.Count > 1)
+                    {
+                        <button type="button" class="sic-btn sic-btn-small" @onclick="GoBack">
+                            <MudIcon Icon="@Icons.Material.Filled.ArrowBack" Size="Size.Small" />
+                            @FormatSegment(_path[^2])
+                        </button>
+                    }
+                    <div class="config-structured-breadcrumb">
+                        <button type="button" @onclick="() => Navigate([])">@Title</button>
+                        @for (var depth = 0; depth < _path.Count; depth++)
+                        {
+                            var targetPath = _path.Take(depth + 1).ToList();
+                            <span class="config-structured-breadcrumb-separator">›</span>
+                            <button type="button" @onclick="() => Navigate(targetPath)">@FormatSegment(_path[depth])</button>
+                        }
+                    </div>
+                </div>
+
+                var leaves = GetLeafChildren(node);
+                var sections = GetSectionChildren(node);
+
+                @if (leaves.Count > 0)
+                {
+                    <div class="config-field-rows">
+                        @foreach (var field in leaves)
+                        {
+                            <ConfigJsonField @key="field.Key"
+                                             Key="@FormatSegment(field.Key)"
+                                             Value="@field.Value"
+                                             Original="@GetOriginal(field.Path)"
+                                             HasOriginal="@HasOriginalAt(field.Path)"
+                                             InPresetMode="@(PresetPatch is not null)"
+                                             PresetChip="@GetPresetChip(field.Path)"
+                                             BaseValue="@GetBase(field.Path)"
+                                             HasBase="@HasBaseAt(field.Path)"
+                                             ValueChanged="value => SetChild(field, value)" />
+                        }
+                    </div>
+                }
+
+                @if (sections.Count > 0)
+                {
+                    <div class="config-structured-group-label">@(node is JsonArray ? "Items" : "Sections")</div>
+                    <div class="config-structured-subsections">
+                        @foreach (var section in sections)
+                        {
+                            <div class="config-structured-subsection" @key="section.Key">
+                                <button type="button" class="config-structured-subsection-link" @onclick="() => Navigate(section.Path)">
+                                    <span class="config-structured-section-name">@GetSectionLabel(section)</span>
+                                    <span class="@(PresetPatch is null ? "config-structured-section-count" : "config-structured-section-count config-structured-preset-count")">@GetSectionCount(section)</span>
+                                    @if (IsModified(section.Path))
+                                    {
+                                        <span class="config-structured-modified-dot" title="Edited"></span>
+                                    }
+                                    <MudIcon Icon="@Icons.Material.Filled.ChevronRight" Size="Size.Small" />
+                                </button>
+                                @if (node is JsonArray parentArray)
+                                {
+                                    <MudTooltip Text="Remove item">
+                                        <MudIconButton Icon="@Icons.Material.Filled.DeleteOutline"
+                                                       Size="Size.Small"
+                                                       Color="Color.Secondary"
+                                                       OnClick="() => RemoveArrayItem(parentArray, section.Key)"
+                                                       aria-label="Remove item" />
+                                    </MudTooltip>
+                                }
+                            </div>
+                        }
+                    </div>
+                }
+
+                @if (node is JsonArray array && !IsPlainRootList(array))
+                {
+                    <div class="config-structured-add-row">
+                        <button type="button" class="sic-btn sic-btn-small" @onclick="() => AddArrayItem(array)">
+                            <MudIcon Icon="@Icons.Material.Filled.Add" Size="Size.Small" />
+                            Add item
+                        </button>
+                    </div>
+                }
+                else if (node is JsonObject jsonObject && _path.Count > 0 && CanAddProperties)
+                {
+                    <div class="config-structured-add-row">
+                        <label class="sic-visually-hidden" for="config-structured-add-name">New key</label>
+                        <input id="config-structured-add-name"
+                               class="sic-input config-structured-add-name"
+                               placeholder="New key"
+                               @bind="_newPropertyName"
+                               @bind:event="oninput" />
+                        <label class="sic-visually-hidden" for="config-structured-add-type">Value type</label>
+                        <select id="config-structured-add-type" class="sic-input config-structured-add-type" @bind="_newPropertyType">
+                            @foreach (var option in AddTypeOptions)
+                            {
+                                <option value="@option">@option</option>
+                            }
+                        </select>
+                        <button type="button"
+                                class="sic-btn sic-btn-small"
+                                disabled="@(!CanAddProperty(jsonObject))"
+                                @onclick="() => AddObjectProperty(jsonObject)">
+                            <MudIcon Icon="@Icons.Material.Filled.Add" Size="Size.Small" />
+                            Add key
+                        </button>
+                    </div>
+                }
+
+                @if (leaves.Count == 0 && sections.Count == 0)
+                {
+                    <div class="config-structured-empty-section">This section is empty.</div>
+                }
+            }
+        </section>
     </div>
-}
-
-@code {
-    [Parameter]
-    public string Title { get; set; } = "Config";
-
-    [Parameter]
-    public JsonNode? Value { get; set; }
-
-    [Parameter]
-    public IReadOnlyDictionary<string, bool> AddableObjectPaths { get; set; } = new Dictionary<string, bool>();
-
-    [Parameter]
-    public IReadOnlySet<string> IgnoredSectionPaths { get; set; } = new HashSet<string>();
-
-    [Parameter]
-    public EventCallback<JsonNode?> ValueChanged { get; set; }
-
-    private async Task OnRootValueChanged(JsonNode? value)
-    {
-        Value = value;
-        await ValueChanged.InvokeAsync(value);
-    }
-
-    private async Task OnChanged()
-    {
-        await ValueChanged.InvokeAsync(Value);
-    }
 }

@@ -112,6 +112,32 @@ public static class SPTWeb
         builder.Services.AddScoped<AuthenticationStateProvider, SicAuthenticationStateProvider>();
     }
 
+    /// <summary>
+    ///     Set preset values in mod configs before mods load, for mods that only read their config while loading
+    /// </summary>
+    /// <param name="app">App the mods are registered in</param>
+    public static void ApplyConfigPresetsBeforeModsLoad(this WebApplication app)
+    {
+        // This is not an IOnLoad because some mods refuse to work when another startup callback runs before theirs
+
+        // Resolving the service creates every mod's config provider, which some mods are not ready for this early
+        if (!ConfigEditorService.ActivePresetsHoldModConfigs())
+        {
+            return;
+        }
+
+        try
+        {
+            app.Services.GetRequiredService<ConfigEditorService>().ApplyPresetsBeforeModsLoad();
+        }
+        catch (Exception exception)
+        {
+            // Any mod's provider can throw here, which must not stop the server
+            app.Services.GetRequiredService<ILogger<App>>()
+                .LogWarning(exception, "Config presets could not be applied before mods load, trying again after");
+        }
+    }
+
     public static void UseSptBlazor(this WebApplication app)
     {
         var logger = app.Services.GetRequiredService<ILogger<App>>();
@@ -147,6 +173,7 @@ public static class SPTWeb
             .WithMetadata(new RequireAntiforgeryTokenAttribute(), new AllowStartingPasswordAttribute())
             .RequireAuthorization();
         app.MapGet("/profiles/{profileId}/download", HandleProfileDownload).RequireAuthorization(AuthService.AdministratorPolicy);
+        app.MapGet("/configs/presets/{presetId}/export", HandlePresetExport).RequireAuthorization(AuthService.AdministratorPolicy);
 
         var razorBuilder = app.MapRazorComponents<App>().AddInteractiveServerRenderMode();
         razorBuilder.Add(PageAccess.RequireSignIn);
@@ -320,6 +347,25 @@ public static class SPTWeb
     private static bool HasValidFormToken(HttpContext context)
     {
         return context.Features.Get<IAntiforgeryValidationFeature>()?.IsValid == true;
+    }
+
+    private static async Task<IResult> HandlePresetExport(string presetId, ConfigEditorService configEditorService)
+    {
+        await configEditorService.EnsurePresetsLoadedAsync();
+        var preset = configEditorService.GetPreset(presetId);
+
+        if (preset is null)
+        {
+            return Results.NotFound("Preset not found.");
+        }
+
+        var fileName = string.Concat(preset.Name.Split(Path.GetInvalidFileNameChars())) + ".json";
+
+        return Results.File(
+            Encoding.UTF8.GetBytes(configEditorService.ExportPreset(presetId)),
+            "application/json; charset=utf-8",
+            fileName
+        );
     }
 
     private static IResult HandleProfileDownload(string profileId, SaveServer saveServer, JsonUtil jsonUtil)
