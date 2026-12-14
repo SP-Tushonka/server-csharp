@@ -1,0 +1,129 @@
+@using SPTarkov.Server.Core.Helpers.Profile
+@using SPTarkov.Server.Web.Models.Profiles
+@using SPTarkov.Server.Web.Services
+@inject ProfileHelper ProfileHelper
+@inject WebLocalizationService WebLocalizationService
+
+<div class="profiles-editor">
+    <div class="spt-group-label">@L("profiles-group-account")</div>
+    <div class="spt-rows">
+        <div class="@RowClass(Model.Username != Original.Username)">
+            <div class="spt-row-titles">
+                <span class="spt-row-label">@L("profiles-username")</span>
+                <span class="spt-row-sub">@L("profiles-username-hint")</span>
+            </div>
+            <div class="spt-row-controls">
+                <MudTextField T="string" @bind-Value="Model.Username" Immediate="true" Variant="Variant.Outlined" Margin="Margin.Dense" Class="spt-row-wide" aria-label="@L("profiles-username")" />
+            </div>
+        </div>
+    </div>
+
+    <div class="spt-group-label">@L("profiles-group-pmc")</div>
+    <div class="spt-rows">
+        <div class="@RowClass(Model.PmcNickname != Original.PmcNickname)">
+            <div class="spt-row-titles">
+                <span class="spt-row-label">@L("profiles-nickname")</span>
+                <span class="spt-row-sub">@string.Format(L("profiles-nickname-hint"), ProfileEditorService.MaxNicknameLength)</span>
+            </div>
+            <div class="spt-row-controls">
+                <MudTextField T="string"
+                              @bind-Value="Model.PmcNickname"
+                              Immediate="true"
+                              MaxLength="@ProfileEditorService.MaxNicknameLength"
+                              Disabled="@(!Model.HasCharacter)"
+                              Variant="Variant.Outlined"
+                              Margin="Margin.Dense"
+                              Class="spt-row-wide"
+                              aria-label="@L("profiles-nickname")" />
+            </div>
+        </div>
+        <div class="@RowClass(Model.PmcLevel != Original.PmcLevel)">
+            <div class="spt-row-titles">
+                <span class="spt-row-label">@L("profiles-level")</span>
+                <span class="spt-row-sub">@L("profiles-level-experience-hint")</span>
+            </div>
+            <div class="spt-row-controls">
+                <MudNumericField T="int?"
+                                 Value="@Model.PmcLevel"
+                                 ValueChanged="SetLevel"
+                                 Min="1"
+                                 Max="@MaxLevel"
+                                 Disabled="@(!Model.HasCharacter)"
+                                 Variant="Variant.Outlined"
+                                 Margin="Margin.Dense"
+                                 Class="spt-row-wide"
+                                 aria-label="@L("profiles-level")" />
+            </div>
+        </div>
+        <div class="@RowClass(Model.PmcExperience != Original.PmcExperience)">
+            <div class="spt-row-titles">
+                <span class="spt-row-label">@L("profiles-experience")</span>
+            </div>
+            <div class="spt-row-controls">
+                <MudNumericField T="int?"
+                                 Value="@Model.PmcExperience"
+                                 ValueChanged="SetExperience"
+                                 Min="0"
+                                 Step="1000"
+                                 Disabled="@(!Model.HasCharacter)"
+                                 Variant="Variant.Outlined"
+                                 Margin="Margin.Dense"
+                                 Class="spt-row-wide"
+                                 aria-label="@L("profiles-experience")" />
+            </div>
+        </div>
+    </div>
+</div>
+
+@code {
+    [Parameter]
+    public required ProfileEditModel Model { get; set; }
+
+    [Parameter]
+    public required ProfileEditModel Original { get; set; }
+
+    [Parameter]
+    public int MaxLevel { get; set; }
+
+    [Parameter]
+    public EventCallback Changed { get; set; }
+
+    // The server works out the level from the experience, so a level on its own would not stick
+    private async Task SetLevel(int? level)
+    {
+        if (level is null)
+        {
+            return;
+        }
+
+        var clamped = Math.Clamp(level.Value, 1, MaxLevel);
+        Model.PmcLevel = clamped;
+        Model.PmcExperience = ProfileHelper.GetExperience(clamped);
+
+        await Changed.InvokeAsync();
+    }
+
+    private async Task SetExperience(int? experience)
+    {
+        if (experience is null)
+        {
+            return;
+        }
+
+        var clamped = Math.Max(0, experience.Value);
+        Model.PmcExperience = clamped;
+        Model.PmcLevel = ProfileHelper.GetLevelFromExperience(clamped);
+
+        await Changed.InvokeAsync();
+    }
+
+    private static string RowClass(bool modified)
+    {
+        return modified ? "spt-row spt-row-modified" : "spt-row";
+    }
+
+    private string L(string key)
+    {
+        return WebLocalizationService.GetText(key);
+    }
+}

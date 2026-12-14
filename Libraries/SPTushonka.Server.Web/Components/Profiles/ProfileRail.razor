@@ -1,0 +1,187 @@
+@using SPTarkov.Server.Web.Models.Profiles
+@using SPTarkov.Server.Web.Services
+@inject WebLocalizationService WebLocalizationService
+
+<aside class="sic-sidepanel profiles-rail" aria-label="@L("profile-control")">
+    <div class="sic-sidepanel-head">
+        <div class="profiles-rail-title">
+            <h2 class="profiles-rail-heading">@L("profile-control")</h2>
+            @if (!_creating)
+            {
+                <button type="button" class="sic-btn sic-btn-accent sic-btn-small" @onclick="StartCreate">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+                    @L("profiles-new")
+                </button>
+            }
+        </div>
+
+        @if (_creating)
+        {
+            <div class="profiles-rail-create">
+                <label class="sic-field">
+                    @L("profiles-username")
+                    <input class="sic-input" @bind="_username" @bind:event="oninput" autocomplete="off" />
+                </label>
+                <label class="sic-field">
+                    @L("profiles-edition")
+                    <select class="sic-input" @bind="_edition">
+                        @foreach (var edition in Editions)
+                        {
+                            <option value="@edition">@edition</option>
+                        }
+                    </select>
+                </label>
+                <div class="profiles-rail-create-actions">
+                    <button type="button" class="sic-btn sic-btn-small" @onclick="() => _creating = false">@L("presets-cancel")</button>
+                    <button type="button" class="sic-btn sic-btn-primary sic-btn-small" disabled="@(IsBusy || string.IsNullOrWhiteSpace(_username))" @onclick="Create">@L("profiles-create")</button>
+                </div>
+            </div>
+        }
+
+        <label class="sic-search">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+            <span class="sic-visually-hidden">@L("profiles-search")</span>
+            <input type="search" placeholder="@L("profiles-search")" @bind="_search" @bind:event="oninput" />
+        </label>
+    </div>
+
+    <ul class="sic-sidepanel-list">
+        @foreach (var profile in FilteredProfiles)
+        {
+            var selected = profile.Id == SelectedId;
+            <li @key="profile.Id">
+                <button type="button"
+                        class="@(selected ? "sic-list-item sic-list-item-active" : "sic-list-item")"
+                        aria-current="@(selected ? "true" : null)"
+                        @onclick="() => OnSelect.InvokeAsync(profile)">
+                    <span class="@GetBadgeClass(profile)" title="@GetBadgeText(profile)">@(HasSideLogo(profile) ? null : GetBadgeText(profile))</span>
+                    <span class="profiles-rail-text">
+                        <span class="profiles-rail-name">@(profile.HasCharacter ? profile.Nickname : profile.Username)</span>
+                        <span class="profiles-rail-meta">@GetMeta(profile)</span>
+                    </span>
+                    <span class="@GetStateClass(profile.Id)">@GetStateText(profile.Id)</span>
+                </button>
+            </li>
+        }
+
+        @if (FilteredProfiles.Count == 0)
+        {
+            <li class="sic-muted profiles-rail-empty">@L("profiles-none-found")</li>
+        }
+    </ul>
+</aside>
+
+@code {
+    private string _search = string.Empty;
+    private bool _creating;
+    private string? _username;
+    private string? _edition;
+
+    [Parameter]
+    public IReadOnlyList<ProfileSummary> Profiles { get; set; } = [];
+
+    [Parameter]
+    public string? SelectedId { get; set; }
+
+    [Parameter]
+    public IReadOnlySet<string> OnlineIds { get; set; } = new HashSet<string>();
+
+    [Parameter]
+    public IReadOnlySet<string> InRaidIds { get; set; } = new HashSet<string>();
+
+    [Parameter]
+    public IReadOnlyList<string> Editions { get; set; } = [];
+
+    [Parameter]
+    public bool IsBusy { get; set; }
+
+    [Parameter]
+    public EventCallback<ProfileSummary> OnSelect { get; set; }
+
+    [Parameter]
+    public EventCallback<ProfileCreateRequest> OnCreate { get; set; }
+
+    private List<ProfileSummary> FilteredProfiles
+    {
+        get
+        {
+            if (string.IsNullOrWhiteSpace(_search))
+            {
+                return Profiles.ToList();
+            }
+
+            var search = _search.Trim();
+            return Profiles
+                .Where(profile =>
+                    profile.Username.Contains(search, StringComparison.OrdinalIgnoreCase)
+                    || profile.Nickname.Contains(search, StringComparison.OrdinalIgnoreCase)
+                    || profile.Id.Contains(search, StringComparison.OrdinalIgnoreCase)
+                )
+                .ToList();
+        }
+    }
+
+    private void StartCreate()
+    {
+        _creating = true;
+        _username = null;
+        _edition ??= Editions.FirstOrDefault();
+    }
+
+    private async Task Create()
+    {
+        if (string.IsNullOrWhiteSpace(_username) || string.IsNullOrWhiteSpace(_edition))
+        {
+            return;
+        }
+
+        await OnCreate.InvokeAsync(new ProfileCreateRequest(_username.Trim(), _edition));
+        _creating = false;
+    }
+
+    private static string GetBadgeText(ProfileSummary profile)
+    {
+        return profile.HasCharacter && !string.IsNullOrWhiteSpace(profile.Side) ? profile.Side.ToUpperInvariant() : "—";
+    }
+
+    private string GetStateClass(string profileId)
+    {
+        if (InRaidIds.Contains(profileId))
+        {
+            return "profiles-rail-state profiles-rail-in-raid";
+        }
+
+        return OnlineIds.Contains(profileId) ? "profiles-rail-state profiles-rail-online" : "profiles-rail-state";
+    }
+
+    private string GetStateText(string profileId)
+    {
+        if (InRaidIds.Contains(profileId))
+        {
+            return L("profiles-in-raid");
+        }
+
+        return L(OnlineIds.Contains(profileId) ? "profiles-online" : "profiles-offline");
+    }
+
+    private static bool HasSideLogo(ProfileSummary profile)
+    {
+        return profile.HasCharacter && profile.Side is "Bear" or "Usec";
+    }
+
+    private static string GetBadgeClass(ProfileSummary profile)
+    {
+        var side = profile.HasCharacter ? profile.Side.ToLowerInvariant() : "none";
+        return $"profiles-rail-badge profiles-rail-badge-{side}";
+    }
+
+    private string GetMeta(ProfileSummary profile)
+    {
+        return profile.HasCharacter ? $"{string.Format(L("profiles-meta-level"), profile.LevelLabel)} · {profile.Edition}" : profile.Status;
+    }
+
+    private string L(string key)
+    {
+        return WebLocalizationService.GetText(key);
+    }
+}

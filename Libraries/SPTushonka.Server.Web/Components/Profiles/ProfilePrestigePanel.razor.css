@@ -1,0 +1,71 @@
+.prestige-tiers {
+    border: 1px solid #26262c;
+    border-radius: 10px;
+    background: #101014;
+    overflow: hidden;
+}
+
+.prestige-tiers th,
+.prestige-tiers td {
+    padding-left: 16px;
+}
+
+.prestige-tiers th:last-child,
+.prestige-tiers td:last-child {
+    padding-right: 16px;
+}
+
+.prestige-tiers tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.prestige-name {
+    font-weight: 600;
+}
+
+.prestige-achieved {
+    background: #0f2a1a;
+    color: #86efac;
+}
+
+.prestige-add {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.prestige-add p {
+    margin: 0;
+    font-size: 13px;
+}
+
+.prestige-add-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 24px;
+}
+
+.prestige-select {
+    min-width: 220px;
+    padding-right: 32px;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23a1a1aa' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-position: right 12px center;
+    background-repeat: no-repeat;
+    color-scheme: dark;
+    cursor: pointer;
+}
+
+.prestige-wipe {
+    height: 36px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 13px;
+}
+
+.prestige-wipe > span {
+    display: flex;
+    flex-direction: column;
+}

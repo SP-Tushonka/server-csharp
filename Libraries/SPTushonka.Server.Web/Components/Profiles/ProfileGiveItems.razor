@@ -1,0 +1,329 @@
+@using System.Globalization
+@using SPTarkov.Server.Core.Models.Common
+@using SPTarkov.Server.Core.Models.Enums
+@using SPTarkov.Server.Web.Components.Shell
+@using SPTarkov.Server.Web.Models.Profiles
+@using SPTarkov.Server.Web.Services
+@inject ItemGiveService ItemGiveService
+@inject ISnackbar Snackbar
+@inject WebLocalizationService WebLocalizationService
+
+<div class="give">
+    <section class="give-find" aria-labelledby="give-find">
+        <div class="give-block">
+            <h2 class="sic-section-title">@L("profiles-give-quick-money")</h2>
+            <div class="give-money">
+                @foreach (var currency in Currencies)
+                {
+                    var option = ItemGiveService.GetOption(currency.Tpl);
+                    if (option is null)
+                    {
+                        continue;
+                    }
+
+                    <div class="give-money-card" @key="currency.Tpl">
+                        <div class="give-money-head">
+                            <span class="give-money-sign" aria-hidden="true">@currency.Sign</span>
+                            <span class="give-money-name">@option.Name</span>
+                        </div>
+                        <div class="give-money-amounts">
+                            @foreach (var amount in currency.Amounts)
+                            {
+                                <button type="button" class="give-small-button" aria-label="@string.Format(L("profiles-give-add-count"), amount.ToString("N0"), option.Name)" @onclick="() => Add(option, amount)">+@FormatShort(amount)</button>
+                            }
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <div class="give-block">
+            <h2 id="give-find" class="sic-section-title">@L("profiles-give-find")</h2>
+            <label class="sic-search give-search">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+                <span class="sic-visually-hidden">@L("profiles-give-search")</span>
+                <input type="search" placeholder="@L("profiles-give-search")" value="@_search" @oninput="args => OnSearchChanged(args.Value as string)" />
+                @if (HasQuery)
+                {
+                    <span class="give-count">@string.Format(L("profiles-give-result-count"), _results.Count)</span>
+                }
+            </label>
+            <div class="give-categories" role="tablist" aria-label="@L("profiles-give-category")">
+                <button type="button" role="tab" class="@ChipClass(_categoryId is null)" aria-selected="@((_categoryId is null).ToString().ToLowerInvariant())" @onclick="() => SelectCategory(null)">@L("profiles-give-category-all")</button>
+                @foreach (var category in ItemGiveService.Categories)
+                {
+                    <button type="button" role="tab" class="@ChipClass(_categoryId == category.Id)" aria-selected="@((_categoryId == category.Id).ToString().ToLowerInvariant())" @key="category.Id" @onclick="() => SelectCategory(category.Id)">@category.Name</button>
+                }
+            </div>
+        </div>
+
+        @if (_results.Count > 0)
+        {
+            <table class="sic-table give-results">
+                <thead>
+                    <tr>
+                        <th>@L("profiles-give-item")</th>
+                        <th>@L("profiles-give-category")</th>
+                        <th class="sic-number">@L("profiles-give-size")</th>
+                        <th class="sic-number">@L("profiles-give-price")</th>
+                        <th class="give-add-column"><span class="sic-visually-hidden">@L("profiles-give-add")</span></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var option in _results)
+                    {
+                        var bulk = BulkCount(option);
+                        <tr @key="option.Tpl">
+                            <td>
+                                <div class="give-name">@option.Name</div>
+                                @if (!string.IsNullOrWhiteSpace(option.ShortName))
+                                {
+                                    <div class="give-short">@option.ShortName</div>
+                                }
+                            </td>
+                            <td class="sic-muted">@option.Category</td>
+                            <td class="sic-number sic-muted">@option.Width×@option.Height</td>
+                            <td class="sic-number sic-muted">@(option.Price > 0 ? option.Price.ToString("N0", CultureInfo.CurrentCulture) : "-")</td>
+                            <td>
+                                <div class="give-add">
+                                    <button type="button" class="give-small-button" aria-label="@string.Format(L("profiles-give-add-count"), 1, option.Name)" @onclick="() => Add(option, 1)">+1</button>
+                                    <button type="button" class="give-small-button give-small-accent" aria-label="@string.Format(L("profiles-give-add-count"), bulk, option.Name)" @onclick="() => Add(option, bulk)">+@bulk</button>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+        else
+        {
+            <p class="give-empty">@L(HasQuery ? "profiles-give-no-results" : "profiles-give-find-hint")</p>
+        }
+    </section>
+
+    <aside class="give-delivery" aria-labelledby="give-delivery">
+        <div class="give-delivery-head">
+            <h2 id="give-delivery" class="sic-section-title">@string.Format(L("profiles-give-delivery-to"), ProfileName)</h2>
+            @if (_lines.Count > 0)
+            {
+                <button type="button" class="give-clear" @onclick="() => _lines.Clear()">@L("profiles-give-clear")</button>
+            }
+        </div>
+
+        @if (_lines.Count == 0)
+        {
+            <p class="sic-muted give-delivery-empty">@L("profiles-give-empty")</p>
+        }
+        else
+        {
+            <ul class="give-lines">
+                @foreach (var line in _lines)
+                {
+                    <li class="give-line" @key="line.Option.Tpl">
+                        <span class="give-line-text">
+                            <span class="give-line-name">@line.Option.Name</span>
+                            <span class="give-line-meta">@GetLineMeta(line)</span>
+                        </span>
+                        <span class="give-stepper">
+                            <button type="button" aria-label="@string.Format(L("profiles-give-less"), line.Option.Name)" @onclick="() => Step(line, -1)">−</button>
+                            <input type="text" inputmode="numeric" aria-label="@string.Format(L("profiles-give-count-of"), line.Option.Name)" value="@line.Count.ToString("N0", CultureInfo.CurrentCulture)" @onchange="args => SetCount(line, args.Value as string)" />
+                            <button type="button" aria-label="@string.Format(L("profiles-give-more"), line.Option.Name)" @onclick="() => Step(line, 1)">+</button>
+                        </span>
+                        <button type="button" class="give-remove" aria-label="@($"{L("profiles-give-remove")} {line.Option.Name}")" @onclick="() => _lines.Remove(line)">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+                        </button>
+                    </li>
+                }
+            </ul>
+        }
+
+        <dl class="give-summary">
+            <dt>@L("profiles-give-mail-slots")</dt>
+            <dd class="@(MailItemCount > ItemGiveService.MaxItemsPerDelivery ? "give-over" : null)">@string.Format(L("profiles-give-of"), MailItemCount, ItemGiveService.MaxItemsPerDelivery)</dd>
+            <dt>@L("profiles-give-value")</dt>
+            <dd class="give-total">₽ @TotalValue.ToString("N0", CultureInfo.CurrentCulture)</dd>
+        </dl>
+
+        <div class="give-check">
+            <span>
+                <span>@L("profiles-give-fir")</span>
+                <span class="sic-faint">@L("profiles-give-fir-hint")</span>
+            </span>
+            <SicSwitch Value="@_foundInRaid" ValueChanged="value => _foundInRaid = value" Label="@L("profiles-give-fir")" />
+        </div>
+
+        <label class="sic-field">
+            @L("profiles-give-message")
+            <textarea class="sic-input give-message" rows="3" @bind="_message" @bind:event="oninput"></textarea>
+        </label>
+
+        <div class="give-send">
+            <button type="button"
+                    class="sic-btn sic-btn-primary"
+                    disabled="@(_sending || _lines.Count == 0 || MailItemCount > ItemGiveService.MaxItemsPerDelivery)"
+                    @onclick="Send">
+                @L("profiles-give-send")
+            </button>
+            <span class="sic-faint">@L(IsOnline ? "profiles-give-online" : "profiles-give-offline")</span>
+        </div>
+    </aside>
+</div>
+
+@code {
+    private static readonly IReadOnlyList<QuickMoney> Currencies =
+    [
+        new(ItemTpl.MONEY_ROUBLES.ToString(), "₽", [100_000, 500_000, 1_000_000]),
+        new(ItemTpl.MONEY_DOLLARS.ToString(), "$", [1_000, 5_000, 10_000]),
+        new(ItemTpl.MONEY_EUROS.ToString(), "€", [1_000, 5_000, 10_000]),
+    ];
+
+    private const int MaxCount = 100_000_000;
+
+    private readonly List<GiveCartLine> _lines = [];
+    private IReadOnlyList<GiveItemOption> _results = [];
+    private string? _search;
+    private string? _categoryId;
+    private string _message = string.Empty;
+    private bool _foundInRaid = true;
+    private bool _sending;
+
+    [Parameter]
+    public required string ProfileId { get; set; }
+
+    [Parameter]
+    public bool IsOnline { get; set; }
+
+    [Parameter]
+    public string ProfileName { get; set; } = string.Empty;
+
+    private bool HasQuery
+    {
+        get { return !string.IsNullOrWhiteSpace(_search) || _categoryId is not null; }
+    }
+
+    private int MailItemCount
+    {
+        get { return _lines.Sum(line => ItemGiveService.CountMailItems(new GiveItemLine(line.Option.Tpl, line.Count))); }
+    }
+
+    private double TotalValue
+    {
+        get { return _lines.Sum(line => line.Option.Price * line.Count); }
+    }
+
+    protected override void OnInitialized()
+    {
+        _message = L("profiles-give-default-message");
+    }
+
+    private void OnSearchChanged(string? search)
+    {
+        _search = search;
+        RunSearch();
+    }
+
+    private void SelectCategory(string? categoryId)
+    {
+        _categoryId = categoryId;
+        RunSearch();
+    }
+
+    private void RunSearch()
+    {
+        _results = ItemGiveService.Search(_search, _categoryId, 100);
+    }
+
+    private void Add(GiveItemOption option, int count)
+    {
+        var existing = _lines.FirstOrDefault(line => line.Option.Tpl == option.Tpl);
+
+        if (existing is null)
+        {
+            _lines.Add(new GiveCartLine(option) { Count = count });
+        }
+        else
+        {
+            existing.Count += count;
+        }
+    }
+
+    private static void Step(GiveCartLine line, int delta)
+    {
+        line.Count = Math.Max(1, line.Count + delta);
+    }
+
+    // The box shows group separators, which int.TryParse does not accept here
+    private static void SetCount(GiveCartLine line, string? text)
+    {
+        var digits = new string((text ?? string.Empty).Where(char.IsAsciiDigit).ToArray());
+        if (int.TryParse(digits, NumberStyles.None, CultureInfo.InvariantCulture, out var count))
+        {
+            line.Count = Math.Clamp(count, 1, MaxCount);
+        }
+    }
+
+    private async Task Send()
+    {
+        _sending = true;
+
+        try
+        {
+            var lines = _lines.Select(line => new GiveItemLine(line.Option.Tpl, line.Count)).ToList();
+            var message = string.IsNullOrWhiteSpace(_message) ? L("profiles-give-default-message") : _message.Trim();
+            var sent = await ItemGiveService.GiveAsync(new MongoId(ProfileId), lines, message, _foundInRaid);
+
+            _lines.Clear();
+            Snackbar.Add(string.Format(L("profiles-give-sent"), sent), Severity.Success);
+        }
+        catch (Exception exception)
+        {
+            Snackbar.Add(exception.Message, Severity.Error);
+        }
+        finally
+        {
+            _sending = false;
+        }
+    }
+
+    private static int BulkCount(GiveItemOption option)
+    {
+        return option.StackMaxSize > 1 && !option.IsPreset ? option.StackMaxSize : 5;
+    }
+
+    private string GetLineMeta(GiveCartLine line)
+    {
+        if (line.Option.StackMaxSize > 1 && !line.Option.IsPreset)
+        {
+            var stacks = ItemGiveService.CountMailItems(new GiveItemLine(line.Option.Tpl, line.Count));
+            return stacks <= 1
+                ? L("profiles-give-one-stack")
+                : string.Format(L("profiles-give-stacks-of"), stacks, line.Option.StackMaxSize.ToString("N0", CultureInfo.CurrentCulture));
+        }
+
+        return line.Option.Price > 0 ? $"₽ {(line.Option.Price * line.Count).ToString("N0", CultureInfo.CurrentCulture)}" : line.Option.ShortName;
+    }
+
+    private static string FormatShort(int amount)
+    {
+        return amount >= 1_000_000 ? $"{amount / 1_000_000}M" : $"{amount / 1_000}k";
+    }
+
+    private static string ChipClass(bool active)
+    {
+        return active ? "give-chip give-chip-active" : "give-chip";
+    }
+
+    private string L(string key)
+    {
+        return WebLocalizationService.GetText(key);
+    }
+
+    private sealed record QuickMoney(string Tpl, string Sign, int[] Amounts);
+
+    private sealed class GiveCartLine(GiveItemOption option)
+    {
+        public GiveItemOption Option { get; } = option;
+
+        public int Count { get; set; } = 1;
+    }
+}

@@ -1,0 +1,394 @@
+/* With overflow hidden the delivery panel would no longer stick while the page scrolls */
+.give {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 420px;
+    align-items: start;
+    border: 1px solid #26262c;
+    border-radius: 10px;
+    background: linear-gradient(90deg, transparent calc(100% - 420px), #26262c calc(100% - 420px), #26262c calc(100% - 419px), #111115 calc(100% - 419px));
+    overflow: clip;
+}
+
+.give-find {
+    min-width: 0;
+    padding: 20px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.give-block {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.give-money {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.give-money-card {
+    min-width: 0;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    border: 1px solid #26262c;
+    border-radius: 10px;
+    background: #111115;
+}
+
+.give-money-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.give-money-sign {
+    width: 28px;
+    height: 28px;
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    background: #221d0a;
+    color: #facc15;
+    font-weight: 800;
+}
+
+.give-money-name {
+    font-weight: 600;
+}
+
+.give-money-amounts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+}
+
+.give-small-button {
+    box-sizing: border-box;
+    height: 30px;
+    min-width: 0;
+    padding: 0 6px;
+    border: 1px solid #33333a;
+    border-radius: 6px;
+    background: #16161b;
+    color: #ececf1;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+}
+
+.give-small-button:hover {
+    border-color: #52525b;
+    background: #1c1c22;
+}
+
+.give-small-accent {
+    color: #facc15;
+}
+
+.give-search {
+    height: 38px;
+}
+
+.give-count {
+    flex: 0 0 auto;
+    color: #8b8b94;
+    font-size: 12px;
+}
+
+.give-categories {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.give-chip {
+    height: 30px;
+    padding: 0 12px;
+    border: 1px solid #33333a;
+    border-radius: 999px;
+    background: #16161b;
+    color: #c4c4cc;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.give-chip:hover {
+    border-color: #52525b;
+}
+
+.give-chip-active,
+.give-chip-active:hover {
+    border-color: #facc15;
+    background: #221d0a;
+    color: #fde68a;
+}
+
+.give-results .give-add-column {
+    width: 96px;
+}
+
+.give-name {
+    font-weight: 600;
+}
+
+.give-short {
+    color: #8b8b94;
+    font-family: Consolas, "JetBrains Mono", monospace;
+    font-size: 11px;
+}
+
+.give-add {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+}
+
+.give-empty {
+    margin: 0;
+    padding: 28px 16px;
+    border: 1px dashed #26262c;
+    border-radius: 8px;
+    color: #a1a1aa;
+    font-size: 13px;
+    text-align: center;
+}
+
+.give-delivery {
+    position: sticky;
+    top: 0;
+    min-width: 0;
+    padding: 20px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.give-delivery-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.give-clear {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #a1a1aa;
+    font: inherit;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.give-clear:hover {
+    color: #ececf1;
+}
+
+.give-delivery-empty {
+    margin: 0;
+    font-size: 13px;
+}
+
+.give-lines {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.give-line {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 132px 28px;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border: 1px solid #26262c;
+    border-radius: 8px;
+    background: #16161b;
+}
+
+.give-line-text {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.give-line-name {
+    overflow: hidden;
+    font-size: 13px;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.give-line-meta {
+    color: #8b8b94;
+    font-size: 12px;
+}
+
+.give-stepper {
+    box-sizing: border-box;
+    height: 30px;
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr) 28px;
+    border: 1px solid #33333a;
+    border-radius: 6px;
+    background: #0b0b0e;
+    overflow: hidden;
+}
+
+.give-stepper button {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #a1a1aa;
+    font: inherit;
+    cursor: pointer;
+}
+
+.give-stepper button:first-child {
+    border-right: 1px solid #33333a;
+}
+
+.give-stepper button:last-child {
+    border-left: 1px solid #33333a;
+}
+
+.give-stepper button:hover {
+    background: #1c1c22;
+    color: #ececf1;
+}
+
+.give-stepper input {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    padding: 0 4px;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: #ececf1;
+    font: inherit;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+    appearance: textfield;
+}
+
+.give-stepper input::-webkit-inner-spin-button,
+.give-stepper input::-webkit-outer-spin-button {
+    margin: 0;
+    appearance: none;
+}
+
+.give-remove {
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: #a1a1aa;
+    cursor: pointer;
+}
+
+.give-remove:hover {
+    background: #222228;
+    color: #ececf1;
+}
+
+.give-summary {
+    margin: 0;
+    padding: 12px 14px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 6px 12px;
+    border: 1px solid #26262c;
+    border-radius: 10px;
+    background: #0e0e12;
+    font-size: 13px;
+}
+
+.give-summary dt {
+    color: #a1a1aa;
+}
+
+.give-summary dd {
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}
+
+.give-summary .give-total {
+    font-weight: 700;
+}
+
+.give-summary .give-over {
+    color: #fca5a5;
+}
+
+.give-check {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    font-size: 13px;
+}
+
+.give-check > span {
+    display: flex;
+    flex-direction: column;
+}
+
+.give-message {
+    height: auto;
+    padding: 10px 12px;
+    resize: vertical;
+}
+
+.give-send {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    text-align: center;
+}
+
+.give-send .sic-btn {
+    height: 44px;
+    font-size: 14px;
+}
+
+@media (max-width: 1300px) {
+    .give {
+        grid-template-columns: minmax(0, 1fr);
+        background: none;
+    }
+
+    .give-delivery {
+        position: static;
+        border-top: 1px solid #26262c;
+        background: #111115;
+    }
+}
+
+@media (max-width: 900px) {
+    .give-money {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

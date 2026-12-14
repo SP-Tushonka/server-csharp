@@ -1,0 +1,37 @@
+.profiles-trader-title {
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.profiles-trader-avatar {
+    width: 40px;
+    height: 40px;
+    flex: 0 0 auto;
+    border: 1px solid #26262c;
+    border-radius: 8px;
+    background: #16161b;
+    object-fit: cover;
+}
+
+.profiles-locked-toggle {
+    margin: 16px 0 8px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    border: 0;
+    background: none;
+    color: #a1a1aa;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+.profiles-locked-toggle:hover {
+    color: #ececf1;
+}
