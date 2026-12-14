@@ -28,7 +28,7 @@ public class DependencyInjectionValidationTests
     public async Task EveryRegisteredServiceCanBeResolved(bool modsEnabled)
     {
         var logger = new MockLogger<DependencyInjectionValidationTests>();
-        var configuration = await ConfigLoader.Initialize(logger);
+        var configuration = await ConfigLoader.Initialize(true, logger);
 
         var builder = WebApplication.CreateBuilder();
         builder.Logging.ClearProviders();
@@ -68,7 +68,7 @@ public class DependencyInjectionValidationTests
     public async Task EarlyProviderResolvesTheServicesStartupNeeds(bool modsEnabled)
     {
         var logger = new MockLogger<DependencyInjectionValidationTests>();
-        var configuration = await ConfigLoader.Initialize(logger);
+        var configuration = await ConfigLoader.Initialize(true, logger);
 
         var loggerFactory = SptLoggerProvider.Create(false);
         try

@@ -178,7 +178,7 @@ public static class Program
     {
         Console.OutputEncoding = Encoding.UTF8;
 
-        var configuration = await ConfigLoader.Initialize(_earlyLogger!, startupCancellation.Token);
+        var configuration = await ConfigLoader.Initialize(true, _earlyLogger!, startupCancellation.Token);
         var earlyServiceProvider = ProgramHelpers.CreateEarlySptProvider(loggerFactory, configuration, ProgramStatics.MODS());
 
         if (!ProgramStatics.DEBUG())
