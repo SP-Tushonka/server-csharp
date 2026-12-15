@@ -59,6 +59,7 @@ public class ProfileEditorServiceTests
             di.GetService<NotificationSendHelper>(),
             di.GetService<QuestHelper>(),
             new QuestReachService(di.GetService<TemplateTable>(), di.GetService<QuestAvailabilityHelper>(), di.GetService<QuestConfig>()),
+            di.GetService<QuestVariableHelper>(),
             di.GetService<TraderHelper>(),
             di.GetService<HideoutController>(),
             di.GetService<EventOutputHolder>(),
@@ -116,6 +117,20 @@ public class ProfileEditorServiceTests
         Assert.That(quests.Single(quest => quest.Id == _questId.ToString()).InProfile, Is.True);
         var debut = quests.Single(quest => quest.Id == QuestTpl.DEBUT.ToString());
         Assert.That((debut.InProfile, debut.Status), Is.EqualTo((false, QuestStatusEnum.Locked)));
+    }
+
+    [Test]
+    public async Task UndoingQuest_ClearsTheFlagItSet()
+    {
+        MongoId pathfinder = new("5ae449c386f7744bde357697");
+        MongoId flag = new("6a4b32a22253e683e17702d8");
+        Pmc.Quests!.Add(CreateQuest(pathfinder, QuestStatusEnum.Started));
+
+        await SetStatusAsync(pathfinder, QuestStatusEnum.Success);
+        Assert.That(Pmc.Variables!.GetValueOrDefault(flag), Is.EqualTo(1));
+
+        await SetStatusAsync(pathfinder, QuestStatusEnum.Started);
+        Assert.That(Pmc.Variables!.ContainsKey(flag), Is.False);
     }
 
     [Test]
@@ -286,6 +301,16 @@ public class ProfileEditorServiceTests
             StatusTimers = new Dictionary<QuestStatusEnum, double> { { status, 0 } },
             CompletedConditions = [],
         };
+    }
+
+    private async Task SetStatusAsync(MongoId questId, QuestStatusEnum status)
+    {
+        var original = _service.BuildEditModel(_profileId);
+        var edited = original.Clone();
+        edited.SendQuestRewards = false;
+        edited.Quests.Single(quest => quest.Id == questId.ToString()).Status = status;
+
+        await _service.SaveEditsAsync(original, edited);
     }
 
     private MongoId AddProfile()

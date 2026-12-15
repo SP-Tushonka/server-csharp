@@ -38,6 +38,7 @@ public class ProfileEditorService(
     NotificationSendHelper notificationSendHelper,
     QuestHelper questHelper,
     QuestReachService questReachService,
+    QuestVariableHelper questVariableHelper,
     TraderHelper traderHelper,
     HideoutController hideoutController,
     EventOutputHolder eventOutputHolder,
@@ -561,6 +562,7 @@ public class ProfileEditorService(
         pmc.Quests ??= [];
         pmc.TaskConditionCounters ??= [];
         var now = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+        var unearned = questVariableHelper.GetUnearnedMembers(pmc);
 
         // Completions run last so the game's completion sees every other status the admin set, prerequisites included
         var changes = QuestsChanged(original, edited).OrderBy(change => change.After.Status == QuestStatusEnum.Success).ToList();
@@ -637,6 +639,22 @@ public class ProfileEditorService(
 
             WriteProgress(pmc, quest, after);
         }
+
+        if (changes.Count == 0)
+        {
+            return;
+        }
+
+        // Later quests unlock on these flags. Flags without a quest from before this edit came with the edition
+        foreach (var flag in questVariableHelper.GetUnearnedMembers(pmc))
+        {
+            if (!unearned.Contains(flag))
+            {
+                pmc.Variables!.Remove(flag);
+            }
+        }
+
+        questVariableHelper.SyncAll(pmc);
     }
 
     private void WriteProgress(PmcData pmc, QuestStatus quest, ProfileQuestEditModel edit)
