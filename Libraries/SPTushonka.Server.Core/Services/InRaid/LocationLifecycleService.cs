@@ -830,6 +830,9 @@ public class LocationLifecycleService(
         // Player died, get quest items they lost for use later
         var lostQuestItems = postRaidProfile.GetQuestItemsInProfile();
 
+        // MUST occur BEFORE SetInventory() replaces the pre-raid items
+        var lostLightkeeperAccess = IsTransmitterWiped(serverPmcProfile.Inventory.Items, postRaidProfile.Inventory.Items);
+
         // Update inventory
         inRaidHelper.SetInventory(sessionId, serverPmcProfile, postRaidProfile, isSurvived, isTransfer);
 
@@ -857,6 +860,12 @@ public class LocationLifecycleService(
         serverPmcProfile.Info.Experience = postRaidProfile.Info.Experience;
 
         ApplyTraderStandingAdjustments(serverPmcProfile.TradersInfo, postRaidProfile.TradersInfo);
+
+        // MUST occur AFTER ApplyTraderStandingAdjustments(). The client still sends the old Lightkeeper standing
+        if (lostLightkeeperAccess && serverPmcProfile.TradersInfo.TryGetValue(Traders.LIGHTHOUSEKEEPER, out var lightkeeper))
+        {
+            lightkeeper.Standing = 0;
+        }
 
         // Must occur AFTER experience is set and stats copied over
         serverPmcProfile.Stats.Eft.TotalSessionExperience = 0;
@@ -1090,6 +1099,36 @@ public class LocationLifecycleService(
                 tradersServerProfile[traderId.Key].Standing = clientProfileTrader.Standing;
             }
         }
+    }
+
+    /// <summary>
+    ///     Check whether Lightkeeper's transmitter lost its encoding in raid, which is how the client revokes access to the trader
+    /// </summary>
+    /// <param name="preRaidItems"> Inventory items before the raid </param>
+    /// <param name="postRaidItems"> Inventory items after the raid </param>
+    /// <returns> True if an encoded transmitter came back without its encoding </returns>
+    public bool IsTransmitterWiped(List<Item> preRaidItems, List<Item> postRaidItems)
+    {
+        foreach (var preRaidItem in preRaidItems)
+        {
+            if (
+                preRaidItem.Template != ItemTpl.RADIOTRANSMITTER_DIGITAL_SECURE_DSP_RADIO_TRANSMITTER
+                || preRaidItem.Upd?.RecodableComponent?.IsEncoded != true
+            )
+            {
+                continue;
+            }
+
+            foreach (var postRaidItem in postRaidItems)
+            {
+                if (postRaidItem.Id == preRaidItem.Id && postRaidItem.Upd?.RecodableComponent?.IsEncoded != true)
+                {
+                    return true;
+                }
+            }
+        }
+
+        return false;
     }
 
     protected void HandleInsuredItemLostEvent(
