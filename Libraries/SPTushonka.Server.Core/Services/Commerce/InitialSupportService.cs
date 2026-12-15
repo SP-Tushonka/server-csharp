@@ -22,7 +22,7 @@ public class InitialSupportService(
 )
 {
     /// <summary>
-    ///     Id the sent crates are counted under in the profile's received gifts
+    ///     Id the collected crates are counted under in the profile's received gifts
     /// </summary>
     public const string GiftId = "InitialSupport";
 
@@ -47,7 +47,8 @@ public class InitialSupportService(
         }
 
         var now = timeUtil.GetTimeStamp();
-        if (now > createdAt.Value + settings.Days * 86400L)
+        var firstCrateAt = createdAt.Value + settings.FirstDelayHours * 3600L;
+        if (now < firstCrateAt || now > firstCrateAt + settings.Days * 86400L || HasUncollectedCrate(fullProfile, now))
         {
             return false;
         }
@@ -82,23 +83,31 @@ public class InitialSupportService(
             timeUtil.GetHoursAsSeconds(settings.CollectionTimeHours)
         );
 
-        if (record is null)
+        return true;
+    }
+
+    protected static bool HasUncollectedCrate(SptProfile fullProfile, long now)
+    {
+        if (fullProfile.DialogueRecords is null)
         {
-            fullProfile.SptData.ReceivedGifts.Add(
-                new ReceivedGift
-                {
-                    GiftId = GiftId,
-                    TimestampLastAccepted = now,
-                    Current = 1,
-                }
-            );
-        }
-        else
-        {
-            record.TimestampLastAccepted = now;
-            record.Current++;
+            return false;
         }
 
-        return true;
+        foreach (var dialogue in fullProfile.DialogueRecords.Values)
+        {
+            foreach (var message in dialogue.Messages ?? [])
+            {
+                if (
+                    message.MessageType == MessageType.InitialSupport
+                    && message.RewardCollected != true
+                    && now < message.DateTime + (message.MaxStorageTime ?? 0)
+                )
+                {
+                    return true;
+                }
+            }
+        }
+
+        return false;
     }
 }

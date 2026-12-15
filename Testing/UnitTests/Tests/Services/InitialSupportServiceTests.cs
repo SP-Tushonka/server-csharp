@@ -1,4 +1,5 @@
 using NUnit.Framework;
+using SPTarkov.Server.Core.Helpers.Profile;
 using SPTarkov.Server.Core.Models.Common;
 using SPTarkov.Server.Core.Models.Eft.Profile;
 using SPTarkov.Server.Core.Models.Enums;
@@ -15,6 +16,7 @@ public class InitialSupportServiceTests
     private InitialSupportService _service = default!;
     private SaveServer _saveServer = default!;
     private InitialSupportSettings _settings = default!;
+    private DialogueHelper _dialogueHelper = default!;
 
     [SetUp]
     public void Setup()
@@ -22,21 +24,41 @@ public class InitialSupportServiceTests
         _service = DI.GetInstance().GetService<InitialSupportService>();
         _saveServer = DI.GetInstance().GetService<SaveServer>();
         _settings = DI.GetInstance().GetService<GiftsConfig>().InitialSupport!;
+        _dialogueHelper = DI.GetInstance().GetService<DialogueHelper>();
     }
 
     [Test]
-    public async Task SendDueCrate_NewCharacter_SendsOneCrateADay()
+    public async Task SendDueCrate_NewCharacter_WaitsForTheFirstDelay()
     {
         var sessionId = await CreateUsec();
-        _saveServer.GetProfile(sessionId).CharacterData!.PmcData!.Info!.RegistrationDate -= 2 * 86400;
+
+        Assert.That(_service.SendDueCrate(sessionId), Is.False, "just created");
+
+        _saveServer.GetProfile(sessionId).CharacterData!.PmcData!.Info!.RegistrationDate -= _settings.FirstDelayHours * 3600 + 60;
+
+        Assert.That(_service.SendDueCrate(sessionId), Is.True, "after the delay");
+    }
+
+    [Test]
+    public async Task SendDueCrate_NewCharacter_SendsTheNextCrateADayAfterTheLastOneWasTaken()
+    {
+        var sessionId = await CreateUsec();
+        var profile = _saveServer.GetProfile(sessionId);
+        profile.CharacterData!.PmcData!.Info!.RegistrationDate -= 3 * 86400;
 
         Assert.That(_service.SendDueCrate(sessionId), Is.True, "first crate");
-        Assert.That(_service.SendDueCrate(sessionId), Is.False, "same day");
+        Assert.That(_service.SendDueCrate(sessionId), Is.False, "crate still in the mail");
 
-        var record = _saveServer.GetProfile(sessionId).SptData!.ReceivedGifts!.Single(gift => gift.GiftId == InitialSupportService.GiftId);
-        record.TimestampLastAccepted -= 25 * 3600;
+        var firstCrate = SupportMessages(sessionId).Single();
+        firstCrate.DateTime -= 2 * 86400;
+        Assert.That(_service.SendDueCrate(sessionId), Is.False, "crate left in the mail for two days");
 
-        Assert.That(_service.SendDueCrate(sessionId), Is.True, "next day");
+        _dialogueHelper.GetMessageItemContents(firstCrate.Id, sessionId, firstCrate.Items!.Data!.Single().Id);
+        Assert.That(_service.SendDueCrate(sessionId), Is.False, "crate just taken");
+
+        var record = profile.SptData!.ReceivedGifts!.Single(gift => gift.GiftId == InitialSupportService.GiftId);
+        record.TimestampLastAccepted -= _settings.IntervalHours * 3600 + 60;
+        Assert.That(_service.SendDueCrate(sessionId), Is.True, "a day after it was taken");
 
         var crates = SupportMessages(sessionId);
         Assert.That(crates.Select(message => message.TemplateId), Is.EqualTo(new[] { _settings.FirstMessageId, _settings.MessageId }));

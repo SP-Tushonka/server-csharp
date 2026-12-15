@@ -590,6 +590,11 @@ public class InventoryHelper(
 
             // Flag message as having no rewards if all removed
             var hasRewardItemsRemaining = messageWithReward?.Items.Data?.Count > 0;
+            if (!hasRewardItemsRemaining)
+            {
+                dialogueHelper.RecordSupportCrateCollected(sessionId, messageWithReward);
+            }
+
             messageWithReward.HasRewards = hasRewardItemsRemaining;
             messageWithReward.RewardCollected = !hasRewardItemsRemaining;
         }

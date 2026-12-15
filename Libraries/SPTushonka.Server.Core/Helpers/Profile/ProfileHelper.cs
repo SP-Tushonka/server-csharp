@@ -542,6 +542,7 @@ public class ProfileHelper(
         {
             // Increment counter
             giftData.Current++;
+            giftData.TimestampLastAccepted = timeUtil.GetTimeStamp();
             return;
         }
 

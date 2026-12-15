@@ -31,13 +31,19 @@ public record InitialSupportSettings
     public MongoId Trader { get; set; }
 
     /// <summary>
-    ///     Days after the character was created during which crates are sent
+    ///     Hours between the character being created and the first crate
+    /// </summary>
+    [JsonPropertyName("firstDelayHours")]
+    public int FirstDelayHours { get; set; }
+
+    /// <summary>
+    ///     Days after the first crate is due during which crates are sent
     /// </summary>
     [JsonPropertyName("days")]
     public int Days { get; set; }
 
     /// <summary>
-    ///     Hours between two crates
+    ///     Hours between the player taking a crate and the next one
     /// </summary>
     [JsonPropertyName("intervalHours")]
     public int IntervalHours { get; set; }

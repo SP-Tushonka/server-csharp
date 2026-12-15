@@ -4,6 +4,8 @@ using SPTarkov.Server.Core.Extensions;
 using SPTarkov.Server.Core.Models.Common;
 using SPTarkov.Server.Core.Models.Eft.Common.Tables;
 using SPTarkov.Server.Core.Models.Eft.Profile;
+using SPTarkov.Server.Core.Models.Enums;
+using SPTarkov.Server.Core.Services.Commerce;
 
 namespace SPTarkov.Server.Core.Helpers.Profile;
 
@@ -74,6 +76,7 @@ public class DialogueHelper(ISptLogger<DialogueHelper> logger, ProfileHelper pro
             var remainingItems = message.Items.Data.Except(itemWithChildren);
             if (!remainingItems.Any())
             {
+                RecordSupportCrateCollected(sessionId, message);
                 message.RewardCollected = true;
                 message.HasRewards = false;
 
@@ -87,6 +90,19 @@ public class DialogueHelper(ISptLogger<DialogueHelper> logger, ProfileHelper pro
         }
 
         return [];
+    }
+
+    /// <summary>
+    ///     Remember when the player took a support crate, the wait for the next one starts at that moment
+    /// </summary>
+    /// <param name="sessionId">Session/player id</param>
+    /// <param name="message">Message the last reward is taken from</param>
+    public void RecordSupportCrateCollected(MongoId sessionId, Message message)
+    {
+        if (message.MessageType == MessageType.InitialSupport && message.RewardCollected != true)
+        {
+            profileHelper.FlagGiftReceivedInProfile(sessionId, InitialSupportService.GiftId, int.MaxValue);
+        }
     }
 
     /// <summary>
