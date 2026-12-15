@@ -61,7 +61,7 @@ public enum NotificationEventType
     userConfirmed,
     userMatchCreated,
     userRoomStarted,
-    NotificationPopup,
+    PopupMessage,
     arenaCustomGamePlayerJoined,
     arenaCustomGameSquadMemberInvite,
     arenaCustomGameSquadMemberInviteError,

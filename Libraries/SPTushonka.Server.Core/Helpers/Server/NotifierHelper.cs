@@ -44,7 +44,7 @@ public class NotifierHelper(HttpServerHelper httpServerHelper)
     {
         return new WsNotificationPopup
         {
-            EventType = NotificationEventType.NotificationPopup,
+            EventType = NotificationEventType.PopupMessage,
             EventIdentifier = new MongoId(),
             Image = config.BigImage,
             Message = messageId,
