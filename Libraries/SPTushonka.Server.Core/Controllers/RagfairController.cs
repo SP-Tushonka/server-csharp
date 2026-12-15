@@ -434,13 +434,21 @@ public class RagfairController(
 
         if (!IsValidPlayerOfferRequest(offerRequest))
         {
-            return httpResponseUtil.AppendErrorToOutput(output, "Unable to add offer, check server for error");
+            return httpResponseUtil.AppendErrorToOutput(
+                output,
+                "Unable to add offer, check server for error",
+                BackendErrorCodes.UnknownRagfairError
+            );
         }
 
         var typeOfOffer = GetOfferType(offerRequest);
         if (typeOfOffer == FleaOfferType.UNKNOWN)
         {
-            return httpResponseUtil.AppendErrorToOutput(output, $"Unknown offer type: {typeOfOffer}, cannot list item on flea");
+            return httpResponseUtil.AppendErrorToOutput(
+                output,
+                $"Unknown offer type: {typeOfOffer}, cannot list item on flea",
+                BackendErrorCodes.UnknownRagfairError
+            );
         }
 
         switch (typeOfOffer)
@@ -453,7 +461,11 @@ public class RagfairController(
                 return CreatePackOffer(sessionID, offerRequest, fullProfile, output);
             case FleaOfferType.UNKNOWN:
             default:
-                return httpResponseUtil.AppendErrorToOutput(output, $"Unknown offer type: {typeOfOffer}, cannot list item on flea");
+                return httpResponseUtil.AppendErrorToOutput(
+                    output,
+                    $"Unknown offer type: {typeOfOffer}, cannot list item on flea",
+                    BackendErrorCodes.UnknownRagfairError
+                );
         }
     }
 
@@ -543,7 +555,7 @@ public class RagfairController(
         var result = GetItemsToListOnFleaFromInventory(pmcData, offerRequest.Items);
         if (result.Items is null || !string.IsNullOrEmpty(result.ErrorMessage))
         {
-            return httpResponseUtil.AppendErrorToOutput(output, result.ErrorMessage);
+            return httpResponseUtil.AppendErrorToOutput(output, result.ErrorMessage, BackendErrorCodes.UnknownRagfairError);
         }
 
         // Total count of items summed using their individual stack counts
@@ -643,7 +655,7 @@ public class RagfairController(
         var result = GetItemsToListOnFleaFromInventory(pmcData, offerRequest.Items);
         if (result.Items is null || !string.IsNullOrEmpty(result.ErrorMessage))
         {
-            return httpResponseUtil.AppendErrorToOutput(output, result.ErrorMessage);
+            return httpResponseUtil.AppendErrorToOutput(output, result.ErrorMessage, BackendErrorCodes.UnknownRagfairError);
         }
 
         // Total count of items summed using their stack counts
@@ -743,7 +755,7 @@ public class RagfairController(
         var inventoryItemsToSell = GetItemsToListOnFleaFromInventory(pmcData, offerRequest.Items);
         if (inventoryItemsToSell.Items is null || !string.IsNullOrEmpty(inventoryItemsToSell.ErrorMessage))
         {
-            return httpResponseUtil.AppendErrorToOutput(output, inventoryItemsToSell.ErrorMessage);
+            return httpResponseUtil.AppendErrorToOutput(output, inventoryItemsToSell.ErrorMessage, BackendErrorCodes.UnknownRagfairError);
         }
 
         var firstItemToSell = inventoryItemsToSell.Items.FirstOrDefault().FirstOrDefault();
@@ -868,7 +880,13 @@ public class RagfairController(
         paymentService.PayMoney(pmcData, buyTradeRequest, sessionId, output);
         if (output.Warnings.Count > 0)
         {
-            httpResponseUtil.AppendErrorToOutput(output, localisationService.GetText("ragfair-unable_to_pay_commission_fee", tax));
+            // The payment error would make the client reload the profile
+            output.Warnings.Clear();
+            httpResponseUtil.AppendErrorToOutput(
+                output,
+                localisationService.GetText("ragfair-unable_to_pay_commission_fee", tax),
+                BackendErrorCodes.UnknownRagfairError
+            );
             return true; // Fee failed
         }
 
@@ -1011,7 +1029,11 @@ public class RagfairController(
         {
             logger.Error(localisationService.GetText("ragfair-offer_not_found_in_profile", new { offerId, profileId = sessionId }));
 
-            return httpResponseUtil.AppendErrorToOutput(output, localisationService.GetText("ragfair-offer_not_found_in_profile_short"));
+            return httpResponseUtil.AppendErrorToOutput(
+                output,
+                localisationService.GetText("ragfair-offer_not_found_in_profile_short"),
+                BackendErrorCodes.OfferNotFound
+            );
         }
 
         // Only reduce time to end if time remaining is greater than what we would set it to
@@ -1053,7 +1075,11 @@ public class RagfairController(
         if (playerOfferIndex == -1)
         {
             logger.Warning(localisationService.GetText("ragfair-offer_not_found_in_profile", new { offerId = extendRequest.OfferId }));
-            return httpResponseUtil.AppendErrorToOutput(output, localisationService.GetText("ragfair-offer_not_found_in_profile_short"));
+            return httpResponseUtil.AppendErrorToOutput(
+                output,
+                localisationService.GetText("ragfair-offer_not_found_in_profile_short"),
+                BackendErrorCodes.OfferNotFound
+            );
         }
 
         var playerOffer = playerOffers[playerOfferIndex];
@@ -1074,7 +1100,13 @@ public class RagfairController(
             paymentService.PayMoney(pmcData, request, sessionId, output);
             if (output.Warnings.Count > 0)
             {
-                return httpResponseUtil.AppendErrorToOutput(output, localisationService.GetText("ragfair-unable_to_pay_commission_fee"));
+                // The payment error would make the client reload the profile
+                output.Warnings.Clear();
+                return httpResponseUtil.AppendErrorToOutput(
+                    output,
+                    localisationService.GetText("ragfair-unable_to_pay_commission_fee", fee),
+                    BackendErrorCodes.UnknownRagfairError
+                );
             }
         }
 

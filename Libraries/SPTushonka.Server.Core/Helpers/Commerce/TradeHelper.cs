@@ -124,7 +124,7 @@ public class TradeHelper(
                     }
 
                     var message = serverLocalisationService.GetText("ragfair-offer_no_longer_exists");
-                    httpResponseUtil.AppendErrorToOutput(output, message);
+                    httpResponseUtil.AppendErrorToOutput(output, message, BackendErrorCodes.ItemHasBeenSold);
 
                     return;
                 }
