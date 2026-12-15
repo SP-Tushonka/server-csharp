@@ -95,7 +95,7 @@ public class RagfairLinkedItemService(TemplateTable templateTable, ItemHelper it
             }
 
             // Edge case, ensure ammo for revolvers is included
-            if (item.Parent == BaseClasses.REVOLVER)
+            if (itemHelper.IsOfBaseclass(item.Id, BaseClasses.REVOLVER))
             // Find magazine for revolver
             {
                 AddRevolverCylinderAmmoToLinkedItems(item, itemLinkedSet);
