@@ -36,6 +36,7 @@ public enum BackendErrorCodes
     PriceChanged = 509,
     TraderDisabled = 512,
     ItemHasBeenSold,
+    ItemsMissingFromStash = 517,
     NotEnoughSpaceForMoney = 518,
     HTTPInvalidSSLCertificate = 526,
     UnknownRagfairError = 550,

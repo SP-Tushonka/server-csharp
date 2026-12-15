@@ -1,4 +1,3 @@
-using System.Text.RegularExpressions;
 using Microsoft.Extensions.Logging;
 using SPTarkov.Common.Models.Logging;
 using SPTarkov.DI.Annotations;
@@ -261,35 +260,32 @@ public class TradeHelper(
         ItemEventRouterResponse output
     )
     {
+        var inventoryItems = profileWithItemsToSell.Inventory!.Items!;
+        if (!CanSellItems(inventoryItems, sellRequest.Items!))
+        {
+            httpResponseUtil.AppendErrorToOutput(
+                output,
+                "Attempted transaction with items missing from the stash",
+                BackendErrorCodes.ItemsMissingFromStash
+            );
+
+            return;
+        }
+
         // Check for and increment SoldToTrader condition counters
         questHelper.IncrementSoldToTraderCounters(profileWithItemsToSell, profileToReceiveMoney, sellRequest);
 
-        const string pattern = @"\s+";
-
-        // Find item in inventory and remove it
         foreach (var itemToBeRemoved in sellRequest.Items!)
         {
-            var itemIdToFind = Regex.Replace(itemToBeRemoved.Id, pattern, ""); // Strip out whitespace
-            // Find item in player inventory, or show error to player if not found
-            var matchingItemInInventory = profileWithItemsToSell.Inventory!.Items!.FirstOrDefault(x => x.Id == itemIdToFind);
-            if (matchingItemInInventory is null)
-            {
-                var errorMessage = $"Unable to sell item {itemToBeRemoved.Id}, cannot be found in player inventory";
-                logger.Error(errorMessage);
-
-                httpResponseUtil.AppendErrorToOutput(output, errorMessage);
-
-                return;
-            }
-
+            var inventoryItem = inventoryItems.First(item => item.Id == itemToBeRemoved.Id);
             if (logger.IsLogEnabled(LogLevel.Debug))
             {
-                logger.Debug($"Selling: id: {matchingItemInInventory.Id} tpl: {matchingItemInInventory.Template}");
+                logger.Debug($"Selling: id: {inventoryItem.Id} tpl: {inventoryItem.Template}");
             }
 
             if (sellRequest.TransactionId == Models.Enums.Traders.FENCE)
             {
-                fenceService.AddItemsToFenceAssort(profileWithItemsToSell.Inventory.Items!, matchingItemInInventory);
+                fenceService.AddItemsToFenceAssort(inventoryItems, inventoryItem);
             }
 
             // Remove item from inventory + any child items it has
@@ -298,6 +294,37 @@ public class TradeHelper(
 
         // Give player money for sold item(s)
         paymentService.GiveProfileMoney(profileToReceiveMoney, sellRequest.Price, sellRequest, output, sessionId);
+    }
+
+    /// <summary>
+    ///     Check that every sold item is in the inventory and none is attached to or stored in another sold item
+    /// </summary>
+    /// <param name="inventoryItems">Items in the seller's inventory</param>
+    /// <param name="soldItems">Items being sold</param>
+    /// <returns>True when all items can be sold together</returns>
+    protected bool CanSellItems(List<Item> inventoryItems, List<SoldItem> soldItems)
+    {
+        HashSet<MongoId> itemIdsToRemove = [];
+        foreach (var soldItem in soldItems)
+        {
+            var itemWithChildren = inventoryItems.GetItemWithChildren(soldItem.Id);
+            if (itemWithChildren.Count == 0)
+            {
+                logger.Warning($"Unable to sell item {soldItem.Id}, cannot be found in player inventory");
+
+                return false;
+            }
+
+            foreach (var item in itemWithChildren)
+            {
+                if (!itemIdsToRemove.Add(item.Id))
+                {
+                    return false;
+                }
+            }
+        }
+
+        return true;
     }
 
     /// <summary>

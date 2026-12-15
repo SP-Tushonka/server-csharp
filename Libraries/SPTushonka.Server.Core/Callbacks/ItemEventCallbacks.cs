@@ -128,7 +128,7 @@ public class ItemEventCallbacks(
         }
 
         // List of non-critical error codes, we return true if any error NOT included is passed in
-        var nonCriticalErrorCodes = new HashSet<BackendErrorCodes> { BackendErrorCodes.NotEnoughSpace };
+        var nonCriticalErrorCodes = new HashSet<BackendErrorCodes> { BackendErrorCodes.NotEnoughSpace, BackendErrorCodes.ItemsMissingFromStash };
 
         foreach (var warning in warnings)
         {
