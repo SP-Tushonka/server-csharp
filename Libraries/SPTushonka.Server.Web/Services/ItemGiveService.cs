@@ -15,7 +15,7 @@ using SPTarkov.Server.Web.Models.Profiles;
 namespace SPTarkov.Server.Web.Services;
 
 /// <summary>
-///     Sends items to a player's mailbox. A player in game gets the mail straight away
+///     Sends items to a player's mailbox and TarCoins to their balance. A player in game gets both straight away
 /// </summary>
 [Injectable(InjectionType.Singleton)]
 public class ItemGiveService(
@@ -25,6 +25,7 @@ public class ItemGiveService(
     ItemFilterService itemFilterService,
     LocaleService localeService,
     MailSendService mailSendService,
+    TarcoinStoreService tarcoinStoreService,
     SaveServer saveServer,
     ICloner cloner
 )
@@ -112,14 +113,24 @@ public class ItemGiveService(
     }
 
     /// <summary>
+    ///     Check whether a line goes to the TarCoin balance instead of the mailbox
+    /// </summary>
+    /// <param name="line">Item and count</param>
+    /// <returns>True for TarCoins</returns>
+    public static bool IsTarcoin(GiveItemLine line)
+    {
+        return line.Tpl == ItemTpl.MONEY_TARCOIN.ToString();
+    }
+
+    /// <summary>
     ///     Count how many separate items a line becomes in the mail
     /// </summary>
     /// <param name="line">Item and count</param>
-    /// <returns>Number of stacks, or the count for items that do not stack</returns>
+    /// <returns>Number of stacks, or the count for items that do not stack. TarCoins take no room in the mail</returns>
     public int CountMailItems(GiveItemLine line)
     {
         var option = GetOption(line.Tpl);
-        if (option is null || line.Count <= 0)
+        if (option is null || line.Count <= 0 || IsTarcoin(line))
         {
             return 0;
         }
@@ -128,7 +139,7 @@ public class ItemGiveService(
     }
 
     /// <summary>
-    ///     Mail the items to the player as one system message and save the profile
+    ///     Mail the items to the player as one system message, add TarCoins to their balance and save the profile
     /// </summary>
     /// <param name="profileId">Player to send to</param>
     /// <param name="lines">Items and counts</param>
@@ -156,10 +167,24 @@ public class ItemGiveService(
         }
 
         List<Item> items = [];
+        var tarcoins = 0;
 
         foreach (var line in lines)
         {
-            items.AddRange(BuildItems(line));
+            // Mailed coins would only reach the balance when the next raid ends
+            if (IsTarcoin(line))
+            {
+                tarcoins += line.Count;
+            }
+            else
+            {
+                items.AddRange(BuildItems(line));
+            }
+        }
+
+        if (tarcoins > 0 && saveServer.GetProfile(profileId).CharacterData?.PmcData?.Info is null)
+        {
+            throw new InvalidOperationException("The player needs a character before they can get TarCoins.");
         }
 
         if (foundInRaid)
@@ -167,7 +192,12 @@ public class ItemGiveService(
             itemHelper.SetFoundInRaid(items);
         }
 
-        mailSendService.SendSystemMessageToPlayer(profileId, message, items);
+        if (items.Count > 0)
+        {
+            mailSendService.SendSystemMessageToPlayer(profileId, message, items);
+        }
+
+        await tarcoinStoreService.CreditAsync(profileId, tarcoins);
         await saveServer.SaveProfileAsync(profileId);
 
         return mailItemCount;
@@ -279,7 +309,8 @@ public class ItemGiveService(
             .Where(id => id.Length > 0)
             .Distinct()
             .Select(id => new GiveItemCategory(id, locale.GetValueOrDefault(id) ?? id))
-            .OrderBy(category => category.Name, StringComparer.OrdinalIgnoreCase)
+            .OrderBy(category => string.IsNullOrWhiteSpace(category.Name))
+            .ThenBy(category => category.Name, StringComparer.OrdinalIgnoreCase)
             .ToList();
     }
 

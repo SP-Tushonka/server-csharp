@@ -25,7 +25,7 @@
 
 .give-money {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(max(210px, 25% - 10px), 1fr));
     gap: 10px;
 }
 
@@ -59,8 +59,22 @@
     font-weight: 800;
 }
 
+.give-money-icon {
+    width: 28px;
+    height: 28px;
+    flex: 0 0 auto;
+    object-fit: contain;
+}
+
 .give-money-name {
     font-weight: 600;
+}
+
+.give-money-balance {
+    margin-left: auto;
+    color: #a1a1aa;
+    font-size: 12px;
+    white-space: nowrap;
 }
 
 .give-money-amounts {

@@ -35,6 +35,7 @@ public class ItemGiveServiceTests
             di.GetService<ItemFilterService>(),
             di.GetService<LocaleService>(),
             di.GetService<MailSendService>(),
+            di.GetService<TarcoinStoreService>(),
             _saveServer,
             di.GetService<ICloner>()
         );
@@ -111,11 +112,29 @@ public class ItemGiveServiceTests
     }
 
     [Test]
-    public void Give_RejectsDeliveriesOverTheLimit()
+    public async Task Give_AddsTarcoinsToTheBalanceInsteadOfTheMail()
+    {
+        var profile = _saveServer.GetProfile(_profileId);
+        var tarcoins = new GiveItemLine(ItemTpl.MONEY_TARCOIN.ToString(), 1_500);
+
+        Assert.That(_service.GetOption(tarcoins.Tpl), Is.Not.Null);
+        await Assert.ThrowsAsync<InvalidOperationException>(() => _service.GiveAsync(_profileId, [tarcoins], "Coins", foundInRaid: false));
+
+        profile.CharacterData!.PmcData!.Info = new SPTarkov.Server.Core.Models.Eft.Common.Tables.Info();
+        profile.CharacterData.PmcData.TarCoinBalance = 100;
+        var sent = await _service.GiveAsync(_profileId, [tarcoins], "Coins", foundInRaid: false);
+
+        Assert.That(sent, Is.Zero);
+        Assert.That(profile.CharacterData.PmcData.TarCoinBalance, Is.EqualTo(1_600));
+        Assert.That(profile.DialogueRecords, Is.Empty);
+    }
+
+    [Test]
+    public async Task Give_RejectsDeliveriesOverTheLimit()
     {
         var roubles = _service.GetOption(ItemTpl.MONEY_ROUBLES.ToString())!;
         var line = new GiveItemLine(roubles.Tpl, roubles.StackMaxSize * (ItemGiveService.MaxItemsPerDelivery + 1));
 
-        Assert.ThrowsAsync<InvalidOperationException>(() => _service.GiveAsync(_profileId, [line], "Too much", foundInRaid: false));
+        await Assert.ThrowsAsync<InvalidOperationException>(() => _service.GiveAsync(_profileId, [line], "Too much", foundInRaid: false));
     }
 }

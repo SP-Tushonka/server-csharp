@@ -1,10 +1,12 @@
 @using System.Globalization
 @using SPTarkov.Server.Core.Models.Common
 @using SPTarkov.Server.Core.Models.Enums
+@using SPTarkov.Server.Core.Services.Commerce
 @using SPTarkov.Server.Web.Components.Shell
 @using SPTarkov.Server.Web.Models.Profiles
 @using SPTarkov.Server.Web.Services
 @inject ItemGiveService ItemGiveService
+@inject TarcoinStoreService TarcoinStoreService
 @inject ISnackbar Snackbar
 @inject WebLocalizationService WebLocalizationService
 
@@ -23,8 +25,17 @@
 
                     <div class="give-money-card" @key="currency.Tpl">
                         <div class="give-money-head">
-                            <span class="give-money-sign" aria-hidden="true">@currency.Sign</span>
-                            <span class="give-money-name">@option.Name</span>
+                            @if (currency.Tpl == Tarcoin)
+                            {
+                                <img class="give-money-icon" src="files/shop/ExpansionsHub_Currency_TC_Icon_2.png" alt="" />
+                                <span class="give-money-name">@option.Name</span>
+                                <span class="give-money-balance">@string.Format(L("profiles-give-balance"), TarcoinStoreService.GetBalance(new MongoId(ProfileId)).ToString("N0", CultureInfo.CurrentCulture))</span>
+                            }
+                            else
+                            {
+                                <span class="give-money-sign" aria-hidden="true">@currency.Sign</span>
+                                <span class="give-money-name">@option.Name</span>
+                            }
                         </div>
                         <div class="give-money-amounts">
                             @foreach (var amount in currency.Amounts)
@@ -52,7 +63,7 @@
                 <button type="button" role="tab" class="@ChipClass(_categoryId is null)" aria-selected="@((_categoryId is null).ToString().ToLowerInvariant())" @onclick="() => SelectCategory(null)">@L("profiles-give-category-all")</button>
                 @foreach (var category in ItemGiveService.Categories)
                 {
-                    <button type="button" role="tab" class="@ChipClass(_categoryId == category.Id)" aria-selected="@((_categoryId == category.Id).ToString().ToLowerInvariant())" @key="category.Id" @onclick="() => SelectCategory(category.Id)">@category.Name</button>
+                    <button type="button" role="tab" class="@ChipClass(_categoryId == category.Id)" aria-selected="@((_categoryId == category.Id).ToString().ToLowerInvariant())" @key="category.Id" @onclick="() => SelectCategory(category.Id)">@CategoryName(category.Name)</button>
                 }
             </div>
         </div>
@@ -81,7 +92,7 @@
                                     <div class="give-short">@option.ShortName</div>
                                 }
                             </td>
-                            <td class="sic-muted">@option.Category</td>
+                            <td class="sic-muted">@CategoryName(option.Category)</td>
                             <td class="sic-number sic-muted">@option.Width×@option.Height</td>
                             <td class="sic-number sic-muted">@(option.Price > 0 ? option.Price.ToString("N0", CultureInfo.CurrentCulture) : "-")</td>
                             <td>
@@ -170,11 +181,14 @@
 </div>
 
 @code {
+    private static readonly string Tarcoin = ItemTpl.MONEY_TARCOIN.ToString();
+
     private static readonly IReadOnlyList<QuickMoney> Currencies =
     [
         new(ItemTpl.MONEY_ROUBLES.ToString(), "₽", [100_000, 500_000, 1_000_000]),
         new(ItemTpl.MONEY_DOLLARS.ToString(), "$", [1_000, 5_000, 10_000]),
         new(ItemTpl.MONEY_EUROS.ToString(), "€", [1_000, 5_000, 10_000]),
+        new(Tarcoin, string.Empty, [100, 500, 1_000]),
     ];
 
     private const int MaxCount = 100_000_000;
@@ -272,8 +286,18 @@
             var message = string.IsNullOrWhiteSpace(_message) ? L("profiles-give-default-message") : _message.Trim();
             var sent = await ItemGiveService.GiveAsync(new MongoId(ProfileId), lines, message, _foundInRaid);
 
+            var tarcoins = lines.Where(ItemGiveService.IsTarcoin).Sum(line => line.Count);
+
             _lines.Clear();
-            Snackbar.Add(string.Format(L("profiles-give-sent"), sent), Severity.Success);
+            if (sent > 0)
+            {
+                Snackbar.Add(string.Format(L("profiles-give-sent"), sent), Severity.Success);
+            }
+
+            if (tarcoins > 0)
+            {
+                Snackbar.Add(string.Format(L("profiles-give-tarcoins-added"), tarcoins.ToString("N0", CultureInfo.CurrentCulture)), Severity.Success);
+            }
         }
         catch (Exception exception)
         {
@@ -290,8 +314,18 @@
         return option.StackMaxSize > 1 && !option.IsPreset ? option.StackMaxSize : 5;
     }
 
+    private string CategoryName(string name)
+    {
+        return string.IsNullOrWhiteSpace(name) ? L("profiles-give-category-other") : name;
+    }
+
     private string GetLineMeta(GiveCartLine line)
     {
+        if (line.Option.Tpl == Tarcoin)
+        {
+            return L("profiles-give-to-balance");
+        }
+
         if (line.Option.StackMaxSize > 1 && !line.Option.IsPreset)
         {
             var stacks = ItemGiveService.CountMailItems(new GiveItemLine(line.Option.Tpl, line.Count));
@@ -305,7 +339,12 @@
 
     private static string FormatShort(int amount)
     {
-        return amount >= 1_000_000 ? $"{amount / 1_000_000}M" : $"{amount / 1_000}k";
+        return amount switch
+        {
+            >= 1_000_000 => $"{amount / 1_000_000}M",
+            >= 1_000 => $"{amount / 1_000}k",
+            _ => amount.ToString(CultureInfo.InvariantCulture),
+        };
     }
 
     private static string ChipClass(bool active)
