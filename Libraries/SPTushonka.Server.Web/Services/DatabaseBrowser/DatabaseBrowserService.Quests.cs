@@ -1,6 +1,7 @@
 using System.Globalization;
 using SPTarkov.Server.Core.Models.Eft.Common.Tables;
 using SPTarkov.Server.Web.Models.Database;
+using SPTarkov.Server.Web.Utils;
 using Color = MudBlazor.Color;
 
 namespace SPTarkov.Server.Web.Services.DatabaseBrowser;
@@ -9,7 +10,7 @@ public partial class DatabaseBrowserService
 {
     private DatabaseTableDefinition BuildQuestsTable()
     {
-        var locale = GetLocale();
+        var locale = QuestTexts.AddTo(GetLocale(), templateTable.Quests.Values, LocaleName);
 
         var rows = templateTable.Quests.Values.Select(quest => BuildQuestRow(quest, locale)).OrderBy(row => row.Title).ToList();
 

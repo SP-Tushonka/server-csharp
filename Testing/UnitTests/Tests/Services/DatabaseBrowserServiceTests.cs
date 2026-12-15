@@ -97,7 +97,8 @@ public class DatabaseBrowserServiceTests
         Assert.That(objectives.IsList, Is.True);
         Assert.That(objectives.Values, Has.Count.EqualTo(6));
         Assert.That(objectives.Values[0].Link?.RowId, Is.EqualTo(SupplementsHandoverItemId));
-        Assert.That(objectives.Values[0].Value, Does.Not.StartWith(SupplementsHandoverItemId));
+        Assert.That(objectives.Values[0].Value, Does.StartWith("Hand over"));
+        Assert.That(quest.Description, Is.Not.EqualTo("No description available."));
     }
 
     [Test]

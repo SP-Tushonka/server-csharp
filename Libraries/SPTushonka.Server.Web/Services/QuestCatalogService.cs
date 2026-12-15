@@ -8,6 +8,7 @@ using SPTarkov.Server.Core.Models.Spt.Tables;
 using SPTarkov.Server.Core.Services.Image;
 using SPTarkov.Server.Core.Services.Locales;
 using SPTarkov.Server.Web.Models.Profiles;
+using SPTarkov.Server.Web.Utils;
 
 namespace SPTarkov.Server.Web.Services;
 
@@ -51,7 +52,7 @@ public class QuestCatalogService(
 
     private Dictionary<string, QuestInfo> Build()
     {
-        var locale = localeService.GetLocaleDb();
+        var locale = QuestTexts.AddTo(localeService.GetLocaleDb(), templateTable.Quests.Values, localeService.GetDesiredGameLocale());
         var unlocks = new Dictionary<string, List<string>>();
         foreach (var quest in templateTable.Quests.Values)
         {

@@ -118,6 +118,15 @@ public class ProfileEditorServiceTests
     }
 
     [Test]
+    public void Catalog_ReadsObjectiveTexts()
+    {
+        foreach (var objective in _catalog.Quests[QuestTpl.DEBUT.ToString()].Objectives)
+        {
+            Assert.That(objective.Text, Is.Not.EqualTo(objective.Type));
+        }
+    }
+
+    [Test]
     public async Task EditingAnObjective_AddsTheQuestWithItsCounter()
     {
         var original = _service.BuildEditModel(_profileId);
