@@ -35,6 +35,10 @@ public sealed class SptLoggerMiddleware(
                 logger.Error(serverLocalisationService.GetText("unhandled_response", context.Request.Path.ToString()));
             }
         }
+        catch (OperationCanceledException) when (context.RequestAborted.IsCancellationRequested)
+        {
+            logger.Info($"Client disconnected before the response was sent: {context.Request.Path}");
+        }
         catch (Exception ex)
         {
             logger.Critical("Error handling request: " + context.Request.Path);
