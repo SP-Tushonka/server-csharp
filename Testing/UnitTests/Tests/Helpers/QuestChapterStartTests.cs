@@ -28,6 +28,7 @@ public class QuestChapterStartTests
     private static readonly MongoId BlueFireSell = new("67b892b832f50fb7ec084426");
     private static readonly MongoId BlueFireKeep = new("67b892ba0e9aad30720bfc56");
     private static readonly MongoId BlueFireAfterDeal = new("67b892bb1c013f0fcb058246");
+    private static readonly MongoId BoreasChapter = new("69d38381cea4b428690ea1d9");
     private static readonly MongoId SideHustle = new("6ac4c42976842fabb501d5b8");
     private static readonly MongoId Doxed = new("6ac4c726a3ea5ab42a074d3a");
     private static readonly MongoId UnheardDocumentsTask = new("67ced01df816f16d9a00d586");
@@ -1042,6 +1043,31 @@ public class QuestChapterStartTests
         _repairStoryChapters.Repair(pmc);
 
         Assert.That(pmc.GetQuestStatus(LabyrinthChapter), Is.EqualTo(QuestStatusEnum.Started));
+    }
+
+    [TestCase("69baaaae8f45d6b3fa020ade", false, false)]
+    [TestCase("69bbfae89ce356593c0e2f35", false, false)]
+    [TestCase("69c151fd9c9149a8dd01a29a", true, false)]
+    [TestCase("69baaaae8f45d6b3fa020ade", false, true)]
+    [TestCase("69bbfae89ce356593c0e2f35", false, true)]
+    [TestCase("69c151fd9c9149a8dd01a29a", true, true)]
+    public void BoreasBtrTasksDone_MainTaskStillRunning_KeepsTheChapterOpen(string running, bool bothDone, bool closedByOlderBuild)
+    {
+        // The BTR driver's side quests finish the last two tasks of the list long before the story ends
+        var sessionId = AddProfile(new MongoId("69ba8cd91c440c14bb09a955"), new MongoId("6a05dfd31681410e9e0b9afc"));
+        AddQuest(sessionId, BoreasChapter, closedByOlderBuild ? QuestStatusEnum.Success : QuestStatusEnum.Started);
+        AddQuest(sessionId, new MongoId(running), QuestStatusEnum.Started);
+        if (bothDone)
+        {
+            AddQuest(sessionId, new MongoId("6a05e47ec8c57a62940cd74a"), QuestStatusEnum.Success);
+        }
+
+        var pmc = _saveServer.GetProfile(sessionId).CharacterData!.PmcData!;
+
+        _repairStoryChapters.Repair(pmc);
+        _questHelper.GetClientQuests(sessionId);
+
+        Assert.That(pmc.GetQuestStatus(BoreasChapter), Is.EqualTo(QuestStatusEnum.Started));
     }
 
     [TestCase("67b892ba0e9aad30720bfc56", "67b892b832f50fb7ec084426")]

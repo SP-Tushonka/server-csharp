@@ -415,7 +415,8 @@ public class MainStoryChapterHelper(TemplateTable templateTable, TimeUtil timeUt
     /// <returns>True when the chapter's final step is done</returns>
     public bool FinalStepDone(PmcData profile, List<MongoId> tasks)
     {
-        var last = tasks.FindLastIndex(IsAvailableTask);
+        // Boreas lists two tasks of the BTR driver's side quests after its ending
+        var last = tasks.FindLastIndex(taskId => IsAvailableTask(taskId) && !StartedFromOutside(taskId, tasks));
 
         return last >= 0 && StepDone(profile, tasks, last);
     }
