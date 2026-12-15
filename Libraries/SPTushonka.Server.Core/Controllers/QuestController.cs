@@ -253,7 +253,9 @@ public class QuestController(
         // them. Tasks that merely became available stay with their trader until the player accepts them.
         var started = questHelper
             .GetClientQuests(sessionId)
-            .Where(quest => !before.Contains(quest.Id) && quest.SptStatus == QuestStatusEnum.Started)
+            .Where(quest =>
+                !before.Contains(quest.Id) && quest.SptStatus == QuestStatusEnum.Started && !quest.AutoStartConditionsMet(pmcData)
+            )
             .ToList();
 
         return new AutoStartQuestsResponse { Templates = MarkAutoStarted(started), DeletedQuestItems = [] };
@@ -330,6 +332,8 @@ public class QuestController(
         }
 
         var output = eventOutputHolder.GetOutput(sessionId);
+        var changedQuests = output.ProfileChanges[sessionId].Quests ??= [];
+        var earlierCount = changedQuests.Count;
         questHelper.FailQuest(
             pmcData,
             new FailQuestRequestData { QuestId = request.QuestId, RemoveExcessItems = false },
@@ -339,7 +343,7 @@ public class QuestController(
 
         return new FailStoryQuestResponse
         {
-            Quests = output.ProfileChanges[sessionId].Quests ?? [],
+            Quests = changedQuests[earlierCount..],
             QuestsStatus = pmcData.Quests?.Where(quest => quest.QId == request.QuestId).ToList() ?? [],
         };
     }
