@@ -488,7 +488,7 @@ public class QuestController(
         );
         logger.Error(errorMessage);
 
-        return httpResponseUtil.AppendErrorToOutput(output, errorMessage);
+        return httpResponseUtil.AppendErrorToOutput(output, errorMessage, BackendErrorCodes.QuestBadParam);
     }
 
     /// <summary>

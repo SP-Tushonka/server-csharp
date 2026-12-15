@@ -46,10 +46,11 @@ public class ItemEventCallbacks(
                 throw new InvalidOperationException("Could not handle event! Data is null");
             }
 
-            foreach (var bodyJson in info.Data)
+            for (var index = 0; index < info.Data.Count; index++)
             {
                 cancellationToken.ThrowIfCancellationRequested();
 
+                var bodyJson = info.Data[index];
                 var action = GetAction(bodyJson);
 
                 var pmcData =
@@ -91,6 +92,12 @@ public class ItemEventCallbacks(
 
                 if (output.Warnings?.Count > 0)
                 {
+                    foreach (var warning in output.Warnings)
+                    {
+                        // The client treats the event as successful unless the warning has its position in the request
+                        warning.Index = index;
+                    }
+
                     break;
                 }
             }
@@ -128,7 +135,17 @@ public class ItemEventCallbacks(
         }
 
         // List of non-critical error codes, we return true if any error NOT included is passed in
-        var nonCriticalErrorCodes = new HashSet<BackendErrorCodes> { BackendErrorCodes.NotEnoughSpace };
+        var nonCriticalErrorCodes = new HashSet<BackendErrorCodes>
+        {
+            BackendErrorCodes.NotEnoughSpace,
+            BackendErrorCodes.ItemsMissingFromStash,
+            BackendErrorCodes.ItemHasBeenSold,
+            BackendErrorCodes.UnknownRagfairError,
+            BackendErrorCodes.QuestBadParam,
+            BackendErrorCodes.OfferNotFound,
+            BackendErrorCodes.OfferOutOfStock,
+            BackendErrorCodes.RagfairUnavailable,
+        };
 
         foreach (var warning in warnings)
         {
@@ -143,10 +160,12 @@ public class ItemEventCallbacks(
 
     public static BackendErrorCodes GetErrorCode(List<Warning> warnings)
     {
-        // Cast int to string to get the error code of 220 for Unknown Error.
-        return warnings.FirstOrDefault()?.Code is null
+        var code = warnings.FirstOrDefault()?.Code;
+
+        // The client treats codes 0 and 500 as a lost connection and reloads the profile without showing the message
+        return code is null or BackendErrorCodes.None or BackendErrorCodes.UnknownTradingError
             ? BackendErrorCodes.UnknownError
-            : warnings.FirstOrDefault()?.Code ?? BackendErrorCodes.UnknownError;
+            : code.Value;
     }
 
     private static string GetAction(JsonElement bodyJson)

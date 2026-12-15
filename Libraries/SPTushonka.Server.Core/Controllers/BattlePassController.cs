@@ -63,7 +63,7 @@ public class BattlePassController(
         {
             logger.Warning($"Season reward {request.RewardId} refused: {problem}");
 
-            return httpResponseUtil.AppendErrorToOutput(output, problem);
+            return httpResponseUtil.AppendErrorToOutput(output, problem, BackendErrorCodes.ItemsMissingFromStash);
         }
 
         foreach (var handIn in request.Items ?? [])
@@ -155,7 +155,7 @@ public class BattlePassController(
         {
             logger.Warning($"Season document exchange refused: {problem}");
 
-            return httpResponseUtil.AppendErrorToOutput(output, problem);
+            return httpResponseUtil.AppendErrorToOutput(output, problem, BackendErrorCodes.ItemsMissingFromStash);
         }
 
         var received = ReceivedItems(receivedTemplate, total / price);

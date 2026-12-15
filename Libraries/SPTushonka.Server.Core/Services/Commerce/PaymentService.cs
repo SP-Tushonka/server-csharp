@@ -328,10 +328,9 @@ public class PaymentService(
     {
         var moneyItemsInInventory = GetSortedMoneyItemsInInventory(pmcData, currencyTpl, pmcData.Inventory!.Stash!.Value);
 
-        //Ensure all money items found have a upd
         foreach (var moneyStack in moneyItemsInInventory)
         {
-            moneyStack.Upd ??= new Upd { StackObjectsCount = 1 };
+            moneyStack.EnsureItemHasValidStackCount();
         }
 
         var amountAvailable = moneyItemsInInventory.Aggregate(0d, (accumulator, item) => accumulator + item.Upd!.StackObjectsCount!.Value);
@@ -407,9 +406,7 @@ public class PaymentService(
         var itemsInStashCache = GetItemInStashCache(pmcData.Inventory.Items, playerStashId);
 
         // Filter out 'Locked' money stacks as they cannot be used
-        var noLocked = moneyItemsInInventory.Where(moneyItem =>
-            moneyItem.Upd is not null && moneyItem.Upd.PinLockState != PinLockState.Locked
-        );
+        var noLocked = moneyItemsInInventory.Where(moneyItem => moneyItem.Upd?.PinLockState != PinLockState.Locked);
 
         if (noLocked.Any())
         {

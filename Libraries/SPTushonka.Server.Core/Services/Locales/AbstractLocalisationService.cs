@@ -1,6 +1,7 @@
 using System.Collections.Frozen;
 using SPTarkov.Common.Extensions;
 using SPTarkov.Common.Models.Logging;
+using SPTarkov.Server.Core.Models.Common;
 using SPTarkov.Server.Core.Utils.Json;
 
 namespace SPTarkov.Server.Core.Services.Locales;
@@ -133,6 +134,11 @@ public abstract class AbstractLocalisationService<T>(ISptLogger<T> logger, Local
         if (args == null)
         {
             return rawLocalizedString;
+        }
+
+        if (args is MongoId or IConvertible)
+        {
+            return rawLocalizedString.Replace("%s", args.ToString());
         }
 
         var typeProperties = args.GetType().GetProperties();
