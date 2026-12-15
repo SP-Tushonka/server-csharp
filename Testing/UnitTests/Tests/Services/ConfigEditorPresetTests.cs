@@ -166,7 +166,7 @@ public class ConfigEditorPresetTests
         await _service.EnsurePresetsLoadedAsync();
         var origin = SerializeRuntimeHideout();
 
-        Assert.ThrowsAsync<InvalidOperationException>(() => _service.SavePresetAsync("HIDEOUT", "Empty", origin, origin));
+        await Assert.ThrowsAsync<InvalidOperationException>(() => _service.SavePresetAsync("HIDEOUT", "Empty", origin, origin));
         Assert.That(_service.GetPresets(), Is.Empty);
     }
 
@@ -223,7 +223,7 @@ public class ConfigEditorPresetTests
         var first = await SaveHideoutPreset("First", "overrideCraftTimeSeconds", 60);
         await SaveHideoutPreset("Second", "overrideBuildTimeSeconds", 30);
 
-        Assert.ThrowsAsync<InvalidOperationException>(() => _service.RenamePresetAsync(first.Id, "second"));
+        await Assert.ThrowsAsync<InvalidOperationException>(() => _service.RenamePresetAsync(first.Id, "second"));
         Assert.That((await _service.RenamePresetAsync(first.Id, "Renamed")).Name, Is.EqualTo("Renamed"));
     }
 
@@ -320,7 +320,7 @@ public class ConfigEditorPresetTests
         Assert.That(_service.IsPresetActive(preset.Id), Is.False);
         Assert.That(saved.Id, Is.EqualTo(preset.Id));
         Assert.That(JsonNode.DeepEquals(saved.Configs["HIDEOUT"], JsonNode.Parse("""{"overrideCraftTimeSeconds":60}""")), Is.True);
-        Assert.ThrowsAsync<InvalidOperationException>(() => _service.CreatePresetAsync("fast"));
+        await Assert.ThrowsAsync<InvalidOperationException>(() => _service.CreatePresetAsync("fast"));
     }
 
     [Test]
@@ -416,7 +416,7 @@ public class ConfigEditorPresetTests
 
         Assert.That(modConfig.SpawnChance, Is.EqualTo(10));
         Assert.That((await service.GetConfigSummariesAsync()).Single(config => config.Id == "mod").SupportsPresets, Is.False);
-        Assert.ThrowsAsync<InvalidOperationException>(() => SaveModPreset(service, modConfig, 50));
+        await Assert.ThrowsAsync<InvalidOperationException>(() => SaveModPreset(service, modConfig, 50));
     }
 
     [Test]
