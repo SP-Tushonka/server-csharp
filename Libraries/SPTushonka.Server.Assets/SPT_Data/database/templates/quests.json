@@ -85511,6 +85511,386 @@
       "Fail": null
     }
   },
+  "62614836f7308432be1d44cc": {
+    "_id": "62614836f7308432be1d44cc",
+    "canShowNotificationsInGame": true,
+    "conditions": {
+      "AvailableForFinish": [
+        {
+          "id": "626171a0f7308432be1d44cd",
+          "index": 0,
+          "dynamicLocale": false,
+          "globalQuestCounterId": "",
+          "visibilityConditions": [],
+          "parentId": "",
+          "value": 25,
+          "type": "Elimination",
+          "oneSessionOnly": false,
+          "isResetOnConditionFailed": false,
+          "isNecessary": false,
+          "doNotResetIfCounterCompleted": false,
+          "counter": {
+            "id": "626171a0f7308432be1d44ce",
+            "conditions": [
+              {
+                "id": "626171cbc48e6c62a440fab8",
+                "dynamicLocale": false,
+                "target": "Savage",
+                "compareMethod": ">=",
+                "value": 1,
+                "weapon": [],
+                "distance": {
+                  "value": 0,
+                  "compareMethod": ">="
+                },
+                "weaponModsInclusive": [],
+                "weaponModsExclusive": [],
+                "enemyEquipmentInclusive": [],
+                "enemyEquipmentExclusive": [],
+                "weaponCaliber": [],
+                "savageRole": [
+                  "pmcBot"
+                ],
+                "bodyPart": [],
+                "daytime": {
+                  "from": 0,
+                  "to": 0
+                },
+                "conditionType": "Kills",
+                "enemyHealthEffects": [],
+                "enemyHealthBuffs": [],
+                "resetOnSessionEnd": false
+              },
+              {
+                "id": "63ab0ee7972364554162a230",
+                "dynamicLocale": false,
+                "target": [
+                  "RezervBase"
+                ],
+                "conditionType": "Location"
+              }
+            ]
+          },
+          "completeInSeconds": 0,
+          "conditionType": "CounterCreator",
+          "props": {
+            "index": 0,
+            "dynamicLocale": false,
+            "visibilityConditions": [],
+            "globalQuestCounterId": "",
+            "parentId": ""
+          },
+          "isNotGroupProgress": false
+        }
+      ],
+      "AvailableForStart": [
+        {
+          "id": "6391e20fc115f907b14700b0",
+          "index": 0,
+          "dynamicLocale": false,
+          "globalQuestCounterId": "",
+          "visibilityConditions": [],
+          "parentId": "",
+          "target": "626148334149f1149b5b12ca",
+          "status": [
+            4
+          ],
+          "availableAfter": 0,
+          "dispersion": 0,
+          "conditionType": "Quest",
+          "props": {
+            "index": 0,
+            "dynamicLocale": false,
+            "visibilityConditions": [],
+            "globalQuestCounterId": "",
+            "parentId": ""
+          },
+          "isFinisher": false
+        }
+      ],
+      "Fail": [],
+      "AutoStart": []
+    },
+    "description": "62614836f7308432be1d44cc description",
+    "failMessageText": "62614836f7308432be1d44cc failMessageText",
+    "name": "62614836f7308432be1d44cc name",
+    "note": "62614836f7308432be1d44cc note",
+    "traderId": "5a7c2eca46aef81a7ca2145d",
+    "location": "5704e5fad2720bc05b8b4567",
+    "image": "/files/quest/icon/5ee234c386f77447ee650e32.jpg",
+    "type": "Elimination",
+    "isStoryQuest": false,
+    "isKey": false,
+    "restartable": false,
+    "instantComplete": false,
+    "secretQuest": false,
+    "startedMessageText": "62614836f7308432be1d44cc startedMessageText",
+    "successMessageText": "62614836f7308432be1d44cc successMessageText",
+    "acceptPlayerMessage": "62614836f7308432be1d44cc acceptPlayerMessage",
+    "acceptanceAndFinishingSource": "eft",
+    "declinePlayerMessage": "62614836f7308432be1d44cc declinePlayerMessage",
+    "completePlayerMessage": "62614836f7308432be1d44cc completePlayerMessage",
+    "rewards": {
+      "Started": [],
+      "Success": [
+        {
+          "value": 0.01,
+          "id": "63ab69d21287ef0b827d0c93",
+          "type": "TraderStanding",
+          "target": "638f541a29ffd1183d187f57",
+          "unknown": false,
+          "gameMode": [
+            "regular",
+            "pve",
+            "pvp-season"
+          ],
+          "availableInGameEditions": [],
+          "isHidden": false,
+          "isImportant": false
+        }
+      ],
+      "Fail": []
+    },
+    "status": 0,
+    "changeQuestMessageText": "62614836f7308432be1d44cc changeQuestMessageText",
+    "side": "Pmc",
+    "progressSource": "eft",
+    "rankingModes": [],
+    "gameModes": [],
+    "arenaLocations": [],
+    "icon": "",
+    "inBufferZoneOnly": false,
+    "localization": {
+      "ch": {
+        "62614836f7308432be1d44cc name": "破镜重圆 - 大扫除",
+        "62614836f7308432be1d44cc description": "朋友，现在可不是和大人物们闹僵的好时候。Lightkeeper 和我说了你们之间的冲突。他给出了一个条件—— 如果你愿意去帮助他的盟友解决一些个人问题，那么所有旧账就可以一笔勾销。我们需要消灭一群侵占游荡者地盘的掠夺者们。你要去储备站做个大扫除。你能办到吗？",
+        "62614836f7308432be1d44cc failMessageText": "",
+        "62614836f7308432be1d44cc successMessageText": "Lightkeeper跟我说你已经完成了“请求”。谢谢你。",
+        "62614836f7308432be1d44cc whileAvailableMessageText": "",
+        "626171a0f7308432be1d44cd": "在储备站击杀掠夺者",
+        "62614836f7308432be1d44cc acceptPlayerMessage": "",
+        "62614836f7308432be1d44cc declinePlayerMessage": "",
+        "62614836f7308432be1d44cc completePlayerMessage": ""
+      },
+      "cz": {
+        "62614836f7308432be1d44cc name": "Náhrada škody - Zametání",
+        "62614836f7308432be1d44cc description": "Příteli, teď není čas kazit si vztahy s vlivnými lidmi. Lightkeeper mi řekl o vašich konfliktech. Nabízí dohodu - ty pomůžeš jeho spojencům s jejich osobními problémy a on zapomene na starou zášť. Potřebujeme zlikvidovat skupinu Raiderů, kteří vnikli na území Rogues. Budeš muset prohledat jejich řady na základně federálních rezerv. Dokážeš to?",
+        "62614836f7308432be1d44cc failMessageText": "",
+        "62614836f7308432be1d44cc successMessageText": "Lightkeeper mi řekl, že jsi \"žádost\" dokončil. Děkuji.",
+        "62614836f7308432be1d44cc whileAvailableMessageText": "",
+        "626171a0f7308432be1d44cd": "Eliminovat Raidery na Reserve",
+        "62614836f7308432be1d44cc acceptPlayerMessage": "",
+        "62614836f7308432be1d44cc declinePlayerMessage": "",
+        "62614836f7308432be1d44cc completePlayerMessage": ""
+      },
+      "en": {
+        "62614836f7308432be1d44cc name": "Make Amends - Sweep Up",
+        "62614836f7308432be1d44cc description": "Friend, now is not the time to spoil relations with influential people. Lightkeeper told me about your conflicts. He offers a deal - you help his allies with their personal problems, and he forgets old grudges. We need to eliminate a group of Raiders encroaching on Rogue territory. You'll have to sweep their ranks at the federal reserve base. Can you do that?",
+        "62614836f7308432be1d44cc failMessageText": "",
+        "62614836f7308432be1d44cc successMessageText": "Lightkeeper told me that you had completed the \"request\". Thank you.",
+        "62614836f7308432be1d44cc whileAvailableMessageText": "",
+        "626171a0f7308432be1d44cd": "Eliminate Raiders on Reserve",
+        "62614836f7308432be1d44cc acceptPlayerMessage": "",
+        "62614836f7308432be1d44cc declinePlayerMessage": "",
+        "62614836f7308432be1d44cc completePlayerMessage": ""
+      },
+      "fr": {
+        "62614836f7308432be1d44cc name": "Faire amende honorable - Balayage",
+        "62614836f7308432be1d44cc description": "L'ami, ce n'est pas le moment de gâcher les relations avec les gens influents. Lightkeeper m'a parlé de tes conflits. Il t'offre un marché : tu aides ses alliés avec leurs problèmes personnels, et il oublie les vieilles rancœurs. Nous devons éliminer un groupe de raiders empiétant sur le territoire des renégats. Il te faudra décimer leurs rangs dans la base militaire, tu peux faire ça ?",
+        "62614836f7308432be1d44cc failMessageText": "",
+        "62614836f7308432be1d44cc successMessageText": "Lightkeeper m'a dit que tu avais achevé sa \"requête\". Merci.",
+        "62614836f7308432be1d44cc whileAvailableMessageText": "",
+        "626171a0f7308432be1d44cd": "Éliminez des raiders dans la base militaire",
+        "62614836f7308432be1d44cc acceptPlayerMessage": "",
+        "62614836f7308432be1d44cc declinePlayerMessage": "",
+        "62614836f7308432be1d44cc completePlayerMessage": ""
+      },
+      "ge": {
+        "62614836f7308432be1d44cc name": "Wiedergutmachung - Aufräumen",
+        "62614836f7308432be1d44cc description": "Friend, now is not the time to spoil relations with influential people. Lightkeeper told me about your conflicts. He offers a deal - you help his allies with their personal problems, and he forgets old grudges. We need to eliminate a group of Raiders encroaching on Rogue territory. You'll have to sweep their ranks at the federal reserve base. Can you do that?",
+        "62614836f7308432be1d44cc failMessageText": "",
+        "62614836f7308432be1d44cc successMessageText": "Lightkeeper told me that you had completed the \"request\". Thank you.",
+        "62614836f7308432be1d44cc whileAvailableMessageText": "",
+        "626171a0f7308432be1d44cd": "Eliminiere Raider auf Reserve",
+        "62614836f7308432be1d44cc acceptPlayerMessage": "",
+        "62614836f7308432be1d44cc declinePlayerMessage": "",
+        "62614836f7308432be1d44cc completePlayerMessage": ""
+      },
+      "hu": {
+        "62614836f7308432be1d44cc name": "Make Amends - Sweep Up",
+        "62614836f7308432be1d44cc description": "Friend, now is not the time to spoil relations with influential people. Lightkeeper told me about your conflicts. He offers a deal - you help his allies with their personal problems, and he forgets old grudges. We need to eliminate a group of Raiders encroaching on Rogue territory. You'll have to sweep their ranks at the federal reserve base. Can you do that?",
+        "62614836f7308432be1d44cc failMessageText": "",
+        "62614836f7308432be1d44cc successMessageText": "Lightkeeper told me that you had completed the \"request\". Thank you.",
+        "62614836f7308432be1d44cc whileAvailableMessageText": "",
+        "626171a0f7308432be1d44cd": "Eliminate Raiders on Reserve",
+        "62614836f7308432be1d44cc acceptPlayerMessage": "",
+        "62614836f7308432be1d44cc declinePlayerMessage": "",
+        "62614836f7308432be1d44cc completePlayerMessage": ""
+      },
+      "it": {
+        "62614836f7308432be1d44cc name": "Fare ammenda - Spazzare",
+        "62614836f7308432be1d44cc description": "Amico, ora non è il momento di rovinare i rapporti con persone influenti. Lightkeeper mi ha parlato dei tuoi conflitti. Offre un accordo: Aiuti i suoi alleati con i loro problemi personali e dimentica i vecchi rancori. Dobbiamo eliminare un gruppo di predoni che invade il territorio dei Rogue. Dovrai spazzare via i loro ranghi alla base della Federal Reserve. Puoi farlo?",
+        "62614836f7308432be1d44cc failMessageText": "",
+        "62614836f7308432be1d44cc successMessageText": "Lightkeeper mi ha detto che hai completato la \"richiesta\". Grazie.",
+        "62614836f7308432be1d44cc whileAvailableMessageText": "",
+        "626171a0f7308432be1d44cd": "Elimina i Raider a Reserve",
+        "62614836f7308432be1d44cc acceptPlayerMessage": "",
+        "62614836f7308432be1d44cc declinePlayerMessage": "",
+        "62614836f7308432be1d44cc completePlayerMessage": ""
+      },
+      "jp": {
+        "62614836f7308432be1d44cc name": "Make Amends - Sweep Up",
+        "62614836f7308432be1d44cc description": "友よ、今は権力者との関係を悪化させるときじゃないんだ。Lightkeeper が君とのトラブルについて話してくれたよ。彼は取引を持ちかけて来た。彼の仲間の個人的な問題の解決に手伝うことで、遺恨を忘れるとね。ローグ達の拠点に侵入しようとしているレイダーの集団を排除する必要がある。連邦準備基地で奴らを一掃するんだ。できるね？",
+        "62614836f7308432be1d44cc failMessageText": "",
+        "62614836f7308432be1d44cc successMessageText": "Lightkeeper から「リクエスト」を完了したと聞いたよ。よくやった。",
+        "62614836f7308432be1d44cc whileAvailableMessageText": "",
+        "626171a0f7308432be1d44cd": "Reserve で レイダー を殺す",
+        "62614836f7308432be1d44cc acceptPlayerMessage": "",
+        "62614836f7308432be1d44cc declinePlayerMessage": "",
+        "62614836f7308432be1d44cc completePlayerMessage": ""
+      },
+      "kr": {
+        "62614836f7308432be1d44cc name": "Make Amends - Sweep Up",
+        "62614836f7308432be1d44cc description": "Friend, now is not the time to spoil relations with influential people. Lightkeeper told me about your conflicts. He offers a deal - you help his allies with their personal problems, and he forgets old grudges. We need to eliminate a group of Raiders encroaching on Rogue territory. You'll have to sweep their ranks at the federal reserve base. Can you do that?",
+        "62614836f7308432be1d44cc failMessageText": "",
+        "62614836f7308432be1d44cc successMessageText": "Lightkeeper told me that you had completed the \"request\". Thank you.",
+        "62614836f7308432be1d44cc whileAvailableMessageText": "",
+        "626171a0f7308432be1d44cd": "Eliminate Raiders on Reserve",
+        "62614836f7308432be1d44cc acceptPlayerMessage": "",
+        "62614836f7308432be1d44cc declinePlayerMessage": "",
+        "62614836f7308432be1d44cc completePlayerMessage": ""
+      },
+      "pl": {
+        "62614836f7308432be1d44cc name": "Rekompensata – sprzątanie",
+        "62614836f7308432be1d44cc description": "Przyjacielu, nie czas teraz na psucie stosunków z wpływowymi ludźmi. Latarnik powiedział mi o waszych konfliktach. Proponuje układ – ty pomożesz jego sojusznikom w ich osobistych problemach, a on zapomni o starych urazach. Musimy wyeliminować grupę najeźdźców wkraczających na terytorium Zbuntowanych. Będziesz musiał przeczesać ich szeregi w bazie rezerw federalnych. Możesz to zrobić?",
+        "62614836f7308432be1d44cc failMessageText": "",
+        "62614836f7308432be1d44cc successMessageText": "Latarnik powiedział mi, że wypełniłeś „prośbę”. Dziękuję.",
+        "62614836f7308432be1d44cc whileAvailableMessageText": "",
+        "626171a0f7308432be1d44cd": "Zlikwiduj najeźdźców na rezerwach",
+        "62614836f7308432be1d44cc acceptPlayerMessage": "",
+        "62614836f7308432be1d44cc declinePlayerMessage": "",
+        "62614836f7308432be1d44cc completePlayerMessage": ""
+      },
+      "po": {
+        "62614836f7308432be1d44cc name": "Fazer as pazes - Varrer",
+        "62614836f7308432be1d44cc description": "Amigo, agora não é hora de estragar as relações com pessoas influentes. Lightkeeper me contou sobre seus conflitos. Ele oferece um acordo - você ajuda seus aliados com seus problemas pessoais e ele esquece velhos rancores. Precisamos eliminar um grupo de Raiders invadindo o território Rogue. Você terá que varrer suas fileiras na base da reserva federal. Você pode fazer aquilo?",
+        "62614836f7308432be1d44cc failMessageText": "",
+        "62614836f7308432be1d44cc successMessageText": "Lightkeeper me disse que você completou o \"pedido\". Obrigado.",
+        "62614836f7308432be1d44cc whileAvailableMessageText": "",
+        "626171a0f7308432be1d44cd": "Elimine Raiders na Reserve",
+        "62614836f7308432be1d44cc acceptPlayerMessage": "",
+        "62614836f7308432be1d44cc declinePlayerMessage": "",
+        "62614836f7308432be1d44cc completePlayerMessage": ""
+      },
+      "sk": {
+        "62614836f7308432be1d44cc name": "Make Amends - Sweep Up",
+        "62614836f7308432be1d44cc description": "Friend, now is not the time to spoil relations with influential people. Lightkeeper told me about your conflicts. He offers a deal - you help his allies with their personal problems, and he forgets old grudges. We need to eliminate a group of Raiders encroaching on Rogue territory. You'll have to sweep their ranks at the federal reserve base. Can you do that?",
+        "62614836f7308432be1d44cc failMessageText": "",
+        "62614836f7308432be1d44cc successMessageText": "Lightkeeper told me that you had completed the \"request\". Thank you.",
+        "62614836f7308432be1d44cc whileAvailableMessageText": "",
+        "626171a0f7308432be1d44cd": "Eliminate Raiders on Reserve",
+        "62614836f7308432be1d44cc acceptPlayerMessage": "",
+        "62614836f7308432be1d44cc declinePlayerMessage": "",
+        "62614836f7308432be1d44cc completePlayerMessage": ""
+      },
+      "es": {
+        "62614836f7308432be1d44cc name": "Arreglar las Cosas - Barrer",
+        "62614836f7308432be1d44cc description": "Amigo, ahora no es el momento de estropear las relaciones con la gente influyente. Lightkeeper me habló de tus líos. Te ofrece un trato: tú ayudas a sus aliados con sus problemas personales, y él olvida los viejos rencores. Necesitamos eliminar a un grupo de Raiders que invaden el territorio Rogue. Tendrás que barrer sus filas en la base de la Reserva Federal. ¿Puedes hacerlo?",
+        "62614836f7308432be1d44cc failMessageText": "",
+        "62614836f7308432be1d44cc successMessageText": "Lightkeeper me ha dicho que has completado la \"petición\". Gracias.",
+        "62614836f7308432be1d44cc whileAvailableMessageText": "",
+        "626171a0f7308432be1d44cd": "Elimina Raiders en Reserve",
+        "62614836f7308432be1d44cc acceptPlayerMessage": "",
+        "62614836f7308432be1d44cc declinePlayerMessage": "",
+        "62614836f7308432be1d44cc completePlayerMessage": ""
+      },
+      "es-mx": {
+        "62614836f7308432be1d44cc name": "Enmendar las Cosas - Barrer",
+        "62614836f7308432be1d44cc description": "Amigo, este no es el momento para estropear relaciones con personas influyentes. Lightkeeper me habló de tus conflictos. Él te ofrece un trato: ayudas a sus aliados con sus problemas personales, y él olvidará los viejos rencores. Necesitamos eliminar a un grupo de Raiders que están invadiendo el territorio de los Rogues. Tendrás que barrer sus filas en la base de la Reserva Federal. ¿Puedes hacerlo?",
+        "62614836f7308432be1d44cc failMessageText": "",
+        "62614836f7308432be1d44cc successMessageText": "Lightkeeper me dijo que completaste la \"petición\". Gracias.",
+        "62614836f7308432be1d44cc whileAvailableMessageText": "",
+        "626171a0f7308432be1d44cd": "Elimina Raiders en Reserva",
+        "62614836f7308432be1d44cc acceptPlayerMessage": "",
+        "62614836f7308432be1d44cc declinePlayerMessage": "",
+        "62614836f7308432be1d44cc completePlayerMessage": ""
+      },
+      "tu": {
+        "62614836f7308432be1d44cc name": "Make Amends - Sweep Up",
+        "62614836f7308432be1d44cc description": "Dostum, şimdi nüfuz sahibi kişilerle ilişkileri bozma zamanı değil. Lightkeeper bana çatışmalarınızdan bahsetti. Bir anlaşma teklif ediyor - siz müttefiklerine kişisel problemlerinde yardım ediyorsunuz ve o eski kinlerini unutuyor. Rogue bölgesine tecavüz eden bir grup Baskıncıyı ortadan kaldırmamız gerekiyor. Federal rezerv üssündeki saflarını taramanız gerekecek.\nBunu yapabilir misin?",
+        "62614836f7308432be1d44cc failMessageText": "",
+        "62614836f7308432be1d44cc successMessageText": "Lightkeeper told me that you had completed the \"request\". Thank you.",
+        "62614836f7308432be1d44cc whileAvailableMessageText": "",
+        "626171a0f7308432be1d44cd": "Rezervde Baskıncıları yok et",
+        "62614836f7308432be1d44cc acceptPlayerMessage": "",
+        "62614836f7308432be1d44cc declinePlayerMessage": "",
+        "62614836f7308432be1d44cc completePlayerMessage": ""
+      },
+      "ru": {
+        "62614836f7308432be1d44cc name": "Загладить вину. Зачистка",
+        "62614836f7308432be1d44cc description": "Друг, сейчас не время портить отношения с влиятельными людьми. Смотритель рассказал мне о ваших проблемах. Он предлагает сделку - ты поможешь его союзникам с их личными проблемами, а он забудет старые обиды. Нужно устранить группу Рейдеров, посягающих на территорию Отступников. Придется прорядить их ряды на базе Росрезерва. Справишься?",
+        "62614836f7308432be1d44cc failMessageText": "",
+        "62614836f7308432be1d44cc successMessageText": "Смотритель передал, что \"просьбу\" ты выполнил. Спасибо.",
+        "62614836f7308432be1d44cc whileAvailableMessageText": "",
+        "626171a0f7308432be1d44cd": "Устранить Рейдеров на локации Резерв",
+        "62614836f7308432be1d44cc acceptPlayerMessage": "",
+        "62614836f7308432be1d44cc declinePlayerMessage": "",
+        "62614836f7308432be1d44cc completePlayerMessage": ""
+      },
+      "ro": {
+        "62614836f7308432be1d44cc name": "Împăcarea - Curățenie",
+        "62614836f7308432be1d44cc description": "Prietene, nu e momentul să strici buna reputație cu oamenii influenți. Paznicul de Far mi-a spus de neînțelegerea voastră. Îți oferă un pact, îi ajuți aliații cu problemele personale iar el uită de supărări. Trebuie să elimini un grup de Prădători ce se tot apropie de teritoriul Rebelilor. Va trebui să-i cureți pe teritoriul Rezervei. Poți face asta?",
+        "62614836f7308432be1d44cc failMessageText": "",
+        "62614836f7308432be1d44cc successMessageText": "Paznicul de Far m-a anunțat că ai terminat ”cererea”. Mulțumesc.",
+        "62614836f7308432be1d44cc whileAvailableMessageText": "",
+        "626171a0f7308432be1d44cd": "Elimină Prădători pe Rezervă",
+        "62614836f7308432be1d44cc acceptPlayerMessage": "",
+        "62614836f7308432be1d44cc declinePlayerMessage": "",
+        "62614836f7308432be1d44cc completePlayerMessage": ""
+      },
+      "vi": {
+        "62614836f7308432be1d44cc name": "Make Amends - Sweep Up",
+        "62614836f7308432be1d44cc description": "Friend, now is not the time to spoil relations with influential people. Lightkeeper told me about your conflicts. He offers a deal - you help his allies with their personal problems, and he forgets old grudges. We need to eliminate a group of Raiders encroaching on Rogue territory. You'll have to sweep their ranks at the federal reserve base. Can you do that?",
+        "62614836f7308432be1d44cc failMessageText": "",
+        "62614836f7308432be1d44cc successMessageText": "Lightkeeper told me that you had completed the \"request\". Thank you.",
+        "62614836f7308432be1d44cc whileAvailableMessageText": "",
+        "626171a0f7308432be1d44cd": "Eliminate Raiders on Reserve",
+        "62614836f7308432be1d44cc acceptPlayerMessage": "",
+        "62614836f7308432be1d44cc declinePlayerMessage": "",
+        "62614836f7308432be1d44cc completePlayerMessage": ""
+      },
+      "in": {
+        "62614836f7308432be1d44cc name": "Make Amends - Sweep Up",
+        "62614836f7308432be1d44cc description": "Friend, now is not the time to spoil relations with influential people. Lightkeeper told me about your conflicts. He offers a deal - you help his allies with their personal problems, and he forgets old grudges. We need to eliminate a group of Raiders encroaching on Rogue territory. You'll have to sweep their ranks at the federal reserve base. Can you do that?",
+        "62614836f7308432be1d44cc failMessageText": "",
+        "62614836f7308432be1d44cc successMessageText": "Lightkeeper told me that you had completed the \"request\". Thank you.",
+        "62614836f7308432be1d44cc whileAvailableMessageText": "",
+        "626171a0f7308432be1d44cd": "Eliminate Raiders on Reserve",
+        "62614836f7308432be1d44cc acceptPlayerMessage": "",
+        "62614836f7308432be1d44cc declinePlayerMessage": "",
+        "62614836f7308432be1d44cc completePlayerMessage": ""
+      },
+      "th": {
+        "62614836f7308432be1d44cc name": "แก้ไข - กวาดล้าง",
+        "62614836f7308432be1d44cc description": "เพื่อนเอ๋ย ตอนนี้ไม่ใช่เวลาที่จะทำลายความสัมพันธ์กับผู้มีอิทธิพล ไลท์คีปเปอร์เล่าให้ฉันฟังเรื่องความขัดแย้งของคุณ เขาเสนอข้อตกลงให้คุณช่วยพันธมิตรของเขาแก้ปัญหาส่วนตัว และเขาจะลืมความแค้นเก่าๆ เราต้องกำจัดกลุ่ม Raiders ที่บุกรุกดินแดนของ Rogue ออกไป คุณจะต้องกวาดล้างพวกเขาที่ฐานทัพธนาคารกลาง คุณทำแบบนั้นได้ไหม",
+        "62614836f7308432be1d44cc failMessageText": "",
+        "62614836f7308432be1d44cc successMessageText": "ผู้ดูแลไฟบอกว่าคุณทำ \"คำขอ\" เสร็จเรียบร้อยแล้ว ขอบคุณนะ",
+        "62614836f7308432be1d44cc whileAvailableMessageText": "",
+        "626171a0f7308432be1d44cd": "กำจัด Raiders ในเขตสำรอง",
+        "62614836f7308432be1d44cc acceptPlayerMessage": "",
+        "62614836f7308432be1d44cc declinePlayerMessage": "",
+        "62614836f7308432be1d44cc completePlayerMessage": ""
+      }
+    },
+    "notDisplayedQuest": false,
+    "notes": {
+      "Started": null,
+      "Success": null,
+      "Fail": null
+    },
+    "rewardsInfo": [],
+    "tierAccessory": 0
+  },
   "64f83bd983cfca080a362c82": {
     "_id": "64f83bd983cfca080a362c82",
     "canShowNotificationsInGame": true,
@@ -228317,6 +228697,411 @@
       "Fail": null
     }
   },
+  "68f4d9a36fecaa2fae0019fb": {
+    "_id": "68f4d9a36fecaa2fae0019fb",
+    "canShowNotificationsInGame": true,
+    "conditions": {
+      "AvailableForFinish": [
+        {
+          "id": "68f4d9a36fecaa2fae0019fd",
+          "index": 0,
+          "dynamicLocale": false,
+          "globalQuestCounterId": "",
+          "visibilityConditions": [],
+          "parentId": "",
+          "target": "6391d912f8e5dd32bf4e3ab2",
+          "status": [
+            4
+          ],
+          "availableAfter": 0,
+          "dispersion": 0,
+          "conditionType": "Quest",
+          "props": {
+            "index": 0,
+            "dynamicLocale": false,
+            "visibilityConditions": [],
+            "globalQuestCounterId": "",
+            "parentId": ""
+          },
+          "isFinisher": false
+        }
+      ],
+      "AvailableForStart": [
+        {
+          "id": "68f2e7d2d821b171818a73fc",
+          "index": 0,
+          "dynamicLocale": false,
+          "globalQuestCounterId": "",
+          "visibilityConditions": [],
+          "parentId": "",
+          "target": "68f4d992fa1bcd70ee0f4ecb",
+          "status": [
+            4
+          ],
+          "availableAfter": 0,
+          "dispersion": 0,
+          "conditionType": "Quest",
+          "props": {
+            "index": 0,
+            "dynamicLocale": false,
+            "visibilityConditions": [],
+            "globalQuestCounterId": "",
+            "parentId": ""
+          },
+          "isFinisher": false
+        }
+      ],
+      "Fail": [
+        {
+          "id": "68f4d9a36fecaa2fae0019fe",
+          "index": 0,
+          "dynamicLocale": false,
+          "globalQuestCounterId": "",
+          "visibilityConditions": [],
+          "parentId": "",
+          "target": "6391d912f8e5dd32bf4e3ab2",
+          "status": [
+            5
+          ],
+          "availableAfter": 0,
+          "dispersion": 0,
+          "conditionType": "Quest",
+          "props": {
+            "index": 0,
+            "dynamicLocale": false,
+            "visibilityConditions": [],
+            "globalQuestCounterId": "",
+            "parentId": ""
+          },
+          "isFinisher": false
+        }
+      ],
+      "AutoStart": []
+    },
+    "description": "68f4d9a36fecaa2fae0019fb description",
+    "failMessageText": "68f4d9a36fecaa2fae0019fb failMessageText",
+    "name": "68f4d9a36fecaa2fae0019fb name",
+    "note": "68f4d9a36fecaa2fae0019fb note",
+    "traderId": "67f7af56c117b6140af2a607",
+    "location": "any",
+    "image": "/files/quest/icon/5788d151d53a280a8e8798cc.jpg",
+    "type": "Completion",
+    "isStoryQuest": true,
+    "isKey": false,
+    "restartable": false,
+    "instantComplete": true,
+    "secretQuest": false,
+    "startedMessageText": "68f4d9a36fecaa2fae0019fb startedMessageText",
+    "successMessageText": "68f4d9a36fecaa2fae0019fb successMessageText",
+    "acceptPlayerMessage": "68f4d9a36fecaa2fae0019fb acceptPlayerMessage",
+    "acceptanceAndFinishingSource": "eft",
+    "declinePlayerMessage": "68f4d9a36fecaa2fae0019fb declinePlayerMessage",
+    "completePlayerMessage": "68f4d9a36fecaa2fae0019fb completePlayerMessage",
+    "rewards": {
+      "Started": [],
+      "Success": [],
+      "Fail": []
+    },
+    "status": 0,
+    "changeQuestMessageText": "68f4d9a36fecaa2fae0019fb changeQuestMessageText",
+    "side": "Pmc",
+    "progressSource": "eft",
+    "rankingModes": [],
+    "gameModes": [],
+    "arenaLocations": [],
+    "icon": "",
+    "inBufferZoneOnly": false,
+    "localization": {
+      "ch": {
+        "68f4d9a36fecaa2fae0019fb name": "",
+        "68f4d9a36fecaa2fae0019fb description": "",
+        "68f4d9a36fecaa2fae0019fb failMessageText": "",
+        "68f4d9a36fecaa2fae0019fb successMessageText": "",
+        "68f4d9a36fecaa2fae0019fb whileAvailableMessageText": "",
+        "68f4d9a36fecaa2fae0019fd": "修复与 Lightkeeper 的关系 (第二次尝试)",
+        "68f4d9a36fecaa2fae0019fd_hint": "Mechanic 联系上了 Lightkeeper，他应该能告诉我怎么才能修复关系",
+        "68f4d9a36fecaa2fae0019fb acceptPlayerMessage": "",
+        "68f4d9a36fecaa2fae0019fb declinePlayerMessage": "",
+        "68f4d9a36fecaa2fae0019fb completePlayerMessage": "",
+        "6903cc6d77272aedb700c60e questNoteText": "我又一次失去了Lightkeeper的信任。如果我还想离开这座城市，我就得想办法恢复与 Lightkeeper 的关系。又得去麻烦 Mechanic 了——他是商人里唯一和灯塔那边有联系的人。",
+        "6903cc7cc3274f25c10e9310 questNoteText": "这是我第二次重新获得了 Lightkeeper 的信任。我必须得小心行事才行：很难说之后还会不会有这样的机会。"
+      },
+      "cz": {
+        "68f4d9a36fecaa2fae0019fb name": "",
+        "68f4d9a36fecaa2fae0019fb description": "",
+        "68f4d9a36fecaa2fae0019fb failMessageText": "",
+        "68f4d9a36fecaa2fae0019fb successMessageText": "",
+        "68f4d9a36fecaa2fae0019fb whileAvailableMessageText": "",
+        "68f4d9a36fecaa2fae0019fd": "Obnovit přístup k Lightkeeperovi (Druhý pokus)",
+        "68f4d9a36fecaa2fae0019fd_hint": "Mechanic mě propojil s Lightkeeperem, asi mi řekne, jak se dostat zpátky dovnitř",
+        "68f4d9a36fecaa2fae0019fb acceptPlayerMessage": "",
+        "68f4d9a36fecaa2fae0019fb declinePlayerMessage": "",
+        "68f4d9a36fecaa2fae0019fb completePlayerMessage": "",
+        "6903cc6d77272aedb700c60e questNoteText": "Zase jsem ztratil Lightkeeperovu důvěru. Pokud se chci dostat z Tarkova, musím si ji zasloužit zpět. Měl bych si promluvit s Mechanikem – ten bude pravděpodobně vědět, co dělat.",
+        "6903cc7cc3274f25c10e9310 questNoteText": "Podruhé jsem znovu získal Lightkeeperovu důvěru. Měl bych být opatrnější: nedá se říct, kolik šancí mi ještě dá."
+      },
+      "en": {
+        "68f4d9a36fecaa2fae0019fb name": "",
+        "68f4d9a36fecaa2fae0019fb description": "",
+        "68f4d9a36fecaa2fae0019fb failMessageText": "",
+        "68f4d9a36fecaa2fae0019fb successMessageText": "",
+        "68f4d9a36fecaa2fae0019fb whileAvailableMessageText": "",
+        "68f4d9a36fecaa2fae0019fd": "Restore access to Lightkeeper (Second attempt)",
+        "68f4d9a36fecaa2fae0019fd_hint": "Mechanic got me in touch with Lightkeeper, he’ll probably tell me how to get back in",
+        "68f4d9a36fecaa2fae0019fb acceptPlayerMessage": "",
+        "68f4d9a36fecaa2fae0019fb declinePlayerMessage": "",
+        "68f4d9a36fecaa2fae0019fb completePlayerMessage": "",
+        "6903cc6d77272aedb700c60e questNoteText": "I've lost Lightkeeper's trust again. If I want to get out of Tarkov, I need to earn it back. I should talk to Mechanic — he’ll probably know what to do.",
+        "6903cc7cc3274f25c10e9310 questNoteText": "I've regained Lightkeeper's trust for the second time. I should be more careful: there's no telling how many more chances he'll give me."
+      },
+      "fr": {
+        "68f4d9a36fecaa2fae0019fb name": "",
+        "68f4d9a36fecaa2fae0019fb description": "",
+        "68f4d9a36fecaa2fae0019fb failMessageText": "",
+        "68f4d9a36fecaa2fae0019fb successMessageText": "",
+        "68f4d9a36fecaa2fae0019fb whileAvailableMessageText": "",
+        "68f4d9a36fecaa2fae0019fd": "Restore access to Lightkeeper (Second attempt)",
+        "68f4d9a36fecaa2fae0019fd_hint": "Mechanic got me in touch with Lightkeeper, he’ll probably tell me how to get back in",
+        "68f4d9a36fecaa2fae0019fb acceptPlayerMessage": "",
+        "68f4d9a36fecaa2fae0019fb declinePlayerMessage": "",
+        "68f4d9a36fecaa2fae0019fb completePlayerMessage": "",
+        "6903cc6d77272aedb700c60e questNoteText": "J’ai de nouveau perdu la confiance de Lightkeeper. Si je veux quitter Tarkov, je dois la regagner. Je devrais parler au Mécano, il saura probablement quoi faire.",
+        "6903cc7cc3274f25c10e9310 questNoteText": "J’ai regagné la confiance de Lightkeeper pour la deuxième fois. Je devrais être plus prudent : impossible de savoir combien de chances il me donnera encore."
+      },
+      "ge": {
+        "68f4d9a36fecaa2fae0019fb name": "",
+        "68f4d9a36fecaa2fae0019fb description": "",
+        "68f4d9a36fecaa2fae0019fb failMessageText": "",
+        "68f4d9a36fecaa2fae0019fb successMessageText": "",
+        "68f4d9a36fecaa2fae0019fb whileAvailableMessageText": "",
+        "68f4d9a36fecaa2fae0019fd": "Restore access to Lightkeeper (Second attempt)",
+        "68f4d9a36fecaa2fae0019fd_hint": "Mechanic got me in touch with Lightkeeper, he’ll probably tell me how to get back in",
+        "68f4d9a36fecaa2fae0019fb acceptPlayerMessage": "",
+        "68f4d9a36fecaa2fae0019fb declinePlayerMessage": "",
+        "68f4d9a36fecaa2fae0019fb completePlayerMessage": "",
+        "6903cc6d77272aedb700c60e questNoteText": "I've lost Lightkeeper's trust again. If I want to get out of Tarkov, I need to earn it back. I should talk to Mechanic — he’ll probably know what to do.",
+        "6903cc7cc3274f25c10e9310 questNoteText": "I've regained Lightkeeper's trust for the second time. I should be more careful: there's no telling how many more chances he'll give me."
+      },
+      "hu": {
+        "68f4d9a36fecaa2fae0019fb name": "",
+        "68f4d9a36fecaa2fae0019fb description": "",
+        "68f4d9a36fecaa2fae0019fb failMessageText": "",
+        "68f4d9a36fecaa2fae0019fb successMessageText": "",
+        "68f4d9a36fecaa2fae0019fb whileAvailableMessageText": "",
+        "68f4d9a36fecaa2fae0019fd": "Restore access to Lightkeeper (Second attempt)",
+        "68f4d9a36fecaa2fae0019fd_hint": "Mechanic got me in touch with Lightkeeper, he’ll probably tell me how to get back in",
+        "68f4d9a36fecaa2fae0019fb acceptPlayerMessage": "",
+        "68f4d9a36fecaa2fae0019fb declinePlayerMessage": "",
+        "68f4d9a36fecaa2fae0019fb completePlayerMessage": "",
+        "6903cc6d77272aedb700c60e questNoteText": "I've lost Lightkeeper's trust again. If I want to get out of Tarkov, I need to earn it back. I should talk to Mechanic — he’ll probably know what to do.",
+        "6903cc7cc3274f25c10e9310 questNoteText": "I've regained Lightkeeper's trust for the second time. I should be more careful: there's no telling how many more chances he'll give me."
+      },
+      "it": {
+        "68f4d9a36fecaa2fae0019fb name": "",
+        "68f4d9a36fecaa2fae0019fb description": "",
+        "68f4d9a36fecaa2fae0019fb failMessageText": "",
+        "68f4d9a36fecaa2fae0019fb successMessageText": "",
+        "68f4d9a36fecaa2fae0019fb whileAvailableMessageText": "",
+        "68f4d9a36fecaa2fae0019fd": "Ripristina l'accesso a Lightkeeper (secondo tentativo)",
+        "68f4d9a36fecaa2fae0019fd_hint": "Mechanic mi ha messo in contatto con Lightkeeper, probabilmente mi dirà come tornare indietro",
+        "68f4d9a36fecaa2fae0019fb acceptPlayerMessage": "",
+        "68f4d9a36fecaa2fae0019fb declinePlayerMessage": "",
+        "68f4d9a36fecaa2fae0019fb completePlayerMessage": "",
+        "6903cc6d77272aedb700c60e questNoteText": "Ho perso di nuovo la fiducia di Lightkeeper. Se voglio uscire da Tarkov, devo riconquistarla. Dovrei parlare con Mechanic, probabilmente lui saprà cosa fare.",
+        "6903cc7cc3274f25c10e9310 questNoteText": "Ho riconquistato la fiducia di Lightkeeper per la seconda volta. Dovrei stare più attento: non si sa quante altre possibilità mi darà."
+      },
+      "jp": {
+        "68f4d9a36fecaa2fae0019fb name": "",
+        "68f4d9a36fecaa2fae0019fb description": "",
+        "68f4d9a36fecaa2fae0019fb failMessageText": "",
+        "68f4d9a36fecaa2fae0019fb successMessageText": "",
+        "68f4d9a36fecaa2fae0019fb whileAvailableMessageText": "",
+        "68f4d9a36fecaa2fae0019fd": "Lightkeeper へのアクセス を修復する（二回目の試行）",
+        "68f4d9a36fecaa2fae0019fd_hint": "Mechanic が Lightkeeper と接触させてくれた。きっともう一度アクセスする方法を教えてくれるはずだ",
+        "68f4d9a36fecaa2fae0019fb acceptPlayerMessage": "",
+        "68f4d9a36fecaa2fae0019fb declinePlayerMessage": "",
+        "68f4d9a36fecaa2fae0019fb completePlayerMessage": "",
+        "6903cc6d77272aedb700c60e questNoteText": "Lightkeeper の信頼をまた失ってしまった。タルコフから脱出したいなら、信頼を取り戻さなければならない。Mechanic と話すべきだ — 彼ならどうすべきか知っているだろう。",
+        "6903cc7cc3274f25c10e9310 questNoteText": "Lightkeeper の信頼を二度も取り戻した。もっと慎重にならなければ。彼があと何度チャンスを与えれくれるか、全く見当がつかないのだから。"
+      },
+      "kr": {
+        "68f4d9a36fecaa2fae0019fb name": "",
+        "68f4d9a36fecaa2fae0019fb description": "",
+        "68f4d9a36fecaa2fae0019fb failMessageText": "",
+        "68f4d9a36fecaa2fae0019fb successMessageText": "",
+        "68f4d9a36fecaa2fae0019fb whileAvailableMessageText": "",
+        "68f4d9a36fecaa2fae0019fd": "Restore access to Lightkeeper (Second attempt)",
+        "68f4d9a36fecaa2fae0019fd_hint": "Mechanic got me in touch with Lightkeeper, he’ll probably tell me how to get back in",
+        "68f4d9a36fecaa2fae0019fb acceptPlayerMessage": "",
+        "68f4d9a36fecaa2fae0019fb declinePlayerMessage": "",
+        "68f4d9a36fecaa2fae0019fb completePlayerMessage": "",
+        "6903cc6d77272aedb700c60e questNoteText": "등대지기의 신뢰를 또 잃었다. 타르코프에서 나가려면 다시 신뢰도를 회복해야 한다. 메카닉이 방법을 알고 있을 것 같으니 그에게 가봐야겠다.",
+        "6903cc7cc3274f25c10e9310 questNoteText": "등대지기가 두 번째 기회를 주었다. 그가 얼마나 더 기회를 줄지 모르니 더 조심해야 한다."
+      },
+      "pl": {
+        "68f4d9a36fecaa2fae0019fb name": "",
+        "68f4d9a36fecaa2fae0019fb description": "",
+        "68f4d9a36fecaa2fae0019fb failMessageText": "",
+        "68f4d9a36fecaa2fae0019fb successMessageText": "",
+        "68f4d9a36fecaa2fae0019fb whileAvailableMessageText": "",
+        "68f4d9a36fecaa2fae0019fd": "Restore access to Lightkeeper (Second attempt)",
+        "68f4d9a36fecaa2fae0019fd_hint": "Mechanic got me in touch with Lightkeeper, he’ll probably tell me how to get back in",
+        "68f4d9a36fecaa2fae0019fb acceptPlayerMessage": "",
+        "68f4d9a36fecaa2fae0019fb declinePlayerMessage": "",
+        "68f4d9a36fecaa2fae0019fb completePlayerMessage": "",
+        "6903cc6d77272aedb700c60e questNoteText": "I've lost Lightkeeper's trust again. If I want to get out of Tarkov, I need to earn it back. I should talk to Mechanic — he’ll probably know what to do.",
+        "6903cc7cc3274f25c10e9310 questNoteText": "I've regained Lightkeeper's trust for the second time. I should be more careful: there's no telling how many more chances he'll give me."
+      },
+      "po": {
+        "68f4d9a36fecaa2fae0019fb name": "",
+        "68f4d9a36fecaa2fae0019fb description": "",
+        "68f4d9a36fecaa2fae0019fb failMessageText": "",
+        "68f4d9a36fecaa2fae0019fb successMessageText": "",
+        "68f4d9a36fecaa2fae0019fb whileAvailableMessageText": "",
+        "68f4d9a36fecaa2fae0019fd": "Restaure o acesso a Lightkeeper (Segunda tentativa)",
+        "68f4d9a36fecaa2fae0019fd_hint": "Mechanic me colocou em contato com Lightkeeper, ele provavelmente vai me dizer como recuperar o acesso",
+        "68f4d9a36fecaa2fae0019fb acceptPlayerMessage": "",
+        "68f4d9a36fecaa2fae0019fb declinePlayerMessage": "",
+        "68f4d9a36fecaa2fae0019fb completePlayerMessage": "",
+        "6903cc6d77272aedb700c60e questNoteText": "Perdi a confiança do Lightkeeper de novo. Se eu quiser sair de Tarkov, preciso reconquistá-la. Devo falar com o Mecânico — ele provavelmente saberá o que fazer.",
+        "6903cc7cc3274f25c10e9310 questNoteText": "Recuperei a confiança do Lightkeeper pela segunda vez. Devo ser mais cauteloso: não sei quantas chances mais ele me dará."
+      },
+      "sk": {
+        "68f4d9a36fecaa2fae0019fb name": "",
+        "68f4d9a36fecaa2fae0019fb description": "",
+        "68f4d9a36fecaa2fae0019fb failMessageText": "",
+        "68f4d9a36fecaa2fae0019fb successMessageText": "",
+        "68f4d9a36fecaa2fae0019fb whileAvailableMessageText": "",
+        "68f4d9a36fecaa2fae0019fd": "Restore access to Lightkeeper (Second attempt)",
+        "68f4d9a36fecaa2fae0019fd_hint": "Mechanic got me in touch with Lightkeeper, he’ll probably tell me how to get back in",
+        "68f4d9a36fecaa2fae0019fb acceptPlayerMessage": "",
+        "68f4d9a36fecaa2fae0019fb declinePlayerMessage": "",
+        "68f4d9a36fecaa2fae0019fb completePlayerMessage": "",
+        "6903cc6d77272aedb700c60e questNoteText": "I've lost Lightkeeper's trust again. If I want to get out of Tarkov, I need to earn it back. I should talk to Mechanic — he’ll probably know what to do.",
+        "6903cc7cc3274f25c10e9310 questNoteText": "I've regained Lightkeeper's trust for the second time. I should be more careful: there's no telling how many more chances he'll give me."
+      },
+      "es": {
+        "68f4d9a36fecaa2fae0019fb name": "",
+        "68f4d9a36fecaa2fae0019fb description": "",
+        "68f4d9a36fecaa2fae0019fb failMessageText": "",
+        "68f4d9a36fecaa2fae0019fb successMessageText": "",
+        "68f4d9a36fecaa2fae0019fb whileAvailableMessageText": "",
+        "68f4d9a36fecaa2fae0019fd": "Restablece acceso con Lightkeeper (Segundo intento)",
+        "68f4d9a36fecaa2fae0019fd_hint": "Mechanic fue el que me puso en contacto con Lightkeeper, probablemente él me dirá cómo puedo recuperar el acceso",
+        "68f4d9a36fecaa2fae0019fb acceptPlayerMessage": "",
+        "68f4d9a36fecaa2fae0019fb declinePlayerMessage": "",
+        "68f4d9a36fecaa2fae0019fb completePlayerMessage": "",
+        "6903cc6d77272aedb700c60e questNoteText": "He vuelto a perder la confianza de Lightkeeper. Debo recuperarla si quiero salir de Tarkov. Tendré que hablar con Mechanic; él sabrá qué hacer.",
+        "6903cc7cc3274f25c10e9310 questNoteText": "He recuperado la confianza de Lightkeeper por segunda vez. Debo tener más cuidado: quién sabe cuántas oportunidades más me dará."
+      },
+      "es-mx": {
+        "68f4d9a36fecaa2fae0019fb name": "",
+        "68f4d9a36fecaa2fae0019fb description": "",
+        "68f4d9a36fecaa2fae0019fb failMessageText": "",
+        "68f4d9a36fecaa2fae0019fb successMessageText": "",
+        "68f4d9a36fecaa2fae0019fb whileAvailableMessageText": "",
+        "68f4d9a36fecaa2fae0019fd": "Restablece acceso con Lightkeeper (Segundo intento)",
+        "68f4d9a36fecaa2fae0019fd_hint": "Mechanic fue el que me puso en contacto con Lightkeeper, probablemente él me dirá cómo puedo recuperar el acceso",
+        "68f4d9a36fecaa2fae0019fb acceptPlayerMessage": "",
+        "68f4d9a36fecaa2fae0019fb declinePlayerMessage": "",
+        "68f4d9a36fecaa2fae0019fb completePlayerMessage": "",
+        "6903cc6d77272aedb700c60e questNoteText": "He vuelto a perder la confianza de Lightkeeper. Si quiero salir de Tarkov, tengo que recuperarla. Debería hablar con Mechanic; él sabrá qué hacer.",
+        "6903cc7cc3274f25c10e9310 questNoteText": "He recuperado la confianza de Lightkeeper por segunda vez. Debo tener más cuidado: quién sabe cuántas oportunidades más me dará."
+      },
+      "tu": {
+        "68f4d9a36fecaa2fae0019fb name": "",
+        "68f4d9a36fecaa2fae0019fb description": "",
+        "68f4d9a36fecaa2fae0019fb failMessageText": "",
+        "68f4d9a36fecaa2fae0019fb successMessageText": "",
+        "68f4d9a36fecaa2fae0019fb whileAvailableMessageText": "",
+        "68f4d9a36fecaa2fae0019fd": "Restore access to Lightkeeper (Second attempt)",
+        "68f4d9a36fecaa2fae0019fd_hint": "Mechanic got me in touch with Lightkeeper, he’ll probably tell me how to get back in",
+        "68f4d9a36fecaa2fae0019fb acceptPlayerMessage": "",
+        "68f4d9a36fecaa2fae0019fb declinePlayerMessage": "",
+        "68f4d9a36fecaa2fae0019fb completePlayerMessage": "",
+        "6903cc6d77272aedb700c60e questNoteText": "I've lost Lightkeeper's trust again. If I want to get out of Tarkov, I need to earn it back. I should talk to Mechanic — he’ll probably know what to do.",
+        "6903cc7cc3274f25c10e9310 questNoteText": "I've regained Lightkeeper's trust for the second time. I should be more careful: there's no telling how many more chances he'll give me."
+      },
+      "ru": {
+        "68f4d9a36fecaa2fae0019fb name": "",
+        "68f4d9a36fecaa2fae0019fb description": "",
+        "68f4d9a36fecaa2fae0019fb failMessageText": "",
+        "68f4d9a36fecaa2fae0019fb successMessageText": "",
+        "68f4d9a36fecaa2fae0019fb whileAvailableMessageText": "",
+        "68f4d9a36fecaa2fae0019fd": "Восстановить доступ к Смотрителю (вторая попытка)",
+        "68f4d9a36fecaa2fae0019fd_hint": "Механик помог мне установить связь со Смотрителем, наверняка он подскажет, как её вернуть",
+        "68f4d9a36fecaa2fae0019fb acceptPlayerMessage": "",
+        "68f4d9a36fecaa2fae0019fb declinePlayerMessage": "",
+        "68f4d9a36fecaa2fae0019fb completePlayerMessage": "",
+        "6903cc6d77272aedb700c60e questNoteText": "Я снова потерял доверие Смотрителя. Если я хочу выбраться из Таркова, то мне нужно его вернуть. Нужно обратиться к Механику, наверняка он знает, что делать.",
+        "6903cc7cc3274f25c10e9310 questNoteText": "Я смог вернуть доверие Смотрителя во второй раз. Надо быть осторожнее: неизвестно, сколько ещё раз он пойдёт мне навстречу."
+      },
+      "ro": {
+        "68f4d9a36fecaa2fae0019fb name": "",
+        "68f4d9a36fecaa2fae0019fb description": "",
+        "68f4d9a36fecaa2fae0019fb failMessageText": "",
+        "68f4d9a36fecaa2fae0019fb successMessageText": "",
+        "68f4d9a36fecaa2fae0019fb whileAvailableMessageText": "",
+        "68f4d9a36fecaa2fae0019fd": "Restore access to Lightkeeper (Second attempt)",
+        "68f4d9a36fecaa2fae0019fd_hint": "Mechanic got me in touch with Lightkeeper, he’ll probably tell me how to get back in",
+        "68f4d9a36fecaa2fae0019fb acceptPlayerMessage": "",
+        "68f4d9a36fecaa2fae0019fb declinePlayerMessage": "",
+        "68f4d9a36fecaa2fae0019fb completePlayerMessage": "",
+        "6903cc6d77272aedb700c60e questNoteText": "I've lost Lightkeeper's trust again. If I want to get out of Tarkov, I need to earn it back. I should talk to Mechanic — he’ll probably know what to do.",
+        "6903cc7cc3274f25c10e9310 questNoteText": "I've regained Lightkeeper's trust for the second time. I should be more careful: there's no telling how many more chances he'll give me."
+      },
+      "vi": {
+        "68f4d9a36fecaa2fae0019fb name": "",
+        "68f4d9a36fecaa2fae0019fb description": "",
+        "68f4d9a36fecaa2fae0019fb failMessageText": "",
+        "68f4d9a36fecaa2fae0019fb successMessageText": "",
+        "68f4d9a36fecaa2fae0019fb whileAvailableMessageText": "",
+        "68f4d9a36fecaa2fae0019fd": "Restore access to Lightkeeper (Second attempt)",
+        "68f4d9a36fecaa2fae0019fd_hint": "Mechanic got me in touch with Lightkeeper, he’ll probably tell me how to get back in",
+        "68f4d9a36fecaa2fae0019fb acceptPlayerMessage": "",
+        "68f4d9a36fecaa2fae0019fb declinePlayerMessage": "",
+        "68f4d9a36fecaa2fae0019fb completePlayerMessage": "",
+        "6903cc6d77272aedb700c60e questNoteText": "I've lost Lightkeeper's trust again. If I want to get out of Tarkov, I need to earn it back. I should talk to Mechanic — he’ll probably know what to do.",
+        "6903cc7cc3274f25c10e9310 questNoteText": "I've regained Lightkeeper's trust for the second time. I should be more careful: there's no telling how many more chances he'll give me."
+      },
+      "in": {
+        "68f4d9a36fecaa2fae0019fb name": "",
+        "68f4d9a36fecaa2fae0019fb description": "",
+        "68f4d9a36fecaa2fae0019fb failMessageText": "",
+        "68f4d9a36fecaa2fae0019fb successMessageText": "",
+        "68f4d9a36fecaa2fae0019fb whileAvailableMessageText": "",
+        "68f4d9a36fecaa2fae0019fd": "Restore access to Lightkeeper (Second attempt)",
+        "68f4d9a36fecaa2fae0019fd_hint": "Mechanic got me in touch with Lightkeeper, he’ll probably tell me how to get back in",
+        "68f4d9a36fecaa2fae0019fb acceptPlayerMessage": "",
+        "68f4d9a36fecaa2fae0019fb declinePlayerMessage": "",
+        "68f4d9a36fecaa2fae0019fb completePlayerMessage": "",
+        "6903cc6d77272aedb700c60e questNoteText": "I've lost Lightkeeper's trust again. If I want to get out of Tarkov, I need to earn it back. I should talk to Mechanic — he’ll probably know what to do.",
+        "6903cc7cc3274f25c10e9310 questNoteText": "I've regained Lightkeeper's trust for the second time. I should be more careful: there's no telling how many more chances he'll give me."
+      },
+      "th": {
+        "68f4d9a36fecaa2fae0019fb name": "",
+        "68f4d9a36fecaa2fae0019fb description": "",
+        "68f4d9a36fecaa2fae0019fb failMessageText": "",
+        "68f4d9a36fecaa2fae0019fb successMessageText": "",
+        "68f4d9a36fecaa2fae0019fb whileAvailableMessageText": "",
+        "68f4d9a36fecaa2fae0019fd": "Restore access to Lightkeeper (Second attempt)",
+        "68f4d9a36fecaa2fae0019fd_hint": "Mechanic got me in touch with Lightkeeper, he’ll probably tell me how to get back in",
+        "68f4d9a36fecaa2fae0019fb acceptPlayerMessage": "",
+        "68f4d9a36fecaa2fae0019fb declinePlayerMessage": "",
+        "68f4d9a36fecaa2fae0019fb completePlayerMessage": "",
+        "6903cc6d77272aedb700c60e questNoteText": "I've lost Lightkeeper's trust again. If I want to get out of Tarkov, I need to earn it back. I should talk to Mechanic — he’ll probably know what to do.",
+        "6903cc7cc3274f25c10e9310 questNoteText": "I've regained Lightkeeper's trust for the second time. I should be more careful: there's no telling how many more chances he'll give me."
+      }
+    },
+    "notDisplayedQuest": false,
+    "notes": {
+      "Started": "6903cc6d77272aedb700c60e",
+      "Success": "6903cc7cc3274f25c10e9310",
+      "Fail": null
+    },
+    "rewardsInfo": [],
+    "tierAccessory": 0
+  },
   "68f0f55b6310272fc402e2dc": {
     "_id": "68f0f55b6310272fc402e2dc",
     "canShowNotificationsInGame": true,
@@ -333954,6 +334739,536 @@
       "Fail": null
     }
   },
+  "6391d912f8e5dd32bf4e3ab2": {
+    "_id": "6391d912f8e5dd32bf4e3ab2",
+    "canShowNotificationsInGame": true,
+    "conditions": {
+      "AvailableForFinish": [
+        {
+          "id": "6391d9c5f8e5dd32bf4e3ab4",
+          "index": 0,
+          "dynamicLocale": false,
+          "globalQuestCounterId": "",
+          "visibilityConditions": [],
+          "parentId": "",
+          "target": [
+            "6331bb0d1aa9f42b804997a6"
+          ],
+          "value": 1,
+          "onlyFoundInRaid": false,
+          "dogtagLevel": 0,
+          "maxDurability": 100,
+          "minDurability": 0,
+          "countInRaid": false,
+          "isEncoded": false,
+          "conditionType": "FindItem",
+          "props": {
+            "index": 0,
+            "dynamicLocale": false,
+            "visibilityConditions": [],
+            "globalQuestCounterId": "",
+            "parentId": ""
+          },
+          "includeEquipment": true
+        },
+        {
+          "id": "6391dc3e744e45201147080b",
+          "index": 1,
+          "dynamicLocale": false,
+          "globalQuestCounterId": "",
+          "visibilityConditions": [
+            {
+              "id": "6391df5a8ba6894d155e77dc",
+              "target": "6391d9c5f8e5dd32bf4e3ab4",
+              "conditionType": "CompleteCondition"
+            }
+          ],
+          "parentId": "",
+          "target": [
+            "62e910aaf957f2915e0a5e36"
+          ],
+          "value": 1,
+          "onlyFoundInRaid": false,
+          "dogtagLevel": 0,
+          "maxDurability": 100,
+          "minDurability": 0,
+          "countInRaid": false,
+          "isEncoded": true,
+          "conditionType": "FindItem",
+          "props": {
+            "index": 1,
+            "dynamicLocale": false,
+            "visibilityConditions": [
+              {
+                "id": "6391df5a8ba6894d155e77dc",
+                "target": "6391d9c5f8e5dd32bf4e3ab4",
+                "conditionType": "CompleteCondition"
+              }
+            ],
+            "globalQuestCounterId": "",
+            "parentId": ""
+          },
+          "includeEquipment": true
+        },
+        {
+          "id": "6391dc554ed9512be67647e1",
+          "index": 2,
+          "dynamicLocale": false,
+          "globalQuestCounterId": "",
+          "visibilityConditions": [
+            {
+              "id": "6391df6d9444fb141f4e6ef6",
+              "target": "6391dc3e744e45201147080b",
+              "conditionType": "CompleteCondition"
+            }
+          ],
+          "parentId": "",
+          "target": [
+            "6331bb0d1aa9f42b804997a6"
+          ],
+          "value": 1,
+          "onlyFoundInRaid": false,
+          "dogtagLevel": 0,
+          "maxDurability": 100,
+          "minDurability": 0,
+          "isEncoded": false,
+          "conditionType": "HandoverItem",
+          "props": {
+            "index": 2,
+            "dynamicLocale": false,
+            "visibilityConditions": [
+              {
+                "id": "6391df6d9444fb141f4e6ef6",
+                "target": "6391dc3e744e45201147080b",
+                "conditionType": "CompleteCondition"
+              }
+            ],
+            "globalQuestCounterId": "",
+            "parentId": ""
+          },
+          "includeEquipment": true
+        },
+        {
+          "id": "63ab7189b4313a7bac606706",
+          "index": 4,
+          "dynamicLocale": false,
+          "globalQuestCounterId": "",
+          "visibilityConditions": [
+            {
+              "id": "63ab7201b4313a7bac606708",
+              "target": "6391dc554ed9512be67647e1",
+              "conditionType": "CompleteCondition"
+            }
+          ],
+          "parentId": "",
+          "value": 1,
+          "type": "Exploration",
+          "oneSessionOnly": false,
+          "isResetOnConditionFailed": false,
+          "isNecessary": false,
+          "doNotResetIfCounterCompleted": false,
+          "counter": {
+            "id": "63ab7189b4313a7bac606707",
+            "conditions": [
+              {
+                "id": "63ab71b8e842787ad213571d",
+                "dynamicLocale": false,
+                "target": "meh_50_visit_area_check_1",
+                "value": 1,
+                "conditionType": "VisitPlace"
+              }
+            ]
+          },
+          "completeInSeconds": 0,
+          "conditionType": "CounterCreator",
+          "props": {
+            "index": 4,
+            "dynamicLocale": false,
+            "visibilityConditions": [
+              {
+                "id": "63ab7201b4313a7bac606708",
+                "target": "6391dc554ed9512be67647e1",
+                "conditionType": "CompleteCondition"
+              }
+            ],
+            "globalQuestCounterId": "",
+            "parentId": ""
+          },
+          "isNotGroupProgress": false
+        }
+      ],
+      "AvailableForStart": [
+        {
+          "id": "6391e2229444fb141f4e6ef8",
+          "index": 0,
+          "dynamicLocale": false,
+          "globalQuestCounterId": "",
+          "visibilityConditions": [],
+          "parentId": "",
+          "target": "62614836f7308432be1d44cc",
+          "status": [
+            4
+          ],
+          "availableAfter": 0,
+          "dispersion": 0,
+          "conditionType": "Quest",
+          "props": {
+            "index": 0,
+            "dynamicLocale": false,
+            "visibilityConditions": [],
+            "globalQuestCounterId": "",
+            "parentId": ""
+          },
+          "isFinisher": false
+        }
+      ],
+      "Fail": [
+        {
+          "id": "63a6c775d4153566a073285b",
+          "index": 0,
+          "compareMethod": "<=",
+          "dynamicLocale": false,
+          "globalQuestCounterId": "",
+          "visibilityConditions": [],
+          "parentId": "",
+          "target": "638f541a29ffd1183d187f57",
+          "value": 0,
+          "conditionType": "TraderStanding",
+          "props": {
+            "index": 0,
+            "dynamicLocale": false,
+            "visibilityConditions": [],
+            "globalQuestCounterId": "",
+            "parentId": ""
+          }
+        }
+      ],
+      "AutoStart": []
+    },
+    "description": "6391d912f8e5dd32bf4e3ab2 description",
+    "failMessageText": "6391d912f8e5dd32bf4e3ab2 failMessageText",
+    "name": "6391d912f8e5dd32bf4e3ab2 name",
+    "note": "6391d912f8e5dd32bf4e3ab2 note",
+    "traderId": "5a7c2eca46aef81a7ca2145d",
+    "location": "5704e4dad2720bb55b8b4567",
+    "image": "/files/quest/icon/5ac4dbb086f7743e7c61ca09.jpg",
+    "type": "Multi",
+    "isStoryQuest": false,
+    "isKey": false,
+    "restartable": false,
+    "instantComplete": true,
+    "secretQuest": false,
+    "startedMessageText": "6391d912f8e5dd32bf4e3ab2 startedMessageText",
+    "successMessageText": "6391d912f8e5dd32bf4e3ab2 successMessageText",
+    "acceptPlayerMessage": "6391d912f8e5dd32bf4e3ab2 acceptPlayerMessage",
+    "acceptanceAndFinishingSource": "eft",
+    "declinePlayerMessage": "6391d912f8e5dd32bf4e3ab2 declinePlayerMessage",
+    "completePlayerMessage": "6391d912f8e5dd32bf4e3ab2 completePlayerMessage",
+    "rewards": {
+      "Started": [],
+      "Success": [],
+      "Fail": []
+    },
+    "status": 0,
+    "changeQuestMessageText": "6391d912f8e5dd32bf4e3ab2 changeQuestMessageText",
+    "side": "Pmc",
+    "progressSource": "eft",
+    "rankingModes": [],
+    "gameModes": [],
+    "arenaLocations": [],
+    "icon": "",
+    "inBufferZoneOnly": false,
+    "localization": {
+      "ch": {
+        "6391d912f8e5dd32bf4e3ab2 name": "破镜重圆",
+        "6391d912f8e5dd32bf4e3ab2 description": "Lightkeeper 说他已经准备好重新接纳你了。但是旧的那个U盘已经失效了，你需要去找一个新的 U 盘来重新写入你的信号发射器。之后把发射器交给我，我来升级它的固件。",
+        "6391d912f8e5dd32bf4e3ab2 failMessageText": "",
+        "6391d912f8e5dd32bf4e3ab2 successMessageText": "希望别再出现这档子事了。",
+        "6391d912f8e5dd32bf4e3ab2 whileAvailableMessageText": "",
+        "6391d9c5f8e5dd32bf4e3ab4": "在灯塔获得V3 U盘",
+        "6391dc3e744e45201147080b": "重置无线电发射器",
+        "6391dc554ed9512be67647e1": "上交U盘",
+        "63ab7189b4313a7bac606706": "前往灯塔",
+        "6391d912f8e5dd32bf4e3ab2 acceptPlayerMessage": "",
+        "6391d912f8e5dd32bf4e3ab2 declinePlayerMessage": "",
+        "6391d912f8e5dd32bf4e3ab2 completePlayerMessage": ""
+      },
+      "cz": {
+        "6391d912f8e5dd32bf4e3ab2 name": "Náhrada škody",
+        "6391d912f8e5dd32bf4e3ab2 description": "Lightkeeper říkal, že je připraven tě znovu přijmout. Ale starý flash disk už nefunguje, takže si budeš muset najít nový, přeflashovat vysílač a dát mi ho. Já tvůj vysílač řádně aktualizuji.",
+        "6391d912f8e5dd32bf4e3ab2 failMessageText": "",
+        "6391d912f8e5dd32bf4e3ab2 successMessageText": "Doufám, že se nebude tohle opakovat.",
+        "6391d912f8e5dd32bf4e3ab2 whileAvailableMessageText": "",
+        "6391d9c5f8e5dd32bf4e3ab4": "Získat na Lighthouse flash disk V3",
+        "6391dc3e744e45201147080b": "Přeflashovat rádiový vysílač",
+        "6391dc554ed9512be67647e1": "Předat flash disk",
+        "63ab7189b4313a7bac606706": "Navštívit budovu majáku",
+        "6391d912f8e5dd32bf4e3ab2 acceptPlayerMessage": "",
+        "6391d912f8e5dd32bf4e3ab2 declinePlayerMessage": "",
+        "6391d912f8e5dd32bf4e3ab2 completePlayerMessage": ""
+      },
+      "en": {
+        "6391d912f8e5dd32bf4e3ab2 name": "Make Amends",
+        "6391d912f8e5dd32bf4e3ab2 description": "Lightkeeper said he's ready to accept you in again. But the old flash drive doesn't work anymore, so you'll have to find a new one, reflash the transmitter, and give it to me. I'll update your transmitter properly.",
+        "6391d912f8e5dd32bf4e3ab2 failMessageText": "",
+        "6391d912f8e5dd32bf4e3ab2 successMessageText": "Hope all this mess doesn't happen again.",
+        "6391d912f8e5dd32bf4e3ab2 whileAvailableMessageText": "",
+        "6391d9c5f8e5dd32bf4e3ab4": "Obtain the V3 Flash drive on Lighthouse",
+        "6391dc3e744e45201147080b": "Reflash the Radio transmitter",
+        "6391dc554ed9512be67647e1": "Hand over the flash drive",
+        "63ab7189b4313a7bac606706": "Visit the Lighthouse building",
+        "6391d912f8e5dd32bf4e3ab2 acceptPlayerMessage": "",
+        "6391d912f8e5dd32bf4e3ab2 declinePlayerMessage": "",
+        "6391d912f8e5dd32bf4e3ab2 completePlayerMessage": ""
+      },
+      "fr": {
+        "6391d912f8e5dd32bf4e3ab2 name": "Faire amende honorable",
+        "6391d912f8e5dd32bf4e3ab2 description": "Le gardien du phare a dit qu'il est prêt à t'accepter à nouveau. Mais l'ancienne clé USB ne fonctionne plus, donc il va te falloir en trouver une nouvelle, reflasher le transmetteur et me la donner. Je vais mettre à jour ton transmetteur adéquatement.",
+        "6391d912f8e5dd32bf4e3ab2 failMessageText": "",
+        "6391d912f8e5dd32bf4e3ab2 successMessageText": "J'espère que tout ce bordel ne se reproduira pas.",
+        "6391d912f8e5dd32bf4e3ab2 whileAvailableMessageText": "",
+        "6391d9c5f8e5dd32bf4e3ab4": "Obtenez la clé USB V3 dans la zone du phare",
+        "6391dc3e744e45201147080b": "Reflasher le transpondeur radio",
+        "6391dc554ed9512be67647e1": "Livrez la clé USB",
+        "63ab7189b4313a7bac606706": "Visitez le phare",
+        "6391d912f8e5dd32bf4e3ab2 acceptPlayerMessage": "",
+        "6391d912f8e5dd32bf4e3ab2 declinePlayerMessage": "",
+        "6391d912f8e5dd32bf4e3ab2 completePlayerMessage": ""
+      },
+      "ge": {
+        "6391d912f8e5dd32bf4e3ab2 name": "Wiedergutmachung",
+        "6391d912f8e5dd32bf4e3ab2 description": "Lightkeeper sagt, er ist bereit, dich wieder aufzunehmen. Aber der alte USB-Stick funktioniert nicht mehr, also musst du einen neuen besorgen, den Sender neu flashen und ihn mir geben. Ich werde deinen Transmitter ordnungsgemäß aktualisieren.",
+        "6391d912f8e5dd32bf4e3ab2 failMessageText": "",
+        "6391d912f8e5dd32bf4e3ab2 successMessageText": "Ich hoffe, dass sich dieser Ärger nicht wiederholt.",
+        "6391d912f8e5dd32bf4e3ab2 whileAvailableMessageText": "",
+        "6391d9c5f8e5dd32bf4e3ab4": "Finde den V3 USB-Stick auf Lighthouse",
+        "6391dc3e744e45201147080b": "Flashe den Funksender neu",
+        "6391dc554ed9512be67647e1": "Übergebe den USB-Stick",
+        "63ab7189b4313a7bac606706": "Besuche den Leuchtturm",
+        "6391d912f8e5dd32bf4e3ab2 acceptPlayerMessage": "",
+        "6391d912f8e5dd32bf4e3ab2 declinePlayerMessage": "",
+        "6391d912f8e5dd32bf4e3ab2 completePlayerMessage": ""
+      },
+      "hu": {
+        "6391d912f8e5dd32bf4e3ab2 name": "Make Amends",
+        "6391d912f8e5dd32bf4e3ab2 description": "Lightkeeper said he's ready to accept you in again. But the old flash drive doesn't work anymore, so you'll have to find a new one, reflash the transmitter, and give it to me. I'll update your transmitter properly.",
+        "6391d912f8e5dd32bf4e3ab2 failMessageText": "",
+        "6391d912f8e5dd32bf4e3ab2 successMessageText": "Hope all this mess doesn't happen again.",
+        "6391d912f8e5dd32bf4e3ab2 whileAvailableMessageText": "",
+        "6391d9c5f8e5dd32bf4e3ab4": "Obtain the V3 Flash drive on Lighthouse",
+        "6391dc3e744e45201147080b": "Reflash the Radio transmitter",
+        "6391dc554ed9512be67647e1": "Hand over the flash drive",
+        "63ab7189b4313a7bac606706": "Visit the Lighthouse building",
+        "6391d912f8e5dd32bf4e3ab2 acceptPlayerMessage": "",
+        "6391d912f8e5dd32bf4e3ab2 declinePlayerMessage": "",
+        "6391d912f8e5dd32bf4e3ab2 completePlayerMessage": ""
+      },
+      "it": {
+        "6391d912f8e5dd32bf4e3ab2 name": "Fare ammenda",
+        "6391d912f8e5dd32bf4e3ab2 description": "Lightkeeper ha detto che è pronto ad accettarti di nuovo. Ma la vecchia chiavetta non funziona più, quindi dovrai trovarne una nuova, rifare il flash del trasmettitore e darmela. Aggiornerò correttamente il tuo trasmettitore.",
+        "6391d912f8e5dd32bf4e3ab2 failMessageText": "",
+        "6391d912f8e5dd32bf4e3ab2 successMessageText": "Spero che tutto questo casino non si ripeta.",
+        "6391d912f8e5dd32bf4e3ab2 whileAvailableMessageText": "",
+        "6391d9c5f8e5dd32bf4e3ab4": "Ottieni la chiavetta USB V3 a Lighthouse",
+        "6391dc3e744e45201147080b": "Riprogramma il trasmettitore radio",
+        "6391dc554ed9512be67647e1": "Consegna la chiavetta USB",
+        "63ab7189b4313a7bac606706": "Visita l'edificio del faro",
+        "6391d912f8e5dd32bf4e3ab2 acceptPlayerMessage": "",
+        "6391d912f8e5dd32bf4e3ab2 declinePlayerMessage": "",
+        "6391d912f8e5dd32bf4e3ab2 completePlayerMessage": ""
+      },
+      "jp": {
+        "6391d912f8e5dd32bf4e3ab2 name": "Make Amends",
+        "6391d912f8e5dd32bf4e3ab2 description": "Lightkeeper はもう一度君を受け入れる準備ができたと言っていた。けれど、古いフラッシュドライブはもう使えない。新しいものを見つけて、無線送信機をリフラッシュして僕に渡すんだ。無線送信機はしっかりアップデートするから。",
+        "6391d912f8e5dd32bf4e3ab2 failMessageText": "",
+        "6391d912f8e5dd32bf4e3ab2 successMessageText": "こんな面倒がまた起こらない事を祈るよ。",
+        "6391d912f8e5dd32bf4e3ab2 whileAvailableMessageText": "",
+        "6391d9c5f8e5dd32bf4e3ab4": "Lighthouse で V3 フラッシュドライブ を手に入れる",
+        "6391dc3e744e45201147080b": "無線送信機 をリフラッシュする",
+        "6391dc554ed9512be67647e1": "フラッシュドライブ を渡す",
+        "63ab7189b4313a7bac606706": "灯台へ訪れる",
+        "6391d912f8e5dd32bf4e3ab2 acceptPlayerMessage": "",
+        "6391d912f8e5dd32bf4e3ab2 declinePlayerMessage": "",
+        "6391d912f8e5dd32bf4e3ab2 completePlayerMessage": ""
+      },
+      "kr": {
+        "6391d912f8e5dd32bf4e3ab2 name": "Make Amends",
+        "6391d912f8e5dd32bf4e3ab2 description": "Lightkeeper said he's ready to accept you in again. But the old flash drive doesn't work anymore, so you'll have to find a new one, reflash the transmitter, and give it to me. I'll update your transmitter properly.",
+        "6391d912f8e5dd32bf4e3ab2 failMessageText": "",
+        "6391d912f8e5dd32bf4e3ab2 successMessageText": "Hope all this mess doesn't happen again.",
+        "6391d912f8e5dd32bf4e3ab2 whileAvailableMessageText": "",
+        "6391d9c5f8e5dd32bf4e3ab4": "Obtain the V3 Flash drive on Lighthouse",
+        "6391dc3e744e45201147080b": "Reflash the Radio transmitter",
+        "6391dc554ed9512be67647e1": "Hand over the flash drive",
+        "63ab7189b4313a7bac606706": "Visit the Lighthouse building",
+        "6391d912f8e5dd32bf4e3ab2 acceptPlayerMessage": "",
+        "6391d912f8e5dd32bf4e3ab2 declinePlayerMessage": "",
+        "6391d912f8e5dd32bf4e3ab2 completePlayerMessage": ""
+      },
+      "pl": {
+        "6391d912f8e5dd32bf4e3ab2 name": "Rekompensata",
+        "6391d912f8e5dd32bf4e3ab2 description": "Latarnik powiedział, że jest gotowy przyjąć cię ponownie. Ale stary pendrive już nie działa, więc będziesz musiał znaleźć nowy, przeprogramować nadajnik i dać mi go. Zaktualizuję twój nadajnik prawidłowo.",
+        "6391d912f8e5dd32bf4e3ab2 failMessageText": "",
+        "6391d912f8e5dd32bf4e3ab2 successMessageText": "Miejmy nadzieję, że cały ten bałagan się nie powtórzy.",
+        "6391d912f8e5dd32bf4e3ab2 whileAvailableMessageText": "",
+        "6391d9c5f8e5dd32bf4e3ab4": "Znajdź\u00A0przedmiot: „Zaszyfrowany pendrive V3” na latarni morskiej",
+        "6391dc3e744e45201147080b": "Przeprogramuj nadajnik radiowy",
+        "6391dc554ed9512be67647e1": "Przekaż pendrive",
+        "63ab7189b4313a7bac606706": "Odwiedź budynek latarni morskiej",
+        "6391d912f8e5dd32bf4e3ab2 acceptPlayerMessage": "",
+        "6391d912f8e5dd32bf4e3ab2 declinePlayerMessage": "",
+        "6391d912f8e5dd32bf4e3ab2 completePlayerMessage": ""
+      },
+      "po": {
+        "6391d912f8e5dd32bf4e3ab2 name": "Fazer as pazes",
+        "6391d912f8e5dd32bf4e3ab2 description": "Lightkeeper disse que está pronto para aceitá-lo novamente. Mas o pen drive antigo não funciona mais, então você terá que encontrar um novo, reflash o transmissor e me dar. Vou atualizar seu transmissor corretamente.",
+        "6391d912f8e5dd32bf4e3ab2 failMessageText": "",
+        "6391d912f8e5dd32bf4e3ab2 successMessageText": "Espero que toda essa confusão não volte a acontecer.",
+        "6391d912f8e5dd32bf4e3ab2 whileAvailableMessageText": "",
+        "6391d9c5f8e5dd32bf4e3ab4": "Obtenha a unidade flash segura V3 na Lighthouse",
+        "6391dc3e744e45201147080b": "Atualize o transmissor de rádio",
+        "6391dc554ed9512be67647e1": "Entregue o pen drive",
+        "63ab7189b4313a7bac606706": "Visite o Farol",
+        "6391d912f8e5dd32bf4e3ab2 acceptPlayerMessage": "",
+        "6391d912f8e5dd32bf4e3ab2 declinePlayerMessage": "",
+        "6391d912f8e5dd32bf4e3ab2 completePlayerMessage": ""
+      },
+      "sk": {
+        "6391d912f8e5dd32bf4e3ab2 name": "Make Amends",
+        "6391d912f8e5dd32bf4e3ab2 description": "Lightkeeper said he's ready to accept you in again. But the old flash drive doesn't work anymore, so you'll have to find a new one, reflash the transmitter, and give it to me. I'll update your transmitter properly.",
+        "6391d912f8e5dd32bf4e3ab2 failMessageText": "",
+        "6391d912f8e5dd32bf4e3ab2 successMessageText": "Hope all this mess doesn't happen again.",
+        "6391d912f8e5dd32bf4e3ab2 whileAvailableMessageText": "",
+        "6391d9c5f8e5dd32bf4e3ab4": "Obtain the V3 Flash drive on Lighthouse",
+        "6391dc3e744e45201147080b": "Reflash the Radio transmitter",
+        "6391dc554ed9512be67647e1": "Hand over the flash drive",
+        "63ab7189b4313a7bac606706": "Visit the Lighthouse building",
+        "6391d912f8e5dd32bf4e3ab2 acceptPlayerMessage": "",
+        "6391d912f8e5dd32bf4e3ab2 declinePlayerMessage": "",
+        "6391d912f8e5dd32bf4e3ab2 completePlayerMessage": ""
+      },
+      "es": {
+        "6391d912f8e5dd32bf4e3ab2 name": "Arreglar las Cosas",
+        "6391d912f8e5dd32bf4e3ab2 description": "Lightkeeper dice que está listo para aceptarte de nuevo. Pero la vieja memoria USB ya no funciona, así que tendrás que encontrar una nueva, actualizar el transmisor y dármela. Entonces actualizaré tu transmisor correctamente.",
+        "6391d912f8e5dd32bf4e3ab2 failMessageText": "",
+        "6391d912f8e5dd32bf4e3ab2 successMessageText": "Espero que todo este lío no se repita.",
+        "6391d912f8e5dd32bf4e3ab2 whileAvailableMessageText": "",
+        "6391d9c5f8e5dd32bf4e3ab4": "Obtén la Memoria USB segura V3 en Lighthouse",
+        "6391dc3e744e45201147080b": "Reprograma el Radiotransmisor",
+        "6391dc554ed9512be67647e1": "Entrega la memoria USB",
+        "63ab7189b4313a7bac606706": "Visita la torre del faro",
+        "6391d912f8e5dd32bf4e3ab2 acceptPlayerMessage": "",
+        "6391d912f8e5dd32bf4e3ab2 declinePlayerMessage": "",
+        "6391d912f8e5dd32bf4e3ab2 completePlayerMessage": ""
+      },
+      "es-mx": {
+        "6391d912f8e5dd32bf4e3ab2 name": "Enmendar las Cosas",
+        "6391d912f8e5dd32bf4e3ab2 description": "Lightkeeper dijo que está listo para aceptarte de nuevo. Pero la memoria USB anterior ya no funciona, así que tendrás que encontrar una nueva, volver a reprogramar el transmisor y dármelo. Actualizaré tu transmisor correctamente.",
+        "6391d912f8e5dd32bf4e3ab2 failMessageText": "",
+        "6391d912f8e5dd32bf4e3ab2 successMessageText": "Espero que todos estos problemas no se repitan.",
+        "6391d912f8e5dd32bf4e3ab2 whileAvailableMessageText": "",
+        "6391d9c5f8e5dd32bf4e3ab4": "Obtén la Memoria USB segura V3 en Faro",
+        "6391dc3e744e45201147080b": "Reprograma el Radiotransmisor",
+        "6391dc554ed9512be67647e1": "Entrega la memoria USB",
+        "63ab7189b4313a7bac606706": "Visita la torre del faro",
+        "6391d912f8e5dd32bf4e3ab2 acceptPlayerMessage": "",
+        "6391d912f8e5dd32bf4e3ab2 declinePlayerMessage": "",
+        "6391d912f8e5dd32bf4e3ab2 completePlayerMessage": ""
+      },
+      "tu": {
+        "6391d912f8e5dd32bf4e3ab2 name": "Düzeltmek",
+        "6391d912f8e5dd32bf4e3ab2 description": "Lightkeeper, seni tekrar kabul etmeye hazır olduğunu söyledi. Ama eski flash sürücü artık çalışmıyor, bu yüzden yeni bir tane bulup vericiyi tekrar çalıştırıp bana vermen gerekecek. Vericinizi düzgün bir şekilde güncelleyeceğim.",
+        "6391d912f8e5dd32bf4e3ab2 failMessageText": "",
+        "6391d912f8e5dd32bf4e3ab2 successMessageText": "Umarım tüm bu karmaşa bir daha olmaz.",
+        "6391d912f8e5dd32bf4e3ab2 whileAvailableMessageText": "",
+        "6391d9c5f8e5dd32bf4e3ab4": "Deniz Fenerinde V3 Flash sürücüsünü edinin",
+        "6391dc3e744e45201147080b": "Radyo vericisini yeniden flaşlayın",
+        "6391dc554ed9512be67647e1": "Flash sürücüyü teslim et",
+        "63ab7189b4313a7bac606706": "Deniz Feneri binasını ziyaret edin",
+        "6391d912f8e5dd32bf4e3ab2 acceptPlayerMessage": "",
+        "6391d912f8e5dd32bf4e3ab2 declinePlayerMessage": "",
+        "6391d912f8e5dd32bf4e3ab2 completePlayerMessage": ""
+      },
+      "ru": {
+        "6391d912f8e5dd32bf4e3ab2 name": "Загладить вину",
+        "6391d912f8e5dd32bf4e3ab2 description": "Смотритель сообщил, что готов снова принять тебя. Вот только старая флешка уже не работает, так что придется тебе найти новую, перепрошить передатчик, и отдать мне. А я настрою передатчик как надо.",
+        "6391d912f8e5dd32bf4e3ab2 failMessageText": "",
+        "6391d912f8e5dd32bf4e3ab2 successMessageText": "Надеюсь, больше такого не повторится.",
+        "6391d912f8e5dd32bf4e3ab2 whileAvailableMessageText": "",
+        "6391d9c5f8e5dd32bf4e3ab4": "Раздобыть Флеш-накопитель V3 на локации Маяк",
+        "6391dc3e744e45201147080b": "Перепрошить Радиопередатчик",
+        "6391dc554ed9512be67647e1": "Передать флешку",
+        "63ab7189b4313a7bac606706": "Посетить здание Маяка",
+        "6391d912f8e5dd32bf4e3ab2 acceptPlayerMessage": "",
+        "6391d912f8e5dd32bf4e3ab2 declinePlayerMessage": "",
+        "6391d912f8e5dd32bf4e3ab2 completePlayerMessage": ""
+      },
+      "ro": {
+        "6391d912f8e5dd32bf4e3ab2 name": "Împăcarea",
+        "6391d912f8e5dd32bf4e3ab2 description": "Paznicul de Far este pregătit să te accepte iar. Dar vechiul stick nu mai funcționează, așa că va trebui să găsești altul și să rescrii transmițătorul, iar apoi să mi-l dai mie. O să-l actualizez cum trebuie.",
+        "6391d912f8e5dd32bf4e3ab2 failMessageText": "",
+        "6391d912f8e5dd32bf4e3ab2 successMessageText": "Sper să nu mai faci mizerii din astea.",
+        "6391d912f8e5dd32bf4e3ab2 whileAvailableMessageText": "",
+        "6391d9c5f8e5dd32bf4e3ab4": "Găsește USB-ul V3 la Far",
+        "6391dc3e744e45201147080b": "Rescrie Emițătorul Radio",
+        "6391dc554ed9512be67647e1": "Predă USB-ul",
+        "63ab7189b4313a7bac606706": "Vizitează clădirea Farului",
+        "6391d912f8e5dd32bf4e3ab2 acceptPlayerMessage": "",
+        "6391d912f8e5dd32bf4e3ab2 declinePlayerMessage": "",
+        "6391d912f8e5dd32bf4e3ab2 completePlayerMessage": ""
+      },
+      "vi": {
+        "6391d912f8e5dd32bf4e3ab2 name": "Make Amends",
+        "6391d912f8e5dd32bf4e3ab2 description": "Lightkeeper said he's ready to accept you in again. But the old flash drive doesn't work anymore, so you'll have to find a new one, reflash the transmitter, and give it to me. I'll update your transmitter properly.",
+        "6391d912f8e5dd32bf4e3ab2 failMessageText": "",
+        "6391d912f8e5dd32bf4e3ab2 successMessageText": "Hope all this mess doesn't happen again.",
+        "6391d912f8e5dd32bf4e3ab2 whileAvailableMessageText": "",
+        "6391d9c5f8e5dd32bf4e3ab4": "Obtain the V3 Flash drive on Lighthouse",
+        "6391dc3e744e45201147080b": "Reflash the Radio transmitter",
+        "6391dc554ed9512be67647e1": "Hand over the flash drive",
+        "63ab7189b4313a7bac606706": "Visit the Lighthouse building",
+        "6391d912f8e5dd32bf4e3ab2 acceptPlayerMessage": "",
+        "6391d912f8e5dd32bf4e3ab2 declinePlayerMessage": "",
+        "6391d912f8e5dd32bf4e3ab2 completePlayerMessage": ""
+      },
+      "in": {
+        "6391d912f8e5dd32bf4e3ab2 name": "Make Amends",
+        "6391d912f8e5dd32bf4e3ab2 description": "Lightkeeper said he's ready to accept you in again. But the old flash drive doesn't work anymore, so you'll have to find a new one, reflash the transmitter, and give it to me. I'll update your transmitter properly.",
+        "6391d912f8e5dd32bf4e3ab2 failMessageText": "",
+        "6391d912f8e5dd32bf4e3ab2 successMessageText": "Hope all this mess doesn't happen again.",
+        "6391d912f8e5dd32bf4e3ab2 whileAvailableMessageText": "",
+        "6391d9c5f8e5dd32bf4e3ab4": "Obtain the V3 Flash drive on Lighthouse",
+        "6391dc3e744e45201147080b": "Reflash the Radio transmitter",
+        "6391dc554ed9512be67647e1": "Hand over the flash drive",
+        "63ab7189b4313a7bac606706": "Visit the Lighthouse building",
+        "6391d912f8e5dd32bf4e3ab2 acceptPlayerMessage": "",
+        "6391d912f8e5dd32bf4e3ab2 declinePlayerMessage": "",
+        "6391d912f8e5dd32bf4e3ab2 completePlayerMessage": ""
+      },
+      "th": {
+        "6391d912f8e5dd32bf4e3ab2 name": "แก้ไขสิ่งที่ผิด",
+        "6391d912f8e5dd32bf4e3ab2 description": "ผู้ดูแลไฟบอกว่าเขาพร้อมรับคุณเข้าทีมอีกครั้ง แต่แฟลชไดรฟ์อันเก่าใช้ไม่ได้แล้ว คุณคงต้องหาอันใหม่ แฟลชเครื่องส่งสัญญาณใหม่ แล้วส่งมาให้ฉัน ฉันจะอัปเดตเครื่องส่งสัญญาณของคุณให้ถูกต้อง",
+        "6391d912f8e5dd32bf4e3ab2 failMessageText": "",
+        "6391d912f8e5dd32bf4e3ab2 successMessageText": "หวังว่าเรื่องวุ่นวายทั้งหมดนี้จะไม่เกิดขึ้นอีก",
+        "6391d912f8e5dd32bf4e3ab2 whileAvailableMessageText": "",
+        "6391d9c5f8e5dd32bf4e3ab4": "รับแฟลชไดรฟ์ V3 บน Lighthouse",
+        "6391dc3e744e45201147080b": "แฟลชเครื่องส่งสัญญาณวิทยุใหม่",
+        "6391dc554ed9512be67647e1": "ส่งมอบแฟลชไดรฟ์",
+        "63ab7189b4313a7bac606706": "เยี่ยมชมอาคารประภาคาร",
+        "6391d912f8e5dd32bf4e3ab2 acceptPlayerMessage": "",
+        "6391d912f8e5dd32bf4e3ab2 declinePlayerMessage": "",
+        "6391d912f8e5dd32bf4e3ab2 completePlayerMessage": ""
+      }
+    },
+    "notDisplayedQuest": false,
+    "notes": {
+      "Started": null,
+      "Success": null,
+      "Fail": null
+    },
+    "rewardsInfo": [],
+    "tierAccessory": 0
+  },
   "68caba3b09dc3189010e49cc": {
     "_id": "68caba3b09dc3189010e49cc",
     "canShowNotificationsInGame": true,
@@ -335229,6 +336544,552 @@
       "Success": null,
       "Fail": null
     }
+  },
+  "626148334149f1149b5b12ca": {
+    "_id": "626148334149f1149b5b12ca",
+    "canShowNotificationsInGame": true,
+    "conditions": {
+      "AvailableForFinish": [
+        {
+          "id": "63ca9ffa9ca47f0e03035bab",
+          "index": 1,
+          "dynamicLocale": false,
+          "globalQuestCounterId": "",
+          "visibilityConditions": [],
+          "parentId": "",
+          "target": [
+            "5b4391a586f7745321235ab2"
+          ],
+          "value": 1,
+          "onlyFoundInRaid": false,
+          "dogtagLevel": 0,
+          "maxDurability": 100,
+          "minDurability": 0,
+          "plantTime": 20,
+          "isEncoded": false,
+          "conditionType": "LeaveItemAtLocation",
+          "props": {
+            "index": 1,
+            "dynamicLocale": false,
+            "visibilityConditions": [],
+            "globalQuestCounterId": "",
+            "parentId": ""
+          },
+          "zoneIds": [
+            "meh_53_wificamera_area_mark_1"
+          ]
+        },
+        {
+          "id": "63caa01f36708dc7f80c138b",
+          "index": 3,
+          "dynamicLocale": false,
+          "globalQuestCounterId": "",
+          "visibilityConditions": [],
+          "parentId": "",
+          "target": [
+            "5b4391a586f7745321235ab2"
+          ],
+          "value": 1,
+          "onlyFoundInRaid": false,
+          "dogtagLevel": 0,
+          "maxDurability": 100,
+          "minDurability": 0,
+          "plantTime": 20,
+          "isEncoded": false,
+          "conditionType": "LeaveItemAtLocation",
+          "props": {
+            "index": 3,
+            "dynamicLocale": false,
+            "visibilityConditions": [],
+            "globalQuestCounterId": "",
+            "parentId": ""
+          },
+          "zoneIds": [
+            "meh_53_wificamera_area_mark_2"
+          ]
+        },
+        {
+          "id": "63caa0367b2aee263d0f018c",
+          "index": 5,
+          "dynamicLocale": false,
+          "globalQuestCounterId": "",
+          "visibilityConditions": [],
+          "parentId": "",
+          "target": [
+            "5b4391a586f7745321235ab2"
+          ],
+          "value": 1,
+          "onlyFoundInRaid": false,
+          "dogtagLevel": 0,
+          "maxDurability": 100,
+          "minDurability": 0,
+          "plantTime": 20,
+          "isEncoded": false,
+          "conditionType": "LeaveItemAtLocation",
+          "props": {
+            "index": 5,
+            "dynamicLocale": false,
+            "visibilityConditions": [],
+            "globalQuestCounterId": "",
+            "parentId": ""
+          },
+          "zoneIds": [
+            "meh_53_wificamera_area_mark_3"
+          ]
+        },
+        {
+          "id": "63caa0439ca47f0e03035bac",
+          "index": 7,
+          "dynamicLocale": false,
+          "globalQuestCounterId": "",
+          "visibilityConditions": [],
+          "parentId": "",
+          "target": [
+            "5b4391a586f7745321235ab2"
+          ],
+          "value": 1,
+          "onlyFoundInRaid": false,
+          "dogtagLevel": 0,
+          "maxDurability": 100,
+          "minDurability": 0,
+          "plantTime": 20,
+          "isEncoded": false,
+          "conditionType": "LeaveItemAtLocation",
+          "props": {
+            "index": 7,
+            "dynamicLocale": false,
+            "visibilityConditions": [],
+            "globalQuestCounterId": "",
+            "parentId": ""
+          },
+          "zoneIds": [
+            "meh_53_wificamera_area_mark_4"
+          ]
+        }
+      ],
+      "AvailableForStart": [],
+      "Fail": [],
+      "AutoStart": []
+    },
+    "description": "626148334149f1149b5b12ca description",
+    "failMessageText": "626148334149f1149b5b12ca failMessageText",
+    "name": "626148334149f1149b5b12ca name",
+    "note": "626148334149f1149b5b12ca note",
+    "traderId": "5a7c2eca46aef81a7ca2145d",
+    "location": "5704e4dad2720bb55b8b4567",
+    "image": "/files/quest/icon/628b7e7891064964577fa849.jpg",
+    "type": "PickUp",
+    "isStoryQuest": false,
+    "isKey": false,
+    "restartable": false,
+    "instantComplete": false,
+    "secretQuest": false,
+    "startedMessageText": "626148334149f1149b5b12ca startedMessageText",
+    "successMessageText": "626148334149f1149b5b12ca successMessageText",
+    "acceptPlayerMessage": "626148334149f1149b5b12ca acceptPlayerMessage",
+    "acceptanceAndFinishingSource": "eft",
+    "declinePlayerMessage": "626148334149f1149b5b12ca declinePlayerMessage",
+    "completePlayerMessage": "626148334149f1149b5b12ca completePlayerMessage",
+    "rewards": {
+      "Started": [],
+      "Success": [
+        {
+          "value": 0.01,
+          "id": "63ab69bcf83fd608393890b3",
+          "type": "TraderStanding",
+          "target": "638f541a29ffd1183d187f57",
+          "unknown": false,
+          "gameMode": [
+            "regular",
+            "pve",
+            "pvp-season"
+          ],
+          "availableInGameEditions": [],
+          "isHidden": false,
+          "isImportant": false
+        }
+      ],
+      "Fail": []
+    },
+    "status": 0,
+    "changeQuestMessageText": "626148334149f1149b5b12ca changeQuestMessageText",
+    "side": "Pmc",
+    "progressSource": "eft",
+    "rankingModes": [],
+    "gameModes": [],
+    "arenaLocations": [],
+    "icon": "",
+    "inBufferZoneOnly": false,
+    "localization": {
+      "ch": {
+        "626148334149f1149b5b12ca name": "破镜重圆 - 安保",
+        "626148334149f1149b5b12ca description": "没错，现在大家的日子都不好过。我可以帮你重获 Lightkeeper 的信任——我都不知道你们有什么可冲突的。他想要在游荡者基地的四周放置无线摄像头，显然是出于安全考虑。安放设备的时候记得离那座基地远点——我可不觉得游荡者们知道你和他们的熟人之间还有这么一层交情。",
+        "626148334149f1149b5b12ca failMessageText": "",
+        "626148334149f1149b5b12ca successMessageText": "摄像头设置好了，已经有信号了。Lightkeeper很高兴，这可真是个好消息。",
+        "626148334149f1149b5b12ca whileAvailableMessageText": "",
+        "62668b98ddc94657c21a1628": "在污水处理厂附近南部大桥上的黄色公交车处放置WI-FI摄像头",
+        "62668ba11ed3bb5bcc5bd9ef": "在污水处理厂东南角的黄色推土机处放置WI-FI摄像头",
+        "62668ba4aa168e51321d69e0": "在污水处理厂西边的警车处放置WI-FI摄像头",
+        "62668ba9a4eb80027c4f2e16": "在污水处理厂北边工业区附近的军车处放置WI-FI摄像头",
+        "63ca9ffa9ca47f0e03035bab": "在污水处理厂附近南部大桥上的黄色公交车处放置WI-FI摄像头",
+        "63caa01f36708dc7f80c138b": "在污水处理厂东南角的黄色推土机处放置WI-FI摄像头",
+        "63caa0367b2aee263d0f018c": "在污水处理厂西边的警车处放置WI-FI摄像头",
+        "63caa0439ca47f0e03035bac": "在污水处理厂北边工业区附近的军车处放置WI-FI摄像头",
+        "626148334149f1149b5b12ca acceptPlayerMessage": "",
+        "626148334149f1149b5b12ca declinePlayerMessage": "",
+        "626148334149f1149b5b12ca completePlayerMessage": ""
+      },
+      "cz": {
+        "626148334149f1149b5b12ca name": "Náhrada škody - Bezpečnost",
+        "626148334149f1149b5b12ca description": "Žijeme vskutku v těžké době. Mohu ti pomoci získat zpět Lightkeeperovu důvěru. Nevidím smysl v konfliktu. Takže chce po obvodu Rogue základny umístit bezdrátové kamery, zřejmě kvůli bezpečnosti. Snaž se držet dál od samotné základny - nemyslím si, že by Rogues věděli, že se znáš s jejich přítelem.",
+        "626148334149f1149b5b12ca failMessageText": "",
+        "626148334149f1149b5b12ca successMessageText": "Kamery jsou nastaveny, signál přichází. Lightkeeper je spokojený, což je skvělá zpráva.",
+        "626148334149f1149b5b12ca whileAvailableMessageText": "",
+        "62668b98ddc94657c21a1628": "Umístit WI-FI kameru na žlutý autobus na jižním mostě u čističky odpadních vod",
+        "62668ba11ed3bb5bcc5bd9ef": "Umístit WI-FI kameru na žlutý buldozer v jihovýchodní části čističky odpadních vod",
+        "62668ba4aa168e51321d69e0": "Umístit WI-FI kameru na policejní vůz v západní části čističky odpadních vod",
+        "62668ba9a4eb80027c4f2e16": "Umístit WI-FI kameru na vojenský náklaďák v blízkosti průmyslové zóny v severní části čističky odpadních vod",
+        "63ca9ffa9ca47f0e03035bab": "Umístit WI-FI kameru na žlutý autobus na jižním mostě u čističky odpadních vod",
+        "63caa01f36708dc7f80c138b": "Umístit WI-FI kameru na žlutý buldozer v jihovýchodní části čističky odpadních vod",
+        "63caa0367b2aee263d0f018c": "Umístit WI-FI kameru na policejní vůz v západní části čističky odpadních vod",
+        "63caa0439ca47f0e03035bac": "Umístit WI-FI kameru na vojenský náklaďák v blízkosti průmyslové zóny v severní části čističky odpadních vod",
+        "626148334149f1149b5b12ca acceptPlayerMessage": "",
+        "626148334149f1149b5b12ca declinePlayerMessage": "",
+        "626148334149f1149b5b12ca completePlayerMessage": ""
+      },
+      "en": {
+        "626148334149f1149b5b12ca name": "Make Amends - Security",
+        "626148334149f1149b5b12ca description": "These are difficult times we live in, indeed. I can help you regain Lightkeeper's trust. I don't see the point in having a conflict. So, he wants wireless cameras placed around the perimeter of the Rogue base, apparently, for security purposes. Try to stay away from the base itself - I don't think Rogues know that you're acquainted with their friend.",
+        "626148334149f1149b5b12ca failMessageText": "",
+        "626148334149f1149b5b12ca successMessageText": "The cameras are set up, the signal is coming through. Lightkeeper is happy, which is great news.",
+        "626148334149f1149b5b12ca whileAvailableMessageText": "",
+        "62668b98ddc94657c21a1628": "Place a WI-FI Camera at the yellow bus on the southern bridge approaching the water treatment plant",
+        "62668ba11ed3bb5bcc5bd9ef": "Place a WI-FI Camera at the yellow bulldozer in the south-eastern part of the water treatment plant",
+        "62668ba4aa168e51321d69e0": "Place a WI-FI Camera at the police truck in the western part of the water treatment plant",
+        "62668ba9a4eb80027c4f2e16": "Place a WI-FI Camera at the army truck near the industrial zone in the northern part of the water treatment plant",
+        "63ca9ffa9ca47f0e03035bab": "Place a WI-FI Camera at the yellow bus on the southern bridge approaching the water treatment plant on Lighthouse",
+        "63caa01f36708dc7f80c138b": "Place a WI-FI Camera at the yellow bulldozer in the south-eastern part of the water treatment plant on Lighthouse",
+        "63caa0367b2aee263d0f018c": "Place a WI-FI Camera at the police truck in the western part of the water treatment plant on Lighthouse",
+        "63caa0439ca47f0e03035bac": "Place a WI-FI Camera at the army truck near the industrial zone in the northern part of the water treatment plant on Lighthouse",
+        "626148334149f1149b5b12ca acceptPlayerMessage": "",
+        "626148334149f1149b5b12ca declinePlayerMessage": "",
+        "626148334149f1149b5b12ca completePlayerMessage": ""
+      },
+      "fr": {
+        "626148334149f1149b5b12ca name": "Faire amende honorable - Sécurité",
+        "626148334149f1149b5b12ca description": "Nous vivons dans des temps compliqués, en effet. Je peux t'aider à regagner la confiance de Lightkeeper. Je ne vois pas l'intérêt d'être en conflit. Donc, il veut des caméras wi-fi placées autour du périmètre de la base des renégats, apparemment, pour des raisons de sécurité. Essaie de rester à distance de la base en elle-même, je ne pense pas que les renégats soient au courant que tu aies fait connaissance avec leur ami.",
+        "626148334149f1149b5b12ca failMessageText": "",
+        "626148334149f1149b5b12ca successMessageText": "Les caméras sont en place, le signal passe. Lightkeeper est content, ce qui est une bonne nouvelle.",
+        "626148334149f1149b5b12ca whileAvailableMessageText": "",
+        "62668b98ddc94657c21a1628": "Placez une caméra WI-FI sur le bus jaune sur le pont sud menant à la station d'épuration",
+        "62668ba11ed3bb5bcc5bd9ef": "Placez une caméra WI-FI sur l'engin de chantier jaune dans la partie sud-est de la station d'épuration",
+        "62668ba4aa168e51321d69e0": "Placez une caméra WI-FI sur le véhicule de police dans la partie ouest de la station d'épuration",
+        "62668ba9a4eb80027c4f2e16": "Placez une caméra WI-FI sur le véhicule militaire proche de la zone industrielle de la partie nord de la station d'épuration",
+        "63ca9ffa9ca47f0e03035bab": "Placez une caméra WI-FI sur le bus jaune sur le pont sud menant à la station d'épuration",
+        "63caa01f36708dc7f80c138b": "Placez une caméra WI-FI sur l'engin de chantier jaune dans la partie sud-est de la station d'épuration",
+        "63caa0367b2aee263d0f018c": "Placez une caméra WI-FI sur le véhicule de police dans la partie ouest de la station d'épuration",
+        "63caa0439ca47f0e03035bac": "Placez une caméra WI-FI sur le véhicule militaire proche de la zone industrielle de la partie nord de la station d'épuration",
+        "626148334149f1149b5b12ca acceptPlayerMessage": "",
+        "626148334149f1149b5b12ca declinePlayerMessage": "",
+        "626148334149f1149b5b12ca completePlayerMessage": ""
+      },
+      "ge": {
+        "626148334149f1149b5b12ca name": "Wiedergutmachung - Sicherheit",
+        "626148334149f1149b5b12ca description": "These are difficult times we live in, indeed. I can help you regain Lightkeeper's trust. I don't see the point in having a conflict. So, he wants wireless cameras placed around the perimeter of the Rogue base, apparently, for security purposes. Try to stay away from the base itself - I don't think Rogues know that you're acquainted with their friend.",
+        "626148334149f1149b5b12ca failMessageText": "",
+        "626148334149f1149b5b12ca successMessageText": "The cameras are set up, the signal is coming through. Lightkeeper is happy, which is great news.",
+        "626148334149f1149b5b12ca whileAvailableMessageText": "",
+        "62668b98ddc94657c21a1628": "Platziere eine WiFi-Kamera an den gelben Bus auf der Südbrücke zur Wasseraufbereitungsanlage",
+        "62668ba11ed3bb5bcc5bd9ef": "Platziere eine WiFi-Kamera an den gelben Bulldozer im Süd-Osten der Wasseraufbereitungsanlage",
+        "62668ba4aa168e51321d69e0": "Platziere eine WiFi-Kamera an den Polizeitruck im Westen der Wasseraufbereitungsanlage",
+        "62668ba9a4eb80027c4f2e16": "Platziere eine WiFi-Kamera an den Militärtruck in der Nähe des Gewerbegebietes im Norden der Wasseraufbereitungsanlage",
+        "63ca9ffa9ca47f0e03035bab": "Platziere eine WiFi-Kamera an den gelben Bus auf der Südbrücke zur Wasseraufbereitungsanlage",
+        "63caa01f36708dc7f80c138b": "Platziere eine WiFi-Kamera an den gelben Bulldozer im Süd-Osten der Wasseraufbereitungsanlage",
+        "63caa0367b2aee263d0f018c": "Platziere eine WiFi-Kamera an den Polizeitruck im Westen der Wasseraufbereitungsanlage",
+        "63caa0439ca47f0e03035bac": "Platziere eine WiFi-Kamera an den Militärtruck in der Nähe des Gewerbegebietes im Norden der Wasseraufbereitungsanlage",
+        "626148334149f1149b5b12ca acceptPlayerMessage": "",
+        "626148334149f1149b5b12ca declinePlayerMessage": "",
+        "626148334149f1149b5b12ca completePlayerMessage": ""
+      },
+      "hu": {
+        "626148334149f1149b5b12ca name": "Make Amends - Security",
+        "626148334149f1149b5b12ca description": "These are difficult times we live in, indeed. I can help you regain Lightkeeper's trust. I don't see the point in having a conflict. So, he wants wireless cameras placed around the perimeter of the Rogue base, apparently, for security purposes. Try to stay away from the base itself - I don't think Rogues know that you're acquainted with their friend.",
+        "626148334149f1149b5b12ca failMessageText": "",
+        "626148334149f1149b5b12ca successMessageText": "The cameras are set up, the signal is coming through. Lightkeeper is happy, which is great news.",
+        "626148334149f1149b5b12ca whileAvailableMessageText": "",
+        "62668b98ddc94657c21a1628": "Place a WI-FI Camera at the yellow bus on the southern bridge approaching the water treatment plant",
+        "62668ba11ed3bb5bcc5bd9ef": "Place a WI-FI Camera at the yellow bulldozer in the south-eastern part of the water treatment plant",
+        "62668ba4aa168e51321d69e0": "Place a WI-FI Camera at the police truck in the western part of the water treatment plant",
+        "62668ba9a4eb80027c4f2e16": "Place a WI-FI Camera at the army truck near the industrial zone in the northern part of the water treatment plant",
+        "63ca9ffa9ca47f0e03035bab": "Place a WI-FI Camera at the yellow bus on the southern bridge approaching the water treatment plant on Lighthouse",
+        "63caa01f36708dc7f80c138b": "Place a WI-FI Camera at the yellow bulldozer in the south-eastern part of the water treatment plant on Lighthouse",
+        "63caa0367b2aee263d0f018c": "Place a WI-FI Camera at the police truck in the western part of the water treatment plant on Lighthouse",
+        "63caa0439ca47f0e03035bac": "Place a WI-FI Camera at the army truck near the industrial zone in the northern part of the water treatment plant on Lighthouse",
+        "626148334149f1149b5b12ca acceptPlayerMessage": "",
+        "626148334149f1149b5b12ca declinePlayerMessage": "",
+        "626148334149f1149b5b12ca completePlayerMessage": ""
+      },
+      "it": {
+        "626148334149f1149b5b12ca name": "Fare ammenda - Sicurezza",
+        "626148334149f1149b5b12ca description": "Questi sono tempi difficili in cui viviamo, davvero. Posso aiutarti a riconquistare la fiducia di Lightkeeper. Non vedo il motivo per essere in conflitto. Quindi, vuole delle telecamere wireless posizionate attorno al perimetro della base dei Rogue, a quanto pare, per motivi di sicurezza. Cerca di stare lontano dalla base stessa: Non credo che i Rogue sappiano che conosci il loro amico.",
+        "626148334149f1149b5b12ca failMessageText": "",
+        "626148334149f1149b5b12ca successMessageText": "Le telecamere sono installate, il segnale sta arrivando. Lightkeeper è felice, il che è un'ottima notizia.",
+        "626148334149f1149b5b12ca whileAvailableMessageText": "",
+        "62668b98ddc94657c21a1628": "Posiziona una telecamera WI-FI sull'autobus giallo sul ponte sud che si avvicina all'impianto di trattamento dell'acqua",
+        "62668ba11ed3bb5bcc5bd9ef": "Posiziona una telecamera WI-FI sul bulldozer giallo nella parte sud-orientale dell'impianto di trattamento delle acque",
+        "62668ba4aa168e51321d69e0": "Posiziona una telecamera WI-FI sul camion della polizia nella parte occidentale dell'impianto di trattamento dell'acqua",
+        "62668ba9a4eb80027c4f2e16": "Posiziona una telecamera WI-FI sul camion dell'esercito vicino alla zona industriale nella parte settentrionale dell'impianto di trattamento delle acque",
+        "63ca9ffa9ca47f0e03035bab": "Posiziona una telecamera Wi-Fi sullo scuolabus giallo sul ponte a sud, in prossimità dell'impianto di trattamento delle acque a Lighthouse",
+        "63caa01f36708dc7f80c138b": "Posiziona una telecamera Wi-Fi sul bulldozer giallo nella parte sud-orientale dell'impianto di trattamento delle acque a Lighthouse",
+        "63caa0367b2aee263d0f018c": "Posiziona una telecamera Wi-Fi sul furgone della polizia nella parte occidentale dell'impianto di trattamento delle acque a Lighthouse",
+        "63caa0439ca47f0e03035bac": "Posiziona una telecamera Wi-Fi sul camion militare vicino alla zona industriale nella parte settentrionale dell'impianto di trattamento delle acque a Lighthouse",
+        "626148334149f1149b5b12ca acceptPlayerMessage": "",
+        "626148334149f1149b5b12ca declinePlayerMessage": "",
+        "626148334149f1149b5b12ca completePlayerMessage": ""
+      },
+      "jp": {
+        "626148334149f1149b5b12ca name": "Make Amends - Security",
+        "626148334149f1149b5b12ca description": "たしかに今は厳しい時代だ。Lightkeeper の信頼を取り戻す手伝いをしてあげよう。争う意味はないんだ。どうやら彼は、セキュリティの為にローグの拠点の周りに無線カメラを設置したいようだ。拠点自体には近づかないほうが良い。ローグ達は、君が彼の友であるということはきっと知らないからね。",
+        "626148334149f1149b5b12ca failMessageText": "",
+        "626148334149f1149b5b12ca successMessageText": "カメラはセットアップ済みで、信号も届いているよ。Lightkeeper も喜んでいる、素晴らしいニュースだ。",
+        "626148334149f1149b5b12ca whileAvailableMessageText": "",
+        "62668b98ddc94657c21a1628": "浄水場へ向かう南側の橋にある黄色いバス に WI-FI カメラ を設置する",
+        "62668ba11ed3bb5bcc5bd9ef": "浄水場南東側にある黄色いブルドーザー に WI-FI カメラ を設置する",
+        "62668ba4aa168e51321d69e0": "浄水場西側にあるパトカー に WI-FI カメラ を設置する",
+        "62668ba9a4eb80027c4f2e16": "浄水場北側にある工業地帯の近くにある軍用トラック に WI-FI カメラ を設置する",
+        "63ca9ffa9ca47f0e03035bab": "Lighthouse の 浄水場へ向かう南側の橋にある黄色いバス に WI-FI カメラ を設置する",
+        "63caa01f36708dc7f80c138b": "Lighthouse の 浄水場南東側にある黄色いブルドーザー に WI-FI カメラ を設置する",
+        "63caa0367b2aee263d0f018c": "Lighthouse の 浄水場西側にあるパトカー に WI-FI カメラ を設置する",
+        "63caa0439ca47f0e03035bac": "Lighthouse の 浄水場北側にある工業地帯の近くにある軍用トラック に WI-FI カメラ を設置する",
+        "626148334149f1149b5b12ca acceptPlayerMessage": "",
+        "626148334149f1149b5b12ca declinePlayerMessage": "",
+        "626148334149f1149b5b12ca completePlayerMessage": ""
+      },
+      "kr": {
+        "626148334149f1149b5b12ca name": "Make Amends - Security",
+        "626148334149f1149b5b12ca description": "These are difficult times we live in, indeed. I can help you regain Lightkeeper's trust. I don't see the point in having a conflict. So, he wants wireless cameras placed around the perimeter of the Rogue base, apparently, for security purposes. Try to stay away from the base itself - I don't think Rogues know that you're acquainted with their friend.",
+        "626148334149f1149b5b12ca failMessageText": "",
+        "626148334149f1149b5b12ca successMessageText": "The cameras are set up, the signal is coming through. Lightkeeper is happy, which is great news.",
+        "626148334149f1149b5b12ca whileAvailableMessageText": "",
+        "62668b98ddc94657c21a1628": "Place a WI-FI Camera at the yellow bus on the southern bridge approaching the water treatment plant",
+        "62668ba11ed3bb5bcc5bd9ef": "Place a WI-FI Camera at the yellow bulldozer in the south-eastern part of the water treatment plant",
+        "62668ba4aa168e51321d69e0": "Place a WI-FI Camera at the police truck in the western part of the water treatment plant",
+        "62668ba9a4eb80027c4f2e16": "Place a WI-FI Camera at the army truck near the industrial zone in the northern part of the water treatment plant",
+        "63ca9ffa9ca47f0e03035bab": "Place a WI-FI Camera at the yellow bus on the southern bridge approaching the water treatment plant on Lighthouse",
+        "63caa01f36708dc7f80c138b": "Place a WI-FI Camera at the yellow bulldozer in the south-eastern part of the water treatment plant on Lighthouse",
+        "63caa0367b2aee263d0f018c": "Place a WI-FI Camera at the police truck in the western part of the water treatment plant on Lighthouse",
+        "63caa0439ca47f0e03035bac": "Place a WI-FI Camera at the army truck near the industrial zone in the northern part of the water treatment plant on Lighthouse",
+        "626148334149f1149b5b12ca acceptPlayerMessage": "",
+        "626148334149f1149b5b12ca declinePlayerMessage": "",
+        "626148334149f1149b5b12ca completePlayerMessage": ""
+      },
+      "pl": {
+        "626148334149f1149b5b12ca name": "Rekompensata – bezpieczeństwo",
+        "626148334149f1149b5b12ca description": "Żyjemy w trudnych czasach, naprawdę. Mogę pomóc ci odzyskać zaufanie Latarnika. Nie widzę sensu w prowadzeniu konfliktu. A więc chce, by na obwodzie bazy Zbuntowanych umieszczono bezprzewodowe kamery, najwyraźniej w celach bezpieczeństwa. Staraj się trzymać z dala od samej bazy – nie sądzę, żeby Zbuntowani wiedzieli, że zapoznałeś się z ich przyjacielem.",
+        "626148334149f1149b5b12ca failMessageText": "",
+        "626148334149f1149b5b12ca successMessageText": "Kamery są ustawione, sygnał dociera. Latarnik jest zadowolony, co jest świetną wiadomością.",
+        "626148334149f1149b5b12ca whileAvailableMessageText": "",
+        "62668b98ddc94657c21a1628": "Zainstaluj kamerę wi-fi przy żółtym autobusie na południowym moście prowadzącym do oczyszczalni ścieków",
+        "62668ba11ed3bb5bcc5bd9ef": "Zainstaluj kamerę wi-fi przy żółtym spychaczu w południowo-wschodniej części oczyszczalni ścieków",
+        "62668ba4aa168e51321d69e0": "Zainstaluj kamerę wi-fi przy wozie policyjnym w zachodniej części oczyszczalni ścieków",
+        "62668ba9a4eb80027c4f2e16": "Zainstaluj kamerę wi-fi przy ciężarówce wojskowej w pobliżu strefy przemysłowej w północnej części oczyszczalni ścieków",
+        "63ca9ffa9ca47f0e03035bab": "Zainstaluj kamerę wi-fi przy żółtym autobusie na południowym moście prowadzącym do oczyszczalni ścieków",
+        "63caa01f36708dc7f80c138b": "Zainstaluj kamerę wi-fi przy żółtym spychaczu w południowo-wschodniej części oczyszczalni ścieków",
+        "63caa0367b2aee263d0f018c": "Zainstaluj kamerę wi-fi przy wozie policyjnym w zachodniej części oczyszczalni ścieków",
+        "63caa0439ca47f0e03035bac": "Zainstaluj kamerę wi-fi przy ciężarówce wojskowej w pobliżu strefy przemysłowej w północnej części oczyszczalni ścieków",
+        "626148334149f1149b5b12ca acceptPlayerMessage": "",
+        "626148334149f1149b5b12ca declinePlayerMessage": "",
+        "626148334149f1149b5b12ca completePlayerMessage": ""
+      },
+      "po": {
+        "626148334149f1149b5b12ca name": "Faça as pazes - Segurança",
+        "626148334149f1149b5b12ca description": "São tempos difíceis os que vivemos, de fato. Posso ajudá-lo a reconquistar a confiança do Lightkeeper. Não vejo sentido em conflito. Então, ele quer câmeras sem fio colocadas ao redor do perímetro da base Rogue, aparentemente, para fins de segurança. Tente ficar longe da própria base - não acho que os Rogues saibam que você conhece o amigo deles.",
+        "626148334149f1149b5b12ca failMessageText": "",
+        "626148334149f1149b5b12ca successMessageText": "As câmeras estão instaladas, o sinal está passando. Lightkeeper está feliz, o que é uma ótima notícia.",
+        "626148334149f1149b5b12ca whileAvailableMessageText": "",
+        "62668b98ddc94657c21a1628": "Coloque uma câmera WI-FI no ônibus amarelo na ponte sul que se aproxima da estação de tratamento de água",
+        "62668ba11ed3bb5bcc5bd9ef": "Coloque uma câmera WI-FI na escavedeira amarela na parte sudeste da estação de tratamento de água",
+        "62668ba4aa168e51321d69e0": "Coloque uma câmera WI-FI no caminhão da polícia na parte oeste da estação de tratamento de água",
+        "62668ba9a4eb80027c4f2e16": "Coloque uma câmera WI-FI no caminhão do exército perto da zona industrial na parte norte da estação de tratamento de água",
+        "63ca9ffa9ca47f0e03035bab": "Coloque uma câmera WI-FI no ônibus amarelo na ponte sul que se aproxima da estação de tratamento de água",
+        "63caa01f36708dc7f80c138b": "Coloque uma câmera WI-FI na escavedeira amarela na parte sudeste da estação de tratamento de água",
+        "63caa0367b2aee263d0f018c": "Coloque uma câmera WI-FI no caminhão da polícia na parte oeste da estação de tratamento de água",
+        "63caa0439ca47f0e03035bac": "Coloque uma câmera WI-FI no caminhão do exército perto da zona industrial na parte norte da estação de tratamento de água",
+        "626148334149f1149b5b12ca acceptPlayerMessage": "",
+        "626148334149f1149b5b12ca declinePlayerMessage": "",
+        "626148334149f1149b5b12ca completePlayerMessage": ""
+      },
+      "sk": {
+        "626148334149f1149b5b12ca name": "Make Amends - Security",
+        "626148334149f1149b5b12ca description": "These are difficult times we live in, indeed. I can help you regain Lightkeeper's trust. I don't see the point in having a conflict. So, he wants wireless cameras placed around the perimeter of the Rogue base, apparently, for security purposes. Try to stay away from the base itself - I don't think Rogues know that you're acquainted with their friend.",
+        "626148334149f1149b5b12ca failMessageText": "",
+        "626148334149f1149b5b12ca successMessageText": "The cameras are set up, the signal is coming through. Lightkeeper is happy, which is great news.",
+        "626148334149f1149b5b12ca whileAvailableMessageText": "",
+        "62668b98ddc94657c21a1628": "Place a WI-FI Camera at the yellow bus on the southern bridge approaching the water treatment plant",
+        "62668ba11ed3bb5bcc5bd9ef": "Place a WI-FI Camera at the yellow bulldozer in the south-eastern part of the water treatment plant",
+        "62668ba4aa168e51321d69e0": "Place a WI-FI Camera at the police truck in the western part of the water treatment plant",
+        "62668ba9a4eb80027c4f2e16": "Place a WI-FI Camera at the army truck near the industrial zone in the northern part of the water treatment plant",
+        "63ca9ffa9ca47f0e03035bab": "Place a WI-FI Camera at the yellow bus on the southern bridge approaching the water treatment plant on Lighthouse",
+        "63caa01f36708dc7f80c138b": "Place a WI-FI Camera at the yellow bulldozer in the south-eastern part of the water treatment plant on Lighthouse",
+        "63caa0367b2aee263d0f018c": "Place a WI-FI Camera at the police truck in the western part of the water treatment plant on Lighthouse",
+        "63caa0439ca47f0e03035bac": "Place a WI-FI Camera at the army truck near the industrial zone in the northern part of the water treatment plant on Lighthouse",
+        "626148334149f1149b5b12ca acceptPlayerMessage": "",
+        "626148334149f1149b5b12ca declinePlayerMessage": "",
+        "626148334149f1149b5b12ca completePlayerMessage": ""
+      },
+      "es": {
+        "626148334149f1149b5b12ca name": "Arreglar las Cosas - Seguridad",
+        "626148334149f1149b5b12ca description": "Estos son tiempos difíciles, sin duda. Puedo ayudarte a recuperar la confianza de Lightkeeper. No veo el sentido a tener un conflicto. Él quiere que se coloquen cámaras inalámbricas alrededor del perímetro de la base Rogue, aparentemente, por motivos de seguridad. Intenta mantenerte alejado de la base. No creo que los Rogues sepan que conoces a su amigo.",
+        "626148334149f1149b5b12ca failMessageText": "",
+        "626148334149f1149b5b12ca successMessageText": "Las cámaras están instaladas, la señal está llegando. Lightkeeper está feliz, y ésto es una gran noticia para nosotros.",
+        "626148334149f1149b5b12ca whileAvailableMessageText": "",
+        "62668b98ddc94657c21a1628": "Coloca una Cámara WI-FI en el autobús amarillo en el puente sur cerca de la planta de tratamiento de agua",
+        "62668ba11ed3bb5bcc5bd9ef": "Coloca una Cámara WI-FI en la excavadora amarilla en la parte sureste de la planta de tratamiento de agua",
+        "62668ba4aa168e51321d69e0": "Coloca una Cámara WI-FI en el camión de policía en la parte occidental de la planta de tratamiento de agua",
+        "62668ba9a4eb80027c4f2e16": "Coloca una Cámara WI-FI en el camión del ejército cerca de la zona industrial en la parte norte de la planta de tratamiento de agua",
+        "63ca9ffa9ca47f0e03035bab": "Coloca una Cámara WI-FI en el autobús amarillo en el puente sur cerca de la planta de tratamiento de agua en Lighthouse",
+        "63caa01f36708dc7f80c138b": "Coloca una Cámara WI-FI en la excavadora amarilla en la parte sureste de la planta de tratamiento de agua en Lighthouse",
+        "63caa0367b2aee263d0f018c": "Coloca una Cámara WI-FI en el camión de policía en la parte occidental de la planta de tratamiento de agua en Lighthouse",
+        "63caa0439ca47f0e03035bac": "Coloca una Cámara WI-FI en el camión del ejército cerca de la zona industrial en la parte norte de la planta de tratamiento de agua en Lighthouse",
+        "626148334149f1149b5b12ca acceptPlayerMessage": "",
+        "626148334149f1149b5b12ca declinePlayerMessage": "",
+        "626148334149f1149b5b12ca completePlayerMessage": ""
+      },
+      "es-mx": {
+        "626148334149f1149b5b12ca name": "Enmendar las Cosas - Seguridad",
+        "626148334149f1149b5b12ca description": "Sin duda alguna, vivimos en tiempos muy difíciles. Puedo ayudarte a recuperar la confianza de Lightkeeper. No le veo sentido a tener un conflicto. Bueno, él quiere que coloques cámaras inalámbricas alrededor del perímetro de la base Rogue, aparentemente, por motivos de seguridad. Intenta mantenerte alejado de la base; no creo que quieras que los Rogues sepan que conoces a su amigo.",
+        "626148334149f1149b5b12ca failMessageText": "",
+        "626148334149f1149b5b12ca successMessageText": "Las cámaras están instaladas, está llegando la señal. Lightkeeper está feliz, lo cual es una buena noticia.",
+        "626148334149f1149b5b12ca whileAvailableMessageText": "",
+        "62668b98ddc94657c21a1628": "Coloca una Cámara WI-FI en el autobús amarillo del puente sur cerca de la planta de tratamiento de agua",
+        "62668ba11ed3bb5bcc5bd9ef": "Coloca una Cámara WI-FI en la excavadora amarilla en la parte sureste de la planta de tratamiento de agua",
+        "62668ba4aa168e51321d69e0": "Coloca una Cámara WI-FI en el camión de policía en la parte al oeste de la planta de tratamiento de agua",
+        "62668ba9a4eb80027c4f2e16": "Coloca una Cámara WI-FI en el camión del ejército cerca de la zona industrial en la parte norte de la planta de tratamiento de agua",
+        "63ca9ffa9ca47f0e03035bab": "Coloca una Cámara WI-FI en el autobús amarillo del puente sur cerca de la planta de tratamiento de agua en Faro",
+        "63caa01f36708dc7f80c138b": "Coloca una Cámara WI-FI en la excavadora amarilla en la parte sureste de la planta de tratamiento de agua en Faro",
+        "63caa0367b2aee263d0f018c": "Coloca una Cámara WI-FI en el camión de policía en la parte al oeste de la planta de tratamiento de agua en Faro",
+        "63caa0439ca47f0e03035bac": "Coloca una Cámara WI-FI en el camión del ejército cerca de la zona industrial en la parte norte de la planta de tratamiento de agua en Faro",
+        "626148334149f1149b5b12ca acceptPlayerMessage": "",
+        "626148334149f1149b5b12ca declinePlayerMessage": "",
+        "626148334149f1149b5b12ca completePlayerMessage": ""
+      },
+      "tu": {
+        "626148334149f1149b5b12ca name": "Make Amends - Security",
+        "626148334149f1149b5b12ca description": "Gerçekten yaşadığımız zor zamanlar bunlar. Lightkeeper'ın güvenini yeniden kazanmana yardım edebilirim. Çatışma yaşamanın anlamını göremiyorum. Bu yüzden, görünüşe göre güvenlik amacıyla Rogue üssünün çevresine kablosuz kameralar yerleştirilmesini istiyor. Üssün kendisinden uzak durmaya çalışın -\nRogue'ların arkadaşlarıyla tanıştığınızı bildiğini sanmıyorum.",
+        "626148334149f1149b5b12ca failMessageText": "",
+        "626148334149f1149b5b12ca successMessageText": "The cameras are set up, the signal is coming through. Lightkeeper is happy, which is great news.",
+        "626148334149f1149b5b12ca whileAvailableMessageText": "",
+        "62668b98ddc94657c21a1628": "Place a WI-FI Camera at the yellow bus on the southern bridge approaching the water treatment plant",
+        "62668ba11ed3bb5bcc5bd9ef": "Place a WI-FI Camera at the yellow bulldozer in the south-eastern part of the water treatment plant",
+        "62668ba4aa168e51321d69e0": "Place a WI-FI Camera at the police truck in the western part of the water treatment plant",
+        "62668ba9a4eb80027c4f2e16": "Place a WI-FI Camera at the army truck near the industrial zone in the northern part of the water treatment plant",
+        "63ca9ffa9ca47f0e03035bab": "Place a WI-FI Camera at the yellow bus on the southern bridge approaching the water treatment plant on Lighthouse",
+        "63caa01f36708dc7f80c138b": "Place a WI-FI Camera at the yellow bulldozer in the south-eastern part of the water treatment plant on Lighthouse",
+        "63caa0367b2aee263d0f018c": "Place a WI-FI Camera at the police truck in the western part of the water treatment plant on Lighthouse",
+        "63caa0439ca47f0e03035bac": "Place a WI-FI Camera at the army truck near the industrial zone in the northern part of the water treatment plant on Lighthouse",
+        "626148334149f1149b5b12ca acceptPlayerMessage": "",
+        "626148334149f1149b5b12ca declinePlayerMessage": "",
+        "626148334149f1149b5b12ca completePlayerMessage": ""
+      },
+      "ru": {
+        "626148334149f1149b5b12ca name": "Загладить вину. Наблюдение",
+        "626148334149f1149b5b12ca description": "В непростое время мы живем, конечно. Я могу помочь тебе с восстановлением доверия Смотрителя. Враждовать смысла я не вижу. Итак, он требует расставить беспроводные камеры по периметру базы Отступников, видимо, для обеспечения безопасности. Старайся на саму базу не лезть - не думаю, что Отступникам интересно, что ты знаком с их приятелем.",
+        "626148334149f1149b5b12ca failMessageText": "",
+        "626148334149f1149b5b12ca successMessageText": "Камеры расставлены, сигнал идет. Смотритель доволен, и это отличная новость.",
+        "626148334149f1149b5b12ca whileAvailableMessageText": "",
+        "62668b98ddc94657c21a1628": "Установить WI-FI Камеру у желтого автобуса на мосту на юге от водоочистной станции",
+        "62668ba11ed3bb5bcc5bd9ef": "Установить WI-FI Камеру у желтого бульдозера на юго-востоке от водоочистной станции",
+        "62668ba4aa168e51321d69e0": "Установить WI-FI Камеру у полицейского грузовика на западе от водоочистной станции",
+        "62668ba9a4eb80027c4f2e16": "Установить WI-FI Камеру у военного грузовика перед промзоной на севере от водоочистной станции",
+        "63ca9ffa9ca47f0e03035bab": "Установить WI-FI Камеру у желтого автобуса на мосту на юге от водоочистной станции на локации Маяк",
+        "63caa01f36708dc7f80c138b": "Установить WI-FI Камеру у желтого бульдозера на юго-востоке от водоочистной станции на локации Маяк",
+        "63caa0367b2aee263d0f018c": "Установить WI-FI Камеру у полицейского грузовика на западе от водоочистной станции на локации Маяк",
+        "63caa0439ca47f0e03035bac": "Установить WI-FI Камеру у военного грузовика перед промзоной на севере от водоочистной станции на локации Маяк",
+        "626148334149f1149b5b12ca acceptPlayerMessage": "",
+        "626148334149f1149b5b12ca declinePlayerMessage": "",
+        "626148334149f1149b5b12ca completePlayerMessage": ""
+      },
+      "ro": {
+        "626148334149f1149b5b12ca name": "Împăcarea - Supraveghere",
+        "626148334149f1149b5b12ca description": "Trăim vremuri grele. Eu te pot ajuta să-i recapeți încrederea Paznicului de Far. Nu văd de ce ați fi supărați. Mi-a spus că vrea montate camere de supraveghere pe lângă toată baza Rebelilor, din motive de securitate, spune el. Încarcă să păstrezi distanța față de bază, nu cred că Rebelii știu că ești cunoștință cu prietenul lor.",
+        "626148334149f1149b5b12ca failMessageText": "",
+        "626148334149f1149b5b12ca successMessageText": "Camerele sunt instalate și semnalul e bun. Paznicul de Far e mulțumit, asta e o veste bună.",
+        "626148334149f1149b5b12ca whileAvailableMessageText": "",
+        "62668b98ddc94657c21a1628": "Instalează o cameră WI-FI la autobuzul galben de pe podul care duce la stația de epurare",
+        "62668ba11ed3bb5bcc5bd9ef": "Instalează o cameră WI-FI la buldozerul galben în partea de Sud-Est a stației de epurare",
+        "62668ba4aa168e51321d69e0": "Instalează o cameră WI-FI la camionul de poliție din Vestul stației de epurare",
+        "62668ba9a4eb80027c4f2e16": "Instalează o cameră WI-FI la camionul de armată din zona industrială din Nordul stației de epurare",
+        "63ca9ffa9ca47f0e03035bab": "Instalează o cameră WI-FI la autobuzul galben de pe podul care duce la stația de epurare",
+        "63caa01f36708dc7f80c138b": "Instalează o cameră WI-FI la buldozerul galben în partea de Sud-Est a stației de epurare",
+        "63caa0367b2aee263d0f018c": "Instalează o cameră WI-FI la camionul de poliție din Vestul stației de epurare",
+        "63caa0439ca47f0e03035bac": "Instalează o cameră WI-FI la camionul de armată din zona industrială din Nordul stației de epurare",
+        "626148334149f1149b5b12ca acceptPlayerMessage": "",
+        "626148334149f1149b5b12ca declinePlayerMessage": "",
+        "626148334149f1149b5b12ca completePlayerMessage": ""
+      },
+      "vi": {
+        "626148334149f1149b5b12ca name": "Make Amends - Security",
+        "626148334149f1149b5b12ca description": "These are difficult times we live in, indeed. I can help you regain Lightkeeper's trust. I don't see the point in having a conflict. So, he wants wireless cameras placed around the perimeter of the Rogue base, apparently, for security purposes. Try to stay away from the base itself - I don't think Rogues know that you're acquainted with their friend.",
+        "626148334149f1149b5b12ca failMessageText": "",
+        "626148334149f1149b5b12ca successMessageText": "The cameras are set up, the signal is coming through. Lightkeeper is happy, which is great news.",
+        "626148334149f1149b5b12ca whileAvailableMessageText": "",
+        "62668b98ddc94657c21a1628": "Place a WI-FI Camera at the yellow bus on the southern bridge approaching the water treatment plant",
+        "62668ba11ed3bb5bcc5bd9ef": "Place a WI-FI Camera at the yellow bulldozer in the south-eastern part of the water treatment plant",
+        "62668ba4aa168e51321d69e0": "Place a WI-FI Camera at the police truck in the western part of the water treatment plant",
+        "62668ba9a4eb80027c4f2e16": "Place a WI-FI Camera at the army truck near the industrial zone in the northern part of the water treatment plant",
+        "63ca9ffa9ca47f0e03035bab": "Place a WI-FI Camera at the yellow bus on the southern bridge approaching the water treatment plant on Lighthouse",
+        "63caa01f36708dc7f80c138b": "Place a WI-FI Camera at the yellow bulldozer in the south-eastern part of the water treatment plant on Lighthouse",
+        "63caa0367b2aee263d0f018c": "Place a WI-FI Camera at the police truck in the western part of the water treatment plant on Lighthouse",
+        "63caa0439ca47f0e03035bac": "Place a WI-FI Camera at the army truck near the industrial zone in the northern part of the water treatment plant on Lighthouse",
+        "626148334149f1149b5b12ca acceptPlayerMessage": "",
+        "626148334149f1149b5b12ca declinePlayerMessage": "",
+        "626148334149f1149b5b12ca completePlayerMessage": ""
+      },
+      "in": {
+        "626148334149f1149b5b12ca name": "Make Amends - Security",
+        "626148334149f1149b5b12ca description": "These are difficult times we live in, indeed. I can help you regain Lightkeeper's trust. I don't see the point in having a conflict. So, he wants wireless cameras placed around the perimeter of the Rogue base, apparently, for security purposes. Try to stay away from the base itself - I don't think Rogues know that you're acquainted with their friend.",
+        "626148334149f1149b5b12ca failMessageText": "",
+        "626148334149f1149b5b12ca successMessageText": "The cameras are set up, the signal is coming through. Lightkeeper is happy, which is great news.",
+        "626148334149f1149b5b12ca whileAvailableMessageText": "",
+        "62668b98ddc94657c21a1628": "Place a WI-FI Camera at the yellow bus on the southern bridge approaching the water treatment plant",
+        "62668ba11ed3bb5bcc5bd9ef": "Place a WI-FI Camera at the yellow bulldozer in the south-eastern part of the water treatment plant",
+        "62668ba4aa168e51321d69e0": "Place a WI-FI Camera at the police truck in the western part of the water treatment plant",
+        "62668ba9a4eb80027c4f2e16": "Place a WI-FI Camera at the army truck near the industrial zone in the northern part of the water treatment plant",
+        "63ca9ffa9ca47f0e03035bab": "Place a WI-FI Camera at the yellow bus on the southern bridge approaching the water treatment plant on Lighthouse",
+        "63caa01f36708dc7f80c138b": "Place a WI-FI Camera at the yellow bulldozer in the south-eastern part of the water treatment plant on Lighthouse",
+        "63caa0367b2aee263d0f018c": "Place a WI-FI Camera at the police truck in the western part of the water treatment plant on Lighthouse",
+        "63caa0439ca47f0e03035bac": "Place a WI-FI Camera at the army truck near the industrial zone in the northern part of the water treatment plant on Lighthouse",
+        "626148334149f1149b5b12ca acceptPlayerMessage": "",
+        "626148334149f1149b5b12ca declinePlayerMessage": "",
+        "626148334149f1149b5b12ca completePlayerMessage": ""
+      },
+      "th": {
+        "626148334149f1149b5b12ca name": "แก้ไข - ความปลอดภัย",
+        "626148334149f1149b5b12ca description": "พวกเรากำลังเผชิญช่วงเวลาที่ยากลำบากจริงๆ นะ ฉันช่วยคุณได้นะ ฉันได้ช่วยทวงคืนความไว้วางใจจากไลท์คีปเปอร์ ฉันไม่เห็นว่าจะมีอะไรขัดแย้งกันตรงไหนเลย เขาเลยอยากให้ติดตั้งกล้องไร้สายรอบฐานโร้ก เพื่อความปลอดภัย พยายามอย่าเข้าใกล้ฐานนะ ฉันว่าโร้กคงไม่รู้ว่าคุณรู้จักเพื่อนของพวกเขา",
+        "626148334149f1149b5b12ca failMessageText": "",
+        "626148334149f1149b5b12ca successMessageText": "กล้องติดตั้งเรียบร้อยแล้ว สัญญาณกำลังมา ผู้ดูแลประภาคารดีใจมาก ถือเป็นข่าวดีจริงๆ",
+        "626148334149f1149b5b12ca whileAvailableMessageText": "",
+        "62668b98ddc94657c21a1628": "ติดตั้งกล้อง WI-FI ไว้ที่รถบัสสีเหลืองบนสะพานทางใต้ที่เข้าใกล้โรงบำบัดน้ำ",
+        "62668ba11ed3bb5bcc5bd9ef": "ติดตั้งกล้อง WI-FI ที่รถปราบดินสีเหลืองทางทิศตะวันออกเฉียงใต้ของโรงบำบัดน้ำ",
+        "62668ba4aa168e51321d69e0": "ติดตั้งกล้อง WI-FI ที่รถตำรวจบริเวณฝั่งตะวันตกของโรงบำบัดน้ำ",
+        "62668ba9a4eb80027c4f2e16": "ติดตั้งกล้อง WI-FI ไว้ที่รถบรรทุกทหารบริเวณเขตอุตสาหกรรมทางเหนือของโรงบำบัดน้ำ",
+        "63ca9ffa9ca47f0e03035bab": "วางกล้อง WI-FI ไว้ที่รถบัสสีเหลืองบนสะพานทางใต้ที่เข้าใกล้โรงบำบัดน้ำที่ประภาคาร",
+        "63caa01f36708dc7f80c138b": "ติดตั้งกล้อง WI-FI ที่รถปราบดินสีเหลืองทางทิศตะวันออกเฉียงใต้ของโรงบำบัดน้ำที่ประภาคาร",
+        "63caa0367b2aee263d0f018c": "ติดตั้งกล้อง WI-FI ที่รถตำรวจบริเวณฝั่งตะวันตกของโรงบำบัดน้ำที่ประภาคาร",
+        "63caa0439ca47f0e03035bac": "ติดตั้งกล้อง WI-FI ไว้ที่รถบรรทุกทหารใกล้เขตอุตสาหกรรมทางตอนเหนือของโรงบำบัดน้ำบนประภาคาร",
+        "626148334149f1149b5b12ca acceptPlayerMessage": "",
+        "626148334149f1149b5b12ca declinePlayerMessage": "",
+        "626148334149f1149b5b12ca completePlayerMessage": ""
+      }
+    },
+    "notDisplayedQuest": false,
+    "notes": {
+      "Started": null,
+      "Success": null,
+      "Fail": null
+    },
+    "rewardsInfo": [],
+    "tierAccessory": 0
   },
   "5bc4776586f774512d07cf05": {
     "_id": "5bc4776586f774512d07cf05",
@@ -378744,6 +380605,362 @@
     "notDisplayedQuest": false,
     "notes": {
       "Started": "69001c27254c6d34d1014839",
+      "Success": null,
+      "Fail": null
+    },
+    "rewardsInfo": [],
+    "tierAccessory": 0
+  },
+  "6a04fa8fdbe08101c1015160": {
+    "_id": "6a04fa8fdbe08101c1015160",
+    "canShowNotificationsInGame": true,
+    "conditions": {
+      "AvailableForFinish": [
+        {
+          "id": "6a04facd7a5301a153d1baf2",
+          "index": 0,
+          "dynamicLocale": false,
+          "globalQuestCounterId": "",
+          "visibilityConditions": [],
+          "parentId": "",
+          "target": "69bbc4af341ea9456d09f65b",
+          "status": [
+            4
+          ],
+          "availableAfter": 0,
+          "dispersion": 0,
+          "conditionType": "Quest",
+          "props": {
+            "index": 0,
+            "dynamicLocale": false,
+            "visibilityConditions": [],
+            "globalQuestCounterId": "",
+            "parentId": ""
+          },
+          "isFinisher": false
+        },
+        {
+          "id": "6a04fa8fdbe08101c1015162",
+          "index": 1,
+          "compareMethod": ">=",
+          "dynamicLocale": false,
+          "globalQuestCounterId": "",
+          "visibilityConditions": [
+            {
+              "id": "6a04fce2ac20a342b1f7c814",
+              "target": "6a04facd7a5301a153d1baf2",
+              "conditionType": "CompleteCondition"
+            }
+          ],
+          "parentId": "",
+          "target": "6900112a720f1388eef21d4c",
+          "value": 1,
+          "conditionType": "GlobalVariableValue",
+          "props": {
+            "index": 1,
+            "dynamicLocale": false,
+            "visibilityConditions": [
+              {
+                "id": "6a04fce2ac20a342b1f7c814",
+                "target": "6a04facd7a5301a153d1baf2",
+                "conditionType": "CompleteCondition"
+              }
+            ],
+            "globalQuestCounterId": "",
+            "parentId": ""
+          },
+          "showCounter": false
+        }
+      ],
+      "AvailableForStart": [
+        {
+          "id": "67dc004c266cb5b824199086",
+          "index": 0,
+          "dynamicLocale": false,
+          "globalQuestCounterId": "",
+          "visibilityConditions": [],
+          "parentId": "",
+          "target": "67b892b4884d39aaea04ef26",
+          "status": [
+            4
+          ],
+          "availableAfter": 0,
+          "dispersion": 0,
+          "conditionType": "Quest",
+          "props": {
+            "index": 0,
+            "dynamicLocale": false,
+            "visibilityConditions": [],
+            "globalQuestCounterId": "",
+            "parentId": ""
+          },
+          "isFinisher": false
+        },
+        {
+          "id": "6a04f919f5a754c44c59b9fe",
+          "index": 1,
+          "compareMethod": "==",
+          "dynamicLocale": false,
+          "globalQuestCounterId": "",
+          "visibilityConditions": [],
+          "parentId": "",
+          "target": "6a04f439a20c93e80120d5c9",
+          "value": 3,
+          "conditionType": "GlobalVariableValue",
+          "props": {
+            "index": 1,
+            "dynamicLocale": false,
+            "visibilityConditions": [],
+            "globalQuestCounterId": "",
+            "parentId": ""
+          },
+          "showCounter": false
+        }
+      ],
+      "Fail": [],
+      "AutoStart": []
+    },
+    "description": "6a04fa8fdbe08101c1015160 description",
+    "failMessageText": "6a04fa8fdbe08101c1015160 failMessageText",
+    "name": "6a04fa8fdbe08101c1015160 name",
+    "note": "6a04fa8fdbe08101c1015160 note",
+    "traderId": "5a7c2eca46aef81a7ca2145d",
+    "location": "any",
+    "image": "/files/quest/icon/default.jpg",
+    "type": "Completion",
+    "isStoryQuest": true,
+    "isKey": false,
+    "restartable": false,
+    "instantComplete": true,
+    "secretQuest": false,
+    "startedMessageText": "6a04fa8fdbe08101c1015160 startedMessageText",
+    "successMessageText": "6a04fa8fdbe08101c1015160 successMessageText",
+    "acceptPlayerMessage": "6a04fa8fdbe08101c1015160 acceptPlayerMessage",
+    "acceptanceAndFinishingSource": "eft",
+    "declinePlayerMessage": "6a04fa8fdbe08101c1015160 declinePlayerMessage",
+    "completePlayerMessage": "6a04fa8fdbe08101c1015160 completePlayerMessage",
+    "rewards": {
+      "Started": [],
+      "Success": [],
+      "Fail": []
+    },
+    "status": 0,
+    "changeQuestMessageText": "6a04fa8fdbe08101c1015160 changeQuestMessageText",
+    "side": "Pmc",
+    "progressSource": "eft",
+    "rankingModes": [],
+    "gameModes": [],
+    "arenaLocations": [],
+    "dialogueId": "68e7cf97dfb041ba9ce6f527",
+    "icon": "",
+    "inBufferZoneOnly": false,
+    "localization": {
+      "ch": {
+        "6a04fa8fdbe08101c1015160 name": "",
+        "6a04fa8fdbe08101c1015160 description": "",
+        "6a04fa8fdbe08101c1015160 failMessageText": "",
+        "6a04fa8fdbe08101c1015160 successMessageText": "",
+        "6a04fa8fdbe08101c1015160 whileAvailableMessageText": "",
+        "6a04fa8fdbe08101c1015160 acceptPlayerMessage": "",
+        "6a04fa8fdbe08101c1015160 declinePlayerMessage": "",
+        "6a04fa8fdbe08101c1015160 completePlayerMessage": ""
+      },
+      "cz": {
+        "6a04fa8fdbe08101c1015160 name": "",
+        "6a04fa8fdbe08101c1015160 description": "",
+        "6a04fa8fdbe08101c1015160 failMessageText": "",
+        "6a04fa8fdbe08101c1015160 successMessageText": "",
+        "6a04fa8fdbe08101c1015160 whileAvailableMessageText": "",
+        "6a04fa8fdbe08101c1015160 acceptPlayerMessage": "",
+        "6a04fa8fdbe08101c1015160 declinePlayerMessage": "",
+        "6a04fa8fdbe08101c1015160 completePlayerMessage": ""
+      },
+      "en": {
+        "6a04fa8fdbe08101c1015160 name": "",
+        "6a04fa8fdbe08101c1015160 description": "",
+        "6a04fa8fdbe08101c1015160 failMessageText": "",
+        "6a04fa8fdbe08101c1015160 successMessageText": "",
+        "6a04fa8fdbe08101c1015160 whileAvailableMessageText": "",
+        "6a04fa8fdbe08101c1015160 acceptPlayerMessage": "",
+        "6a04fa8fdbe08101c1015160 declinePlayerMessage": "",
+        "6a04fa8fdbe08101c1015160 completePlayerMessage": ""
+      },
+      "fr": {
+        "6a04fa8fdbe08101c1015160 name": "",
+        "6a04fa8fdbe08101c1015160 description": "",
+        "6a04fa8fdbe08101c1015160 failMessageText": "",
+        "6a04fa8fdbe08101c1015160 successMessageText": "",
+        "6a04fa8fdbe08101c1015160 whileAvailableMessageText": "",
+        "6a04fa8fdbe08101c1015160 acceptPlayerMessage": "",
+        "6a04fa8fdbe08101c1015160 declinePlayerMessage": "",
+        "6a04fa8fdbe08101c1015160 completePlayerMessage": ""
+      },
+      "ge": {
+        "6a04fa8fdbe08101c1015160 name": "",
+        "6a04fa8fdbe08101c1015160 description": "",
+        "6a04fa8fdbe08101c1015160 failMessageText": "",
+        "6a04fa8fdbe08101c1015160 successMessageText": "",
+        "6a04fa8fdbe08101c1015160 whileAvailableMessageText": "",
+        "6a04fa8fdbe08101c1015160 acceptPlayerMessage": "",
+        "6a04fa8fdbe08101c1015160 declinePlayerMessage": "",
+        "6a04fa8fdbe08101c1015160 completePlayerMessage": ""
+      },
+      "hu": {
+        "6a04fa8fdbe08101c1015160 name": "",
+        "6a04fa8fdbe08101c1015160 description": "",
+        "6a04fa8fdbe08101c1015160 failMessageText": "",
+        "6a04fa8fdbe08101c1015160 successMessageText": "",
+        "6a04fa8fdbe08101c1015160 whileAvailableMessageText": "",
+        "6a04fa8fdbe08101c1015160 acceptPlayerMessage": "",
+        "6a04fa8fdbe08101c1015160 declinePlayerMessage": "",
+        "6a04fa8fdbe08101c1015160 completePlayerMessage": ""
+      },
+      "it": {
+        "6a04fa8fdbe08101c1015160 name": "",
+        "6a04fa8fdbe08101c1015160 description": "",
+        "6a04fa8fdbe08101c1015160 failMessageText": "",
+        "6a04fa8fdbe08101c1015160 successMessageText": "",
+        "6a04fa8fdbe08101c1015160 whileAvailableMessageText": "",
+        "6a04fa8fdbe08101c1015160 acceptPlayerMessage": "",
+        "6a04fa8fdbe08101c1015160 declinePlayerMessage": "",
+        "6a04fa8fdbe08101c1015160 completePlayerMessage": ""
+      },
+      "jp": {
+        "6a04fa8fdbe08101c1015160 name": "",
+        "6a04fa8fdbe08101c1015160 description": "",
+        "6a04fa8fdbe08101c1015160 failMessageText": "",
+        "6a04fa8fdbe08101c1015160 successMessageText": "",
+        "6a04fa8fdbe08101c1015160 whileAvailableMessageText": "",
+        "6a04fa8fdbe08101c1015160 acceptPlayerMessage": "",
+        "6a04fa8fdbe08101c1015160 declinePlayerMessage": "",
+        "6a04fa8fdbe08101c1015160 completePlayerMessage": ""
+      },
+      "kr": {
+        "6a04fa8fdbe08101c1015160 name": "",
+        "6a04fa8fdbe08101c1015160 description": "",
+        "6a04fa8fdbe08101c1015160 failMessageText": "",
+        "6a04fa8fdbe08101c1015160 successMessageText": "",
+        "6a04fa8fdbe08101c1015160 whileAvailableMessageText": "",
+        "6a04fa8fdbe08101c1015160 acceptPlayerMessage": "",
+        "6a04fa8fdbe08101c1015160 declinePlayerMessage": "",
+        "6a04fa8fdbe08101c1015160 completePlayerMessage": ""
+      },
+      "pl": {
+        "6a04fa8fdbe08101c1015160 name": "",
+        "6a04fa8fdbe08101c1015160 description": "",
+        "6a04fa8fdbe08101c1015160 failMessageText": "",
+        "6a04fa8fdbe08101c1015160 successMessageText": "",
+        "6a04fa8fdbe08101c1015160 whileAvailableMessageText": "",
+        "6a04fa8fdbe08101c1015160 acceptPlayerMessage": "",
+        "6a04fa8fdbe08101c1015160 declinePlayerMessage": "",
+        "6a04fa8fdbe08101c1015160 completePlayerMessage": ""
+      },
+      "po": {
+        "6a04fa8fdbe08101c1015160 name": "",
+        "6a04fa8fdbe08101c1015160 description": "",
+        "6a04fa8fdbe08101c1015160 failMessageText": "",
+        "6a04fa8fdbe08101c1015160 successMessageText": "",
+        "6a04fa8fdbe08101c1015160 whileAvailableMessageText": "",
+        "6a04fa8fdbe08101c1015160 acceptPlayerMessage": "",
+        "6a04fa8fdbe08101c1015160 declinePlayerMessage": "",
+        "6a04fa8fdbe08101c1015160 completePlayerMessage": ""
+      },
+      "sk": {
+        "6a04fa8fdbe08101c1015160 name": "",
+        "6a04fa8fdbe08101c1015160 description": "",
+        "6a04fa8fdbe08101c1015160 failMessageText": "",
+        "6a04fa8fdbe08101c1015160 successMessageText": "",
+        "6a04fa8fdbe08101c1015160 whileAvailableMessageText": "",
+        "6a04fa8fdbe08101c1015160 acceptPlayerMessage": "",
+        "6a04fa8fdbe08101c1015160 declinePlayerMessage": "",
+        "6a04fa8fdbe08101c1015160 completePlayerMessage": ""
+      },
+      "es": {
+        "6a04fa8fdbe08101c1015160 name": "",
+        "6a04fa8fdbe08101c1015160 description": "",
+        "6a04fa8fdbe08101c1015160 failMessageText": "",
+        "6a04fa8fdbe08101c1015160 successMessageText": "",
+        "6a04fa8fdbe08101c1015160 whileAvailableMessageText": "",
+        "6a04fa8fdbe08101c1015160 acceptPlayerMessage": "",
+        "6a04fa8fdbe08101c1015160 declinePlayerMessage": "",
+        "6a04fa8fdbe08101c1015160 completePlayerMessage": ""
+      },
+      "es-mx": {
+        "6a04fa8fdbe08101c1015160 name": "",
+        "6a04fa8fdbe08101c1015160 description": "",
+        "6a04fa8fdbe08101c1015160 failMessageText": "",
+        "6a04fa8fdbe08101c1015160 successMessageText": "",
+        "6a04fa8fdbe08101c1015160 whileAvailableMessageText": "",
+        "6a04fa8fdbe08101c1015160 acceptPlayerMessage": "",
+        "6a04fa8fdbe08101c1015160 declinePlayerMessage": "",
+        "6a04fa8fdbe08101c1015160 completePlayerMessage": ""
+      },
+      "tu": {
+        "6a04fa8fdbe08101c1015160 name": "",
+        "6a04fa8fdbe08101c1015160 description": "",
+        "6a04fa8fdbe08101c1015160 failMessageText": "",
+        "6a04fa8fdbe08101c1015160 successMessageText": "",
+        "6a04fa8fdbe08101c1015160 whileAvailableMessageText": "",
+        "6a04fa8fdbe08101c1015160 acceptPlayerMessage": "",
+        "6a04fa8fdbe08101c1015160 declinePlayerMessage": "",
+        "6a04fa8fdbe08101c1015160 completePlayerMessage": ""
+      },
+      "ru": {
+        "6a04fa8fdbe08101c1015160 name": "",
+        "6a04fa8fdbe08101c1015160 description": "",
+        "6a04fa8fdbe08101c1015160 failMessageText": "",
+        "6a04fa8fdbe08101c1015160 successMessageText": "",
+        "6a04fa8fdbe08101c1015160 whileAvailableMessageText": "",
+        "6a04fa8fdbe08101c1015162": "Поговорить с Механиком",
+        "6a04facd7a5301a153d1baf2": "Заложить устройство взлома в серверной на локации Лаборатория",
+        "6a04fa8fdbe08101c1015160 acceptPlayerMessage": "",
+        "6a04fa8fdbe08101c1015160 declinePlayerMessage": "",
+        "6a04fa8fdbe08101c1015160 completePlayerMessage": ""
+      },
+      "ro": {
+        "6a04fa8fdbe08101c1015160 name": "",
+        "6a04fa8fdbe08101c1015160 description": "",
+        "6a04fa8fdbe08101c1015160 failMessageText": "",
+        "6a04fa8fdbe08101c1015160 successMessageText": "",
+        "6a04fa8fdbe08101c1015160 whileAvailableMessageText": "",
+        "6a04fa8fdbe08101c1015160 acceptPlayerMessage": "",
+        "6a04fa8fdbe08101c1015160 declinePlayerMessage": "",
+        "6a04fa8fdbe08101c1015160 completePlayerMessage": ""
+      },
+      "vi": {
+        "6a04fa8fdbe08101c1015160 name": "",
+        "6a04fa8fdbe08101c1015160 description": "",
+        "6a04fa8fdbe08101c1015160 failMessageText": "",
+        "6a04fa8fdbe08101c1015160 successMessageText": "",
+        "6a04fa8fdbe08101c1015160 whileAvailableMessageText": "",
+        "6a04fa8fdbe08101c1015160 acceptPlayerMessage": "",
+        "6a04fa8fdbe08101c1015160 declinePlayerMessage": "",
+        "6a04fa8fdbe08101c1015160 completePlayerMessage": ""
+      },
+      "in": {
+        "6a04fa8fdbe08101c1015160 name": "",
+        "6a04fa8fdbe08101c1015160 description": "",
+        "6a04fa8fdbe08101c1015160 failMessageText": "",
+        "6a04fa8fdbe08101c1015160 successMessageText": "",
+        "6a04fa8fdbe08101c1015160 whileAvailableMessageText": "",
+        "6a04fa8fdbe08101c1015160 acceptPlayerMessage": "",
+        "6a04fa8fdbe08101c1015160 declinePlayerMessage": "",
+        "6a04fa8fdbe08101c1015160 completePlayerMessage": ""
+      },
+      "th": {
+        "6a04fa8fdbe08101c1015160 name": "",
+        "6a04fa8fdbe08101c1015160 description": "",
+        "6a04fa8fdbe08101c1015160 failMessageText": "",
+        "6a04fa8fdbe08101c1015160 successMessageText": "",
+        "6a04fa8fdbe08101c1015160 whileAvailableMessageText": "",
+        "6a04fa8fdbe08101c1015160 acceptPlayerMessage": "",
+        "6a04fa8fdbe08101c1015160 declinePlayerMessage": "",
+        "6a04fa8fdbe08101c1015160 completePlayerMessage": ""
+      }
+    },
+    "notDisplayedQuest": false,
+    "notes": {
+      "Started": null,
       "Success": null,
       "Fail": null
     },
@@ -448428,6 +450645,752 @@
         "69baba34790f8452d305ae08 acceptPlayerMessage": "",
         "69baba34790f8452d305ae08 declinePlayerMessage": "",
         "69baba34790f8452d305ae08 completePlayerMessage": ""
+      }
+    },
+    "notDisplayedQuest": false,
+    "notes": {
+      "Started": null,
+      "Success": null,
+      "Fail": null
+    },
+    "rewardsInfo": [],
+    "tierAccessory": 0
+  },
+  "69bbc4af341ea9456d09f65b": {
+    "_id": "69bbc4af341ea9456d09f65b",
+    "canShowNotificationsInGame": true,
+    "conditions": {
+      "AvailableForFinish": [
+        {
+          "id": "69bbc4af341ea9456d09f65d",
+          "index": 0,
+          "dynamicLocale": false,
+          "globalQuestCounterId": "",
+          "visibilityConditions": [],
+          "parentId": "",
+          "target": [
+            "68e63a53371639e1e4004b6e"
+          ],
+          "value": 1,
+          "onlyFoundInRaid": false,
+          "dogtagLevel": 0,
+          "maxDurability": 100,
+          "minDurability": 0,
+          "plantTime": 60,
+          "isEncoded": false,
+          "conditionType": "LeaveItemAtLocation",
+          "props": {
+            "index": 0,
+            "dynamicLocale": false,
+            "visibilityConditions": [],
+            "globalQuestCounterId": "",
+            "parentId": ""
+          },
+          "zoneIds": [
+            "Story_blue_fire_3_place"
+          ]
+        }
+      ],
+      "AvailableForStart": [
+        {
+          "id": "67dc004c266cb5b824199086",
+          "index": 0,
+          "dynamicLocale": false,
+          "globalQuestCounterId": "",
+          "visibilityConditions": [],
+          "parentId": "",
+          "target": "69baba34790f8452d305ae08",
+          "status": [
+            4
+          ],
+          "availableAfter": 0,
+          "dispersion": 0,
+          "conditionType": "Quest",
+          "props": {
+            "index": 0,
+            "dynamicLocale": false,
+            "visibilityConditions": [],
+            "globalQuestCounterId": "",
+            "parentId": ""
+          },
+          "isFinisher": false
+        },
+        {
+          "id": "69bbc4e662adb683bd25067c",
+          "index": 1,
+          "compareMethod": "==",
+          "dynamicLocale": false,
+          "globalQuestCounterId": "",
+          "visibilityConditions": [],
+          "parentId": "",
+          "target": "69bbb8deed658cb297b6e78c",
+          "value": 2,
+          "conditionType": "GlobalVariableValue",
+          "props": {
+            "index": 1,
+            "dynamicLocale": false,
+            "visibilityConditions": [],
+            "globalQuestCounterId": "",
+            "parentId": ""
+          },
+          "showCounter": false
+        }
+      ],
+      "Fail": [],
+      "AutoStart": []
+    },
+    "description": "69bbc4af341ea9456d09f65b description",
+    "failMessageText": "69bbc4af341ea9456d09f65b failMessageText",
+    "name": "69bbc4af341ea9456d09f65b name",
+    "note": "69bbc4af341ea9456d09f65b note",
+    "traderId": "5a7c2eca46aef81a7ca2145d",
+    "location": "any",
+    "image": "/files/quest/icon/default.jpg",
+    "type": "Completion",
+    "isStoryQuest": true,
+    "isKey": false,
+    "restartable": false,
+    "instantComplete": true,
+    "secretQuest": false,
+    "startedMessageText": "69bbc4af341ea9456d09f65b startedMessageText",
+    "successMessageText": "69bbc4af341ea9456d09f65b successMessageText",
+    "acceptPlayerMessage": "69bbc4af341ea9456d09f65b acceptPlayerMessage",
+    "acceptanceAndFinishingSource": "eft",
+    "declinePlayerMessage": "69bbc4af341ea9456d09f65b declinePlayerMessage",
+    "completePlayerMessage": "69bbc4af341ea9456d09f65b completePlayerMessage",
+    "rewards": {
+      "Started": [
+        {
+          "id": "69fd0b2223312ce7d3d2438c",
+          "type": "AssortmentUnlock",
+          "target": "16b7aefd11baa4990dd4617d",
+          "items": [
+            {
+              "_id": "16b7aefd11baa4990dd4617d",
+              "_tpl": "68e63a53371639e1e4004b6e"
+            }
+          ],
+          "loyaltyLevel": 1,
+          "traderId": "5a7c2eca46aef81a7ca2145d",
+          "unknown": false,
+          "gameMode": [
+            "regular",
+            "pve",
+            "pvp-season"
+          ],
+          "availableInGameEditions": [],
+          "illustrationConfig": {
+            "image": "",
+            "bigImage": "",
+            "isBigImage": false
+          },
+          "isHidden": false,
+          "isImportant": false
+        },
+        {
+          "value": 1,
+          "id": "6a107ffb1ceff888d186026c",
+          "type": "Item",
+          "target": "bf7029be47167eb8f417bed5",
+          "items": [
+            {
+              "_id": "bf7029be47167eb8f417bed5",
+              "_tpl": "68e63a53371639e1e4004b6e",
+              "upd": {
+                "StackObjectsCount": 1
+              }
+            }
+          ],
+          "isEncoded": false,
+          "unknown": false,
+          "findInRaid": false,
+          "gameMode": [
+            "regular",
+            "pve",
+            "pvp-season"
+          ],
+          "availableInGameEditions": [],
+          "illustrationConfig": {
+            "image": "",
+            "bigImage": "",
+            "isBigImage": false
+          },
+          "isHidden": false,
+          "isImportant": false,
+          "isDeliverByMail": true
+        }
+      ],
+      "Success": [],
+      "Fail": []
+    },
+    "status": 0,
+    "changeQuestMessageText": "69bbc4af341ea9456d09f65b changeQuestMessageText",
+    "side": "Pmc",
+    "progressSource": "eft",
+    "rankingModes": [],
+    "gameModes": [],
+    "arenaLocations": [],
+    "icon": "",
+    "inBufferZoneOnly": false,
+    "localization": {
+      "ch": {
+        "69bbc4af341ea9456d09f65b name": "",
+        "69bbc4af341ea9456d09f65b description": "",
+        "69bbc4af341ea9456d09f65b failMessageText": "",
+        "69bbc4af341ea9456d09f65b successMessageText": "",
+        "69bbc4af341ea9456d09f65b whileAvailableMessageText": "",
+        "69bbc4af341ea9456d09f65d": "将黑客入侵装置安放在实验室的机房内",
+        "69bbc4af341ea9456d09f65b acceptPlayerMessage": "",
+        "69bbc4af341ea9456d09f65b declinePlayerMessage": "",
+        "69bbc4af341ea9456d09f65b completePlayerMessage": "",
+        "69e72d7495e1c3facb0cac97 questNoteText": "Mechanic 说，TerraGroup 实验室的数据库里肯定有我要的那个集团分部区域代码。\n\n为了想办法把代码提取出来，我得先去实验室机房里探路，替 Mechanic 建立远程连接才行。"
+      },
+      "cz": {
+        "69bbc4af341ea9456d09f65b name": "",
+        "69bbc4af341ea9456d09f65b description": "",
+        "69bbc4af341ea9456d09f65b failMessageText": "",
+        "69bbc4af341ea9456d09f65b successMessageText": "",
+        "69bbc4af341ea9456d09f65b whileAvailableMessageText": "",
+        "69bbc4af341ea9456d09f65d": "Umístit hackovací zařízení v serverovně v The Lab",
+        "69bbc4af341ea9456d09f65b acceptPlayerMessage": "",
+        "69bbc4af341ea9456d09f65b declinePlayerMessage": "",
+        "69bbc4af341ea9456d09f65b completePlayerMessage": "",
+        "69e72d7495e1c3facb0cac97 questNoteText": "Mechanik říkal, že regionální kód jednotky by měl být rozhodně uložený někde v databázi laboratoře TerraGroup.\n\nAbych ho získal, musím zajistit vzdálený přístup do serverovny laboratoře a pak se vrátit k Mechanikovi."
+      },
+      "en": {
+        "69bbc4af341ea9456d09f65b name": "",
+        "69bbc4af341ea9456d09f65b description": "",
+        "69bbc4af341ea9456d09f65b failMessageText": "",
+        "69bbc4af341ea9456d09f65b successMessageText": "",
+        "69bbc4af341ea9456d09f65b whileAvailableMessageText": "",
+        "69bbc4af341ea9456d09f65d": "Plant the hacking device in the server room in The Lab",
+        "69bbc4af341ea9456d09f65b acceptPlayerMessage": "",
+        "69bbc4af341ea9456d09f65b declinePlayerMessage": "",
+        "69bbc4af341ea9456d09f65b completePlayerMessage": "",
+        "69e72d7495e1c3facb0cac97 questNoteText": "Mechanic said the regional unit code should definitely be stored somewhere in TerraGroup’s laboratory database.\n\nTo extract it, I need to provide remote access to the lab’s server room, then return to Mechanic."
+      },
+      "fr": {
+        "69bbc4af341ea9456d09f65b name": "",
+        "69bbc4af341ea9456d09f65b description": "",
+        "69bbc4af341ea9456d09f65b failMessageText": "",
+        "69bbc4af341ea9456d09f65b successMessageText": "",
+        "69bbc4af341ea9456d09f65b whileAvailableMessageText": "",
+        "69bbc4af341ea9456d09f65d": "Plant the hacking device in the server room in The Lab",
+        "69bbc4af341ea9456d09f65b acceptPlayerMessage": "",
+        "69bbc4af341ea9456d09f65b declinePlayerMessage": "",
+        "69bbc4af341ea9456d09f65b completePlayerMessage": "",
+        "69e72d7495e1c3facb0cac97 questNoteText": "Mechanic said the regional unit code should definitely be stored somewhere in TerraGroup’s laboratory database.\n\nTo extract it, I need to provide remote access to the lab’s server room, then return to Mechanic."
+      },
+      "ge": {
+        "69bbc4af341ea9456d09f65b name": "",
+        "69bbc4af341ea9456d09f65b description": "",
+        "69bbc4af341ea9456d09f65b failMessageText": "",
+        "69bbc4af341ea9456d09f65b successMessageText": "",
+        "69bbc4af341ea9456d09f65b whileAvailableMessageText": "",
+        "69bbc4af341ea9456d09f65d": "Plant the hacking device in the server room in The Lab",
+        "69bbc4af341ea9456d09f65b acceptPlayerMessage": "",
+        "69bbc4af341ea9456d09f65b declinePlayerMessage": "",
+        "69bbc4af341ea9456d09f65b completePlayerMessage": "",
+        "69e72d7495e1c3facb0cac97 questNoteText": "Mechanic said the regional unit code should definitely be stored somewhere in TerraGroup’s laboratory database.\n\nTo extract it, I need to provide remote access to the lab’s server room, then return to Mechanic."
+      },
+      "hu": {
+        "69bbc4af341ea9456d09f65b name": "",
+        "69bbc4af341ea9456d09f65b description": "",
+        "69bbc4af341ea9456d09f65b failMessageText": "",
+        "69bbc4af341ea9456d09f65b successMessageText": "",
+        "69bbc4af341ea9456d09f65b whileAvailableMessageText": "",
+        "69bbc4af341ea9456d09f65d": "Plant the hacking device in the server room in The Lab",
+        "69bbc4af341ea9456d09f65b acceptPlayerMessage": "",
+        "69bbc4af341ea9456d09f65b declinePlayerMessage": "",
+        "69bbc4af341ea9456d09f65b completePlayerMessage": "",
+        "69e72d7495e1c3facb0cac97 questNoteText": "Mechanic said the regional unit code should definitely be stored somewhere in TerraGroup’s laboratory database.\n\nTo extract it, I need to provide remote access to the lab’s server room, then return to Mechanic."
+      },
+      "it": {
+        "69bbc4af341ea9456d09f65b name": "",
+        "69bbc4af341ea9456d09f65b description": "",
+        "69bbc4af341ea9456d09f65b failMessageText": "",
+        "69bbc4af341ea9456d09f65b successMessageText": "",
+        "69bbc4af341ea9456d09f65b whileAvailableMessageText": "",
+        "69bbc4af341ea9456d09f65d": "Piazza il dispositivo di hacking nella sala server di The Lab",
+        "69bbc4af341ea9456d09f65b acceptPlayerMessage": "",
+        "69bbc4af341ea9456d09f65b declinePlayerMessage": "",
+        "69bbc4af341ea9456d09f65b completePlayerMessage": "",
+        "69e72d7495e1c3facb0cac97 questNoteText": "Mechanic ha detto che il codice dell'unità regionale dovrebbe sicuramente essere archiviato da qualche parte nel database del laboratorio di TerraGroup.\n\nPer estrarlo, devo ottenere l'accesso remoto alla sala server del laboratorio, per poi tornare da Mechanic."
+      },
+      "jp": {
+        "69bbc4af341ea9456d09f65b name": "",
+        "69bbc4af341ea9456d09f65b description": "",
+        "69bbc4af341ea9456d09f65b failMessageText": "",
+        "69bbc4af341ea9456d09f65b successMessageText": "",
+        "69bbc4af341ea9456d09f65b whileAvailableMessageText": "",
+        "69bbc4af341ea9456d09f65d": "Plant the hacking device in the server room in The Lab",
+        "69bbc4af341ea9456d09f65b acceptPlayerMessage": "",
+        "69bbc4af341ea9456d09f65b declinePlayerMessage": "",
+        "69bbc4af341ea9456d09f65b completePlayerMessage": "",
+        "69e72d7495e1c3facb0cac97 questNoteText": "Mechanic said the regional unit code should definitely be stored somewhere in TerraGroup’s laboratory database.\n\nTo extract it, I need to provide remote access to the lab’s server room, then return to Mechanic."
+      },
+      "kr": {
+        "69bbc4af341ea9456d09f65b name": "",
+        "69bbc4af341ea9456d09f65b description": "",
+        "69bbc4af341ea9456d09f65b failMessageText": "",
+        "69bbc4af341ea9456d09f65b successMessageText": "",
+        "69bbc4af341ea9456d09f65b whileAvailableMessageText": "",
+        "69bbc4af341ea9456d09f65d": "연구소에 해킹 장치 설치하기",
+        "69bbc4af341ea9456d09f65b acceptPlayerMessage": "",
+        "69bbc4af341ea9456d09f65b declinePlayerMessage": "",
+        "69bbc4af341ea9456d09f65b completePlayerMessage": "",
+        "69e72d7495e1c3facb0cac97 questNoteText": "메카닉은 그 지역 번호가 테라그룹 연구소의 데이터베이스에 남아있을 것이라고 말했다. \n\n그걸 알아내기 위해선, 연구소의 서버실과 원격으로 접속할 수 있는 환경을 구축한 뒤에 메카닉한테 돌아가야 할 것 같다."
+      },
+      "pl": {
+        "69bbc4af341ea9456d09f65b name": "",
+        "69bbc4af341ea9456d09f65b description": "",
+        "69bbc4af341ea9456d09f65b failMessageText": "",
+        "69bbc4af341ea9456d09f65b successMessageText": "",
+        "69bbc4af341ea9456d09f65b whileAvailableMessageText": "",
+        "69bbc4af341ea9456d09f65d": "Plant the hacking device in the server room in The Lab",
+        "69bbc4af341ea9456d09f65b acceptPlayerMessage": "",
+        "69bbc4af341ea9456d09f65b declinePlayerMessage": "",
+        "69bbc4af341ea9456d09f65b completePlayerMessage": "",
+        "69e72d7495e1c3facb0cac97 questNoteText": "Mechanic said the regional unit code should definitely be stored somewhere in TerraGroup’s laboratory database.\n\nTo extract it, I need to provide remote access to the lab’s server room, then return to Mechanic."
+      },
+      "po": {
+        "69bbc4af341ea9456d09f65b name": "",
+        "69bbc4af341ea9456d09f65b description": "",
+        "69bbc4af341ea9456d09f65b failMessageText": "",
+        "69bbc4af341ea9456d09f65b successMessageText": "",
+        "69bbc4af341ea9456d09f65b whileAvailableMessageText": "",
+        "69bbc4af341ea9456d09f65d": "Instale o dispositivo de hacking na sala de servidores em The Lab",
+        "69bbc4af341ea9456d09f65b acceptPlayerMessage": "",
+        "69bbc4af341ea9456d09f65b declinePlayerMessage": "",
+        "69bbc4af341ea9456d09f65b completePlayerMessage": "",
+        "69e72d7495e1c3facb0cac97 questNoteText": "Mechanic disse que o código da unidade regional definitivamente deve estar armazenado em algum lugar no banco de dados do laboratório da TerraGroup. \n\nPara extraí-lo, preciso fornecer acesso remoto à sala de servidores do laboratório e depois voltar a Mechanic."
+      },
+      "sk": {
+        "69bbc4af341ea9456d09f65b name": "",
+        "69bbc4af341ea9456d09f65b description": "",
+        "69bbc4af341ea9456d09f65b failMessageText": "",
+        "69bbc4af341ea9456d09f65b successMessageText": "",
+        "69bbc4af341ea9456d09f65b whileAvailableMessageText": "",
+        "69bbc4af341ea9456d09f65d": "Plant the hacking device in the server room in The Lab",
+        "69bbc4af341ea9456d09f65b acceptPlayerMessage": "",
+        "69bbc4af341ea9456d09f65b declinePlayerMessage": "",
+        "69bbc4af341ea9456d09f65b completePlayerMessage": "",
+        "69e72d7495e1c3facb0cac97 questNoteText": "Mechanic said the regional unit code should definitely be stored somewhere in TerraGroup’s laboratory database.\n\nTo extract it, I need to provide remote access to the lab’s server room, then return to Mechanic."
+      },
+      "es": {
+        "69bbc4af341ea9456d09f65b name": "",
+        "69bbc4af341ea9456d09f65b description": "",
+        "69bbc4af341ea9456d09f65b failMessageText": "",
+        "69bbc4af341ea9456d09f65b successMessageText": "",
+        "69bbc4af341ea9456d09f65b whileAvailableMessageText": "",
+        "69bbc4af341ea9456d09f65d": "Coloca el dispositivo de hackeo en la sala de servidores de The Lab",
+        "69bbc4af341ea9456d09f65b acceptPlayerMessage": "",
+        "69bbc4af341ea9456d09f65b declinePlayerMessage": "",
+        "69bbc4af341ea9456d09f65b completePlayerMessage": "",
+        "69e72d7495e1c3facb0cac97 questNoteText": "Mechanic dijo que el código de la unidad regional debería estar guardado sin duda en algún lugar de la base de datos del laboratorio de TerraGroup.\n\nPara obtenerlo, debo proporcionarle acceso remoto a la sala de servidores del laboratorio y luego regresar con Mechanic."
+      },
+      "es-mx": {
+        "69bbc4af341ea9456d09f65b name": "",
+        "69bbc4af341ea9456d09f65b description": "",
+        "69bbc4af341ea9456d09f65b failMessageText": "",
+        "69bbc4af341ea9456d09f65b successMessageText": "",
+        "69bbc4af341ea9456d09f65b whileAvailableMessageText": "",
+        "69bbc4af341ea9456d09f65d": "Coloca el dispositivo de hackeo en la sala de servidores de Laboratorio",
+        "69bbc4af341ea9456d09f65b acceptPlayerMessage": "",
+        "69bbc4af341ea9456d09f65b declinePlayerMessage": "",
+        "69bbc4af341ea9456d09f65b completePlayerMessage": "",
+        "69e72d7495e1c3facb0cac97 questNoteText": "Mechanic dijo que el código de la unidad regional debería estar guardado sin duda en algún lugar de la base de datos del laboratorio de TerraGroup.\n\nPara obtenerlo, necesito proporcionarle acceso remoto a la sala de servidores del laboratorio y luego regresar con Mechanic."
+      },
+      "tu": {
+        "69bbc4af341ea9456d09f65b name": "",
+        "69bbc4af341ea9456d09f65b description": "",
+        "69bbc4af341ea9456d09f65b failMessageText": "",
+        "69bbc4af341ea9456d09f65b successMessageText": "",
+        "69bbc4af341ea9456d09f65b whileAvailableMessageText": "",
+        "69bbc4af341ea9456d09f65d": "Plant the hacking device in the server room in The Lab",
+        "69bbc4af341ea9456d09f65b acceptPlayerMessage": "",
+        "69bbc4af341ea9456d09f65b declinePlayerMessage": "",
+        "69bbc4af341ea9456d09f65b completePlayerMessage": "",
+        "69e72d7495e1c3facb0cac97 questNoteText": "Mechanic said the regional unit code should definitely be stored somewhere in TerraGroup’s laboratory database.\n\nTo extract it, I need to provide remote access to the lab’s server room, then return to Mechanic."
+      },
+      "ru": {
+        "69bbc4af341ea9456d09f65b name": "",
+        "69bbc4af341ea9456d09f65b description": "",
+        "69bbc4af341ea9456d09f65b failMessageText": "",
+        "69bbc4af341ea9456d09f65b successMessageText": "",
+        "69bbc4af341ea9456d09f65b whileAvailableMessageText": "",
+        "69bbc4af341ea9456d09f65d": "Заложить устройство взлома в серверной на локации Лаборатория",
+        "69bbc4af341ea9456d09f65b acceptPlayerMessage": "",
+        "69bbc4af341ea9456d09f65b declinePlayerMessage": "",
+        "69bbc4af341ea9456d09f65b completePlayerMessage": "",
+        "69e72d7495e1c3facb0cac97 questNoteText": "Механик сказал, что региональный код подразделения точно должен быть где-то в базе данных в лаборатории TerraGroup.\n\nЧтобы он смог достать код, мне нужно обеспечить удалённое подключение к серверной в лаборатории, а потом вернуться к Механику."
+      },
+      "ro": {
+        "69bbc4af341ea9456d09f65b name": "",
+        "69bbc4af341ea9456d09f65b description": "",
+        "69bbc4af341ea9456d09f65b failMessageText": "",
+        "69bbc4af341ea9456d09f65b successMessageText": "",
+        "69bbc4af341ea9456d09f65b whileAvailableMessageText": "",
+        "69bbc4af341ea9456d09f65d": "Plant the hacking device in the server room in The Lab",
+        "69bbc4af341ea9456d09f65b acceptPlayerMessage": "",
+        "69bbc4af341ea9456d09f65b declinePlayerMessage": "",
+        "69bbc4af341ea9456d09f65b completePlayerMessage": "",
+        "69e72d7495e1c3facb0cac97 questNoteText": "Mechanic said the regional unit code should definitely be stored somewhere in TerraGroup’s laboratory database.\n\nTo extract it, I need to provide remote access to the lab’s server room, then return to Mechanic."
+      },
+      "vi": {
+        "69bbc4af341ea9456d09f65b name": "",
+        "69bbc4af341ea9456d09f65b description": "",
+        "69bbc4af341ea9456d09f65b failMessageText": "",
+        "69bbc4af341ea9456d09f65b successMessageText": "",
+        "69bbc4af341ea9456d09f65b whileAvailableMessageText": "",
+        "69bbc4af341ea9456d09f65d": "Plant the hacking device in the server room in The Lab",
+        "69bbc4af341ea9456d09f65b acceptPlayerMessage": "",
+        "69bbc4af341ea9456d09f65b declinePlayerMessage": "",
+        "69bbc4af341ea9456d09f65b completePlayerMessage": "",
+        "69e72d7495e1c3facb0cac97 questNoteText": "Mechanic said the regional unit code should definitely be stored somewhere in TerraGroup’s laboratory database.\n\nTo extract it, I need to provide remote access to the lab’s server room, then return to Mechanic."
+      },
+      "in": {
+        "69bbc4af341ea9456d09f65b name": "",
+        "69bbc4af341ea9456d09f65b description": "",
+        "69bbc4af341ea9456d09f65b failMessageText": "",
+        "69bbc4af341ea9456d09f65b successMessageText": "",
+        "69bbc4af341ea9456d09f65b whileAvailableMessageText": "",
+        "69bbc4af341ea9456d09f65d": "Plant the hacking device in the server room in The Lab",
+        "69bbc4af341ea9456d09f65b acceptPlayerMessage": "",
+        "69bbc4af341ea9456d09f65b declinePlayerMessage": "",
+        "69bbc4af341ea9456d09f65b completePlayerMessage": "",
+        "69e72d7495e1c3facb0cac97 questNoteText": "Mechanic said the regional unit code should definitely be stored somewhere in TerraGroup’s laboratory database.\n\nTo extract it, I need to provide remote access to the lab’s server room, then return to Mechanic."
+      },
+      "th": {
+        "69bbc4af341ea9456d09f65b name": "",
+        "69bbc4af341ea9456d09f65b description": "",
+        "69bbc4af341ea9456d09f65b failMessageText": "",
+        "69bbc4af341ea9456d09f65b successMessageText": "",
+        "69bbc4af341ea9456d09f65b whileAvailableMessageText": "",
+        "69bbc4af341ea9456d09f65d": "Plant the hacking device in the server room in The Lab",
+        "69bbc4af341ea9456d09f65b acceptPlayerMessage": "",
+        "69bbc4af341ea9456d09f65b declinePlayerMessage": "",
+        "69bbc4af341ea9456d09f65b completePlayerMessage": "",
+        "69e72d7495e1c3facb0cac97 questNoteText": "Mechanic said the regional unit code should definitely be stored somewhere in TerraGroup’s laboratory database.\n\nTo extract it, I need to provide remote access to the lab’s server room, then return to Mechanic."
+      }
+    },
+    "notDisplayedQuest": false,
+    "notes": {
+      "Started": "69e72d7495e1c3facb0cac97",
+      "Success": null,
+      "Fail": null
+    },
+    "rewardsInfo": [],
+    "tierAccessory": 0
+  },
+  "69bbc58ee9fd78340f05aba9": {
+    "_id": "69bbc58ee9fd78340f05aba9",
+    "canShowNotificationsInGame": true,
+    "conditions": {
+      "AvailableForFinish": [
+        {
+          "id": "69bbc5fdc24179429018239c",
+          "index": 0,
+          "compareMethod": "==",
+          "dynamicLocale": false,
+          "globalQuestCounterId": "",
+          "visibilityConditions": [],
+          "parentId": "",
+          "target": "69bbc5f148ef8fc6b82222dd",
+          "value": 1,
+          "conditionType": "GlobalVariableValue",
+          "props": {
+            "index": 0,
+            "dynamicLocale": false,
+            "visibilityConditions": [],
+            "globalQuestCounterId": "",
+            "parentId": ""
+          },
+          "showCounter": false
+        }
+      ],
+      "AvailableForStart": [
+        {
+          "id": "67dc004c266cb5b824199086",
+          "index": 0,
+          "dynamicLocale": false,
+          "globalQuestCounterId": "",
+          "visibilityConditions": [],
+          "parentId": "",
+          "target": "69bbc4af341ea9456d09f65b",
+          "status": [
+            4
+          ],
+          "availableAfter": 0,
+          "dispersion": 0,
+          "conditionType": "Quest",
+          "props": {
+            "index": 0,
+            "dynamicLocale": false,
+            "visibilityConditions": [],
+            "globalQuestCounterId": "",
+            "parentId": ""
+          },
+          "isFinisher": false
+        }
+      ],
+      "Fail": [],
+      "AutoStart": []
+    },
+    "description": "69bbc58ee9fd78340f05aba9 description",
+    "failMessageText": "69bbc58ee9fd78340f05aba9 failMessageText",
+    "name": "69bbc58ee9fd78340f05aba9 name",
+    "note": "69bbc58ee9fd78340f05aba9 note",
+    "traderId": "5a7c2eca46aef81a7ca2145d",
+    "location": "any",
+    "image": "/files/quest/icon/default.jpg",
+    "type": "Completion",
+    "isStoryQuest": true,
+    "isKey": false,
+    "restartable": false,
+    "instantComplete": true,
+    "secretQuest": false,
+    "startedMessageText": "69bbc58ee9fd78340f05aba9 startedMessageText",
+    "successMessageText": "69bbc58ee9fd78340f05aba9 successMessageText",
+    "acceptPlayerMessage": "69bbc58ee9fd78340f05aba9 acceptPlayerMessage",
+    "acceptanceAndFinishingSource": "eft",
+    "declinePlayerMessage": "69bbc58ee9fd78340f05aba9 declinePlayerMessage",
+    "completePlayerMessage": "69bbc58ee9fd78340f05aba9 completePlayerMessage",
+    "rewards": {
+      "Started": [],
+      "Success": [],
+      "Fail": []
+    },
+    "status": 0,
+    "changeQuestMessageText": "69bbc58ee9fd78340f05aba9 changeQuestMessageText",
+    "side": "Pmc",
+    "progressSource": "eft",
+    "rankingModes": [],
+    "gameModes": [],
+    "arenaLocations": [],
+    "dialogueId": "69bbc7aff2bb1a1105992d21",
+    "icon": "",
+    "inBufferZoneOnly": false,
+    "localization": {
+      "ch": {
+        "69bbc58ee9fd78340f05aba9 name": "",
+        "69bbc58ee9fd78340f05aba9 description": "",
+        "69bbc58ee9fd78340f05aba9 failMessageText": "",
+        "69bbc58ee9fd78340f05aba9 successMessageText": "",
+        "69bbc58ee9fd78340f05aba9 whileAvailableMessageText": "",
+        "69bbc5fdc24179429018239c": "返回 Mechanic 处",
+        "69bbc58ee9fd78340f05aba9 acceptPlayerMessage": "",
+        "69bbc58ee9fd78340f05aba9 declinePlayerMessage": "",
+        "69bbc58ee9fd78340f05aba9 completePlayerMessage": ""
+      },
+      "cz": {
+        "69bbc58ee9fd78340f05aba9 name": "",
+        "69bbc58ee9fd78340f05aba9 description": "",
+        "69bbc58ee9fd78340f05aba9 failMessageText": "",
+        "69bbc58ee9fd78340f05aba9 successMessageText": "",
+        "69bbc58ee9fd78340f05aba9 whileAvailableMessageText": "",
+        "69bbc5fdc24179429018239c": "Vrátit se k Mechanikovi",
+        "69bbc58ee9fd78340f05aba9 acceptPlayerMessage": "",
+        "69bbc58ee9fd78340f05aba9 declinePlayerMessage": "",
+        "69bbc58ee9fd78340f05aba9 completePlayerMessage": ""
+      },
+      "en": {
+        "69bbc58ee9fd78340f05aba9 name": "",
+        "69bbc58ee9fd78340f05aba9 description": "",
+        "69bbc58ee9fd78340f05aba9 failMessageText": "",
+        "69bbc58ee9fd78340f05aba9 successMessageText": "",
+        "69bbc58ee9fd78340f05aba9 whileAvailableMessageText": "",
+        "69bbc5fdc24179429018239c": "Return to Mechanic",
+        "69bbc58ee9fd78340f05aba9 acceptPlayerMessage": "",
+        "69bbc58ee9fd78340f05aba9 declinePlayerMessage": "",
+        "69bbc58ee9fd78340f05aba9 completePlayerMessage": ""
+      },
+      "fr": {
+        "69bbc58ee9fd78340f05aba9 name": "",
+        "69bbc58ee9fd78340f05aba9 description": "",
+        "69bbc58ee9fd78340f05aba9 failMessageText": "",
+        "69bbc58ee9fd78340f05aba9 successMessageText": "",
+        "69bbc58ee9fd78340f05aba9 whileAvailableMessageText": "",
+        "69bbc5fdc24179429018239c": "Return to Mechanic",
+        "69bbc58ee9fd78340f05aba9 acceptPlayerMessage": "",
+        "69bbc58ee9fd78340f05aba9 declinePlayerMessage": "",
+        "69bbc58ee9fd78340f05aba9 completePlayerMessage": ""
+      },
+      "ge": {
+        "69bbc58ee9fd78340f05aba9 name": "",
+        "69bbc58ee9fd78340f05aba9 description": "",
+        "69bbc58ee9fd78340f05aba9 failMessageText": "",
+        "69bbc58ee9fd78340f05aba9 successMessageText": "",
+        "69bbc58ee9fd78340f05aba9 whileAvailableMessageText": "",
+        "69bbc5fdc24179429018239c": "Return to Mechanic",
+        "69bbc58ee9fd78340f05aba9 acceptPlayerMessage": "",
+        "69bbc58ee9fd78340f05aba9 declinePlayerMessage": "",
+        "69bbc58ee9fd78340f05aba9 completePlayerMessage": ""
+      },
+      "hu": {
+        "69bbc58ee9fd78340f05aba9 name": "",
+        "69bbc58ee9fd78340f05aba9 description": "",
+        "69bbc58ee9fd78340f05aba9 failMessageText": "",
+        "69bbc58ee9fd78340f05aba9 successMessageText": "",
+        "69bbc58ee9fd78340f05aba9 whileAvailableMessageText": "",
+        "69bbc5fdc24179429018239c": "Return to Mechanic",
+        "69bbc58ee9fd78340f05aba9 acceptPlayerMessage": "",
+        "69bbc58ee9fd78340f05aba9 declinePlayerMessage": "",
+        "69bbc58ee9fd78340f05aba9 completePlayerMessage": ""
+      },
+      "it": {
+        "69bbc58ee9fd78340f05aba9 name": "",
+        "69bbc58ee9fd78340f05aba9 description": "",
+        "69bbc58ee9fd78340f05aba9 failMessageText": "",
+        "69bbc58ee9fd78340f05aba9 successMessageText": "",
+        "69bbc58ee9fd78340f05aba9 whileAvailableMessageText": "",
+        "69bbc5fdc24179429018239c": "Torna da Mechanic",
+        "69bbc58ee9fd78340f05aba9 acceptPlayerMessage": "",
+        "69bbc58ee9fd78340f05aba9 declinePlayerMessage": "",
+        "69bbc58ee9fd78340f05aba9 completePlayerMessage": ""
+      },
+      "jp": {
+        "69bbc58ee9fd78340f05aba9 name": "",
+        "69bbc58ee9fd78340f05aba9 description": "",
+        "69bbc58ee9fd78340f05aba9 failMessageText": "",
+        "69bbc58ee9fd78340f05aba9 successMessageText": "",
+        "69bbc58ee9fd78340f05aba9 whileAvailableMessageText": "",
+        "69bbc5fdc24179429018239c": "Return to Mechanic",
+        "69bbc58ee9fd78340f05aba9 acceptPlayerMessage": "",
+        "69bbc58ee9fd78340f05aba9 declinePlayerMessage": "",
+        "69bbc58ee9fd78340f05aba9 completePlayerMessage": ""
+      },
+      "kr": {
+        "69bbc58ee9fd78340f05aba9 name": "",
+        "69bbc58ee9fd78340f05aba9 description": "",
+        "69bbc58ee9fd78340f05aba9 failMessageText": "",
+        "69bbc58ee9fd78340f05aba9 successMessageText": "",
+        "69bbc58ee9fd78340f05aba9 whileAvailableMessageText": "",
+        "69bbc5fdc24179429018239c": "메카닉에게 돌아가기",
+        "69bbc58ee9fd78340f05aba9 acceptPlayerMessage": "",
+        "69bbc58ee9fd78340f05aba9 declinePlayerMessage": "",
+        "69bbc58ee9fd78340f05aba9 completePlayerMessage": ""
+      },
+      "pl": {
+        "69bbc58ee9fd78340f05aba9 name": "",
+        "69bbc58ee9fd78340f05aba9 description": "",
+        "69bbc58ee9fd78340f05aba9 failMessageText": "",
+        "69bbc58ee9fd78340f05aba9 successMessageText": "",
+        "69bbc58ee9fd78340f05aba9 whileAvailableMessageText": "",
+        "69bbc5fdc24179429018239c": "Return to Mechanic",
+        "69bbc58ee9fd78340f05aba9 acceptPlayerMessage": "",
+        "69bbc58ee9fd78340f05aba9 declinePlayerMessage": "",
+        "69bbc58ee9fd78340f05aba9 completePlayerMessage": ""
+      },
+      "po": {
+        "69bbc58ee9fd78340f05aba9 name": "",
+        "69bbc58ee9fd78340f05aba9 description": "",
+        "69bbc58ee9fd78340f05aba9 failMessageText": "",
+        "69bbc58ee9fd78340f05aba9 successMessageText": "",
+        "69bbc58ee9fd78340f05aba9 whileAvailableMessageText": "",
+        "69bbc5fdc24179429018239c": "Volte para Mechanic",
+        "69bbc58ee9fd78340f05aba9 acceptPlayerMessage": "",
+        "69bbc58ee9fd78340f05aba9 declinePlayerMessage": "",
+        "69bbc58ee9fd78340f05aba9 completePlayerMessage": ""
+      },
+      "sk": {
+        "69bbc58ee9fd78340f05aba9 name": "",
+        "69bbc58ee9fd78340f05aba9 description": "",
+        "69bbc58ee9fd78340f05aba9 failMessageText": "",
+        "69bbc58ee9fd78340f05aba9 successMessageText": "",
+        "69bbc58ee9fd78340f05aba9 whileAvailableMessageText": "",
+        "69bbc5fdc24179429018239c": "Return to Mechanic",
+        "69bbc58ee9fd78340f05aba9 acceptPlayerMessage": "",
+        "69bbc58ee9fd78340f05aba9 declinePlayerMessage": "",
+        "69bbc58ee9fd78340f05aba9 completePlayerMessage": ""
+      },
+      "es": {
+        "69bbc58ee9fd78340f05aba9 name": "",
+        "69bbc58ee9fd78340f05aba9 description": "",
+        "69bbc58ee9fd78340f05aba9 failMessageText": "",
+        "69bbc58ee9fd78340f05aba9 successMessageText": "",
+        "69bbc58ee9fd78340f05aba9 whileAvailableMessageText": "",
+        "69bbc5fdc24179429018239c": "Regresa con Mechanic",
+        "69bbc58ee9fd78340f05aba9 acceptPlayerMessage": "",
+        "69bbc58ee9fd78340f05aba9 declinePlayerMessage": "",
+        "69bbc58ee9fd78340f05aba9 completePlayerMessage": ""
+      },
+      "es-mx": {
+        "69bbc58ee9fd78340f05aba9 name": "",
+        "69bbc58ee9fd78340f05aba9 description": "",
+        "69bbc58ee9fd78340f05aba9 failMessageText": "",
+        "69bbc58ee9fd78340f05aba9 successMessageText": "",
+        "69bbc58ee9fd78340f05aba9 whileAvailableMessageText": "",
+        "69bbc5fdc24179429018239c": "Regresa con Mechanic",
+        "69bbc58ee9fd78340f05aba9 acceptPlayerMessage": "",
+        "69bbc58ee9fd78340f05aba9 declinePlayerMessage": "",
+        "69bbc58ee9fd78340f05aba9 completePlayerMessage": ""
+      },
+      "tu": {
+        "69bbc58ee9fd78340f05aba9 name": "",
+        "69bbc58ee9fd78340f05aba9 description": "",
+        "69bbc58ee9fd78340f05aba9 failMessageText": "",
+        "69bbc58ee9fd78340f05aba9 successMessageText": "",
+        "69bbc58ee9fd78340f05aba9 whileAvailableMessageText": "",
+        "69bbc5fdc24179429018239c": "Return to Mechanic",
+        "69bbc58ee9fd78340f05aba9 acceptPlayerMessage": "",
+        "69bbc58ee9fd78340f05aba9 declinePlayerMessage": "",
+        "69bbc58ee9fd78340f05aba9 completePlayerMessage": ""
+      },
+      "ru": {
+        "69bbc58ee9fd78340f05aba9 name": "",
+        "69bbc58ee9fd78340f05aba9 description": "",
+        "69bbc58ee9fd78340f05aba9 failMessageText": "",
+        "69bbc58ee9fd78340f05aba9 successMessageText": "",
+        "69bbc58ee9fd78340f05aba9 whileAvailableMessageText": "",
+        "69bbc5fdc24179429018239c": "Вернуться к Механику",
+        "69bbc58ee9fd78340f05aba9 acceptPlayerMessage": "",
+        "69bbc58ee9fd78340f05aba9 declinePlayerMessage": "",
+        "69bbc58ee9fd78340f05aba9 completePlayerMessage": ""
+      },
+      "ro": {
+        "69bbc58ee9fd78340f05aba9 name": "",
+        "69bbc58ee9fd78340f05aba9 description": "",
+        "69bbc58ee9fd78340f05aba9 failMessageText": "",
+        "69bbc58ee9fd78340f05aba9 successMessageText": "",
+        "69bbc58ee9fd78340f05aba9 whileAvailableMessageText": "",
+        "69bbc5fdc24179429018239c": "Return to Mechanic",
+        "69bbc58ee9fd78340f05aba9 acceptPlayerMessage": "",
+        "69bbc58ee9fd78340f05aba9 declinePlayerMessage": "",
+        "69bbc58ee9fd78340f05aba9 completePlayerMessage": ""
+      },
+      "vi": {
+        "69bbc58ee9fd78340f05aba9 name": "",
+        "69bbc58ee9fd78340f05aba9 description": "",
+        "69bbc58ee9fd78340f05aba9 failMessageText": "",
+        "69bbc58ee9fd78340f05aba9 successMessageText": "",
+        "69bbc58ee9fd78340f05aba9 whileAvailableMessageText": "",
+        "69bbc5fdc24179429018239c": "Return to Mechanic",
+        "69bbc58ee9fd78340f05aba9 acceptPlayerMessage": "",
+        "69bbc58ee9fd78340f05aba9 declinePlayerMessage": "",
+        "69bbc58ee9fd78340f05aba9 completePlayerMessage": ""
+      },
+      "in": {
+        "69bbc58ee9fd78340f05aba9 name": "",
+        "69bbc58ee9fd78340f05aba9 description": "",
+        "69bbc58ee9fd78340f05aba9 failMessageText": "",
+        "69bbc58ee9fd78340f05aba9 successMessageText": "",
+        "69bbc58ee9fd78340f05aba9 whileAvailableMessageText": "",
+        "69bbc5fdc24179429018239c": "Return to Mechanic",
+        "69bbc58ee9fd78340f05aba9 acceptPlayerMessage": "",
+        "69bbc58ee9fd78340f05aba9 declinePlayerMessage": "",
+        "69bbc58ee9fd78340f05aba9 completePlayerMessage": ""
+      },
+      "th": {
+        "69bbc58ee9fd78340f05aba9 name": "",
+        "69bbc58ee9fd78340f05aba9 description": "",
+        "69bbc58ee9fd78340f05aba9 failMessageText": "",
+        "69bbc58ee9fd78340f05aba9 successMessageText": "",
+        "69bbc58ee9fd78340f05aba9 whileAvailableMessageText": "",
+        "69bbc5fdc24179429018239c": "Return to Mechanic",
+        "69bbc58ee9fd78340f05aba9 acceptPlayerMessage": "",
+        "69bbc58ee9fd78340f05aba9 declinePlayerMessage": "",
+        "69bbc58ee9fd78340f05aba9 completePlayerMessage": ""
       }
     },
     "notDisplayedQuest": false,

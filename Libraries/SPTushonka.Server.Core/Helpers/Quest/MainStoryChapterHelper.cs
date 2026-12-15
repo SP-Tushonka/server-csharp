@@ -154,7 +154,7 @@ public class MainStoryChapterHelper(TemplateTable templateTable, TimeUtil timeUt
 
     /// <summary>
     ///     Check whether a task will still start, its prerequisite quests are done or still running and no dialogue
-    ///     variable it needs has already moved past the value it asks for
+    ///     variable it needs has moved past the value it asks for or picked another task
     /// </summary>
     /// <param name="profile">Player profile</param>
     /// <param name="taskId">Chapter task to check</param>
@@ -186,13 +186,20 @@ public class MainStoryChapterHelper(TemplateTable templateTable, TimeUtil timeUt
             }
         }
 
-        // Dialogue variables only grow, so an exact value already passed never comes back
-        return !conditions.Any(condition =>
-            condition.ConditionType == "GlobalVariableValue"
-            && condition.Target?.Item is not null
-            && condition.CompareMethod is "==" or "<="
-            && GetVariableValue(profile, new MongoId(condition.Target.Item)) > (condition.Value ?? 0)
-        );
+        foreach (var condition in conditions)
+        {
+            if (
+                condition.ConditionType == "GlobalVariableValue"
+                && condition.Target?.Item is not null
+                && condition.CompareMethod is "==" or "<="
+                && VariableRulesOut(profile, taskId, condition)
+            )
+            {
+                return false;
+            }
+        }
+
+        return true;
     }
 
     /// <summary>
@@ -524,6 +531,53 @@ public class MainStoryChapterHelper(TemplateTable templateTable, TimeUtil timeUt
             ">" => current > required,
             _ => current >= required,
         };
+    }
+
+    private bool VariableRulesOut(PmcData profile, MongoId taskId, QuestCondition condition)
+    {
+        var variableId = condition.Target!.Item!;
+        var value = GetVariableValue(profile, variableId);
+
+        // Dialogue variables only grow, so an exact value already passed never comes back
+        if (value > (condition.Value ?? 0))
+        {
+            return true;
+        }
+
+        var chapterId = ChapterOf(taskId);
+        if (value == 0 || condition.CompareMethod != "==" || chapterId is null)
+        {
+            return false;
+        }
+
+        // A dialogue picks the path once, so a value another task starts on rules this one out
+        foreach (var otherId in ChapterTasks(chapterId.Value))
+        {
+            if (otherId != taskId && IsAvailableTask(otherId) && StartsOnValue(otherId, variableId, value))
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private bool StartsOnValue(MongoId taskId, string variableId, int value)
+    {
+        foreach (var condition in templateTable.Quests[taskId].Conditions?.AvailableForStart ?? [])
+        {
+            if (
+                condition.ConditionType == "GlobalVariableValue"
+                && condition.CompareMethod == "=="
+                && condition.Target?.Item == variableId
+                && condition.Value == value
+            )
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     private Dictionary<MongoId, HashSet<MongoId>> BuildChapterStarters()

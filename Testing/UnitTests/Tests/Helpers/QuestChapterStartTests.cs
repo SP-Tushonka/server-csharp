@@ -29,6 +29,7 @@ public class QuestChapterStartTests
     private static readonly MongoId BlueFireKeep = new("67b892ba0e9aad30720bfc56");
     private static readonly MongoId BlueFireAfterDeal = new("67b892bb1c013f0fcb058246");
     private static readonly MongoId BoreasChapter = new("69d38381cea4b428690ea1d9");
+    private static readonly MongoId BoreasUpperLevels = new("69bbfae89ce356593c0e2f35");
     private static readonly MongoId SideHustle = new("6ac4c42976842fabb501d5b8");
     private static readonly MongoId Doxed = new("6ac4c726a3ea5ab42a074d3a");
     private static readonly MongoId UnheardDocumentsTask = new("67ced01df816f16d9a00d586");
@@ -128,11 +129,47 @@ public class QuestChapterStartTests
         Assert.That(shown.Single(q => q.Id == praporTask).SptStatus, Is.EqualTo(QuestStatusEnum.Started), "first task done");
     }
 
-    [Test]
-    public void GetClientQuests_BlueFireTalkDone_StartsSellAndKeepTogether()
+    [TestCase(2, "67b892b6b4c09aae5309c275", "6a04fa8fdbe08101c1015160")]
+    [TestCase(3, "6a04fa8fdbe08101c1015160", "67b892b6b4c09aae5309c275")]
+    public void GetClientQuests_BlueFireFragmentHandedOver_StartsOnlyTheTaskOfItsPath(int path, string expected, string other)
     {
-        // The task between talking to Mechanic and the deal is missing from the database
-        var sessionId = AddProfile(BlueFireTalk);
+        var sessionId = AddProfile(new MongoId("67b892b338076c36e50abfb5"), new MongoId("67b892b4884d39aaea04ef26"));
+        AddQuest(sessionId, BlueFireChapter, QuestStatusEnum.Started);
+        var pmc = _saveServer.GetProfile(sessionId).CharacterData!.PmcData!;
+        pmc.Variables![new MongoId("6a04f439a20c93e80120d5c9")] = path;
+
+        _questHelper.GetClientQuests(sessionId);
+
+        Assert.That(pmc.GetQuestStatus(new MongoId(expected)), Is.EqualTo(QuestStatusEnum.Started), "expected");
+        Assert.That(pmc.Quests!.Any(q => q.QId == new MongoId(other)), Is.False, "other");
+        Assert.That(pmc.Quests!.Any(q => q.QId == BlueFireSell || q.QId == BlueFireKeep), Is.False, "deal");
+        Assert.That(pmc.GetQuestStatus(BlueFireChapter), Is.EqualTo(QuestStatusEnum.Started), "chapter");
+    }
+
+    [Test]
+    public void RepairStoryChapters_BlueFireClosedBeforeTheDeviceFromBoreasCounted_ReopensTheChapter()
+    {
+        var sessionId = AddProfile(
+            BlueFireChapter,
+            new MongoId("67b892b338076c36e50abfb5"),
+            new MongoId("67b892b4884d39aaea04ef26"),
+            new MongoId("69bbc4af341ea9456d09f65b")
+        );
+        var pmc = _saveServer.GetProfile(sessionId).CharacterData!.PmcData!;
+        pmc.Variables![new MongoId("6a04f439a20c93e80120d5c9")] = 3;
+
+        _repairStoryChapters.Repair(pmc);
+        _questHelper.GetClientQuests(sessionId);
+
+        Assert.That(pmc.GetQuestStatus(BlueFireChapter), Is.EqualTo(QuestStatusEnum.Started), "chapter");
+        Assert.That(pmc.GetQuestStatus(new MongoId("6a04fa8fdbe08101c1015160")), Is.EqualTo(QuestStatusEnum.Started), "talk");
+    }
+
+    [TestCase("6a04b0b7d4b07b5ef1064e38")]
+    [TestCase("6a04fa8fdbe08101c1015160")]
+    public void GetClientQuests_BlueFireTalkDone_StartsSellAndKeepTogether(string talkTask)
+    {
+        var sessionId = AddProfile(new MongoId(talkTask));
         AddQuest(sessionId, BlueFireChapter, QuestStatusEnum.Started);
 
         _questHelper.GetClientQuests(sessionId);
@@ -161,7 +198,7 @@ public class QuestChapterStartTests
     [Test]
     public void GetClientQuests_BlueFireLastTaskDoneAfterSelling_CompletesTheChapter()
     {
-        // Keep failed and the two tasks the database lacks were never given, the client cannot complete this itself
+        // Keep failed and the tasks of the other paths were never given, the client cannot complete this itself
         var sessionId = AddProfile(BlueFireTalk, BlueFireSell, BlueFireAfterDeal, new MongoId("67b892bd55eaf7b06d011436"));
         AddQuest(sessionId, BlueFireChapter, QuestStatusEnum.Started);
         AddQuest(sessionId, BlueFireKeep, QuestStatusEnum.Fail);
@@ -382,6 +419,66 @@ public class QuestChapterStartTests
         _questHelper.GetClientQuests(sessionId);
 
         Assert.That(pmc.Quests!.Any(q => q.QId == new MongoId("69b052349776545e5a02076a")), Is.False);
+    }
+
+    [TestCase(2, "69bbc4af341ea9456d09f65b", "69bbd63fcc93b653fd061f39")]
+    [TestCase(3, "69bbd63fcc93b653fd061f39", "69bbc4af341ea9456d09f65b")]
+    public void GetClientQuests_BoreasDoorCodeAskedFor_StartsOnlyTheTaskOfItsPath(int path, string expected, string other)
+    {
+        var sessionId = AddProfile(new MongoId("69baba34790f8452d305ae08"));
+        AddQuest(sessionId, BoreasChapter, QuestStatusEnum.Started);
+        var pmc = _saveServer.GetProfile(sessionId).CharacterData!.PmcData!;
+        pmc.Variables![new MongoId("69bbb8deed658cb297b6e78c")] = path;
+
+        _questHelper.GetClientQuests(sessionId);
+
+        Assert.That(pmc.GetQuestStatus(new MongoId(expected)), Is.EqualTo(QuestStatusEnum.Started), "expected");
+        Assert.That(pmc.Quests!.Any(q => q.QId == new MongoId(other)), Is.False, "other");
+        Assert.That(pmc.Quests!.Any(q => q.QId == BoreasUpperLevels), Is.False, "next task");
+        Assert.That(pmc.GetQuestStatus(BoreasChapter), Is.EqualTo(QuestStatusEnum.Started), "chapter");
+    }
+
+    [Test]
+    public void GetClientQuests_BoreasDeviceMissingItsTask_KeepsTheChapterOpen()
+    {
+        // Value 1 asks for a task the database lacks
+        var sessionId = AddProfile(new MongoId("69baba34790f8452d305ae08"));
+        AddQuest(sessionId, BoreasChapter, QuestStatusEnum.Started);
+        var pmc = _saveServer.GetProfile(sessionId).CharacterData!.PmcData!;
+        pmc.Variables![new MongoId("69bbb8deed658cb297b6e78c")] = 1;
+
+        _questHelper.GetClientQuests(sessionId);
+
+        Assert.That(pmc.GetQuestStatus(BoreasChapter), Is.EqualTo(QuestStatusEnum.Started));
+    }
+
+    [TestCase("69bbc58ee9fd78340f05aba9")]
+    [TestCase("69bbd63fcc93b653fd061f39")]
+    public void GetClientQuests_BoreasDoorCodeReceived_StartsTheUpperLevelsTask(string codeTask)
+    {
+        var sessionId = AddProfile(new MongoId(codeTask));
+        AddQuest(sessionId, BoreasChapter, QuestStatusEnum.Started);
+
+        _questHelper.GetClientQuests(sessionId);
+
+        var pmc = _saveServer.GetProfile(sessionId).CharacterData!.PmcData!;
+        Assert.That(pmc.GetQuestStatus(BoreasUpperLevels), Is.EqualTo(QuestStatusEnum.Started));
+    }
+
+    [TestCase(0, true)]
+    [TestCase(1, true)]
+    [TestCase(2, false)]
+    [TestCase(3, true)]
+    public void TaskStillComing_BoreasDoorCodePathChosen_RulesOutTheOtherPath(int path, bool expected)
+    {
+        var sessionId = AddProfile(new MongoId("69baba34790f8452d305ae08"));
+        var pmc = _saveServer.GetProfile(sessionId).CharacterData!.PmcData!;
+        pmc.Variables![new MongoId("69bbb8deed658cb297b6e78c")] = path;
+
+        var chapterHelper = DI.GetInstance().GetService<MainStoryChapterHelper>();
+        var coming = chapterHelper.TaskStillComing(pmc, new MongoId("69bbd63fcc93b653fd061f39"));
+
+        Assert.That(coming, Is.EqualTo(expected));
     }
 
     [TestCase("69a05d3ae6778aebac085ca5")]
@@ -681,15 +778,15 @@ public class QuestChapterStartTests
         Assert.That(_questHelper.GetClientQuests(sessionId).Single(q => q.Id == new MongoId(quest)).SptStatus, Is.EqualTo(expected));
     }
 
-    [Test]
-    public void GetClientQuests_HiddenGate_OpensAfterThePrerequisiteQuest()
+    // Breathing Room and Security ship without start conditions, live still asks for these quests
+    [TestCase("6864fcef9809a149400dd2ee", "686404d348e7bb4146002cac")]
+    [TestCase("626148334149f1149b5b12ca", "68f4d992fa1bcd70ee0f4ecb")]
+    public void GetClientQuests_HiddenGate_OpensAfterThePrerequisiteQuest(string questId, string prerequisiteId)
     {
-        // Breathing Room ships without start conditions, live still asks for Friend from Norvinsk - Part 5
-        var breathingRoom = new MongoId("6864fcef9809a149400dd2ee");
-        var friendFromNorvinsk5 = new MongoId("686404d348e7bb4146002cac");
+        var quest = new MongoId(questId);
 
-        Assert.That(_questHelper.GetClientQuests(AddProfile()).Any(q => q.Id == breathingRoom), Is.False, "without");
-        Assert.That(_questHelper.GetClientQuests(AddProfile(friendFromNorvinsk5)).Any(q => q.Id == breathingRoom), Is.True, "with");
+        Assert.That(_questHelper.GetClientQuests(AddProfile()).Any(q => q.Id == quest), Is.False, "without");
+        Assert.That(_questHelper.GetClientQuests(AddProfile(new MongoId(prerequisiteId))).Any(q => q.Id == quest), Is.True, "with");
     }
 
     [TestCase("Bear", true)]
