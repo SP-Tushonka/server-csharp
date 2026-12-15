@@ -5,7 +5,7 @@ namespace LootDumpProcessor.Utils;
 
 public static class ComposedKeys
 {
-    // Ammo is excluded so magazine contents do not split otherwise identical spawns into separate keys.
+    // Rounds inside another item are excluded so magazine contents do not split otherwise identical spawns into separate keys
     public static ComposedKey Create(IEnumerable<SptLootItem> items)
     {
         if (items == null)
@@ -18,7 +18,8 @@ public static class ComposedKeys
         foreach (var item in items)
         {
             var tpl = item.Template.ToString();
-            if (tpl.Length == 0 || tarkovItems.IsBaseClass(tpl, BaseClasses.Ammo))
+            var isInsideItem = !string.IsNullOrEmpty(item.ParentId);
+            if (tpl.Length == 0 || (isInsideItem && tarkovItems.IsBaseClass(tpl, BaseClasses.Ammo)))
             {
                 continue;
             }
