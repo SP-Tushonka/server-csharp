@@ -120,6 +120,9 @@
                     case 7:
                         <ProfileGiveItems ProfileId="@profile.Id" ProfileName="@(profile.HasCharacter ? profile.Nickname : profile.Username)" IsOnline="@IsSelectedOnline" />
                         break;
+                    case 8:
+                        <ProfileStoryPanel ProfileId="@profile.Id" IsInRaid="@IsSelectedInRaid" HasUnsavedChanges="@IsDirty" Changed="RefreshAfterStoryChange" />
+                        break;
                     default:
                         @if (profile.HasCharacter)
                         {

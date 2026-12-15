@@ -1,0 +1,340 @@
+@using System.Globalization
+@using SPTarkov.Server.Core.Models.Common
+@using SPTarkov.Server.Web.Models.Profiles
+@using SPTarkov.Server.Web.Services
+@inject StoryEditorService StoryEditorService
+@inject IDialogService DialogService
+@inject ISnackbar Snackbar
+@inject WebLocalizationService WebLocalizationService
+
+@if (_storyLocked)
+{
+    <div class="sic-alert sic-alert-info">@L("profiles-story-locked")</div>
+}
+else
+{
+    @if (BlockedReason is not null)
+    {
+        <div class="sic-alert">@BlockedReason</div>
+    }
+
+    @if (_lastChange is not null)
+    {
+        <div class="story-undo">
+            <span class="story-undo-text">
+                <span>@LastChangeText(_lastChange)</span>
+                <span class="sic-faint">@L(_lastChange.PlayedSince ? "profiles-story-played-since" : "profiles-story-undo-hint")</span>
+            </span>
+            <button type="button" class="sic-btn" disabled="@(!CanChange || _lastChange.PlayedSince)" @onclick="Undo">@L("profiles-story-undo")</button>
+        </div>
+    }
+
+    <div class="story">
+        <nav class="story-chapters" aria-label="@L("profiles-story-chapters")">
+            @foreach (var chapter in _chapters)
+            {
+                var active = chapter.Id == _selectedId;
+                <button type="button" class="@(active ? "story-chapter story-chapter-active" : "story-chapter")" aria-current="@(active ? "true" : null)" @key="chapter.Id" @onclick="() => Select(chapter.Id)">
+                    @if (chapter.Image is not null)
+                    {
+                        <img src="@chapter.Image" alt="" loading="lazy" />
+                    }
+                    <span class="story-chapter-text">
+                        <span class="story-chapter-name">@chapter.Name</span>
+                        <span class="story-bar" aria-hidden="true"><span style="@($"width: {Percent(chapter)}%")"></span></span>
+                    </span>
+                    <span class="@($"story-pill story-pill-{chapter.State.ToString().ToLowerInvariant()}")">@StateLabel(chapter.State)</span>
+                </button>
+            }
+        </nav>
+
+        @if (Selected is not null)
+        {
+            var chapter = Selected;
+            <section class="story-detail" aria-label="@chapter.Name">
+                <header class="story-head">
+                    <h2>@chapter.Name</h2>
+                    <span class="sic-faint">@string.Format(L("profiles-story-progress"), CountClosed(chapter), chapter.Tasks.Count)</span>
+                </header>
+
+                @if (chapter.State != StoryState.Completed)
+                {
+                    <div class="story-finish">
+                        @if (chapter.AtLastMission)
+                        {
+                            <p class="sic-muted">@L("profiles-story-last-mission")</p>
+                        }
+                        else if (chapter.Routes.Count == 0)
+                        {
+                            <p class="sic-muted">@L("profiles-story-task-by-task")</p>
+                        }
+                        else
+                        {
+                            @if (chapter.Routes.Count > 1)
+                            {
+                                <fieldset class="story-routes">
+                                    <legend class="sic-section-title">@L(chapter.PlayerEndsIt ? "profiles-story-ending" : "profiles-story-choice")</legend>
+                                    @foreach (var route in chapter.Routes)
+                                    {
+                                        <label class="@(route.State == StoryRouteState.Open ? "story-route" : "story-route story-route-closed")" @key="route.Id">
+                                            <input type="radio" name="story-route" value="@route.Id" checked="@(route.Id == _routeId)" disabled="@(route.State != StoryRouteState.Open)" @onchange="() => _routeId = route.Id" />
+                                            <span class="story-route-text">
+                                                <span>@RouteLabel(route)</span>
+                                                @if (chapter.PlayerEndsIt)
+                                                {
+                                                    <span class="sic-faint">@L($"{route.LabelKey}-hint")</span>
+                                                }
+                                            </span>
+                                        </label>
+                                    }
+                                </fieldset>
+                            }
+                            <div class="story-finish-row">
+                                <button type="button" class="sic-btn sic-btn-primary" disabled="@(!CanChange || _routeId is null)" @onclick="() => FinishChapter(chapter)">@L(chapter.PlayerEndsIt ? "profiles-story-play-to-ending" : "profiles-story-finish-chapter")</button>
+                                <span class="sic-faint">@L(chapter.PlayerEndsIt ? "profiles-story-play-to-ending-hint" : "profiles-story-finish-chapter-hint")</span>
+                            </div>
+                        }
+                        @if (chapter.State == StoryState.Started && !chapter.AtLastMission && !chapter.Tasks.Any(task => task.CanFinish))
+                        {
+                            <p class="sic-faint">@L("profiles-story-nothing-open")</p>
+                        }
+                    </div>
+                }
+
+                <ol class="story-tasks">
+                    @foreach (var task in chapter.Tasks)
+                    {
+                        <li class="@($"story-task story-task-{task.State.ToString().ToLowerInvariant()}")" @key="task.Id">
+                            <span class="story-task-text">
+                                <span class="story-task-name">@TaskTitle(task)</span>
+                                @if (task.Trader is not null || task.Objectives.Count > 1)
+                                {
+                                    <span class="sic-faint">@TaskDetails(task)</span>
+                                }
+                            </span>
+                            @if (task.CanFinish)
+                            {
+                                <button type="button" class="sic-btn sic-btn-small" disabled="@(!CanChange)" aria-label="@string.Format(L("profiles-story-finish-task"), TaskTitle(task))" @onclick="() => FinishTask(task)">@L("profiles-story-finish")</button>
+                            }
+                            <span class="@($"story-pill story-pill-{task.State.ToString().ToLowerInvariant()}")">@StateLabel(task.State)</span>
+                        </li>
+                    }
+                </ol>
+            </section>
+        }
+    </div>
+}
+
+@code {
+    private List<StoryChapterInfo> _chapters = [];
+    private StoryUndoInfo? _lastChange;
+    private string? _loadedId;
+    private string? _selectedId;
+    private string? _routeId;
+    private bool _storyLocked;
+    private bool _busy;
+
+    [Parameter]
+    public required string ProfileId { get; set; }
+
+    [Parameter]
+    public bool IsInRaid { get; set; }
+
+    [Parameter]
+    public bool HasUnsavedChanges { get; set; }
+
+    [Parameter]
+    public EventCallback Changed { get; set; }
+
+    private StoryChapterInfo? Selected
+    {
+        get { return _chapters.FirstOrDefault(chapter => chapter.Id == _selectedId); }
+    }
+
+    private bool CanChange
+    {
+        get { return !_busy && BlockedReason is null; }
+    }
+
+    private string? BlockedReason
+    {
+        get
+        {
+            if (IsInRaid)
+            {
+                return L("profiles-story-in-raid");
+            }
+
+            return HasUnsavedChanges ? L("profiles-story-unsaved") : null;
+        }
+    }
+
+    protected override void OnParametersSet()
+    {
+        if (_loadedId == ProfileId)
+        {
+            return;
+        }
+
+        _loadedId = ProfileId;
+        _selectedId = null;
+        Load();
+    }
+
+    private void Load()
+    {
+        var profileId = new MongoId(ProfileId);
+        _storyLocked = StoryEditorService.IsStoryLocked(profileId);
+        if (_storyLocked)
+        {
+            return;
+        }
+
+        _chapters = StoryEditorService.GetChapters(profileId);
+        _lastChange = StoryEditorService.GetLastChange(profileId);
+        var current = Selected ?? _chapters.FirstOrDefault(chapter => chapter.State == StoryState.Started) ?? _chapters.FirstOrDefault();
+        if (current is not null)
+        {
+            Select(current.Id);
+        }
+    }
+
+    private void Select(string chapterId)
+    {
+        _selectedId = chapterId;
+
+        // The admin has to pick when the player can still go either way
+        var open = Selected!.Routes.Where(route => route.State == StoryRouteState.Open).ToList();
+        _routeId = open.Count == 1 ? open[0].Id : null;
+    }
+
+    private async Task FinishTask(StoryTaskInfo task)
+    {
+        await RunAsync(async () =>
+        {
+            await StoryEditorService.FinishTaskAsync(new MongoId(ProfileId), new MongoId(task.Id));
+            Snackbar.Add(string.Format(L("profiles-story-task-finished"), TaskTitle(task)), Severity.Success);
+        });
+    }
+
+    private async Task FinishChapter(StoryChapterInfo chapter)
+    {
+        var confirmed = await DialogService.ShowMessageBoxAsync(
+            L(chapter.PlayerEndsIt ? "profiles-story-play-to-ending-title" : "profiles-story-finish-chapter-title"),
+            string.Format(L(chapter.PlayerEndsIt ? "profiles-story-play-to-ending-message" : "profiles-story-finish-chapter-message"), chapter.Name),
+            yesText: L(chapter.PlayerEndsIt ? "profiles-story-play-to-ending" : "profiles-story-finish-chapter"),
+            cancelText: L("presets-cancel")
+        );
+        if (confirmed != true || _routeId is null)
+        {
+            return;
+        }
+
+        await RunAsync(async () =>
+        {
+            var result = await StoryEditorService.FinishChapterAsync(new MongoId(ProfileId), _routeId);
+            if (result.Done)
+            {
+                Snackbar.Add(string.Format(L(chapter.PlayerEndsIt ? "profiles-story-ending-ready" : "profiles-story-chapter-finished"), chapter.Name), Severity.Success);
+            }
+            else
+            {
+                Snackbar.Add(string.Format(L("profiles-story-chapter-unfinished"), result.TasksFinished, result.LastTask), Severity.Warning);
+            }
+        });
+    }
+
+    private async Task Undo()
+    {
+        await RunAsync(async () =>
+        {
+            await StoryEditorService.UndoAsync(new MongoId(ProfileId));
+            Snackbar.Add(L("profiles-story-undone"), Severity.Success);
+        });
+    }
+
+    private async Task RunAsync(Func<Task> action)
+    {
+        _busy = true;
+
+        try
+        {
+            await action();
+        }
+        catch (Exception exception)
+        {
+            Snackbar.Add(exception.Message, Severity.Error);
+        }
+        finally
+        {
+            _busy = false;
+        }
+
+        Load();
+        await Changed.InvokeAsync();
+    }
+
+    private string RouteLabel(StoryRouteInfo route)
+    {
+        var label = L(route.LabelKey!);
+
+        return route.State switch
+        {
+            StoryRouteState.Closed => string.Format(L("profiles-story-choice-made"), label),
+            StoryRouteState.Missing => string.Format(L("profiles-story-ending-missing"), label),
+            _ => label,
+        };
+    }
+
+    private static int CountClosed(StoryChapterInfo chapter)
+    {
+        return chapter.Tasks.Count(task => task.State is StoryState.Completed or StoryState.Failed);
+    }
+
+    // Choices leave tasks unplayed, so a finished chapter rarely has all of them closed
+    private static int Percent(StoryChapterInfo chapter)
+    {
+        if (chapter.State == StoryState.Completed)
+        {
+            return 100;
+        }
+
+        return chapter.Tasks.Count == 0 ? 0 : CountClosed(chapter) * 100 / chapter.Tasks.Count;
+    }
+
+    private string TaskTitle(StoryTaskInfo task)
+    {
+        return task.Objectives.Count > 0 ? task.Objectives[0] : L("profiles-story-hidden-step");
+    }
+
+    private string? TaskDetails(StoryTaskInfo task)
+    {
+        if (task.Objectives.Count < 2)
+        {
+            return task.Trader;
+        }
+
+        var objectives = string.Format(L("profiles-story-objectives"), task.Objectives.Count);
+
+        return task.Trader is null ? objectives : $"{task.Trader} · {objectives}";
+    }
+
+    private string StateLabel(StoryState state)
+    {
+        return L($"profiles-story-state-{state.ToString().ToLowerInvariant()}");
+    }
+
+    private string LastChangeText(StoryUndoInfo change)
+    {
+        var time = DateTimeOffset.FromUnixTimeSeconds(change.Time).LocalDateTime.ToString("g", CultureInfo.CurrentCulture);
+
+        return change.Task is null
+            ? string.Format(L("profiles-story-last-chapter"), change.Chapter, time)
+            : string.Format(L("profiles-story-last-task"), change.Task, change.Chapter, time);
+    }
+
+    private string L(string key)
+    {
+        return WebLocalizationService.GetText(key);
+    }
+}

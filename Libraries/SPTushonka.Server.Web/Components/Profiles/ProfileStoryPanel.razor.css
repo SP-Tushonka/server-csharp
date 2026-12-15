@@ -1,0 +1,253 @@
+.story {
+    display: grid;
+    grid-template-columns: 340px minmax(0, 1fr);
+    align-items: start;
+    gap: 24px;
+}
+
+.story-undo {
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    border: 1px solid #26262c;
+    border-radius: 10px;
+    background: #111115;
+}
+
+.story-undo-text {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: 13px;
+}
+
+.story-chapters {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.story-chapter {
+    padding: 8px 12px 8px 8px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border: 1px solid #26262c;
+    border-radius: 10px;
+    background: #111115;
+    color: #ececf1;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.story-chapter:hover {
+    border-color: #3f3f46;
+}
+
+.story-chapter:focus-visible {
+    outline: 2px solid #38bdf8;
+    outline-offset: 2px;
+}
+
+.story-chapter-active,
+.story-chapter-active:hover {
+    border-color: #facc15;
+    background: #221d0a;
+}
+
+.story-chapter img {
+    width: 72px;
+    height: 44px;
+    flex: 0 0 auto;
+    border-radius: 6px;
+    object-fit: cover;
+}
+
+.story-chapter-text {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.story-chapter-name {
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.25;
+}
+
+.story-bar {
+    display: block;
+    height: 4px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: #26262c;
+}
+
+.story-bar > span {
+    display: block;
+    height: 100%;
+    background: #4ade80;
+}
+
+.story-pill {
+    height: 24px;
+    padding: 0 10px;
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.story-pill-locked { background: #1b1b20; color: #a1a1aa; }
+.story-pill-open { background: #0d1a2a; color: #bfdbfe; }
+.story-pill-waiting { background: #0d1a2a; color: #bfdbfe; }
+.story-pill-started { background: #221d0a; color: #fde68a; }
+.story-pill-completed { background: #14261b; color: #86efac; }
+.story-pill-failed { background: #2a1111; color: #fca5a5; }
+
+.story-detail {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid #26262c;
+    border-radius: 10px;
+}
+
+.story-head {
+    padding: 16px 18px;
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    background: #111115;
+}
+
+.story-head h2 {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 800;
+    line-height: 1.25;
+}
+
+.story-finish {
+    padding: 0 18px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background: #111115;
+}
+
+.story-finish p {
+    margin: 0;
+}
+
+.story-finish-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+.story-routes {
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    border: 0;
+}
+
+.story-routes legend {
+    margin-bottom: 8px;
+    padding: 0;
+}
+
+.story-route {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.story-route input {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    accent-color: #facc15;
+}
+
+.story-route-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.story-route-closed {
+    color: #8b8b94;
+    cursor: default;
+}
+
+.story-tasks {
+    margin: 0;
+    padding: 0;
+    counter-reset: task;
+    list-style: none;
+}
+
+.story-task {
+    min-height: 52px;
+    padding: 8px 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-top: 1px solid #1c1c21;
+    counter-increment: task;
+}
+
+.story-task::before {
+    content: counter(task);
+    width: 22px;
+    flex: 0 0 auto;
+    color: #8b8b94;
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+}
+
+.story-task-started,
+.story-task-open,
+.story-task-waiting {
+    background: #16160f;
+}
+
+.story-task-text {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.story-task-name {
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+.story-task-locked .story-task-name {
+    color: #a1a1aa;
+    font-weight: 500;
+}
+
+@media (max-width: 1100px) {
+    .story {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

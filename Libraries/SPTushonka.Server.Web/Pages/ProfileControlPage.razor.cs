@@ -25,6 +25,7 @@ public partial class ProfileControlPage : IDisposable
         new(2, "profiles-tab-skills"),
         new(3, "profiles-tab-hideout"),
         new(4, "profiles-tab-quests"),
+        new(8, "profiles-tab-story"),
         new(5, "profiles-tab-traders"),
         new(7, "profiles-tab-give"),
         new(6, "profiles-tab-prestige"),
@@ -267,6 +268,12 @@ public partial class ProfileControlPage : IDisposable
             LoadSelected();
             Snackbar.Add(L("profiles-created"), Severity.Success);
         });
+    }
+
+    private void RefreshAfterStoryChange()
+    {
+        RefreshProfiles();
+        LoadSelected();
     }
 
     private async Task SaveEdits()
