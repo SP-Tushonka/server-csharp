@@ -37,7 +37,7 @@ public class ProfileEditorService(
     ProfileActivityService profileActivityService,
     NotificationSendHelper notificationSendHelper,
     QuestHelper questHelper,
-    QuestAvailabilityHelper questAvailabilityHelper,
+    QuestReachService questReachService,
     TraderHelper traderHelper,
     HideoutController hideoutController,
     EventOutputHolder eventOutputHolder,
@@ -53,6 +53,18 @@ public class ProfileEditorService(
 {
     public const int MaxSkillLevel = 51;
     public const int MaxNicknameLength = 15;
+
+    // They only hand out story tasks and sell nothing
+    private static readonly HashSet<MongoId> StoryTraders =
+    [
+        Traders.STORYLINE,
+        Traders.KERMAN,
+        Traders.VOEVODA,
+        Traders.TARAN,
+        Traders.RADIO_STATION,
+        Traders.SCIENTIST,
+        new("6864e812f9fe664cb8b8e152"),
+    ];
 
     public int MaxCharacterLevel
     {
@@ -814,12 +826,10 @@ public class ProfileEditorService(
         var counters = (pmc.TaskConditionCounters ?? [])
             .Values.Where(counter => counter.Id is not null)
             .ToDictionary(counter => counter.Id!.Value.ToString());
-        var side = pmc.Info?.Side;
+        var reachable = questReachService.GetReachableQuests(pmc);
 
         return questCatalogService
-            .Quests.Values.Where(quest =>
-                inProfile.ContainsKey(quest.Id) || !questAvailabilityHelper.QuestIsForOtherSide(side, new MongoId(quest.Id))
-            )
+            .Quests.Values.Where(quest => reachable.Contains(new MongoId(quest.Id)))
             .Select(quest =>
             {
                 var status = inProfile.GetValueOrDefault(quest.Id);
@@ -843,7 +853,8 @@ public class ProfileEditorService(
     {
         var locale = localeService.GetLocaleDb();
 
-        return pmc?.TradersInfo?.Select(trader =>
+        return pmc?.TradersInfo?.Where(trader => !StoryTraders.Contains(trader.Key))
+                .Select(trader =>
                 {
                     var traderBase = tradersTable.GetTrader(trader.Key)?.Base;
                     var maxLoyalty = Math.Max(1, traderBase?.LoyaltyLevels?.Count ?? 1);

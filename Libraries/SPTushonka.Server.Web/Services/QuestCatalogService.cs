@@ -13,7 +13,8 @@ using SPTarkov.Server.Web.Utils;
 namespace SPTarkov.Server.Web.Services;
 
 /// <summary>
-///     Read only quest data for the quest editor, including quests and traders that mods add
+///     Read only quest data for the quest editor, including quests and traders that mods add. Story tasks and hidden
+///     helper quests are left out
 /// </summary>
 [Injectable(InjectionType.Singleton)]
 public class QuestCatalogService(
@@ -54,8 +55,15 @@ public class QuestCatalogService(
     {
         var locale = QuestTexts.AddTo(localeService.GetLocaleDb(), templateTable.Quests.Values, localeService.GetDesiredGameLocale());
         var unlocks = new Dictionary<string, List<string>>();
+        List<Quest> quests = [];
         foreach (var quest in templateTable.Quests.Values)
         {
+            if (IsInternal(quest, locale))
+            {
+                continue;
+            }
+
+            quests.Add(quest);
             foreach (var need in Needs(quest))
             {
                 if (!unlocks.TryGetValue(need, out var list))
@@ -68,7 +76,7 @@ public class QuestCatalogService(
             }
         }
 
-        return templateTable.Quests.Values.ToDictionary(
+        return quests.ToDictionary(
             quest => quest.Id.ToString(),
             quest => new QuestInfo(
                 quest.Id.ToString(),
@@ -84,6 +92,14 @@ public class QuestCatalogService(
                 unlocks.GetValueOrDefault(quest.Id.ToString()) ?? []
             )
         );
+    }
+
+    private static bool IsInternal(Quest quest, Dictionary<string, string> locale)
+    {
+        // A helper quest has a blank name. A mod quest without a translation has no name entry at all
+        return quest.IsStoryQuest == true
+            || quest.NotDisplayedQuest == true
+            || (locale.TryGetValue($"{quest.Id} name", out var name) && string.IsNullOrWhiteSpace(name));
     }
 
     private static string Name(Quest quest, Dictionary<string, string> locale)

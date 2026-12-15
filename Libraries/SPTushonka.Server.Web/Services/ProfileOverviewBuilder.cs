@@ -17,7 +17,12 @@ namespace SPTarkov.Server.Web.Services;
 ///     Read only summaries of profiles for the SIC profile list and overview
 /// </summary>
 [Injectable(InjectionType.Singleton)]
-public class ProfileOverviewBuilder(TemplateTable templateTable, WebLocalizationService webLocalizationService)
+public class ProfileOverviewBuilder(
+    TemplateTable templateTable,
+    QuestCatalogService questCatalogService,
+    QuestReachService questReachService,
+    WebLocalizationService webLocalizationService
+)
 {
     public ProfileSummary BuildSummary(MongoId id, SptProfile profile)
     {
@@ -209,7 +214,7 @@ public class ProfileOverviewBuilder(TemplateTable templateTable, WebLocalization
 
     private DatabaseDetailSection? BuildQuestSection(PmcData? pmc)
     {
-        var quests = pmc?.Quests ?? [];
+        var quests = ListedQuests(pmc);
         var repeatables = pmc?.RepeatableQuests ?? [];
 
         if (quests.Count == 0 && repeatables.Count == 0)
@@ -293,11 +298,30 @@ public class ProfileOverviewBuilder(TemplateTable templateTable, WebLocalization
         return new DatabaseDetailSection("Skills", values);
     }
 
+    // Counts the same quests as the quest editor
+    private List<QuestStatus> ListedQuests(PmcData? pmc)
+    {
+        if (pmc?.Quests is null)
+        {
+            return [];
+        }
+
+        var reachable = questReachService.GetReachableQuests(pmc);
+        List<QuestStatus> listed = [];
+        foreach (var quest in pmc.Quests)
+        {
+            if (reachable.Contains(quest.QId) && questCatalogService.Quests.ContainsKey(quest.QId.ToString()))
+            {
+                listed.Add(quest);
+            }
+        }
+
+        return listed;
+    }
+
     private string GetQuestLabel(MongoId questId)
     {
-        return templateTable.Quests.TryGetValue(questId, out var quest)
-            ? NonEmpty(quest.Name, ShortId(questId.ToString()))
-            : ShortId(questId.ToString());
+        return questCatalogService.Quests[questId.ToString()].Name;
     }
 
     private static void AddTimerValues(List<DatabaseDetailValue> values, string labelPrefix, List<TimerEntry> timers)

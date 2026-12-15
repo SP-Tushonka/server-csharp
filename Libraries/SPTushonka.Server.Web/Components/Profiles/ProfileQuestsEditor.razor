@@ -220,21 +220,23 @@
                 }
             </section>
 
-            @if (info.Needs.Count > 0 || info.Unlocks.Count > 0)
+            var needs = Listed(info.Needs);
+            var unlocks = Listed(info.Unlocks);
+            @if (needs.Count > 0 || unlocks.Count > 0)
             {
                 <div class="quests-chain">
                     <section>
                         <h3 class="sic-section-title">@L("profiles-quests-needs")</h3>
-                        @foreach (var id in info.Needs)
+                        @foreach (var need in needs)
                         {
-                            @ChainLink(id)
+                            @ChainLink(need)
                         }
                     </section>
                     <section>
                         <h3 class="sic-section-title">@L("profiles-quests-unlocks")</h3>
-                        @foreach (var id in info.Unlocks)
+                        @foreach (var unlock in unlocks)
                         {
-                            @ChainLink(id)
+                            @ChainLink(unlock)
                         }
                     </section>
                 </div>
@@ -249,7 +251,7 @@
                     <span class="quests-switch-track" aria-hidden="true"><span class="quests-switch-thumb"></span></span>
                 </button>
                 <button type="button" class="sic-btn sic-btn-primary" disabled="@(quest.Status == QuestStatusEnum.Success)" @onclick="() => SetStatus(quest, QuestStatusEnum.Success)">@string.Format(L("profiles-quests-complete-one"), quest.Label)</button>
-                @if (info.Needs.Count > 0)
+                @if (needs.Count > 0)
                 {
                     <button type="button" class="sic-btn" @onclick="() => CompleteWithNeeds(quest)">@L("profiles-quests-complete-chain")</button>
                 }
@@ -519,14 +521,26 @@
         await Changed.InvokeAsync();
     }
 
-    private RenderFragment ChainLink(string questId) => __builder =>
+    private List<ProfileQuestEditModel> Listed(IEnumerable<string> questIds)
     {
-        var linked = Model.Quests.FirstOrDefault(quest => quest.Id == questId);
-        var label = linked?.Label ?? QuestCatalogService.Quests.GetValueOrDefault(questId)?.Name ?? questId;
-        var display = linked == null ? QuestDisplay.Locked : Display(linked.Status);
-        <button type="button" class="quests-link" @key="questId" @onclick="() => Select(questId)">
-            <span class="@($"quests-dot quests-dot-{display.ToString().ToLowerInvariant()}")" aria-hidden="true"></span>
-            @label
+        List<ProfileQuestEditModel> listed = [];
+        foreach (var questId in questIds)
+        {
+            var quest = Model.Quests.FirstOrDefault(entry => entry.Id == questId);
+            if (quest != null)
+            {
+                listed.Add(quest);
+            }
+        }
+
+        return listed;
+    }
+
+    private RenderFragment ChainLink(ProfileQuestEditModel quest) => __builder =>
+    {
+        <button type="button" class="quests-link" @key="quest.Id" @onclick="() => Select(quest.Id)">
+            <span class="@($"quests-dot quests-dot-{Display(quest.Status).ToString().ToLowerInvariant()}")" aria-hidden="true"></span>
+            @quest.Label
         </button>
     };
 

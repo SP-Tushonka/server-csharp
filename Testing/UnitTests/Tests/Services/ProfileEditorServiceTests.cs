@@ -12,6 +12,7 @@ using SPTarkov.Server.Core.Models.Eft.Common;
 using SPTarkov.Server.Core.Models.Eft.Common.Tables;
 using SPTarkov.Server.Core.Models.Eft.Profile;
 using SPTarkov.Server.Core.Models.Enums;
+using SPTarkov.Server.Core.Models.Spt.Config;
 using SPTarkov.Server.Core.Models.Spt.Tables;
 using SPTarkov.Server.Core.Routers;
 using SPTarkov.Server.Core.Servers;
@@ -57,7 +58,7 @@ public class ProfileEditorServiceTests
             di.GetService<ProfileActivityService>(),
             di.GetService<NotificationSendHelper>(),
             di.GetService<QuestHelper>(),
-            di.GetService<QuestAvailabilityHelper>(),
+            new QuestReachService(di.GetService<TemplateTable>(), di.GetService<QuestAvailabilityHelper>(), di.GetService<QuestConfig>()),
             di.GetService<TraderHelper>(),
             di.GetService<HideoutController>(),
             di.GetService<EventOutputHolder>(),
@@ -118,12 +119,45 @@ public class ProfileEditorServiceTests
     }
 
     [Test]
+    public async Task StoryTraders_AreHiddenAndKeptOnSave()
+    {
+        Pmc.TradersInfo![Traders.KERMAN] = new TraderInfo { LoyaltyLevel = 1, Standing = 0.5 };
+        var original = _service.BuildEditModel(_profileId);
+        var edited = original.Clone();
+        edited.Traders.Single().Standing = 1;
+
+        await _service.SaveEditsAsync(original, edited);
+
+        Assert.That(original.Traders.Single().Id, Is.EqualTo(Traders.PRAPOR.ToString()));
+        Assert.That(Pmc.TradersInfo[Traders.KERMAN].Standing, Is.EqualTo(0.5));
+    }
+
+    [Test]
     public void Catalog_ReadsObjectiveTexts()
     {
         foreach (var objective in _catalog.Quests[QuestTpl.DEBUT.ToString()].Objectives)
         {
             Assert.That(objective.Text, Is.Not.EqualTo(objective.Type));
         }
+    }
+
+    [Test]
+    public void EditModel_LeavesOutQuestsThePlayerCannotGet()
+    {
+        var storyTask = new MongoId("68caba2f28ffeb58ad030255");
+        Pmc.Quests!.Add(CreateQuest(storyTask, QuestStatusEnum.Started));
+        Pmc.Quests.Add(CreateQuest(QuestTpl.FLINT, QuestStatusEnum.AvailableForStart));
+
+        var quests = _service.BuildEditModel(_profileId).Quests.Select(quest => quest.Id).ToHashSet();
+
+        Assert.That(quests, Does.Not.Contain(storyTask.ToString()), "story task");
+        Assert.That(quests, Does.Not.Contain(QuestTpl.FLINT.ToString()), "withheld");
+        Assert.That(quests, Does.Not.Contain(QuestTpl.SIGNAL_PART_4.ToString()), "needs a withheld quest");
+
+        Pmc.Quests.Single(quest => quest.QId == QuestTpl.FLINT).Status = QuestStatusEnum.Success;
+        quests = _service.BuildEditModel(_profileId).Quests.Select(quest => quest.Id).ToHashSet();
+
+        Assert.That(quests, Does.Contain(QuestTpl.FLINT.ToString()), "withheld but played");
     }
 
     [Test]
@@ -242,6 +276,18 @@ public class ProfileEditorServiceTests
         get { return _saveServer.GetProfile(_profileId).CharacterData!.PmcData!; }
     }
 
+    private static QuestStatus CreateQuest(MongoId questId, QuestStatusEnum status)
+    {
+        return new QuestStatus
+        {
+            QId = questId,
+            StartTime = 0,
+            Status = status,
+            StatusTimers = new Dictionary<QuestStatusEnum, double> { { status, 0 } },
+            CompletedConditions = [],
+        };
+    }
+
     private MongoId AddProfile()
     {
         var profileId = new MongoId();
@@ -258,17 +304,7 @@ public class ProfileEditorServiceTests
                 Level = 40,
                 Experience = experience,
             },
-            Quests =
-            [
-                new QuestStatus
-                {
-                    QId = _questId,
-                    StartTime = 0,
-                    Status = QuestStatusEnum.AvailableForFinish,
-                    StatusTimers = new Dictionary<QuestStatusEnum, double> { { QuestStatusEnum.AvailableForFinish, 0 } },
-                    CompletedConditions = [],
-                },
-            ],
+            Quests = [CreateQuest(_questId, QuestStatusEnum.AvailableForFinish)],
             TaskConditionCounters = new Dictionary<MongoId, TaskConditionCounter>
             {
                 {
