@@ -562,12 +562,6 @@ public class RagfairOfferGenerator(
                 continue;
             }
 
-            // Traders sell currency for exchange, it never shows on the flea
-            if (itemHelper.IsOfBaseclass(item.Template, BaseClasses.MONEY))
-            {
-                continue;
-            }
-
             // Run blacklist check on trader offers
             if (blacklist.TraderItems)
             {
