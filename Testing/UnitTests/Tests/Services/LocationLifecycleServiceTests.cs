@@ -119,4 +119,47 @@ public class LocationLifecycleServiceTests
 
         Assert.That(seen, Is.EquivalentTo(new[] { "bossGluhar", "bossBully", "bossSanitar", "bossKilla", "bossTagilla" }));
     }
+
+    [TestCase(false)]
+    [TestCase(null)]
+    public void IsTransmitterWiped_ReturnsTrue_WhenEncodingIsLost(bool? isEncodedAfterRaid)
+    {
+        var id = new MongoId();
+
+        Assert.IsTrue(_locationLifecycle.IsTransmitterWiped([CreateTransmitter(id, true)], [CreateTransmitter(id, isEncodedAfterRaid)]));
+    }
+
+    [Test]
+    public void IsTransmitterWiped_ReturnsFalse_WhenStillEncoded()
+    {
+        var id = new MongoId();
+
+        Assert.IsFalse(_locationLifecycle.IsTransmitterWiped([CreateTransmitter(id, true)], [CreateTransmitter(id, true)]));
+    }
+
+    [Test]
+    public void IsTransmitterWiped_ReturnsFalse_WhenMissingAfterRaid()
+    {
+        var otherTransmitter = CreateTransmitter(new MongoId(), false);
+
+        Assert.IsFalse(_locationLifecycle.IsTransmitterWiped([CreateTransmitter(new MongoId(), true)], [otherTransmitter]));
+    }
+
+    [Test]
+    public void IsTransmitterWiped_ReturnsFalse_WhenNeverEncoded()
+    {
+        var id = new MongoId();
+
+        Assert.IsFalse(_locationLifecycle.IsTransmitterWiped([CreateTransmitter(id, false)], [CreateTransmitter(id, false)]));
+    }
+
+    private static Item CreateTransmitter(MongoId id, bool? isEncoded)
+    {
+        return new Item
+        {
+            Id = id,
+            Template = ItemTpl.RADIOTRANSMITTER_DIGITAL_SECURE_DSP_RADIO_TRANSMITTER,
+            Upd = isEncoded is null ? null : new Upd { RecodableComponent = new UpdRecodableComponent { IsEncoded = isEncoded } },
+        };
+    }
 }
