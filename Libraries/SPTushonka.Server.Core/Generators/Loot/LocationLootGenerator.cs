@@ -993,7 +993,10 @@ public class LocationLootGenerator(
             var stackCount =
                 itemDbTemplate.Properties.StackMaxSize == 1
                     ? 1
-                    : randomUtil.GetInt(itemDbTemplate.Properties.StackMinRandom.Value, itemDbTemplate.Properties.StackMaxRandom.Value);
+                    : Math.Min(
+                        randomUtil.GetInt(itemDbTemplate.Properties.StackMinRandom.Value, itemDbTemplate.Properties.StackMaxRandom.Value),
+                        itemDbTemplate.Properties.StackMaxSize
+                    );
 
             itemWithMods.Add(
                 new Item
@@ -1099,7 +1102,10 @@ public class LocationLootGenerator(
             var stackCount =
                 itemTemplate.Properties.StackMaxSize == 1
                     ? 1
-                    : randomUtil.GetInt(itemTemplate.Properties.StackMinRandom.Value, itemTemplate.Properties.StackMaxRandom.Value);
+                    : Math.Min(
+                        randomUtil.GetInt(itemTemplate.Properties.StackMinRandom.Value, itemTemplate.Properties.StackMaxRandom.Value),
+                        itemTemplate.Properties.StackMaxSize
+                    );
 
             rootItem.Upd = new Upd { StackObjectsCount = stackCount };
         }
