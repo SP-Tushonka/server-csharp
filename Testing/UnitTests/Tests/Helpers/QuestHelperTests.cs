@@ -1,6 +1,7 @@
 using NUnit.Framework;
 using SPTarkov.Server.Core.Helpers.Profile;
 using SPTarkov.Server.Core.Helpers.Quest;
+using SPTarkov.Server.Core.Helpers.Traders;
 using SPTarkov.Server.Core.Models.Common;
 using SPTarkov.Server.Core.Models.Eft.Common;
 using SPTarkov.Server.Core.Models.Eft.Common.Tables;
@@ -145,6 +146,21 @@ public class QuestHelperTests
         );
 
         Assert.That(pmc.Inventory!.Items!.Any(item => item.Template == SupplyPlansCase), Is.True);
+    }
+
+    [TestCase(QuestStatusEnum.Started, QuestStatusEnum.Fail)]
+    [TestCase(QuestStatusEnum.Success, QuestStatusEnum.Success)]
+    public void CompleteQuest_OtherQuestFailsOnIt_FailsUnlessFinished(QuestStatusEnum before, QuestStatusEnum after)
+    {
+        var pmc = AddProfileWithQuestItem(SupplyPlansCase, SupplyPlans, KindOfSabotage);
+        var sessionId = pmc.SessionId!.Value;
+        DI.GetInstance().GetService<TraderHelper>().ResetTrader(sessionId, Traders.SKIER);
+        var supplyPlans = pmc.Quests!.Single(quest => quest.QId == SupplyPlans);
+        supplyPlans.Status = before;
+
+        _questHelper.CompleteQuest(pmc, new CompleteQuestRequestData { QuestId = KindOfSabotage }, sessionId);
+
+        Assert.That(supplyPlans.Status, Is.EqualTo(after));
     }
 
     private PmcData AddProfileWithQuestItem(MongoId questItemTpl, params MongoId[] startedQuests)
