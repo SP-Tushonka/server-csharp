@@ -69,9 +69,21 @@ public class HealthControllerTests
         // 100 uses, 100 energy and -99 hydration
         Eat(ItemTpl.FOOD_JAR_OF_DEVILDOG_MAYO, 25);
 
-        // 25 * 1.23 * 1.23 and -24.75 * 1.23 * 0.9, both rounded away from zero
-        Assert.That(_pmc.Health!.Energy!.Current, Is.EqualTo(20 + 38));
-        Assert.That(_pmc.Health.Hydration!.Current, Is.EqualTo(80 - 28));
+        Assert.That(_pmc.Health!.Energy!.Current, Is.EqualTo(20 + 25 * 1.23).Within(0.001));
+        Assert.That(_pmc.Health.Hydration!.Current, Is.EqualTo(80 - 24.75 * 0.9).Within(0.001));
+        Assert.That(_pmc.Info!.Experience, Is.EqualTo(30));
+        Assert.That(_pmc.GetSkillFromProfile(SkillTypes.Metabolism)!.Progress, Is.GreaterThan(2350));
+    }
+
+    [Test]
+    public void OffRaidEat_AlmostFull_OnlyRewardsWhatWasMissing()
+    {
+        SetVitals(energy: 100, hydration: 94.5);
+
+        Eat(ItemTpl.DRINK_CAN_OF_ICE_GREEN_TEA, 1);
+
+        Assert.That(_pmc.Health!.Hydration!.Current, Is.EqualTo(100));
+        Assert.That(_pmc.Info!.Experience, Is.EqualTo(5));
     }
 
     [Test]

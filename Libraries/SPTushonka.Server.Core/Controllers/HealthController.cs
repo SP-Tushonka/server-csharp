@@ -189,21 +189,38 @@ public class HealthController(
         var foodItemEffectDetails = foodItemDbDetails.Properties.EffectsHealth;
         var shareEaten = consumedItemMaxResource > 1 ? (double)request.Count.Value / consumedItemMaxResource.Value : 1;
 
+        var healExperience = globalTable.Configuration.Exp.Heal;
+        var metabolism = globalTable.Configuration.SkillsSettings.Metabolism;
+        var metabolismPoints = 0d;
+
         foreach (var (key, effectProperties) in foodItemEffectDetails)
         {
             switch (key)
             {
                 case HealthFactor.Hydration:
-                    ApplyFoodEffect(pmcData, pmcData.Health.Hydration, effectProperties, shareEaten, request);
+                {
+                    var gained = ApplyFoodEffect(pmcData, pmcData.Health.Hydration, effectProperties, shareEaten, request);
+                    pmcData.Info.Experience += (int)(gained * healExperience.ExperienceForHydration);
+                    metabolismPoints += gained / metabolism.HydrationRecoveryRate;
                     break;
+                }
                 case HealthFactor.Energy:
-                    ApplyFoodEffect(pmcData, pmcData.Health.Energy, effectProperties, shareEaten, request);
+                {
+                    var gained = ApplyFoodEffect(pmcData, pmcData.Health.Energy, effectProperties, shareEaten, request);
+                    pmcData.Info.Experience += (int)(gained * healExperience.ExperienceForEnergy);
+                    metabolismPoints += gained / metabolism.EnergyRecoveryRate;
                     break;
+                }
 
                 default:
                     logger.Warning($"Unhandled effect after consuming: {itemToConsume.Template}, {key}");
                     break;
             }
+        }
+
+        if (metabolismPoints > 0)
+        {
+            profileHelper.AddSkillPointsToPlayer(pmcData, SkillTypes.Metabolism, metabolismPoints, true);
         }
 
         return output;
@@ -217,7 +234,8 @@ public class HealthController(
     /// <param name="effect">Effect of eating the whole item</param>
     /// <param name="shareEaten">Part of the item that was eaten, 0 to 1</param>
     /// <param name="request">Client request</param>
-    protected void ApplyFoodEffect(
+    /// <returns>Amount the value went up by</returns>
+    protected double ApplyFoodEffect(
         PmcData pmcData,
         CurrentMinMax bodyValue,
         EffectsHealthProperties effect,
@@ -225,14 +243,16 @@ public class HealthController(
         OffraidEatRequestData request
     )
     {
-        // Matches the client, which counts Metabolism twice for gains and rounds away from zero
-        var metabolism = 1f + (float)pmcData.GetSkillBonusMultipliedBySkillLevel(SkillTypes.Metabolism, 1);
-        var immunity = 1f - (float)pmcData.GetSkillBonusMultipliedBySkillLevel(SkillTypes.Immunity, 1);
+        var value = (effect.Value ?? 0) * shareEaten;
+        value *=
+            value > 0
+                ? 1 + pmcData.GetSkillBonusMultipliedBySkillLevel(SkillTypes.Metabolism, 1)
+                : 1 - pmcData.GetSkillBonusMultipliedBySkillLevel(SkillTypes.Immunity, 1);
 
-        var value = (float)(effect.Value ?? 0) * (float)shareEaten * metabolism;
-        value = value > 0 ? MathF.Ceiling(value * metabolism) : MathF.Floor(value * immunity);
-
+        var missing = (bodyValue.Maximum - bodyValue.Current) ?? 0;
         ApplyEdibleEffect(bodyValue, effect with { Value = value }, true, request);
+
+        return Math.Max(0, Math.Min(value, missing));
     }
 
     /// <summary>
