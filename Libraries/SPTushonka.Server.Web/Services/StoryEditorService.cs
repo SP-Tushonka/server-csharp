@@ -144,7 +144,7 @@ public class StoryEditorService(
         var chapterId = mainStoryChapterHelper.ChapterOf(taskId);
         if (chapterId is null)
         {
-            throw new InvalidOperationException("That quest is not a story task.");
+            throw new InvalidOperationException("This quest is not part of the story.");
         }
 
         // Only the game's own escape from Terminal records the ending
@@ -159,7 +159,7 @@ public class StoryEditorService(
             {
                 if (!OpenTask(profileId, pmc, taskId))
                 {
-                    throw new InvalidOperationException("The task is not open for this player yet.");
+                    throw new InvalidOperationException("This task isn't open for the player yet.");
                 }
 
                 Complete(profileId, pmc, taskId);
@@ -199,7 +199,7 @@ public class StoryEditorService(
 
                 if (state == StoryRouteState.Closed)
                 {
-                    throw new InvalidOperationException("The player already made another choice in this chapter.");
+                    throw new InvalidOperationException("The player already picked something else in this chapter.");
                 }
 
                 var result = Play(profileId, pmc, route);
@@ -257,7 +257,7 @@ public class StoryEditorService(
             var last = entries[^1];
             if (HasPlayedSince(pmc, last))
             {
-                throw new InvalidOperationException("The player has played on since, so this change can no longer be undone.");
+                throw new InvalidOperationException("The player has played on since then, so you can't undo this anymore.");
             }
 
             Restore(pmc, last);
@@ -281,7 +281,7 @@ public class StoryEditorService(
             var pmc = GetEditablePmc(profileId);
             if (profileHelper.IsStoryLocked(profileId))
             {
-                throw new InvalidOperationException("The game hides the story from this profile until it is wiped.");
+                throw new InvalidOperationException("The game hides the story from this profile until the player wipes it.");
             }
 
             return await Task.Run(async () =>
@@ -393,10 +393,12 @@ public class StoryEditorService(
         {
             if (IsDone(pmc, route))
             {
-                throw new InvalidOperationException("The player only has the last mission left.");
+                throw new InvalidOperationException("Only the last mission is left, and the player has to play it themselves.");
             }
 
-            throw new InvalidOperationException("The chapter cannot start yet. The player's level or earlier story tasks hold it back.");
+            throw new InvalidOperationException(
+                "The player can't start this chapter yet. They need a higher level or have to finish earlier story tasks first."
+            );
         }
 
         return new StoryPlayResult(IsDone(pmc, route), finished, lastTask);
@@ -835,13 +837,13 @@ public class StoryEditorService(
     {
         if (saveServer.IsProfileInvalidOrUnloadable(profileId))
         {
-            throw new InvalidOperationException("The profile is marked invalid, so the server will not save it.");
+            throw new InvalidOperationException("The server had trouble loading this profile, so it won't save changes to it.");
         }
 
         // The raid end writes its own quest list back
         if (profileEditorService.IsInRaid(profileId))
         {
-            throw new InvalidOperationException("The player is in a raid. Change the story once they are back.");
+            throw new InvalidOperationException("The player is in a raid. You can change their story once they are back.");
         }
 
         return GetPmc(profileId);
@@ -852,7 +854,7 @@ public class StoryEditorService(
         var pmc = saveServer.GetProfile(profileId).CharacterData?.PmcData;
         if (pmc?.Info is null)
         {
-            throw new InvalidOperationException("The profile has no character.");
+            throw new InvalidOperationException("This profile has no character yet.");
         }
 
         return pmc;
