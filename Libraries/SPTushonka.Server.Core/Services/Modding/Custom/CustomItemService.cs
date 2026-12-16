@@ -249,7 +249,7 @@ public class CustomItemService(
                 _ => null,
             };
 
-            if (value is null)
+            if (value is null || !overrideProperties.IsAssigned(member.Name))
             {
                 continue;
             }

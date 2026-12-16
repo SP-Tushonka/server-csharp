@@ -1,3 +1,4 @@
+using System.Runtime.CompilerServices;
 using System.Text.Json.Serialization;
 using SPTarkov.Server.Core.Constants;
 using SPTarkov.Server.Core.Models.Common;
@@ -65,6 +66,36 @@ public record TemplateItem
 
 public record TemplateItemProperties
 {
+    private static readonly Dictionary<string, int> _assignmentBits = CreateAssignmentBits();
+
+    private ulong _assignedProperties;
+
+    // A property that cannot be null reads as 0 or false when a mod leaves it out, so the value does not show if it was set
+    internal bool IsAssigned(string propertyName)
+    {
+        return !_assignmentBits.TryGetValue(propertyName, out var bit) || (_assignedProperties & (1UL << bit)) != 0;
+    }
+
+    private T Assign<T>(T value, [CallerMemberName] string propertyName = "")
+    {
+        _assignedProperties |= 1UL << _assignmentBits[propertyName];
+        return value;
+    }
+
+    private static Dictionary<string, int> CreateAssignmentBits()
+    {
+        Dictionary<string, int> bits = [];
+        foreach (var property in typeof(TemplateItemProperties).GetProperties())
+        {
+            if (property.PropertyType.IsValueType && Nullable.GetUnderlyingType(property.PropertyType) is null)
+            {
+                bits.Add(property.Name, bits.Count);
+            }
+        }
+
+        return bits;
+    }
+
     [JsonPropertyName("AllowSpawnOnLocations")]
     public IEnumerable<string>? AllowSpawnOnLocations { get; set; }
 
@@ -90,7 +121,11 @@ public record TemplateItemProperties
     public string? Description { get; set; }
 
     [JsonPropertyName("Weight")]
-    public double Weight { get; set; }
+    public double Weight
+    {
+        get;
+        set => field = Assign(value);
+    }
 
     [JsonPropertyName("DialogId")]
     public MongoId? DialogId { get; set; }
@@ -107,15 +142,27 @@ public record TemplateItemProperties
 
     // Type confirmed via client
     [JsonPropertyName("Width")]
-    public int Width { get; set; }
+    public int Width
+    {
+        get;
+        set => field = Assign(value);
+    }
 
     // Type confirmed via client
     [JsonPropertyName("Height")]
-    public int Height { get; set; }
+    public int Height
+    {
+        get;
+        set => field = Assign(value);
+    }
 
     // Type confirmed via client
     [JsonPropertyName("StackMaxSize")]
-    public int StackMaxSize { get; set; }
+    public int StackMaxSize
+    {
+        get;
+        set => field = Assign(value);
+    }
 
     // Type confirmed via client
     [JsonPropertyName("Rarity")]
@@ -135,7 +182,11 @@ public record TemplateItemProperties
     }
 
     [JsonPropertyName("LeftHandItem")]
-    public bool LeftHandItem { get; set; }
+    public bool LeftHandItem
+    {
+        get;
+        set => field = Assign(value);
+    }
 
     [JsonPropertyName("Prefab")] // TODO: TYPE FUCKERY: can be a Prefab object or empty string or a string
     public Prefab? Prefab { get; set; }
@@ -147,10 +198,18 @@ public record TemplateItemProperties
     public string? AirDropTemplateId { get; set; }
 
     [JsonPropertyName("StackObjectsCount")]
-    public double StackObjectsCount { get; set; }
+    public double StackObjectsCount
+    {
+        get;
+        set => field = Assign(value);
+    }
 
     [JsonPropertyName("NotShownInSlot")]
-    public bool NotShownInSlot { get; set; }
+    public bool NotShownInSlot
+    {
+        get;
+        set => field = Assign(value);
+    }
 
     [JsonPropertyName("ParticleCapacity")]
     public double? ParticleCapacity { get; set; }
@@ -162,7 +221,11 @@ public record TemplateItemProperties
     public double? ParticleSize { get; set; }
 
     [JsonPropertyName("ExaminedByDefault")]
-    public bool ExaminedByDefault { get; set; }
+    public bool ExaminedByDefault
+    {
+        get;
+        set => field = Assign(value);
+    }
 
     [JsonPropertyName("ExplosionRadius")]
     public double? ExplosionRadius { get; set; }
@@ -171,89 +234,185 @@ public record TemplateItemProperties
     public double? ExplosionStrength { get; set; }
 
     [JsonPropertyName("ExamineTime")]
-    public double ExamineTime { get; set; }
+    public double ExamineTime
+    {
+        get;
+        set => field = Assign(value);
+    }
 
     [JsonPropertyName("IsUndiscardable")]
-    public bool IsUndiscardable { get; set; }
+    public bool IsUndiscardable
+    {
+        get;
+        set => field = Assign(value);
+    }
 
     [JsonPropertyName("IsUnsaleable")]
-    public bool IsUnsaleable { get; set; }
+    public bool IsUnsaleable
+    {
+        get;
+        set => field = Assign(value);
+    }
 
     [JsonPropertyName("IsUnbuyable")]
-    public bool IsUnbuyable { get; set; }
+    public bool IsUnbuyable
+    {
+        get;
+        set => field = Assign(value);
+    }
 
     [JsonPropertyName("IsUngivable")]
-    public bool IsUngivable { get; set; }
+    public bool IsUngivable
+    {
+        get;
+        set => field = Assign(value);
+    }
 
     [JsonPropertyName("IsUnremovable")]
-    public bool IsUnRemovable { get; set; }
+    public bool IsUnRemovable
+    {
+        get;
+        set => field = Assign(value);
+    }
 
     [JsonPropertyName("IsLockedafterEquip")]
-    public bool IsLockedAfterEquip { get; set; }
+    public bool IsLockedAfterEquip
+    {
+        get;
+        set => field = Assign(value);
+    }
 
     [JsonPropertyName("IsNotDeletableFromQuestStashAfterQuestComplete")]
-    public bool IsNotDeletableFromQuestStashAfterQuestComplete { get; set; }
+    public bool IsNotDeletableFromQuestStashAfterQuestComplete
+    {
+        get;
+        set => field = Assign(value);
+    }
 
     [JsonPropertyName("IsSecretExitRequirement")]
-    public bool IsSecretExitRequirement { get; set; }
+    public bool IsSecretExitRequirement
+    {
+        get;
+        set => field = Assign(value);
+    }
 
     [JsonPropertyName("IsRagfairCurrency")]
     public bool? IsRagfairCurrency { get; set; }
 
     [JsonPropertyName("IsSpecialSlotOnly")]
-    public bool IsSpecialSlotOnly { get; set; }
+    public bool IsSpecialSlotOnly
+    {
+        get;
+        set => field = Assign(value);
+    }
 
     [JsonPropertyName("IsStationaryWeapon")]
     public bool? IsStationaryWeapon { get; set; }
 
     [JsonPropertyName("QuestItem")]
-    public bool QuestItem { get; set; }
+    public bool QuestItem
+    {
+        get;
+        set => field = Assign(value);
+    }
 
     [JsonPropertyName("QuestStashMaxCount")]
-    public double QuestStashMaxCount { get; set; }
+    public double QuestStashMaxCount
+    {
+        get;
+        set => field = Assign(value);
+    }
 
     // Type confirmed via client
     [JsonPropertyName("LootExperience")]
-    public int LootExperience { get; set; }
+    public int LootExperience
+    {
+        get;
+        set => field = Assign(value);
+    }
 
     // Type confirmed via client
     [JsonPropertyName("ExamineExperience")]
-    public int ExamineExperience { get; set; }
+    public int ExamineExperience
+    {
+        get;
+        set => field = Assign(value);
+    }
 
     [JsonPropertyName("HideEntrails")]
-    public bool HideEntrails { get; set; }
+    public bool HideEntrails
+    {
+        get;
+        set => field = Assign(value);
+    }
 
     [JsonPropertyName("InsuranceDisabled")]
-    public bool InsuranceDisabled { get; set; }
+    public bool InsuranceDisabled
+    {
+        get;
+        set => field = Assign(value);
+    }
 
     // Type confirmed via client
     [JsonPropertyName("RepairCost")]
-    public int RepairCost { get; set; }
+    public int RepairCost
+    {
+        get;
+        set => field = Assign(value);
+    }
 
     // Type confirmed via client
     [JsonPropertyName("RepairSpeed")]
-    public int RepairSpeed { get; set; }
+    public int RepairSpeed
+    {
+        get;
+        set => field = Assign(value);
+    }
 
     [JsonPropertyName("ExtraSizeLeft")]
-    public int ExtraSizeLeft { get; set; }
+    public int ExtraSizeLeft
+    {
+        get;
+        set => field = Assign(value);
+    }
 
     [JsonPropertyName("ExtraSizeRight")]
-    public int ExtraSizeRight { get; set; }
+    public int ExtraSizeRight
+    {
+        get;
+        set => field = Assign(value);
+    }
 
     [JsonPropertyName("ExtraSizeUp")]
-    public int ExtraSizeUp { get; set; }
+    public int ExtraSizeUp
+    {
+        get;
+        set => field = Assign(value);
+    }
 
     [JsonPropertyName("FlareTypes")]
     public IEnumerable<string>? FlareTypes { get; set; }
 
     [JsonPropertyName("ExtraSizeDown")]
-    public int ExtraSizeDown { get; set; }
+    public int ExtraSizeDown
+    {
+        get;
+        set => field = Assign(value);
+    }
 
     [JsonPropertyName("ExtraSizeForceAdd")]
-    public bool ExtraSizeForceAdd { get; set; }
+    public bool ExtraSizeForceAdd
+    {
+        get;
+        set => field = Assign(value);
+    }
 
     [JsonPropertyName("MergesWithChildren")]
-    public bool MergesWithChildren { get; set; }
+    public bool MergesWithChildren
+    {
+        get;
+        set => field = Assign(value);
+    }
 
     [JsonPropertyName("MetascoreGroup")]
     public string? MetascoreGroup
@@ -269,7 +428,11 @@ public record TemplateItemProperties
     public double? ObservedPlayerCompressorSendLevel { get; set; }
 
     [JsonPropertyName("CanSellOnRagfair")]
-    public bool CanSellOnRagfair { get; set; }
+    public bool CanSellOnRagfair
+    {
+        get;
+        set => field = Assign(value);
+    }
 
     [JsonPropertyName("ComputableUnitDamage")]
     public Vector2? ComputableUnitDamage { get; set; }
@@ -284,13 +447,21 @@ public record TemplateItemProperties
     public bool? CanUnloadAmmoByPlayer { get; set; }
 
     [JsonPropertyName("CanRequireOnRagfair")]
-    public bool CanRequireOnRagfair { get; set; }
+    public bool CanRequireOnRagfair
+    {
+        get;
+        set => field = Assign(value);
+    }
 
     [JsonPropertyName("ConflictingItems")]
     public HashSet<MongoId>? ConflictingItems { get; set; }
 
     [JsonPropertyName("Unlootable")]
-    public bool Unlootable { get; set; }
+    public bool Unlootable
+    {
+        get;
+        set => field = Assign(value);
+    }
 
     [JsonPropertyName("UnlootableFromSlot")]
     public string? UnlootableFromSlot
@@ -304,20 +475,36 @@ public record TemplateItemProperties
 
     // Type confirmed via client
     [JsonPropertyName("AnimationVariantsNumber")]
-    public int AnimationVariantsNumber { get; set; }
+    public int AnimationVariantsNumber
+    {
+        get;
+        set => field = Assign(value);
+    }
 
     [JsonPropertyName("DiscardingBlock")]
-    public bool DiscardingBlock { get; set; }
+    public bool DiscardingBlock
+    {
+        get;
+        set => field = Assign(value);
+    }
 
     [JsonPropertyName("DropSoundType")]
     [JsonConverter(typeof(JsonStringEnumConverter))]
     public ItemDropSoundType? DropSoundType { get; set; }
 
     [JsonPropertyName("RagFairCommissionModifier")]
-    public double RagFairCommissionModifier { get; set; }
+    public double RagFairCommissionModifier
+    {
+        get;
+        set => field = Assign(value);
+    }
 
     [JsonPropertyName("RagfairLevelToTrade")]
-    public int RagfairLevelToTrade { get; set; }
+    public int RagfairLevelToTrade
+    {
+        get;
+        set => field = Assign(value);
+    }
 
     [JsonPropertyName("RarityPvE")]
     public string? RarityPvE
@@ -327,10 +514,18 @@ public record TemplateItemProperties
     }
 
     [JsonPropertyName("IsAlwaysAvailableForInsurance")]
-    public bool IsAlwaysAvailableForInsurance { get; set; }
+    public bool IsAlwaysAvailableForInsurance
+    {
+        get;
+        set => field = Assign(value);
+    }
 
     [JsonPropertyName("DiscardLimit")]
-    public double DiscardLimit { get; set; }
+    public double DiscardLimit
+    {
+        get;
+        set => field = Assign(value);
+    }
 
     // Type confirmed via client
     [JsonPropertyName("MaxResource")]
@@ -1503,7 +1698,11 @@ public record TemplateItemProperties
     public double? MinTimeToContactExplode { get; set; }
 
     [JsonPropertyName("PlayFuzeSound")]
-    public bool PlayFuzeSound { get; set; }
+    public bool PlayFuzeSound
+    {
+        get;
+        set => field = Assign(value);
+    }
 
     [JsonPropertyName("ExplosionEffectType")]
     public string? ExplosionEffectType { get; set; }
