@@ -62,6 +62,13 @@ public class QuestController(
         pmcData.QuestNotes ??= [];
         pmcData.QuestNotes.TryAdd(request.NoteId, false);
 
+        // The journal only shows the note once the response names it
+        if (output.ProfileChanges.TryGetValue(sessionID, out var profileChanges))
+        {
+            profileChanges.NewQuestNotes ??= [];
+            profileChanges.NewQuestNotes.Add(request.NoteId);
+        }
+
         return output;
     }
 

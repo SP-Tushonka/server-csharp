@@ -40,6 +40,17 @@ public class QuestNoteTests
     }
 
     [Test]
+    public void AddQuestNote_NewNote_IsSentBack()
+    {
+        var (pmc, sessionId) = Profile();
+
+        var output = _controller.AddQuestNote(pmc, new AddQuestNoteRequest { NoteId = Note }, sessionId);
+
+        MongoId[] expected = [Note];
+        Assert.That(output.ProfileChanges[sessionId].NewQuestNotes, Is.EqualTo(expected));
+    }
+
+    [Test]
     public void ReadQuestNote_AddedNote_IsMarkedRead()
     {
         var (pmc, sessionId) = Profile();
