@@ -335,7 +335,7 @@ public class InsuranceService(
     }
 
     /// <summary>
-    ///     Get price of insurance * multiplier from config
+    ///     Get price of insurance * multiplier from config, with the player's Charisma discount
     /// </summary>
     /// <param name="pmcData">Player profile</param>
     /// <param name="inventoryItem">Item to be insured</param>
@@ -347,6 +347,31 @@ public class InsuranceService(
             itemHelper.GetStaticItemPrice(inventoryItem.Template)
             * (traderHelper.GetLoyaltyLevel(traderId, pmcData).InsurancePriceCoefficient / 100);
 
-        return Math.Ceiling(price ?? 1);
+        return Math.Round(Math.Ceiling(price ?? 1) * (1 - GetCharismaDiscount(pmcData, traderId)), MidpointRounding.AwayFromZero);
+    }
+
+    /// <summary>
+    ///     Get the part of the insurance price the player saves with Charisma, which grows with the trader's loyalty level
+    /// </summary>
+    /// <param name="pmcData">Player profile</param>
+    /// <param name="traderId">Trader insuring the item</param>
+    /// <returns>Discount from 0 to 1</returns>
+    protected double GetCharismaDiscount(PmcData? pmcData, MongoId traderId)
+    {
+        if (pmcData is null)
+        {
+            return 0;
+        }
+
+        var loyaltyLevel = 1;
+        if (pmcData.TradersInfo?.TryGetValue(traderId, out var traderInfo) is true)
+        {
+            loyaltyLevel = Math.Max(1, traderInfo.LoyaltyLevel ?? 1);
+        }
+
+        var settings = globalTable.Configuration.SkillsSettings.Charisma.BonusSettings.LevelBonusSettings;
+        var discountPerLevel = settings.InsuranceDiscount + settings.InsuranceTraderDiscount * (loyaltyLevel - 1) / 3;
+
+        return pmcData.GetSkillBonusMultipliedBySkillLevel(SkillTypes.Charisma, discountPerLevel * 100);
     }
 }
