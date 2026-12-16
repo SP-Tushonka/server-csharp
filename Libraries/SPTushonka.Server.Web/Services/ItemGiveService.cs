@@ -139,7 +139,7 @@ public class ItemGiveService(
     {
         if (!saveServer.ProfileExists(profileId))
         {
-            throw new InvalidOperationException("The profile was not found.");
+            throw new InvalidOperationException("The server can't find this profile.");
         }
 
         if (lines.Count == 0)
@@ -151,7 +151,7 @@ public class ItemGiveService(
         if (mailItemCount > MaxItemsPerDelivery)
         {
             throw new InvalidOperationException(
-                $"That is {mailItemCount} separate items, one delivery holds at most {MaxItemsPerDelivery}."
+                $"You can send up to {MaxItemsPerDelivery} separate items at once, and this is {mailItemCount}."
             );
         }
 
@@ -175,7 +175,7 @@ public class ItemGiveService(
 
     private List<Item> BuildItems(GiveItemLine line)
     {
-        var option = GetOption(line.Tpl) ?? throw new InvalidOperationException($"{line.Tpl} cannot be given.");
+        var option = GetOption(line.Tpl) ?? throw new InvalidOperationException($"You can't give the item {line.Tpl}.");
         var template = itemHelper.GetItem(new MongoId(option.Tpl)).Value!;
         List<Item> items = [];
 

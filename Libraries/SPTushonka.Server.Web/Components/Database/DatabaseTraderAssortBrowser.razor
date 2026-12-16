@@ -3,7 +3,7 @@
 
 <MudPaper Elevation="0" Class="database-assort-browser spt-panel pa-5">
     <DatabaseLoadingOverlay Visible="@_isDetailsLoading"
-                            LoadingTitle="Loading assort item"
+                            LoadingTitle="Loading offer"
                             LoadingMessage="@_detailsLoadingMessage" />
 
     <MudStack Spacing="3">
@@ -11,7 +11,7 @@
             <MudStack Spacing="1">
                 <MudStack Row AlignItems="AlignItems.Center" Spacing="2" Class="database-assort-title-row">
                     <MudIcon Icon="@Icons.Material.Filled.Storefront" Color="Color.Warning" Size="Size.Medium" />
-                    <MudText Typo="Typo.h5">@Assort.TraderName assort</MudText>
+                    <MudText Typo="Typo.h5">Offers from @Assort.TraderName</MudText>
                 </MudStack>
                 <MudText Typo="Typo.caption" Class="database-mono">@Assort.TraderId</MudText>
             </MudStack>
@@ -22,7 +22,7 @@
                                Color="Color.Secondary"
                                Size="Size.Small"
                                OnClick="OnClose"
-                               title="Close assort browser" />
+                               title="Close offers" />
             }
         </MudStack>
 
@@ -40,7 +40,7 @@
             <MudGrid Spacing="2">
                 <MudItem xs="12" md="6">
                     <MudTextField T="string"
-                                  Label="Search assort"
+                                  Label="Search offers"
                                   Variant="Variant.Outlined"
                                   Immediate="true"
                                   Adornment="Adornment.Start"
@@ -57,10 +57,10 @@
                     </MudSelect>
                 </MudItem>
                 <MudItem xs="12" sm="6" md="3">
-                    <MudSelect T="string" Label="Placement" Variant="Variant.Outlined" @bind-Value="PlacementFilter">
-                        <MudSelectItem Value="@AllFilterValues">All placements</MudSelectItem>
-                        <MudSelectItem Value="@RootPlacementFilter">Root items</MudSelectItem>
-                        <MudSelectItem Value="@ChildPlacementFilter">Child items</MudSelectItem>
+                    <MudSelect T="string" Label="Show" Variant="Variant.Outlined" @bind-Value="PlacementFilter">
+                        <MudSelectItem Value="@AllFilterValues">Everything</MudSelectItem>
+                        <MudSelectItem Value="@RootPlacementFilter">Items for sale</MudSelectItem>
+                        <MudSelectItem Value="@ChildPlacementFilter">Parts inside them</MudSelectItem>
                     </MudSelect>
                 </MudItem>
             </MudGrid>
@@ -110,7 +110,7 @@
                 {
                     <MudStack AlignItems="AlignItems.Center" Justify="Justify.Center" Class="database-assort-empty">
                         <MudIcon Icon="@Icons.Material.Filled.Inventory2" Color="Color.Secondary" Size="Size.Large" />
-                        <MudText Typo="Typo.h6">No assort item selected</MudText>
+                        <MudText Typo="Typo.h6">Pick an offer to see its details</MudText>
                     </MudStack>
                 }
                 else
@@ -130,15 +130,15 @@
 
                         <MudStack Spacing="2" Class="database-properties">
                             <MudStack Spacing="0">
-                                <MudText Typo="Typo.subtitle2">All assort properties</MudText>
+                                <MudText Typo="Typo.subtitle2">All properties</MudText>
                                 <span class="database-muted">
-                                    @SelectedRowDetails.Properties.Count.ToString("N0", CultureInfo.CurrentCulture) populated property values
+                                    @SelectedRowDetails.Properties.Count.ToString("N0", CultureInfo.CurrentCulture) values
                                 </span>
                             </MudStack>
 
                             @if (SelectedRowDetails.Properties.Count == 0)
                             {
-                                <span class="database-muted">No properties are populated for this assort item.</span>
+                                <span class="database-muted">This offer has no properties.</span>
                             }
                             else
                             {
@@ -168,7 +168,7 @@
                                 </MudTable>
 
                                 <details class="database-raw-json">
-                                    <summary>Raw assort JSON</summary>
+                                    <summary>Raw JSON</summary>
                                     <pre>@SelectedRowDetails.PropertiesJson</pre>
                                 </details>
                             }
@@ -190,7 +190,7 @@
     private string _placementFilter = AllFilterValues;
     private string? _assortTraderId;
     private bool _isDetailsLoading;
-    private string _detailsLoadingMessage = "Preparing assort item properties.";
+    private string _detailsLoadingMessage = "Opening the offer.";
     private readonly Dictionary<string, DatabaseTraderAssortRowDetails> _detailsCache = [];
     private List<string> _loyaltyLevels = [];
     private List<DatabaseTraderAssortRow> _filteredRows = [];
@@ -327,7 +327,7 @@
         }
 
         _isDetailsLoading = true;
-        _detailsLoadingMessage = $"Preparing {row.Name} properties.";
+        _detailsLoadingMessage = $"Opening {row.Name}.";
         await RenderLoadingOverlayAsync();
 
         try

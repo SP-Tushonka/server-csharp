@@ -66,7 +66,7 @@
                               ValueChanged="SetPrimitiveText"
                               DebounceInterval="250"
                               Error="@_hasUnappliedText"
-                              ErrorText="Not a valid number, the previous value is still in use"
+                              ErrorText="This is not a number, so the old value stays"
                               Placeholder="@(Value is null ? "null" : null)"
                               Variant="Variant.Outlined"
                               Margin="Margin.Dense"
@@ -78,7 +78,7 @@
                 var canTakeOut = PresetChip is not null && HasBase && !JsonNode.DeepEquals(Value, BaseValue);
                 <button type="button"
                         class="config-field-take-out"
-                        title="Use the base value, saving takes the key out of the preset"
+                        title="Go back to the default. Saving then takes this setting out of the preset."
                         aria-label="@($"Take {Label} out of the preset")"
                         disabled="@(!canTakeOut)"
                         @onclick="ResetToBase">

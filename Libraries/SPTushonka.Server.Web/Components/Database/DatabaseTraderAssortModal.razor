@@ -9,7 +9,7 @@
                 <MudPaper Elevation="0" Class="database-assort-loading spt-panel pa-6">
                     <MudProgressCircular Indeterminate="true" Size="Size.Large" Color="Color.Warning" />
                     <MudStack Spacing="1" AlignItems="AlignItems.Center">
-                        <MudText Typo="Typo.h6">Loading trader assort</MudText>
+                        <MudText Typo="Typo.h6">Loading trader offers</MudText>
                         <span class="database-muted">@LoadingMessage</span>
                     </MudStack>
                 </MudPaper>
@@ -33,7 +33,7 @@
     public bool Loading { get; set; }
 
     [Parameter]
-    public string LoadingMessage { get; set; } = "Preparing assort items.";
+    public string LoadingMessage { get; set; } = "Loading what the trader sells.";
 
     [Parameter]
     public EventCallback OnClose { get; set; }

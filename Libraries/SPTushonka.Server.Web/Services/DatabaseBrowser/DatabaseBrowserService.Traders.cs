@@ -219,8 +219,8 @@ public partial class DatabaseBrowserService
             trader.Base.Id.ToString(),
             traderName,
             [
-                new DatabaseStat("Assort items", rows.Count.ToString("N0", CultureInfo.CurrentCulture)),
-                new DatabaseStat("Root items", rootItemCount.ToString("N0", CultureInfo.CurrentCulture)),
+                new DatabaseStat("All items", rows.Count.ToString("N0", CultureInfo.CurrentCulture)),
+                new DatabaseStat("Items for sale", rootItemCount.ToString("N0", CultureInfo.CurrentCulture)),
                 new DatabaseStat("Barters", barterCount.ToString("N0", CultureInfo.CurrentCulture)),
             ],
             loyaltyLevels.Order().Select(level => level.ToString(CultureInfo.InvariantCulture)).ToList(),

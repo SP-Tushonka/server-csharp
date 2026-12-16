@@ -131,7 +131,7 @@ public partial class DatabaseBrowserService(
         }
         catch (Exception exception)
         {
-            throw new InvalidOperationException($"Failed to build {name} database table.", exception);
+            throw new InvalidOperationException($"Could not load the {name} table.", exception);
         }
     }
 

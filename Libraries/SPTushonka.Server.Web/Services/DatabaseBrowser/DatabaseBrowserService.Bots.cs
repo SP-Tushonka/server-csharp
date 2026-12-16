@@ -46,7 +46,7 @@ public partial class DatabaseBrowserService
             BotsTableId,
             "Bots",
             "Bot base profile, core AI constants, and bot type templates for appearance, difficulty, generation, health, inventory, and skills.",
-            "matching bot records",
+            "matching bots",
             [
                 new DatabaseTableColumn("Name", row => row.Title, IsPrimary: true),
                 new DatabaseTableColumn("Type", row => row.Values.GetValueOrDefault("recordType", string.Empty)),
@@ -82,7 +82,7 @@ public partial class DatabaseBrowserService
             "base",
             "Base",
             "Profile base",
-            "Base bot/player profile record used as the profile shape for generated characters.",
+            "The blank profile the server fills in for each bot.",
             new Dictionary<string, string>
             {
                 ["ammoCalibers"] = "n/a",
@@ -137,7 +137,7 @@ public partial class DatabaseBrowserService
             "core",
             "Core",
             "Core AI constants",
-            "Core bot AI constants.",
+            "AI settings that all bots share.",
             new Dictionary<string, string>
             {
                 ["ammoCalibers"] = "n/a",
@@ -192,7 +192,7 @@ public partial class DatabaseBrowserService
             role,
             role,
             "Bot type",
-            $"Bot type template for {role}.",
+            $"What the server uses to make {role} bots.",
             new Dictionary<string, string>
             {
                 ["ammoCalibers"] = ammoCalibers.ToString("N0", CultureInfo.CurrentCulture),
@@ -265,7 +265,7 @@ public partial class DatabaseBrowserService
             role,
             role,
             "Missing bot type",
-            $"No bot type template is loaded for {role}.",
+            $"The server has no data for {role} bots.",
             new Dictionary<string, string>
             {
                 ["ammoCalibers"] = "n/a",
