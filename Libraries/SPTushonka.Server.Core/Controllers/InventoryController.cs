@@ -355,15 +355,6 @@ public class InventoryController(
             fullProfile.CharacterData.ScavData.Info.Experience += item.Value.Properties.ExamineExperience;
             fullProfile.CharacterData.ScavData.Encyclopedia[itemTpl] = false;
         }
-
-        // TODO: update this with correct calculation using values from globals json
-        // TODO: verify this is still giving intellect skill points on live
-        profileHelper.AddSkillPointsToPlayer(
-            fullProfile.CharacterData.PmcData,
-            SkillTypes.Intellect,
-            0.05 * itemTpls.Count(),
-            useSkillProgressRateMultiplier: false
-        );
     }
 
     /// <summary>
