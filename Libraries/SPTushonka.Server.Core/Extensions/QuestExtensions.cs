@@ -19,19 +19,26 @@ public static class QuestExtensions
     }
 
     /// <summary>
-    ///     Check whether the player has read the items that start a quest by themselves
+    ///     Check whether the player has read an item that starts a quest by itself
     /// </summary>
     /// <param name="quest">Quest to check</param>
     /// <param name="profile">Player profile</param>
-    /// <returns>True when the quest has CompletableItem auto start conditions and all of them hold</returns>
+    /// <returns>True when any of the quest's CompletableItem auto start conditions holds</returns>
     public static bool AutoStartConditionsMet(this Quest quest, PmcData profile)
     {
-        var conditions = (quest.Conditions?.AutoStart ?? [])
-            .Where(condition => condition.ConditionType == "CompletableItem" && condition.Target?.Item is not null)
-            .ToList();
+        foreach (var condition in quest.Conditions?.AutoStart ?? [])
+        {
+            if (
+                condition.ConditionType == "CompletableItem"
+                && condition.Target?.Item is not null
+                && profile.CompletableItems?.GetValueOrDefault(condition.Target.Item) == true
+            )
+            {
+                return true;
+            }
+        }
 
-        return conditions.Count > 0
-            && conditions.All(condition => profile.CompletableItems?.GetValueOrDefault(condition.Target!.Item!) ?? false);
+        return false;
     }
 
     /// <summary>

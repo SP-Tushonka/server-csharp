@@ -84,7 +84,7 @@ public class QuestController(
 
     /// <summary>
     ///     Handle CompleteItem event
-    ///     Flag a note or tape read outside of a raid as completed, the item itself is kept
+    ///     Flag a note or tape read outside of a raid as completed and start the quests it begins, the item itself is kept
     /// </summary>
     /// <param name="pmcData">Player profile</param>
     /// <param name="request">Complete item request</param>
@@ -96,6 +96,24 @@ public class QuestController(
 
         pmcData.CompletableItems ??= [];
         pmcData.CompletableItems[request.CompletableItemId] = true;
+
+        if (!output.ProfileChanges.TryGetValue(sessionID, out var profileChanges))
+        {
+            return output;
+        }
+
+        var startedBefore = GetStartedQuestIds(pmcData);
+        List<Quest> started = [];
+        foreach (var quest in questHelper.GetClientQuests(sessionID))
+        {
+            if (quest.SptStatus == QuestStatusEnum.Started && !startedBefore.Contains(quest.Id))
+            {
+                started.Add(quest);
+            }
+        }
+
+        profileChanges.Quests ??= [];
+        profileChanges.Quests.AddRange(MarkAutoStarted(started));
 
         return output;
     }
@@ -261,6 +279,20 @@ public class QuestController(
         return new AutoStartQuestsResponse { Templates = MarkAutoStarted(started), DeletedQuestItems = [] };
     }
 
+    protected static HashSet<MongoId> GetStartedQuestIds(PmcData pmcData)
+    {
+        HashSet<MongoId> started = [];
+        foreach (var quest in pmcData.Quests ?? [])
+        {
+            if (quest.Status is not (QuestStatusEnum.Locked or QuestStatusEnum.AvailableForStart))
+            {
+                started.Add(quest.QId);
+            }
+        }
+
+        return started;
+    }
+
     // The client only creates a quest from an auto start template whose appear status is already Started
     protected static List<Quest> MarkAutoStarted(List<Quest> templates)
     {
@@ -287,11 +319,7 @@ public class QuestController(
             return [];
         }
 
-        var alreadyStarted =
-            pmcData
-                .Quests?.Where(quest => quest.Status is not (QuestStatusEnum.Locked or QuestStatusEnum.AvailableForStart))
-                .Select(quest => quest.QId)
-                .ToHashSet() ?? [];
+        var alreadyStarted = GetStartedQuestIds(pmcData);
 
         var quests = questHelper
             .GetQuestsFromDb()
