@@ -1,10 +1,15 @@
 using NUnit.Framework;
+using SPTarkov.Server.Core.Helpers.Commerce;
+using SPTarkov.Server.Core.Helpers.Profile;
 using SPTarkov.Server.Core.Models.Common;
 using SPTarkov.Server.Core.Models.Eft.Common;
 using SPTarkov.Server.Core.Models.Eft.Common.Tables;
 using SPTarkov.Server.Core.Models.Eft.ItemEvent;
+using SPTarkov.Server.Core.Models.Eft.Profile;
 using SPTarkov.Server.Core.Models.Eft.Trade;
 using SPTarkov.Server.Core.Models.Enums;
+using SPTarkov.Server.Core.Models.Spt.Tables;
+using SPTarkov.Server.Core.Servers;
 using SPTarkov.Server.Core.Services.Commerce;
 
 namespace UnitTests.Tests.Services;
@@ -187,6 +192,65 @@ public class PaymentServiceTests
 
         Assert.That(output.Warnings, Has.Count.EqualTo(1));
         Assert.That(TotalRoubles(profile), Is.EqualTo(500));
+    }
+
+    [TestCase(false, 2)]
+    [TestCase(true, 1)]
+    public void PayMoney_Barter_AddsValueOfWhatItAsksForToSalesSum(bool asksForDogtags, int count)
+    {
+        var assort = DI.GetInstance().GetService<TradersTable>().GetTrader(Traders.THERAPIST)!.Assort!;
+        var (offerId, schemes) = assort.BarterScheme.First(offer =>
+            offer.Value[0].All(requirement => requirement.Level.HasValue == asksForDogtags && !IsMoney(requirement.Template))
+        );
+
+        var (profile, _) = CreateProfileWithRoubleStacks();
+        profile.Info = new SPTarkov.Server.Core.Models.Eft.Common.Tables.Info { Level = 1 };
+        profile.TradersInfo = new Dictionary<MongoId, TraderInfo>
+        {
+            {
+                Traders.THERAPIST,
+                new TraderInfo
+                {
+                    SalesSum = 0,
+                    Standing = 0,
+                    LoyaltyLevel = 1,
+                }
+            },
+        };
+        DI.GetInstance()
+            .GetService<SaveServer>()
+            .AddProfile(
+                new SptProfile
+                {
+                    ProfileInfo = new SPTarkov.Server.Core.Models.Eft.Profile.Info { ProfileId = _sessionId },
+                    CharacterData = new Characters { PmcData = profile },
+                }
+            );
+
+        _paymentService.PayMoney(
+            profile,
+            new ProcessBuyTradeRequestData
+            {
+                Action = "TradingConfirm",
+                Type = "buy_from_trader",
+                TransactionId = Traders.THERAPIST,
+                ItemId = offerId,
+                Count = count,
+                SchemeId = 0,
+                SchemeItems = [],
+            },
+            _sessionId,
+            CreateOutput()
+        );
+
+        var handbook = DI.GetInstance().GetService<HandbookHelper>();
+        var expected = schemes[0].Sum(x => handbook.GetTemplatePrice(x.Template) * x.Count!.Value * (x.Level ?? 1)) * count;
+        Assert.That(profile.TradersInfo[Traders.THERAPIST].SalesSum, Is.EqualTo(expected).Within(1));
+    }
+
+    private static bool IsMoney(MongoId tpl)
+    {
+        return DI.GetInstance().GetService<PaymentHelper>().IsMoneyTpl(tpl);
     }
 
     [Test]

@@ -136,9 +136,9 @@ public class PaymentService(
         {
             logger.Debug(serverLocalisationService.GetText("payment-zero_price_no_payment"));
 
-            // Convert the handbook price to the trader's currency and update the sales sum.
+            // Convert the value of the barter to the trader's currency and update the sales sum.
             var costOfPurchaseInCurrency = handbookHelper.FromRoubles(
-                GetTraderItemHandbookPriceRouble(request.ItemId, requestTransactionId) ?? 0,
+                GetBarterPriceRouble(request, requestTransactionId),
                 trader.Currency.Value.GetCurrencyTpl()
             );
 
@@ -157,28 +157,29 @@ public class PaymentService(
     }
 
     /// <summary>
-    ///     Get the item price of a specific traders assort
+    ///     Get the handbook value of the items a barter asks for
     /// </summary>
-    /// <param name="traderAssortId"> ID of the assort to look up</param>
-    /// <param name="traderId"> ID of trader with assort </param>
-    /// <returns> Handbook rouble price of the item </returns>
-    private double? GetTraderItemHandbookPriceRouble(MongoId traderAssortId, MongoId traderId)
+    /// <param name="request"> Buy item request </param>
+    /// <param name="traderId"> ID of trader with the barter </param>
+    /// <returns> Value in roubles, 1 if the barter has none </returns>
+    private double GetBarterPriceRouble(ProcessBuyTradeRequestData request, MongoId traderId)
     {
-        var purchasedAssortItem = traderHelper.GetTraderAssortItemByAssortId(traderId, traderAssortId);
-        if (purchasedAssortItem is null)
+        var assort = traderHelper.GetTraderAssortsByTraderId(traderId);
+        if (assort?.BarterScheme is null || !assort.BarterScheme.TryGetValue(request.ItemId, out var schemes))
         {
             return 1;
         }
 
-        var assortItemPriceRouble = handbookHelper.GetTemplatePrice(purchasedAssortItem.Template);
-        if (assortItemPriceRouble == 0)
+        var price = 0d;
+        foreach (var requirement in schemes.ElementAtOrDefault(request.SchemeId ?? 0) ?? [])
         {
-            logger.Debug($"No item price found for {purchasedAssortItem.Template} on trader: {traderId} in assort: {traderAssortId}");
-
-            return 1;
+            // Dogtags are worth their price once per level asked for
+            price += handbookHelper.GetTemplatePrice(requirement.Template) * (requirement.Count ?? 0) * (requirement.Level ?? 1);
         }
 
-        return assortItemPriceRouble;
+        price *= request.Count ?? 1;
+
+        return price > 0 ? price : 1;
     }
 
     /// <summary>
