@@ -335,7 +335,7 @@ public class InsuranceService(
     }
 
     /// <summary>
-    ///     Get price of insurance * multiplier from config, with the player's Charisma discount
+    ///     Get price of insuring an item and its soft inserts, with the player's Charisma discount
     /// </summary>
     /// <param name="pmcData">Player profile</param>
     /// <param name="inventoryItem">Item to be insured</param>
@@ -343,11 +343,21 @@ public class InsuranceService(
     /// <returns>price in roubles</returns>
     public double GetRoublePriceToInsureItemWithTrader(PmcData? pmcData, Item inventoryItem, MongoId traderId)
     {
-        var price =
-            itemHelper.GetStaticItemPrice(inventoryItem.Template)
-            * (traderHelper.GetLoyaltyLevel(traderId, pmcData).InsurancePriceCoefficient / 100);
+        var price = itemHelper.GetStaticItemPrice(inventoryItem.Template);
+        if (itemHelper.ArmorItemHasRemovableOrSoftInsertSlots(inventoryItem.Template))
+        {
+            foreach (var item in pmcData?.Inventory?.Items ?? [])
+            {
+                if (item.ParentId == inventoryItem.Id && itemHelper.IsSoftInsertId(item.SlotId?.ToLowerInvariant() ?? string.Empty))
+                {
+                    price += itemHelper.GetStaticItemPrice(item.Template);
+                }
+            }
+        }
 
-        return Math.Round(Math.Ceiling(price) *(1 - GetCharismaDiscount(pmcData, traderId)), MidpointRounding.AwayFromZero);
+        var premium = Math.Ceiling(price * traderHelper.GetLoyaltyLevel(traderId, pmcData).InsurancePriceCoefficient / 100);
+
+        return Math.Round(premium * (1 - GetCharismaDiscount(pmcData, traderId)), MidpointRounding.AwayFromZero);
     }
 
     /// <summary>
