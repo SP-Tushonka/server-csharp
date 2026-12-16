@@ -238,6 +238,24 @@ public class QuestHelperTests
         Assert.That(output.Warnings, Has.Count.EqualTo(1));
     }
 
+    [TestCase("68f4d98bd2016ca1a60461a4", QuestStatusEnum.Started, "6903cc5963aaab6fac021c3e")]
+    [TestCase("68f4d98bd2016ca1a60461a4", QuestStatusEnum.Success, "6903cc66fe75ce0c990014b0")]
+    [TestCase("67bc8c817801bf5c41017b73", QuestStatusEnum.Fail, "68e4ede761ed7c6558080a4f")]
+    public void ApplyQuestReward_QuestHasNoteForItsState_AddsItOnceAsUnread(string questId, QuestStatusEnum state, string noteId)
+    {
+        var pmc = AddProfileWithQuestItem(SupplyPlansCase, SupplyPlans);
+        var sessionId = pmc.SessionId!.Value;
+        var output = DI.GetInstance().GetService<EventOutputHolder>().GetOutput(sessionId);
+        var questRewardHelper = DI.GetInstance().GetService<QuestRewardHelper>();
+
+        questRewardHelper.ApplyQuestReward(pmc, new MongoId(questId), state, sessionId, output);
+        questRewardHelper.ApplyQuestReward(pmc, new MongoId(questId), state, sessionId, output);
+
+        MongoId[] expected = [new(noteId)];
+        Assert.That(output.ProfileChanges![sessionId].NewQuestNotes, Is.EqualTo(expected));
+        Assert.That(pmc.QuestNotes![new MongoId(noteId)], Is.False);
+    }
+
     private PmcData AddProfileWithQuestItem(MongoId questItemTpl, params MongoId[] startedQuests)
     {
         var profileHelper = DI.GetInstance().GetService<ProfileHelper>();

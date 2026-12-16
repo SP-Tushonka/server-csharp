@@ -69,6 +69,8 @@ public class QuestRewardHelper(
             return [];
         }
 
+        AddQuestNote(pmcProfile, questDetails, state, sessionId, questResponse);
+
         if (IsInGameTrader(questDetails))
         {
             // Assuming in-game traders give ALL rewards
@@ -88,6 +90,41 @@ public class QuestRewardHelper(
         // e.g. 'Success' or 'AvailableForFinish'
         var rewards = questDetails.Rewards[state.ToString()];
         return rewardHelper.ApplyRewards(rewards, CustomisationSource.UNLOCKED_IN_GAME, fullProfile, profileData, questId, questResponse);
+    }
+
+    /// <summary>
+    /// Add the story note a quest has for its new state to the profile as unread
+    /// </summary>
+    /// <param name="pmcProfile">Player profile</param>
+    /// <param name="quest">Quest that changed state</param>
+    /// <param name="state">New state of the quest</param>
+    /// <param name="sessionId">Session id</param>
+    /// <param name="questResponse">Response to send back to client</param>
+    protected void AddQuestNote(
+        PmcData pmcProfile,
+        Models.Eft.Common.Tables.Quest quest,
+        QuestStatusEnum state,
+        MongoId sessionId,
+        ItemEventRouterResponse questResponse
+    )
+    {
+        var noteId = quest.Notes?.GetValueOrDefault(state.ToString())?.ToString();
+        if (string.IsNullOrEmpty(noteId))
+        {
+            return;
+        }
+
+        pmcProfile.QuestNotes ??= [];
+        if (!pmcProfile.QuestNotes.TryAdd(noteId, false))
+        {
+            return;
+        }
+
+        if (questResponse.ProfileChanges?.TryGetValue(sessionId, out var profileChange) is true)
+        {
+            profileChange.NewQuestNotes ??= [];
+            profileChange.NewQuestNotes.Add(noteId);
+        }
     }
 
     /// <summary>
