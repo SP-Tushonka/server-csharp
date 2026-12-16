@@ -323,7 +323,7 @@ public class QuestController(
             new
             {
                 questId = handoverQuestRequest.QuestId,
-                handedInTpl = itemHandedOver?.Template ?? "UNKNOWN",
+                handedInTpl = itemHandedOver?.Template.ToString() ?? "UNKNOWN",
                 requiredTpl = handoverRequirements.Target.List.FirstOrDefault(),
             }
         );

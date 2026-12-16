@@ -1,4 +1,5 @@
 using NUnit.Framework;
+using SPTarkov.Server.Core.Controllers;
 using SPTarkov.Server.Core.Helpers.Profile;
 using SPTarkov.Server.Core.Helpers.Quest;
 using SPTarkov.Server.Core.Helpers.Traders;
@@ -161,6 +162,28 @@ public class QuestHelperTests
         _questHelper.CompleteQuest(pmc, new CompleteQuestRequestData { QuestId = KindOfSabotage }, sessionId);
 
         Assert.That(supplyPlans.Status, Is.EqualTo(after));
+    }
+
+    [Test]
+    public void HandoverQuest_ItemNoLongerInProfile_ReturnsAnError()
+    {
+        var pmc = AddProfileWithQuestItem(SupplyPlansCase, SupplyPlans);
+        var conditions = _questHelper.GetQuestFromDb(SupplyPlans, pmc)!.Conditions.AvailableForFinish!;
+
+        var output = DI.GetInstance()
+            .GetService<QuestController>()
+            .HandoverQuest(
+                pmc,
+                new HandoverQuestRequestData
+                {
+                    QuestId = SupplyPlans,
+                    ConditionId = conditions.First(condition => condition.ConditionType == "HandoverItem").Id,
+                    Items = [new() { Id = new MongoId(), Count = 1 }],
+                },
+                pmc.SessionId!.Value
+            );
+
+        Assert.That(output.Warnings, Has.Count.EqualTo(1));
     }
 
     private PmcData AddProfileWithQuestItem(MongoId questItemTpl, params MongoId[] startedQuests)
