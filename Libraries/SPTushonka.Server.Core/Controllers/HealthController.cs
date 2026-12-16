@@ -28,6 +28,7 @@ public class HealthController(
     ItemHelper itemHelper,
     PaymentService paymentService,
     InventoryHelper inventoryHelper,
+    ProfileHelper profileHelper,
     ServerLocalisationService serverLocalisationService,
     HttpResponseUtil httpResponseUtil,
     GlobalTable globalTable,
@@ -300,6 +301,20 @@ public class HealthController(
         {
             return output;
         }
+
+        var treatmentCost = 0d;
+        foreach (var payment in healthTreatmentRequest.Items ?? [])
+        {
+            treatmentCost += payment.Count ?? 0;
+        }
+
+        var healthCostCounter = globalTable.Configuration.SkillsSettings.Charisma.Counters.RestoredHealthCost;
+        profileHelper.AddSkillPointsToPlayer(
+            pmcData,
+            SkillTypes.Charisma,
+            treatmentCost / healthCostCounter.Divisor * healthCostCounter.Points,
+            true
+        );
 
         foreach (var (key, partValues) in healthTreatmentRequest.Difference?.BodyParts)
         {

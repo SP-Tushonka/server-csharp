@@ -95,6 +95,25 @@ public class HealthControllerTests
         Assert.That(_pmc.Info!.Experience, Is.EqualTo(7));
     }
 
+    [Test]
+    public void HealthTreatment_TrainsCharisma()
+    {
+        var money = AddItem(ItemTpl.MONEY_ROUBLES, 100_000);
+
+        _healthController.HealthTreatment(
+            _pmc,
+            new HealthTreatmentRequestData
+            {
+                Action = "RestoreHealth",
+                Items = [new() { Id = money, Count = 30_000 }],
+                Difference = new Difference { BodyParts = [] },
+            },
+            _sessionId
+        );
+
+        Assert.That(_pmc.GetSkillFromProfile(SkillTypes.Charisma)!.Progress, Is.GreaterThan(0));
+    }
+
     private void Eat(MongoId tpl, int count)
     {
         _healthController.OffRaidEat(_pmc, new OffraidEatRequestData { Item = AddItem(tpl), Count = count }, _sessionId);
