@@ -209,7 +209,7 @@ public class ProfileEditorService(
 
         if (saveServer.IsProfileInvalidOrUnloadable(profileId))
         {
-            throw new InvalidOperationException("The profile is marked invalid, so the server will not save it.");
+            throw new InvalidOperationException("The server had trouble loading this profile, so it won't save changes to it.");
         }
 
         var profile = saveServer.GetProfile(profileId);
@@ -367,13 +367,13 @@ public class ProfileEditorService(
     public async Task GrantPrestigeAsync(MongoId profileId, int targetLevel, bool fullWipe)
     {
         var profile = saveServer.GetProfile(profileId);
-        var pmc = profile.CharacterData?.PmcData ?? throw new InvalidOperationException("The profile has no PMC.");
+        var pmc = profile.CharacterData?.PmcData ?? throw new InvalidOperationException("This profile has no character yet.");
         var tiers = templateTable.Prestige?.Elements ?? [];
         var currentLevel = pmc.Info?.GetPrestigeLevel(PrestigeGameModes.Pve) ?? 0;
 
         if (targetLevel <= currentLevel || targetLevel > tiers.Count)
         {
-            throw new InvalidOperationException($"Prestige must be above {currentLevel} and at most {tiers.Count}.");
+            throw new InvalidOperationException($"Choose a prestige above {currentLevel} and up to {tiers.Count}.");
         }
 
         profile.SptData ??= profileHelper.GetDefaultSptDataObject();

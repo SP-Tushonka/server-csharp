@@ -52,7 +52,7 @@ public partial class DatabaseBrowserService
             HandbookTableId,
             "Handbook",
             "Handbook categories and item price records used by ragfair, item browsing, and economy logic.",
-            "matching handbook records",
+            "matching handbook entries",
             [
                 new DatabaseTableColumn("Name", row => row.Title, IsPrimary: true),
                 new DatabaseTableColumn("Type", row => row.Values.GetValueOrDefault("recordType", string.Empty)),
@@ -112,7 +112,7 @@ public partial class DatabaseBrowserService
             id,
             title,
             parent,
-            "Handbook category record.",
+            "A category in the handbook.",
             values,
             sections,
             [new DatabaseChip("Category", Color.Warning), new DatabaseChip(parent, Color.Info)],
@@ -132,7 +132,7 @@ public partial class DatabaseBrowserService
         var parentId = item.ParentId.ToString();
         var parent = GetCategoryName(parentId, categoryNames);
         var title = GetLocaleValue(locale, $"{id} Name", id);
-        var description = GetLocaleValue(locale, $"{id} Description", "Handbook item price record.");
+        var description = GetLocaleValue(locale, $"{id} Description", "An item with a price in the handbook.");
         var price = GetPriceLabel(item.Price);
         var propertySource = new DatabaseRowProperties(() => jsonUtil.Serialize(item, indented: true) ?? "{}");
 

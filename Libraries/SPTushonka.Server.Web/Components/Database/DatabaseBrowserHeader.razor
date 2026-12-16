@@ -23,11 +23,11 @@
 
     <div class="database-spacer"></div>
 
-    <span class="database-muted">Cached since @CachedSince.ToString("HH:mm")</span>
+    <span class="database-muted">Loaded at @CachedSince.ToString("HH:mm")</span>
     <button type="button"
             class="sic-btn database-icon-button database-refresh-button"
-            aria-label="Rebuild tables"
-            title="Rebuild the tables from the live database"
+            aria-label="Load the tables again"
+            title="Load the tables again from the running server"
             @onclick="OnRefresh">
         <MudIcon Icon="@Icons.Material.Filled.Refresh" Size="Size.Small" />
     </button>

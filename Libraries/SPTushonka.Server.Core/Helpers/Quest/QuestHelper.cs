@@ -1140,8 +1140,12 @@ public class QuestHelper(
                     return false;
                 }
 
-                // Quest already exists in profile and is failed, skip
-                if (pmcProfile.Quests!.Any(profileQuest => profileQuest.QId == quest.Id && profileQuest.Status == QuestStatusEnum.Fail))
+                // Quest is already finished or failed, skip
+                if (
+                    pmcProfile.Quests!.Any(profileQuest =>
+                        profileQuest.QId == quest.Id && profileQuest.Status is QuestStatusEnum.Success or QuestStatusEnum.Fail
+                    )
+                )
                 {
                     return false;
                 }

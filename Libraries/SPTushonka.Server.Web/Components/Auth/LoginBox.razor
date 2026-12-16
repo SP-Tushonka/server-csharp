@@ -13,7 +13,7 @@
                     <MudText Typo="Typo.h5">@Title</MudText>
                     @if (ShowForm)
                     {
-                        <MudText Typo="Typo.body2" Class="spt-muted">Enter your SPT web credentials to continue.</MudText>
+                        <MudText Typo="Typo.body2" Class="spt-muted">Enter your SIC username and password.</MudText>
                     }
                 </MudStack>
             </MudStack>
@@ -28,7 +28,7 @@
             @if (ShowForm && DefaultUserRequiresPasswordChange)
             {
                 <MudAlert Severity="Severity.Info" Variant="Variant.Outlined" Dense="true">
-                    Default login: <b>@HttpConfig.WebAuthenticationConfig.DefaultUser.Username</b> / <b>@HttpConfig.WebAuthenticationConfig.DefaultUser.Password</b>
+                    Sign in as <b>@HttpConfig.WebAuthenticationConfig.DefaultUser.Username</b> with the password <b>@HttpConfig.WebAuthenticationConfig.DefaultUser.Password</b>. You pick your own password after that.
                 </MudAlert>
             }
 
@@ -83,7 +83,7 @@
 
     private string Title
     {
-        get { return ShowForm ? "Sign in" : "No permissions"; }
+        get { return ShowForm ? "Sign in" : "You can't open this page"; }
     }
 
     private string? StatusMessage
@@ -95,7 +95,7 @@
                 return Message;
             }
 
-            return HasLoginError ? "Invalid username or password" : null;
+            return HasLoginError ? "Wrong username or password" : null;
         }
     }
 

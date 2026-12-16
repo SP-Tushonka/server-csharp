@@ -11,6 +11,7 @@ using SPTarkov.Server.Core.Models.Eft.Health;
 using SPTarkov.Server.Core.Models.Eft.ItemEvent;
 using SPTarkov.Server.Core.Models.Eft.Trade;
 using SPTarkov.Server.Core.Models.Enums;
+using SPTarkov.Server.Core.Models.Spt.Tables;
 using SPTarkov.Server.Core.Routers;
 using SPTarkov.Server.Core.Services;
 using SPTarkov.Server.Core.Services.Commerce;
@@ -27,8 +28,10 @@ public class HealthController(
     ItemHelper itemHelper,
     PaymentService paymentService,
     InventoryHelper inventoryHelper,
+    ProfileHelper profileHelper,
     ServerLocalisationService serverLocalisationService,
     HttpResponseUtil httpResponseUtil,
+    GlobalTable globalTable,
     ICloner cloner
 )
 {
@@ -116,6 +119,8 @@ public class HealthController(
             }
         }
 
+        var healthBeforeHeal = bodyPartToHeal.Health.Current;
+
         // Adjust body part hp value
         bodyPartToHeal.Health.Current += amountToHealLimb;
 
@@ -124,6 +129,9 @@ public class HealthController(
         {
             bodyPartToHeal.Health.Current = bodyPartToHeal.Health.Maximum;
         }
+
+        var healthRestored = Math.Max(0, (bodyPartToHeal.Health.Current - healthBeforeHeal) ?? 0);
+        pmcData.Info.Experience += (int)(healthRestored * globalTable.Configuration.Exp.Heal.ExperienceForHeal);
 
         return output;
     }
@@ -179,17 +187,17 @@ public class HealthController(
         // Check what effect eating item has and handle
 
         var foodItemEffectDetails = foodItemDbDetails.Properties.EffectsHealth;
-        var foodIsSingleUse = foodItemDbDetails.Properties.MaxResource == 1;
+        var shareEaten = consumedItemMaxResource > 1 ? (double)request.Count.Value / consumedItemMaxResource.Value : 1;
 
         foreach (var (key, effectProperties) in foodItemEffectDetails)
         {
             switch (key)
             {
                 case HealthFactor.Hydration:
-                    ApplyEdibleEffect(pmcData.Health.Hydration, effectProperties, foodIsSingleUse, request);
+                    ApplyFoodEffect(pmcData, pmcData.Health.Hydration, effectProperties, shareEaten, request);
                     break;
                 case HealthFactor.Energy:
-                    ApplyEdibleEffect(pmcData.Health.Energy, effectProperties, foodIsSingleUse, request);
+                    ApplyFoodEffect(pmcData, pmcData.Health.Energy, effectProperties, shareEaten, request);
                     break;
 
                 default:
@@ -199,6 +207,32 @@ public class HealthController(
         }
 
         return output;
+    }
+
+    /// <summary>
+    ///     Apply the eaten share of a food effect, adjusted by the player's skills
+    /// </summary>
+    /// <param name="pmcData">Player profile</param>
+    /// <param name="bodyValue">Hydration/Energy</param>
+    /// <param name="effect">Effect of eating the whole item</param>
+    /// <param name="shareEaten">Part of the item that was eaten, 0 to 1</param>
+    /// <param name="request">Client request</param>
+    protected void ApplyFoodEffect(
+        PmcData pmcData,
+        CurrentMinMax bodyValue,
+        EffectsHealthProperties effect,
+        double shareEaten,
+        OffraidEatRequestData request
+    )
+    {
+        // Matches the client, which counts Metabolism twice for gains and rounds away from zero
+        var metabolism = 1f + (float)pmcData.GetSkillBonusMultipliedBySkillLevel(SkillTypes.Metabolism, 1);
+        var immunity = 1f - (float)pmcData.GetSkillBonusMultipliedBySkillLevel(SkillTypes.Immunity, 1);
+
+        var value = (float)(effect.Value ?? 0) * (float)shareEaten * metabolism;
+        value = value > 0 ? MathF.Ceiling(value * metabolism) : MathF.Floor(value * immunity);
+
+        ApplyEdibleEffect(bodyValue, effect with { Value = value }, true, request);
     }
 
     /// <summary>
@@ -267,6 +301,20 @@ public class HealthController(
         {
             return output;
         }
+
+        var treatmentCost = 0d;
+        foreach (var payment in healthTreatmentRequest.Items ?? [])
+        {
+            treatmentCost += payment.Count ?? 0;
+        }
+
+        var healthCostCounter = globalTable.Configuration.SkillsSettings.Charisma.Counters.RestoredHealthCost;
+        profileHelper.AddSkillPointsToPlayer(
+            pmcData,
+            SkillTypes.Charisma,
+            treatmentCost / healthCostCounter.Divisor * healthCostCounter.Points,
+            true
+        );
 
         foreach (var (key, partValues) in healthTreatmentRequest.Difference?.BodyParts)
         {

@@ -324,7 +324,7 @@ public class ConfigEditorService
     /// <returns>The config JSON on both sides and the preset's changes</returns>
     public async Task<ConfigPresetEditView> GetPresetEditViewAsync(string presetId, string configId)
     {
-        var preset = GetPreset(presetId) ?? throw new InvalidOperationException("Preset was not found.");
+        var preset = GetPreset(presetId) ?? throw new InvalidOperationException("This preset no longer exists.");
         var patch = preset.Configs.GetValueOrDefault(configId)?.DeepClone().AsObject() ?? [];
         var presetBase = BuildPresetBase(GetPresetDefaults(await LoadDefaultsAsync(), configId), presetId);
         var preview = JsonMergePatch.Apply(presetBase.DeepClone(), patch);
@@ -347,7 +347,7 @@ public class ConfigEditorService
 
         if (string.IsNullOrWhiteSpace(trimmedName))
         {
-            throw new InvalidOperationException("Preset name cannot be empty.");
+            throw new InvalidOperationException("Enter a name for the preset.");
         }
 
         await _presetChangeGate.WaitAsync();
@@ -356,7 +356,7 @@ public class ConfigEditorService
         {
             if (GetPresets().Any(other => string.Equals(other.Name, trimmedName, StringComparison.OrdinalIgnoreCase)))
             {
-                throw new InvalidOperationException($"A preset named {trimmedName} already exists.");
+                throw new InvalidOperationException($"You already have a preset named {trimmedName}.");
             }
 
             var now = DateTimeOffset.Now;
@@ -415,7 +415,7 @@ public class ConfigEditorService
 
             if (editedKeys.Count == 0 && existingPatch is null)
             {
-                throw new InvalidOperationException("The editor has no changes to store in the preset.");
+                throw new InvalidOperationException("You have no changes to save in the preset.");
             }
 
             // Re-diffing against the base drops keys that now match it and re-saving with no edits refreshes the baseline
@@ -511,7 +511,7 @@ public class ConfigEditorService
 
         try
         {
-            var preset = GetPreset(presetId) ?? throw new InvalidOperationException("Preset was not found.");
+            var preset = GetPreset(presetId) ?? throw new InvalidOperationException("This preset no longer exists.");
 
             lock (_presetLock)
             {
@@ -639,21 +639,21 @@ public class ConfigEditorService
 
         if (string.IsNullOrWhiteSpace(trimmedName))
         {
-            throw new InvalidOperationException("Preset name cannot be empty.");
+            throw new InvalidOperationException("Enter a name for the preset.");
         }
 
         await _presetChangeGate.WaitAsync();
 
         try
         {
-            var preset = GetPreset(presetId) ?? throw new InvalidOperationException("Preset was not found.");
+            var preset = GetPreset(presetId) ?? throw new InvalidOperationException("This preset no longer exists.");
 
             if (
                 GetPresets()
                     .Any(other => other.Id != presetId && string.Equals(other.Name, trimmedName, StringComparison.OrdinalIgnoreCase))
             )
             {
-                throw new InvalidOperationException($"A preset named {trimmedName} already exists.");
+                throw new InvalidOperationException($"You already have a preset named {trimmedName}.");
             }
 
             var renamed = ConfigPresetStore.Write(preset with { Name = trimmedName, UpdatedAt = DateTimeOffset.Now });
@@ -682,7 +682,7 @@ public class ConfigEditorService
 
         try
         {
-            var preset = GetPreset(presetId) ?? throw new InvalidOperationException("Preset was not found.");
+            var preset = GetPreset(presetId) ?? throw new InvalidOperationException("This preset no longer exists.");
             var drift = GetPresetDrift(presetId).ToList();
             var now = DateTimeOffset.Now;
 
@@ -726,7 +726,7 @@ public class ConfigEditorService
 
         try
         {
-            var preset = GetPreset(presetId) ?? throw new InvalidOperationException("Preset was not found.");
+            var preset = GetPreset(presetId) ?? throw new InvalidOperationException("This preset no longer exists.");
 
             if (!preset.Configs.ContainsKey(configId))
             {
@@ -775,7 +775,7 @@ public class ConfigEditorService
     /// <returns>JSON in the format of the preset files</returns>
     public string ExportPreset(string presetId)
     {
-        return ConfigPresetStore.Serialize(GetPreset(presetId) ?? throw new InvalidOperationException("Preset was not found."));
+        return ConfigPresetStore.Serialize(GetPreset(presetId) ?? throw new InvalidOperationException("This preset no longer exists."));
     }
 
     /// <summary>
@@ -789,7 +789,7 @@ public class ConfigEditorService
 
         if (ConfigPresetStore.Parse(json) is not JsonObject root)
         {
-            throw new InvalidOperationException("Preset file is not a JSON object.");
+            throw new InvalidOperationException("This file is not a preset.");
         }
 
         ConfigPreset imported;
@@ -797,7 +797,8 @@ public class ConfigEditorService
         if (root.ContainsKey("version"))
         {
             imported =
-                ConfigPresetStore.Deserialize(root) ?? throw new InvalidOperationException("Preset file has an unsupported version.");
+                ConfigPresetStore.Deserialize(root)
+                ?? throw new InvalidOperationException("The SIC can't read this preset. It may be from another SPT version.");
         }
         else
         {
@@ -831,7 +832,7 @@ public class ConfigEditorService
 
         if (configs.Count == 0)
         {
-            throw new InvalidOperationException("Preset does not change any config this server has.");
+            throw new InvalidOperationException("This preset doesn't change any config on this server.");
         }
 
         await _presetChangeGate.WaitAsync();
