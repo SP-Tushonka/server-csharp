@@ -289,6 +289,7 @@ public class StoryEditorService(
                 pmc.Quests ??= [];
                 pmc.Variables ??= [];
                 pmc.CompletableItems ??= [];
+                pmc.QuestNotes ??= [];
                 var before = new StorySnapshot(pmc, jsonUtil);
                 T result;
                 try
@@ -534,6 +535,7 @@ public class StoryEditorService(
         var conditions = templateTable.Quests.GetValueOrDefault(questId)?.Conditions.AvailableForFinish ?? [];
         SetTalkVariables(pmc, conditions);
         RaiseStanding(pmc, conditions);
+        AddObjectiveNotes(pmc, conditions);
 
         // Finishing the task first would close a chapter whose next task waits for one of these
         foreach (var record in pmc.Quests!.ToList())
@@ -586,6 +588,18 @@ public class StoryEditorService(
             if ((trader!.Standing ?? 0) < needed)
             {
                 trader.Standing = needed;
+            }
+        }
+    }
+
+    // The game adds missing ones when it reloads, which puts them after the note for finishing the task
+    private static void AddObjectiveNotes(PmcData pmc, List<QuestCondition> conditions)
+    {
+        foreach (var condition in conditions)
+        {
+            if (condition.QuestNoteId is not null)
+            {
+                pmc.QuestNotes!.TryAdd(condition.QuestNoteId.Value, false);
             }
         }
     }
@@ -789,27 +803,26 @@ public class StoryEditorService(
             }
         }
 
-        foreach (var (variableId, value) in entry.Variables)
-        {
-            if (value is null)
-            {
-                pmc.Variables!.Remove(variableId);
-            }
-            else
-            {
-                pmc.Variables![variableId] = value.Value;
-            }
-        }
+        RestoreValues(pmc.Variables!, entry.Variables);
+        RestoreValues(pmc.CompletableItems!, entry.CompletableItems);
+        RestoreValues(pmc.QuestNotes!, entry.QuestNotes);
 
-        foreach (var (itemId, value) in entry.CompletableItems)
+        // The journal lists notes in this order, and new ones would fill the gaps that removed ones leave
+        pmc.QuestNotes = new Dictionary<MongoId, bool>(pmc.QuestNotes!);
+    }
+
+    private static void RestoreValues<T>(Dictionary<MongoId, T> values, Dictionary<MongoId, T?> before)
+        where T : struct
+    {
+        foreach (var (id, value) in before)
         {
             if (value is null)
             {
-                pmc.CompletableItems!.Remove(itemId);
+                values.Remove(id);
             }
             else
             {
-                pmc.CompletableItems![itemId] = value.Value;
+                values[id] = value.Value;
             }
         }
     }
@@ -908,12 +921,14 @@ public class StoryEditorService(
         private readonly Dictionary<MongoId, string> _quests = [];
         private readonly Dictionary<MongoId, int> _variables;
         private readonly Dictionary<MongoId, bool> _completableItems;
+        private readonly Dictionary<MongoId, bool> _questNotes;
 
         public StorySnapshot(PmcData pmc, JsonUtil jsonUtil)
         {
             _jsonUtil = jsonUtil;
             _variables = new Dictionary<MongoId, int>(pmc.Variables!);
             _completableItems = new Dictionary<MongoId, bool>(pmc.CompletableItems!);
+            _questNotes = new Dictionary<MongoId, bool>(pmc.QuestNotes!);
             foreach (var record in pmc.Quests!)
             {
                 _quests.TryAdd(record.QId, jsonUtil.Serialize(record)!);
@@ -969,6 +984,7 @@ public class StoryEditorService(
                 Quests = quests,
                 Variables = GetChangedValues(_variables, pmc.Variables!),
                 CompletableItems = GetChangedValues(_completableItems, pmc.CompletableItems!),
+                QuestNotes = GetChangedValues(_questNotes, pmc.QuestNotes!),
             };
         }
 

@@ -39,6 +39,8 @@ public class StoryEditorServiceTests
     private static readonly MongoId _caseKept = new("68d82af444abe9f4e6f8fbaf");
     private static readonly MongoId _batya = new("68da36cf7cff54fc6109874a");
     private static readonly MongoId _killWithoutDying = new("68d9b97c42007d9a0a0f901c");
+    private static readonly MongoId _boreas = new("69d38381cea4b428690ea1d9");
+    private static readonly MongoId _smugglerCamps = new("69b2c6beb8ae58006c084f73");
 
     private SaveServer _saveServer = null!;
     private StoryEditorService _service = null!;
@@ -231,6 +233,26 @@ public class StoryEditorServiceTests
     }
 
     [Test]
+    public async Task FinishTask_TaskWithNotes_AddsThemInTheOrderOfTheStory()
+    {
+        AddQuest(_boreas, QuestStatusEnum.Started);
+        AddQuest(_smugglerCamps, QuestStatusEnum.Started);
+        MongoId started = new("69e6524c7848e3e41a0a386b");
+        Pmc.QuestNotes![started] = true;
+
+        await _service.FinishTaskAsync(_profileId, _smugglerCamps);
+
+        MongoId[] expected = [started, new("69e6bcf2cf8274eb880ce1d4"), new("69e6bd0474accf8d7e0c802b")];
+        Assert.That(Pmc.QuestNotes.Keys.Where(expected.Contains), Is.EqualTo(expected));
+
+        await _service.UndoAsync(_profileId);
+        Assert.That(Pmc.QuestNotes.Keys, Is.EqualTo(new[] { started }));
+
+        await _service.FinishTaskAsync(_profileId, _smugglerCamps);
+        Assert.That(Pmc.QuestNotes.Keys.Where(expected.Contains), Is.EqualTo(expected));
+    }
+
+    [Test]
     public async Task FinishTask_LockedTask_ChangesNothing()
     {
         var before = Story();
@@ -310,8 +332,9 @@ public class StoryEditorServiceTests
         var quests = Pmc.Quests!.Select(quest => json.Serialize(quest)).Order();
         var variables = Pmc.Variables!.OrderBy(entry => entry.Key.ToString()).Select(entry => $"{entry.Key}={entry.Value}");
         var items = Pmc.CompletableItems!.OrderBy(entry => entry.Key.ToString()).Select(entry => $"{entry.Key}={entry.Value}");
+        var notes = Pmc.QuestNotes!.OrderBy(entry => entry.Key.ToString()).Select(entry => $"{entry.Key}={entry.Value}");
 
-        return string.Join("\n", quests.Concat(variables).Concat(items));
+        return string.Join("\n", quests.Concat(variables).Concat(items).Concat(notes));
     }
 
     private void AddQuest(MongoId questId, QuestStatusEnum status)
@@ -393,6 +416,7 @@ public class StoryEditorServiceTests
         pmc.Quests = [];
         pmc.Variables = [];
         pmc.CompletableItems = [];
+        pmc.QuestNotes = [];
         pmc.RepeatableQuests = [];
         pmc.Achievements ??= [];
         pmc.UnlockedInfo ??= new UnlockedInfo { UnlockedProductionRecipe = [] };

@@ -126,6 +126,11 @@ public sealed record StoryUndoEntry
     ///     Old values, null for an item the profile did not have
     /// </summary>
     public required Dictionary<MongoId, bool?> CompletableItems { get; init; }
+
+    /// <summary>
+    ///     Old read states, null for a note the profile did not have. Changes saved by older versions have none
+    /// </summary>
+    public Dictionary<MongoId, bool?> QuestNotes { get; init; } = [];
 }
 
 /// <summary>
