@@ -134,19 +134,22 @@ public class HealthHelper(ISptLogger<HealthHelper> logger, TimeUtil timeUtil, He
 
             if (healthConfig.Save.Health)
             {
+                // Surgery lowers a limb's maximum for the rest of the raid
+                var raidMaximum = partProperties.Health.Maximum ?? matchingProfilePart.Health.Maximum;
+
                 // Apply hp changes to profile
                 if (!isDead)
                 {
                     // If the player isn't dead, restore blacked limbs with a penalty
                     matchingProfilePart.Health.Current =
                         partProperties.Health.Current == 0
-                            ? matchingProfilePart.Health.Maximum * healthConfig.HealthMultipliers.Blacked
+                            ? raidMaximum * healthConfig.HealthMultipliers.Blacked
                             : partProperties.Health.Current;
                 }
                 else
                 {
                     // If the player died, set all limbs with a penalty
-                    matchingProfilePart.Health.Current = matchingProfilePart.Health.Maximum * healthConfig.HealthMultipliers.Death;
+                    matchingProfilePart.Health.Current = raidMaximum * healthConfig.HealthMultipliers.Death;
 
                     // Cursed player, body part gets set to 1 on death
                     if (playerWasCursed)

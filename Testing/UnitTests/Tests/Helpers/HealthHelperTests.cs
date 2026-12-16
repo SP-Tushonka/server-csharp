@@ -95,6 +95,20 @@ public class HealthHelperTests
         Assert.That(Chest(pmc).Effects!.ContainsKey("Exhaustion"), Is.True);
     }
 
+    [TestCase(85, 25.5)]
+    [TestCase(22, 6.6)]
+    public void ApplyHealthChangesToProfile_BlackedLimb_RestoresShareOfItsRaidMaximum(double raidMaximum, double expected)
+    {
+        var pmc = Pmc(secondsSinceUpdate: 0);
+        var clientHealth = ClientHealth(withPain: false);
+        clientHealth.BodyParts!["Chest"].Health = new CurrentMinMax { Current = 0, Maximum = raidMaximum };
+
+        _helper.ApplyHealthChangesToProfile(pmc, clientHealth, false);
+
+        Assert.That(Chest(pmc).Health!.Current, Is.EqualTo(expected).Within(0.001));
+        Assert.That(Chest(pmc).Health!.Maximum, Is.EqualTo(85));
+    }
+
     private static BodyPartHealth Chest(PmcData pmc)
     {
         return pmc.Health!.BodyParts!["Chest"];
