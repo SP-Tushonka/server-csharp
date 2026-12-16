@@ -73,6 +73,12 @@ public record InRaidConfig : BaseConfig
     /// </summary>
     [JsonPropertyName("tutorialExperience")]
     public int TutorialExperience { get; set; }
+
+    /// <summary>
+    ///     Points every skill gets once the tutorial raid ends, in place of what the player trained in it
+    /// </summary>
+    [JsonPropertyName("tutorialSkillPoints")]
+    public int TutorialSkillPoints { get; set; }
 }
 
 public record RaidMenuSettings

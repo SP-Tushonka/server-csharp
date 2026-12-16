@@ -473,6 +473,7 @@ public class LocationLifecycleService(
             pmcProfile.Info.Experience = (pmcProfile.Info.Experience ?? 0) + inRaidConfig.TutorialExperience;
             pmcProfile.Info.Level = profileHelper.GetLevelFromExperience(pmcProfile.Info.Experience.Value);
 
+            AddTutorialSkillPoints(pmcProfile);
             CompleteTutorialQuestConditions(pmcProfile);
 
             logger.Debug($"Tutorial finished for {sessionId}");
@@ -545,6 +546,21 @@ public class LocationLifecycleService(
         // Save and backup the profile on raid end
         await saveServer.SaveProfileAsync(sessionId, cancellationToken);
         await backupService.InitializeAsync(cancellationToken);
+    }
+
+    /// <summary>
+    ///     Raise the player's skills for finishing the tutorial, in place of what they trained in it
+    /// </summary>
+    /// <param name="pmcProfile">Pmc profile that finished the tutorial</param>
+    public void AddTutorialSkillPoints(PmcData pmcProfile)
+    {
+        foreach (var skill in pmcProfile.Skills?.Common ?? [])
+        {
+            if (skill.Id != SkillTypes.BotReload)
+            {
+                skill.Progress += inRaidConfig.TutorialSkillPoints;
+            }
+        }
     }
 
     /// <summary>

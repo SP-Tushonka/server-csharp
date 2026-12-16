@@ -71,6 +71,18 @@ public class LocationLifecycleServiceTests
         );
     }
 
+    [TestCase(SkillTypes.Charisma, 20, 120)]
+    [TestCase(SkillTypes.Endurance, 0, 100)]
+    [TestCase(SkillTypes.BotReload, 0, 0)]
+    public void AddTutorialSkillPoints_RaisesEverySkillOfThePlayer(SkillTypes skill, double before, double after)
+    {
+        var pmc = new PmcData { Skills = new Skills { Common = [new CommonSkill { Id = skill, Progress = before }] } };
+
+        _locationLifecycle.AddTutorialSkillPoints(pmc);
+
+        Assert.That(pmc.Skills.Common.Single().Progress, Is.EqualTo(after));
+    }
+
     [Test]
     public void MergeRaidVariables_ServerSetVariableDuringRaid_KeepsItAndTakesClientValues()
     {
