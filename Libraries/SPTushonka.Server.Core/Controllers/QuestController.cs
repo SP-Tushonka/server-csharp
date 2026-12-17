@@ -12,7 +12,6 @@ using SPTarkov.Server.Core.Models.Eft.Quests;
 using SPTarkov.Server.Core.Models.Enums;
 using SPTarkov.Server.Core.Routers;
 using SPTarkov.Server.Core.Services;
-using SPTarkov.Server.Core.Services.Commerce;
 using SPTarkov.Server.Core.Services.Locales;
 using SPTarkov.Server.Core.Utils;
 using SPTarkov.Server.Core.Utils.Cloners;
@@ -22,10 +21,8 @@ namespace SPTarkov.Server.Core.Controllers;
 [Injectable]
 public class QuestController(
     ISptLogger<QuestController> logger,
-    TimeUtil timeUtil,
     HttpResponseUtil httpResponseUtil,
     EventOutputHolder eventOutputHolder,
-    MailSendService mailSendService,
     QuestHelper questHelper,
     QuestMessageHelper questMessageHelper,
     QuestAvailabilityHelper questAvailabilityHelper,
@@ -178,9 +175,6 @@ public class QuestController(
             AddTaskConditionCountersToProfile(questFromDb.Conditions.AvailableForFinish, pmcData, acceptedQuest.QuestId);
         }
 
-        // Get messageId of text to send to player as text message in game
-        var messageId = questMessageHelper.GetMessageIdForQuestStart(questFromDb);
-
         // Apply non-item rewards to profile + return item rewards
         var startedQuestRewardItems = questRewardHelper.ApplyQuestReward(
             pmcData,
@@ -191,18 +185,7 @@ public class QuestController(
         );
 
         // Send started text + any starting reward items found above to player
-        var startedRewards = startedQuestRewardItems.ToList();
-        if (questMessageHelper.QuestMessageIsWorthSending(questFromDb, messageId, startedRewards))
-        {
-            mailSendService.SendLocalisedNpcMessageToPlayer(
-                sessionID,
-                questFromDb.TraderId,
-                MessageType.QuestStart,
-                messageId,
-                startedRewards,
-                timeUtil.GetHoursAsSeconds((int)questMessageHelper.GetMailItemRedeemTimeHoursForProfile(pmcData))
-            );
-        }
+        questMessageHelper.SendQuestStartMessage(pmcData, questFromDb, startedQuestRewardItems.ToList());
 
         // Having accepted new quest, look for newly unlocked quests and inform client of them
         var newlyAccessibleQuests = questHelper.GetNewlyAccessibleQuestsWhenStartingQuest(acceptedQuest.QuestId, sessionID);

@@ -16,6 +16,8 @@ namespace SPTarkov.Server.Core.Helpers.Quest;
 [Injectable]
 public class QuestMessageHelper(LocaleService localeService, MailSendService mailSendService, TimeUtil timeUtil, QuestConfig questConfig)
 {
+    private const string _itsYoursNowMessageId = "68fa00bda5ef093c440fb0ba 0";
+
     /// <summary>
     ///     Get quest name by quest id
     /// </summary>
@@ -82,8 +84,8 @@ public class QuestMessageHelper(LocaleService localeService, MailSendService mai
     }
 
     /// <summary>
-    ///     Decide whether a quest mail is worth sending. A quest whose locale entry is blank reaches the
-    ///     messenger as an empty message, which is only useful when items are attached
+    ///     Decide whether a quest mail is worth sending. Blank texts and storyline texts are only sent when items are
+    ///     attached
     /// </summary>
     /// <param name="quest">Quest the message belongs to</param>
     /// <param name="questMessageId">Quest message id the mail would carry</param>
@@ -96,7 +98,7 @@ public class QuestMessageHelper(LocaleService localeService, MailSendService mai
             return true;
         }
 
-        return GetQuestMessageText(quest, questMessageId).Trim().Length != 0;
+        return quest.TraderId != Models.Enums.Traders.STORYLINE && GetQuestMessageText(quest, questMessageId).Trim().Length != 0;
     }
 
     /// <summary>
@@ -183,13 +185,18 @@ public class QuestMessageHelper(LocaleService localeService, MailSendService mai
         List<Item> items
     )
     {
+        var hasText = GetQuestMessageText(quest, messageId).Trim().Length != 0;
+
+        // Later story tasks need these items and the player can't get them again
+        var neverExpires = !hasText || quest.TraderId == Models.Enums.Traders.STORYLINE;
+
         mailSendService.SendLocalisedNpcMessageToPlayer(
             sessionId,
             quest.TraderId,
             messageType,
-            messageId,
+            hasText ? messageId : _itsYoursNowMessageId,
             items,
-            timeUtil.GetHoursAsSeconds((int)GetMailItemRedeemTimeHoursForProfile(pmcData))
+            neverExpires ? 0 : timeUtil.GetHoursAsSeconds((int)GetMailItemRedeemTimeHoursForProfile(pmcData))
         );
     }
 
