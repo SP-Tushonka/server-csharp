@@ -146,11 +146,32 @@ public partial class ProfileFixerService(
     }
 
     /// <summary>
+    ///     Some profiles hold the same quest more than once, everything that looks a quest up by id reads the first
+    ///     record, so that one holds the progress and the rest are removed
+    /// </summary>
+    /// <param name="pmcProfile">Profile to remove duplicate quests from</param>
+    public void RemoveDuplicateQuests(PmcData pmcProfile)
+    {
+        if (pmcProfile.Quests is null)
+        {
+            return;
+        }
+
+        var seen = new HashSet<MongoId>();
+        var removed = pmcProfile.Quests.RemoveAll(quest => !seen.Add(quest.QId));
+        if (removed > 0)
+        {
+            logger.Warning($"Removed {removed} duplicate quest record(s) from profile: {pmcProfile.Id}");
+        }
+    }
+
+    /// <summary>
     ///     Find issues in the pmc profile data that may cause issues and fix them
     /// </summary>
     /// <param name="pmcProfile">profile to check and fix</param>
     public void CheckForAndFixPmcProfileIssues(PmcData pmcProfile)
     {
+        RemoveDuplicateQuests(pmcProfile);
         RemoveDanglingConditionCounters(pmcProfile);
         RemoveDanglingTaskConditionCounters(pmcProfile);
         RemoveOrphanedQuests(pmcProfile);

@@ -71,6 +71,20 @@ public class LocationLifecycleServiceTests
         );
     }
 
+    [Test]
+    public void ProcessPostRaidQuests_ClientSendsQuestTwice_KeepsTheFirstRecord()
+    {
+        var daily = new MongoId();
+        var other = CreateQuest(new MongoId(), QuestStatusEnum.Started);
+        var first = CreateQuest(daily, QuestStatusEnum.Success);
+
+        var quests = _locationLifecycle.ProcessPostRaidQuests([first, other, CreateQuest(daily, QuestStatusEnum.Started)]);
+
+        Assert.That(quests, Has.Count.EqualTo(2));
+        Assert.That(quests[0], Is.SameAs(first));
+        Assert.That(quests[1], Is.SameAs(other));
+    }
+
     [TestCase(SkillTypes.Charisma, 20, 120)]
     [TestCase(SkillTypes.Endurance, 0, 100)]
     [TestCase(SkillTypes.BotReload, 0, 0)]
@@ -163,6 +177,17 @@ public class LocationLifecycleServiceTests
         var id = new MongoId();
 
         Assert.IsFalse(_locationLifecycle.IsTransmitterWiped([CreateTransmitter(id, false)], [CreateTransmitter(id, false)]));
+    }
+
+    private static QuestStatus CreateQuest(MongoId questId, QuestStatusEnum status)
+    {
+        return new QuestStatus
+        {
+            QId = questId,
+            StartTime = 1,
+            Status = status,
+            StatusTimers = new Dictionary<QuestStatusEnum, double> { { status, 1 } },
+        };
     }
 
     private static Item CreateTransmitter(MongoId id, bool? isEncoded)

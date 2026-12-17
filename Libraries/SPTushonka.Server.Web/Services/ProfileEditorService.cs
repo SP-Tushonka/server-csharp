@@ -840,7 +840,7 @@ public class ProfileEditorService(
             return [];
         }
 
-        var inProfile = (pmc.Quests ?? []).ToDictionary(quest => quest.QId.ToString());
+        var inProfile = (pmc.Quests ?? []).DistinctBy(quest => quest.QId).ToDictionary(quest => quest.QId.ToString());
         var counters = (pmc.TaskConditionCounters ?? [])
             .Values.Where(counter => counter.Id is not null)
             .ToDictionary(counter => counter.Id!.Value.ToString());
