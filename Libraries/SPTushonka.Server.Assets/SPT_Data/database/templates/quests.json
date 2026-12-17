@@ -496641,6 +496641,929 @@
     ],
     "tierAccessory": 0
   },
+  "6a763f35ce9a947b4d0918b6": {
+    "_id": "6a763f35ce9a947b4d0918b6",
+    "canShowNotificationsInGame": true,
+    "conditions": {
+      "AvailableForFinish": [
+        {
+          "id": "6a763f75f576e81b8e6b8f67",
+          "index": 0,
+          "dynamicLocale": false,
+          "globalQuestCounterId": "",
+          "visibilityConditions": [],
+          "parentId": "",
+          "target": [
+            "5b4391a586f7745321235ab2"
+          ],
+          "value": 1,
+          "onlyFoundInRaid": false,
+          "dogtagLevel": 0,
+          "maxDurability": 100,
+          "minDurability": 0,
+          "plantTime": 15,
+          "isEncoded": false,
+          "conditionType": "LeaveItemAtLocation",
+          "props": {
+            "index": 0,
+            "dynamicLocale": false,
+            "visibilityConditions": [],
+            "globalQuestCounterId": "",
+            "parentId": ""
+          },
+          "zoneIds": [
+            "lighthouse_leaveitem_platform_02"
+          ]
+        },
+        {
+          "id": "6a763f7f1ededcaf200ca692",
+          "index": 1,
+          "dynamicLocale": false,
+          "globalQuestCounterId": "",
+          "visibilityConditions": [],
+          "parentId": "",
+          "target": [
+            "5b4391a586f7745321235ab2"
+          ],
+          "value": 1,
+          "onlyFoundInRaid": false,
+          "dogtagLevel": 0,
+          "maxDurability": 100,
+          "minDurability": 0,
+          "plantTime": 15,
+          "isEncoded": false,
+          "conditionType": "LeaveItemAtLocation",
+          "props": {
+            "index": 1,
+            "dynamicLocale": false,
+            "visibilityConditions": [],
+            "globalQuestCounterId": "",
+            "parentId": ""
+          },
+          "zoneIds": [
+            "lighthouse_leaveitem_platform_03"
+          ]
+        },
+        {
+          "id": "6a763f8ad239ab959b01b406",
+          "index": 2,
+          "dynamicLocale": false,
+          "globalQuestCounterId": "",
+          "visibilityConditions": [],
+          "parentId": "",
+          "target": [
+            "5b4391a586f7745321235ab2"
+          ],
+          "value": 1,
+          "onlyFoundInRaid": false,
+          "dogtagLevel": 0,
+          "maxDurability": 100,
+          "minDurability": 0,
+          "plantTime": 15,
+          "isEncoded": false,
+          "conditionType": "LeaveItemAtLocation",
+          "props": {
+            "index": 2,
+            "dynamicLocale": false,
+            "visibilityConditions": [],
+            "globalQuestCounterId": "",
+            "parentId": ""
+          },
+          "zoneIds": [
+            "lighthouse_leaveitem_transit_woods"
+          ]
+        }
+      ],
+      "AvailableForStart": [
+        {
+          "id": "6a763a6ec5d3fa8d6cef45cc",
+          "index": 0,
+          "dynamicLocale": false,
+          "globalQuestCounterId": "",
+          "visibilityConditions": [],
+          "parentId": "",
+          "target": "6a763df2161e4b45b1015663",
+          "status": [
+            4
+          ],
+          "availableAfter": 0,
+          "dispersion": 0,
+          "conditionType": "Quest",
+          "props": {
+            "index": 0,
+            "dynamicLocale": false,
+            "visibilityConditions": [],
+            "globalQuestCounterId": "",
+            "parentId": ""
+          },
+          "isFinisher": false
+        }
+      ],
+      "Fail": [],
+      "AutoStart": []
+    },
+    "description": "6a763f35ce9a947b4d0918b6 description",
+    "failMessageText": "6a763f35ce9a947b4d0918b6 failMessageText",
+    "name": "6a763f35ce9a947b4d0918b6 name",
+    "note": "6a763f35ce9a947b4d0918b6 note",
+    "traderId": "58330581ace78e27b8b10cee",
+    "location": "5704e4dad2720bb55b8b4567",
+    "image": "/files/quest/icon/6a8ee7a3ef18c993a1021c8e.png",
+    "type": "Exploration",
+    "isStoryQuest": false,
+    "isKey": false,
+    "restartable": false,
+    "instantComplete": false,
+    "secretQuest": false,
+    "startedMessageText": "6a763f35ce9a947b4d0918b6 startedMessageText",
+    "successMessageText": "6a763f35ce9a947b4d0918b6 successMessageText",
+    "acceptPlayerMessage": "6a763f35ce9a947b4d0918b6 acceptPlayerMessage",
+    "acceptanceAndFinishingSource": "eft",
+    "declinePlayerMessage": "6a763f35ce9a947b4d0918b6 declinePlayerMessage",
+    "completePlayerMessage": "6a763f35ce9a947b4d0918b6 completePlayerMessage",
+    "rewards": {
+      "Started": [],
+      "Success": [
+        {
+          "value": 15000,
+          "id": "6a913af5f3c1e8466ec8fdff",
+          "type": "Experience",
+          "unknown": false,
+          "gameMode": [
+            "regular",
+            "pve",
+            "pvp-season"
+          ],
+          "availableInGameEditions": [],
+          "illustrationConfig": {
+            "image": "",
+            "bigImage": "",
+            "isBigImage": false
+          },
+          "isHidden": false,
+          "isImportant": false
+        },
+        {
+          "value": 1800,
+          "id": "6a913b071fd65c8a902b31be",
+          "type": "Item",
+          "target": "650bc8d79600ded18d1c9012",
+          "items": [
+            {
+              "_id": "650bc8d79600ded18d1c9012",
+              "_tpl": "569668774bdc2da2298b4568",
+              "upd": {
+                "StackObjectsCount": 1800
+              }
+            }
+          ],
+          "isEncoded": false,
+          "unknown": false,
+          "findInRaid": false,
+          "gameMode": [
+            "regular",
+            "pve",
+            "pvp-season"
+          ],
+          "availableInGameEditions": [],
+          "illustrationConfig": {
+            "image": "",
+            "bigImage": "",
+            "isBigImage": false
+          },
+          "isHidden": false,
+          "isImportant": false,
+          "isDeliverByMail": true
+        },
+        {
+          "value": 1,
+          "id": "6a913b24decccdd06b8d282e",
+          "type": "Item",
+          "target": "82aa406440dce3ed8f3b0678",
+          "items": [
+            {
+              "_id": "82aa406440dce3ed8f3b0678",
+              "_tpl": "68c2940aecc41cc5490bd40e",
+              "upd": {
+                "StackObjectsCount": 1,
+                "Repairable": {
+                  "Durability": 100,
+                  "MaxDurability": 100
+                }
+              }
+            },
+            {
+              "_id": "d21edcb9257085a0b46f08f7",
+              "_tpl": "68c16fe183e2d814b0093f7c",
+              "parentId": "82aa406440dce3ed8f3b0678",
+              "slotId": "mod_pistol_grip"
+            },
+            {
+              "_id": "966f2653fdfb20d8660f7a13",
+              "_tpl": "68d566b2aa07af2e14059e01",
+              "parentId": "82aa406440dce3ed8f3b0678",
+              "slotId": "mod_magazine"
+            },
+            {
+              "_id": "0e04630a2ff8f2e10e4268c6",
+              "_tpl": "68c294360f5ebd68290d6c16",
+              "parentId": "82aa406440dce3ed8f3b0678",
+              "slotId": "mod_reciever"
+            },
+            {
+              "_id": "519e95b6fb8d0954e64a2fca",
+              "_tpl": "68c294750f5ebd68290d6c1c",
+              "parentId": "0e04630a2ff8f2e10e4268c6",
+              "slotId": "mod_barrel"
+            },
+            {
+              "_id": "d7cfa4c36219ff4677274512",
+              "_tpl": "68c294b9eb59c46bf6070536",
+              "parentId": "519e95b6fb8d0954e64a2fca",
+              "slotId": "mod_muzzle"
+            },
+            {
+              "_id": "7b6747d95e576d6254f1e192",
+              "_tpl": "68c2a99647eb77c6310b170f",
+              "parentId": "519e95b6fb8d0954e64a2fca",
+              "slotId": "mod_gas_block"
+            },
+            {
+              "_id": "ea78ece1fd87a4239e8ca245",
+              "_tpl": "68c2989dc9061bb2f50478f6",
+              "parentId": "0e04630a2ff8f2e10e4268c6",
+              "slotId": "mod_handguard"
+            },
+            {
+              "_id": "f986ea217ae46d0ecdfbb65f",
+              "_tpl": "5c18b90d2e2216152142466b",
+              "parentId": "ea78ece1fd87a4239e8ca245",
+              "slotId": "mod_sight_front"
+            },
+            {
+              "_id": "e8518fcade26c0b91a0707a2",
+              "_tpl": "5c18b9192e2216398b5a8104",
+              "parentId": "0e04630a2ff8f2e10e4268c6",
+              "slotId": "mod_sight_rear"
+            },
+            {
+              "_id": "c4e47cee7100e43ed52f6fa6",
+              "_tpl": "68c1701cba442c811207608b",
+              "parentId": "82aa406440dce3ed8f3b0678",
+              "slotId": "mod_stock_001"
+            },
+            {
+              "_id": "1af56b80b5a2d484d7a67098",
+              "_tpl": "58d2946386f774496974c37e",
+              "parentId": "c4e47cee7100e43ed52f6fa6",
+              "slotId": "mod_stock_000"
+            },
+            {
+              "_id": "d0b6db62567b2d36ae50c847",
+              "_tpl": "58d2912286f7744e27117493",
+              "parentId": "1af56b80b5a2d484d7a67098",
+              "slotId": "mod_stock"
+            },
+            {
+              "_id": "c451f18cc6f8ef52c1cd131d",
+              "_tpl": "68c16f15efac701f800dfd36",
+              "parentId": "82aa406440dce3ed8f3b0678",
+              "slotId": "mod_charge"
+            }
+          ],
+          "isEncoded": false,
+          "unknown": false,
+          "findInRaid": true,
+          "gameMode": [
+            "regular",
+            "pve",
+            "pvp-season"
+          ],
+          "availableInGameEditions": [],
+          "illustrationConfig": {
+            "image": "",
+            "bigImage": "",
+            "isBigImage": false
+          },
+          "isHidden": false,
+          "isImportant": false,
+          "isDeliverByMail": true
+        },
+        {
+          "value": 3,
+          "id": "6a913fbe0d3cf24ffea62426",
+          "type": "Item",
+          "target": "fb087ff7bcfae174e29ad35f",
+          "items": [
+            {
+              "_id": "2c202cddc5c419fcd647d113",
+              "_tpl": "68d566b2aa07af2e14059e01",
+              "upd": {
+                "StackObjectsCount": 1,
+                "SpawnedInSession": true
+              }
+            },
+            {
+              "_id": "31cdfc28fedc3e7e45d03246",
+              "_tpl": "68d566b2aa07af2e14059e01",
+              "upd": {
+                "StackObjectsCount": 1,
+                "SpawnedInSession": true
+              }
+            },
+            {
+              "_id": "fb087ff7bcfae174e29ad35f",
+              "_tpl": "68d566b2aa07af2e14059e01",
+              "upd": {
+                "StackObjectsCount": 1,
+                "SpawnedInSession": true
+              }
+            }
+          ],
+          "isEncoded": false,
+          "unknown": false,
+          "findInRaid": true,
+          "gameMode": [
+            "regular",
+            "pve",
+            "pvp-season"
+          ],
+          "availableInGameEditions": [],
+          "illustrationConfig": {
+            "image": "",
+            "bigImage": "",
+            "isBigImage": false
+          },
+          "isHidden": false,
+          "isImportant": false,
+          "isDeliverByMail": true
+        },
+        {
+          "value": 1,
+          "id": "6a913fd1e8e4735a9d9c74fe",
+          "type": "Item",
+          "target": "115d2da424dfc20413a8ac8f",
+          "items": [
+            {
+              "_id": "115d2da424dfc20413a8ac8f",
+              "_tpl": "6570900858b315e8b70a8a98",
+              "upd": {
+                "StackObjectsCount": 1,
+                "SpawnedInSession": true
+              }
+            },
+            {
+              "_id": "64641715ac0df887ac1672c1",
+              "_tpl": "61962b617c6c7b169525f168",
+              "parentId": "115d2da424dfc20413a8ac8f",
+              "slotId": "cartridges",
+              "upd": {
+                "StackObjectsCount": 80
+              }
+            },
+            {
+              "_id": "90ead5f5f982ed69a8e79ccf",
+              "_tpl": "61962b617c6c7b169525f168",
+              "parentId": "115d2da424dfc20413a8ac8f",
+              "slotId": "cartridges",
+              "location": 1,
+              "upd": {
+                "StackObjectsCount": 40
+              }
+            }
+          ],
+          "isEncoded": false,
+          "unknown": false,
+          "findInRaid": true,
+          "gameMode": [
+            "regular",
+            "pve",
+            "pvp-season"
+          ],
+          "availableInGameEditions": [],
+          "illustrationConfig": {
+            "image": "",
+            "bigImage": "",
+            "isBigImage": false
+          },
+          "isHidden": false,
+          "isImportant": false,
+          "isDeliverByMail": true
+        }
+      ],
+      "Fail": []
+    },
+    "status": 0,
+    "changeQuestMessageText": "6a763f35ce9a947b4d0918b6 changeQuestMessageText",
+    "side": "Pmc",
+    "progressSource": "eft",
+    "rankingModes": [],
+    "gameModes": [],
+    "arenaLocations": [],
+    "icon": "",
+    "inBufferZoneOnly": false,
+    "localization": {
+      "ch": {
+        "6a763f35ce9a947b4d0918b6 name": "圈地行动",
+        "6a763f35ce9a947b4d0918b6 description": "还好你小子没给我玩消失！我有了个主意，一旦那些走私者开始在灯塔那边有所行动，我们就能第一时间发现。你自己也说了，现在那里死气沉沉的，基本没什么动静，但火车还在照常开进来，对吧？\n\n如果那帮子走私犯打算把污水处理厂据为己有，或者往那里调派人手，最方便的手段自然是火车。所以我们只需要在那儿找几个合适的地方藏几个监控摄像头就可以了，就这么简单。这样一来，他们的一举一动都逃不过我的法眼。\n\n布置监控的任务就交给你了。另外，在通往森林的道路附近也装一台，以防万一。听说你的雇佣兵同事把那条小路也泄露给走私的了，真是让人不省心。",
+        "6a763f35ce9a947b4d0918b6 failMessageText": "",
+        "6a763f35ce9a947b4d0918b6 successMessageText": "干得不错，监控画面已经传回来了。接下来我会亲自盯着那片空地，暂时不需要你做什么了。要是还有别的活儿，我会再联系你。",
+        "6a763f35ce9a947b4d0918b6 whileAvailableMessageText": "",
+        "6a763f75f576e81b8e6b8f67": "在灯塔走私者占据的火车站站台安装第一个 Wi-Fi 摄像头",
+        "6a763f7f1ededcaf200ca692": "在灯塔走私者占据的火车站站台安装第二个 Wi-Fi 摄像头",
+        "6a763f8ad239ab959b01b406": "在灯塔的森林转移点处安装第三个 Wi-Fi 摄像头",
+        "6a763f35ce9a947b4d0918b6 acceptPlayerMessage": "",
+        "6a763f35ce9a947b4d0918b6 declinePlayerMessage": "",
+        "6a763f35ce9a947b4d0918b6 completePlayerMessage": ""
+      },
+      "cz": {
+        "6a763f35ce9a947b4d0918b6 name": "Scope the Clearing",
+        "6a763f35ce9a947b4d0918b6 description": "Good thing you didn't disappear on me! I've got an idea how we can make sure we don't miss it when the smugglers start making a move on the lighthouse. You said yourself there's fuck-all going on there right now, but the train's still running, see?\n\nIf the smugglers decide to build themselves a base at the treatment plant, or start moving fighters in there, they're gonna need the train. So all we need to do is hide some proper cameras there, and that's it. Then I won't miss anything important.\n\nYou gonna set up surveillance. And put one by the road to the woods too, just in case. I heard some of your lot leaked that route to the smugglers.",
+        "6a763f35ce9a947b4d0918b6 failMessageText": "",
+        "6a763f35ce9a947b4d0918b6 successMessageText": "Good work, the feed's already coming through. I'll keep an eye on the clearing myself, so I don't need you for now. If there's more work, I'll give you a shout.",
+        "6a763f35ce9a947b4d0918b6 whileAvailableMessageText": "",
+        "6a763f75f576e81b8e6b8f67": "Plant the first Wi-Fi Camera at the smuggler train platform on Lighthouse",
+        "6a763f7f1ededcaf200ca692": "Plant the second Wi-Fi Camera at the smuggler train platform on Lighthouse",
+        "6a763f8ad239ab959b01b406": "Plant the third Wi-Fi Camera at the Woods transit on Lighthouse",
+        "6a763f35ce9a947b4d0918b6 acceptPlayerMessage": "",
+        "6a763f35ce9a947b4d0918b6 declinePlayerMessage": "",
+        "6a763f35ce9a947b4d0918b6 completePlayerMessage": ""
+      },
+      "en": {
+        "6a763f35ce9a947b4d0918b6 name": "Scope the Clearing",
+        "6a763f35ce9a947b4d0918b6 description": "Good thing you didn't disappear on me! I've got an idea how we can make sure we don't miss it when the smugglers start making a move on the lighthouse. You said yourself there's fuck-all going on there right now, but the train's still running, see?\n\nIf the smugglers decide to build themselves a base at the treatment plant, or start moving fighters in there, they're gonna need the train. So all we need to do is hide some proper cameras there, and that's it. Then I won't miss anything important.\n\nYou gonna set up surveillance. And put one by the road to the woods too, just in case. I heard some of your lot leaked that route to the smugglers.",
+        "6a763f35ce9a947b4d0918b6 failMessageText": "",
+        "6a763f35ce9a947b4d0918b6 successMessageText": "Good work, the feed's already coming through. I'll keep an eye on the clearing myself, so I don't need you for now. If there's more work, I'll give you a shout.",
+        "6a763f35ce9a947b4d0918b6 whileAvailableMessageText": "",
+        "6a763f75f576e81b8e6b8f67": "Plant the first Wi-Fi Camera at the smuggler train platform on Lighthouse",
+        "6a763f7f1ededcaf200ca692": "Plant the second Wi-Fi Camera at the smuggler train platform on Lighthouse",
+        "6a763f8ad239ab959b01b406": "Plant the third Wi-Fi Camera at the Woods transit on Lighthouse",
+        "6a763f35ce9a947b4d0918b6 acceptPlayerMessage": "",
+        "6a763f35ce9a947b4d0918b6 declinePlayerMessage": "",
+        "6a763f35ce9a947b4d0918b6 completePlayerMessage": ""
+      },
+      "fr": {
+        "6a763f35ce9a947b4d0918b6 name": "Scope the Clearing",
+        "6a763f35ce9a947b4d0918b6 description": "Good thing you didn't disappear on me! I've got an idea how we can make sure we don't miss it when the smugglers start making a move on the lighthouse. You said yourself there's fuck-all going on there right now, but the train's still running, see?\n\nIf the smugglers decide to build themselves a base at the treatment plant, or start moving fighters in there, they're gonna need the train. So all we need to do is hide some proper cameras there, and that's it. Then I won't miss anything important.\n\nYou gonna set up surveillance. And put one by the road to the woods too, just in case. I heard some of your lot leaked that route to the smugglers.",
+        "6a763f35ce9a947b4d0918b6 failMessageText": "",
+        "6a763f35ce9a947b4d0918b6 successMessageText": "Good work, the feed's already coming through. I'll keep an eye on the clearing myself, so I don't need you for now. If there's more work, I'll give you a shout.",
+        "6a763f35ce9a947b4d0918b6 whileAvailableMessageText": "",
+        "6a763f75f576e81b8e6b8f67": "Plant the first Wi-Fi Camera at the smuggler train platform on Lighthouse",
+        "6a763f7f1ededcaf200ca692": "Plant the second Wi-Fi Camera at the smuggler train platform on Lighthouse",
+        "6a763f8ad239ab959b01b406": "Plant the third Wi-Fi Camera at the Woods transit on Lighthouse",
+        "6a763f35ce9a947b4d0918b6 acceptPlayerMessage": "",
+        "6a763f35ce9a947b4d0918b6 declinePlayerMessage": "",
+        "6a763f35ce9a947b4d0918b6 completePlayerMessage": ""
+      },
+      "ge": {
+        "6a763f35ce9a947b4d0918b6 name": "Scope the Clearing",
+        "6a763f35ce9a947b4d0918b6 description": "Good thing you didn't disappear on me! I've got an idea how we can make sure we don't miss it when the smugglers start making a move on the lighthouse. You said yourself there's fuck-all going on there right now, but the train's still running, see?\n\nIf the smugglers decide to build themselves a base at the treatment plant, or start moving fighters in there, they're gonna need the train. So all we need to do is hide some proper cameras there, and that's it. Then I won't miss anything important.\n\nYou gonna set up surveillance. And put one by the road to the woods too, just in case. I heard some of your lot leaked that route to the smugglers.",
+        "6a763f35ce9a947b4d0918b6 failMessageText": "",
+        "6a763f35ce9a947b4d0918b6 successMessageText": "Good work, the feed's already coming through. I'll keep an eye on the clearing myself, so I don't need you for now. If there's more work, I'll give you a shout.",
+        "6a763f35ce9a947b4d0918b6 whileAvailableMessageText": "",
+        "6a763f75f576e81b8e6b8f67": "Plant the first Wi-Fi Camera at the smuggler train platform on Lighthouse",
+        "6a763f7f1ededcaf200ca692": "Plant the second Wi-Fi Camera at the smuggler train platform on Lighthouse",
+        "6a763f8ad239ab959b01b406": "Plant the third Wi-Fi Camera at the Woods transit on Lighthouse",
+        "6a763f35ce9a947b4d0918b6 acceptPlayerMessage": "",
+        "6a763f35ce9a947b4d0918b6 declinePlayerMessage": "",
+        "6a763f35ce9a947b4d0918b6 completePlayerMessage": ""
+      },
+      "hu": {
+        "6a763f35ce9a947b4d0918b6 name": "Scope the Clearing",
+        "6a763f35ce9a947b4d0918b6 description": "Good thing you didn't disappear on me! I've got an idea how we can make sure we don't miss it when the smugglers start making a move on the lighthouse. You said yourself there's fuck-all going on there right now, but the train's still running, see?\n\nIf the smugglers decide to build themselves a base at the treatment plant, or start moving fighters in there, they're gonna need the train. So all we need to do is hide some proper cameras there, and that's it. Then I won't miss anything important.\n\nYou gonna set up surveillance. And put one by the road to the woods too, just in case. I heard some of your lot leaked that route to the smugglers.",
+        "6a763f35ce9a947b4d0918b6 failMessageText": "",
+        "6a763f35ce9a947b4d0918b6 successMessageText": "Good work, the feed's already coming through. I'll keep an eye on the clearing myself, so I don't need you for now. If there's more work, I'll give you a shout.",
+        "6a763f35ce9a947b4d0918b6 whileAvailableMessageText": "",
+        "6a763f75f576e81b8e6b8f67": "Plant the first Wi-Fi Camera at the smuggler train platform on Lighthouse",
+        "6a763f7f1ededcaf200ca692": "Plant the second Wi-Fi Camera at the smuggler train platform on Lighthouse",
+        "6a763f8ad239ab959b01b406": "Plant the third Wi-Fi Camera at the Woods transit on Lighthouse",
+        "6a763f35ce9a947b4d0918b6 acceptPlayerMessage": "",
+        "6a763f35ce9a947b4d0918b6 declinePlayerMessage": "",
+        "6a763f35ce9a947b4d0918b6 completePlayerMessage": ""
+      },
+      "it": {
+        "6a763f35ce9a947b4d0918b6 name": "Esplora la radura",
+        "6a763f35ce9a947b4d0918b6 description": "Meno male che non sei sparito! Ho un’idea su come assicurarci di non perderci nulla quando i contrabbandieri inizieranno a muoversi verso il faro. L’hai detto tu stesso che al momento lì non succede un cazzo, ma il treno continua a circolare, capisci?\n\nSe i contrabbandieri decidono di costruirsi una base all’impianto di depurazione, o iniziano a spostarci dei combattenti, avranno bisogno del treno. Quindi basta solo nascondere lì delle telecamere come si deve, e il gioco è fatto. Così non mi sfuggirà nulla di importante.\n\nTi occuperai tu di sistemare le telecamere di sorveglianza. E mettine una anche lungo la strada che porta al bosco, per ogni evenienza. Ho sentito dire che qualcuno della tua banda ha fatto trapelare quel percorso ai contrabbandieri.",
+        "6a763f35ce9a947b4d0918b6 failMessageText": "",
+        "6a763f35ce9a947b4d0918b6 successMessageText": "Ottimo lavoro, il feed sta già arrivando. Terrò d'occhio io stesso la pulizia, quindi per ora non ho bisogno di te. Se ci sarà altro da fare, ti farò sapere.",
+        "6a763f35ce9a947b4d0918b6 whileAvailableMessageText": "",
+        "6a763f75f576e81b8e6b8f67": "Installa la prima telecamera Wi-Fi alla piattaforma del treno dei contrabbandieri a Lighthouse",
+        "6a763f7f1ededcaf200ca692": "Installa la seconda telecamera Wi-Fi sulla piattaforma del treno dei contrabbandieri a Lighthouse",
+        "6a763f8ad239ab959b01b406": "Installa la terza telecamera Wi-Fi al transito per Woods a Lighthouse",
+        "6a763f35ce9a947b4d0918b6 acceptPlayerMessage": "",
+        "6a763f35ce9a947b4d0918b6 declinePlayerMessage": "",
+        "6a763f35ce9a947b4d0918b6 completePlayerMessage": ""
+      },
+      "jp": {
+        "6a763f35ce9a947b4d0918b6 name": "Scope the Clearing",
+        "6a763f35ce9a947b4d0918b6 description": "Good thing you didn't disappear on me! I've got an idea how we can make sure we don't miss it when the smugglers start making a move on the lighthouse. You said yourself there's fuck-all going on there right now, but the train's still running, see?\n\nIf the smugglers decide to build themselves a base at the treatment plant, or start moving fighters in there, they're gonna need the train. So all we need to do is hide some proper cameras there, and that's it. Then I won't miss anything important.\n\nYou gonna set up surveillance. And put one by the road to the woods too, just in case. I heard some of your lot leaked that route to the smugglers.",
+        "6a763f35ce9a947b4d0918b6 failMessageText": "",
+        "6a763f35ce9a947b4d0918b6 successMessageText": "Good work, the feed's already coming through. I'll keep an eye on the clearing myself, so I don't need you for now. If there's more work, I'll give you a shout.",
+        "6a763f35ce9a947b4d0918b6 whileAvailableMessageText": "",
+        "6a763f75f576e81b8e6b8f67": "Plant the first Wi-Fi Camera at the smuggler train platform on Lighthouse",
+        "6a763f7f1ededcaf200ca692": "Plant the second Wi-Fi Camera at the smuggler train platform on Lighthouse",
+        "6a763f8ad239ab959b01b406": "Plant the third Wi-Fi Camera at the Woods transit on Lighthouse",
+        "6a763f35ce9a947b4d0918b6 acceptPlayerMessage": "",
+        "6a763f35ce9a947b4d0918b6 declinePlayerMessage": "",
+        "6a763f35ce9a947b4d0918b6 completePlayerMessage": ""
+      },
+      "kr": {
+        "6a763f35ce9a947b4d0918b6 name": "공터 정찰",
+        "6a763f35ce9a947b4d0918b6 description": "[공터 정찰 (Scope the Clearing)]\n어디 도망 안 가서 다행이야! 밀수꾼 놈들이 등대 쪽으로 움직이기 시작할 때 놓치지 않을 좋은 수가 생각났거든. 네가 직접 등대 쪽에 아무것도 없다 했지만, 열차는 아직도 운행을 뛰고 있잖아, 안 그래?\n\n만약 밀수꾼 놈들이 하수 처리장에 거점을 세우거나 전투원들을 거기로 이동시키기 시작한다면, 열차가 꼭 필요할 거란 말이지. 그러니까 거기에 제대로 된 카메라 몇 개만 좀 설치해 두면 끝이라고. 그러면 내가 중요한 건 하나도 안 놓칠 테니까.\n\n네가 가서 감시 카메라를 좀 설치해야겠어. 혹시 모르니까 삼림으로 이어지는 길목에도 하나 깔아두고 말이야. 듣자하니 너 같은 PMC 놈들 중 몇몇 놈들이 그 경로를 밀수꾼들에게 알려줬다고 하더라고.",
+        "6a763f35ce9a947b4d0918b6 failMessageText": "",
+        "6a763f35ce9a947b4d0918b6 successMessageText": "[공터 정찰 (Scope the Clearing), 성공]\n수고했다, 벌써부터 화면이 잘 들어오네. 공터는 내가 직접 감시할 테니까 당분간 네 도움은 필요 없을 거야. 할 일이 생기면 그때 다시 부르지.",
+        "6a763f35ce9a947b4d0918b6 whileAvailableMessageText": "",
+        "6a763f75f576e81b8e6b8f67": "등대(Lighthouse)의 밀수꾼 기차역 승강장에 첫 번째 Wi-Fi 카메라 설치하기",
+        "6a763f7f1ededcaf200ca692": "등대(Lighthouse)의 밀수꾼 기차역 승강장에 두 번째 Wi-Fi 카메라 설치하기",
+        "6a763f8ad239ab959b01b406": "등대(Lighthouse)의 삼림(Woods)으로 지역 이동하는 길목에 세 번째 Wi-Fi 카메라 설치하기",
+        "6a763f35ce9a947b4d0918b6 acceptPlayerMessage": "",
+        "6a763f35ce9a947b4d0918b6 declinePlayerMessage": "",
+        "6a763f35ce9a947b4d0918b6 completePlayerMessage": ""
+      },
+      "pl": {
+        "6a763f35ce9a947b4d0918b6 name": "Scope the Clearing",
+        "6a763f35ce9a947b4d0918b6 description": "Good thing you didn't disappear on me! I've got an idea how we can make sure we don't miss it when the smugglers start making a move on the lighthouse. You said yourself there's fuck-all going on there right now, but the train's still running, see?\n\nIf the smugglers decide to build themselves a base at the treatment plant, or start moving fighters in there, they're gonna need the train. So all we need to do is hide some proper cameras there, and that's it. Then I won't miss anything important.\n\nYou gonna set up surveillance. And put one by the road to the woods too, just in case. I heard some of your lot leaked that route to the smugglers.",
+        "6a763f35ce9a947b4d0918b6 failMessageText": "",
+        "6a763f35ce9a947b4d0918b6 successMessageText": "Good work, the feed's already coming through. I'll keep an eye on the clearing myself, so I don't need you for now. If there's more work, I'll give you a shout.",
+        "6a763f35ce9a947b4d0918b6 whileAvailableMessageText": "",
+        "6a763f75f576e81b8e6b8f67": "Plant the first Wi-Fi Camera at the smuggler train platform on Lighthouse",
+        "6a763f7f1ededcaf200ca692": "Plant the second Wi-Fi Camera at the smuggler train platform on Lighthouse",
+        "6a763f8ad239ab959b01b406": "Plant the third Wi-Fi Camera at the Woods transit on Lighthouse",
+        "6a763f35ce9a947b4d0918b6 acceptPlayerMessage": "",
+        "6a763f35ce9a947b4d0918b6 declinePlayerMessage": "",
+        "6a763f35ce9a947b4d0918b6 completePlayerMessage": ""
+      },
+      "po": {
+        "6a763f35ce9a947b4d0918b6 name": "Reconheça a Clareira",
+        "6a763f35ce9a947b4d0918b6 description": "Ainda bem que você não sumiu de mim! Tive uma ideia de como garantir que a gente não perca quando os contrabandistas começarem a fazer alguma jogada no farol. Você mesmo disse que não está rolando porra nenhuma lá agora, mas o trem ainda está funcionando, viu?\n\nSe os contrabandistas decidirem montar uma base na estação de tratamento, ou começarem a mover combatentes pra lá, eles vão precisar do trem. Então só precisamos esconder umas câmeras boas por lá, e pronto. Aí eu não vou perder nada importante.\n\nVocê vai montar a vigilância. E coloca uma perto da estrada pro bosque também, só por precaução. Ouvi dizer que uns do seu pessoal vazaram essa rota pros contrabandistas.",
+        "6a763f35ce9a947b4d0918b6 failMessageText": "",
+        "6a763f35ce9a947b4d0918b6 successMessageText": "Bom trabalho, a transmissão já está chegando. Vou ficar de olho na clareira eu mesmo, então não preciso de você por enquanto. Se tiver mais trabalho, eu te chamo.",
+        "6a763f35ce9a947b4d0918b6 whileAvailableMessageText": "",
+        "6a763f75f576e81b8e6b8f67": "Plante a primeira Câmera Wi-Fi na plataforma de trem dos contrabandistas em Lighthouse",
+        "6a763f7f1ededcaf200ca692": "Plante a segunda Câmera Wi-Fi na plataforma de trem dos contrabandistas em Lighthouse",
+        "6a763f8ad239ab959b01b406": "Plante a terceira Câmera Wi-Fi na transição para Woods em Lighthouse",
+        "6a763f35ce9a947b4d0918b6 acceptPlayerMessage": "",
+        "6a763f35ce9a947b4d0918b6 declinePlayerMessage": "",
+        "6a763f35ce9a947b4d0918b6 completePlayerMessage": ""
+      },
+      "sk": {
+        "6a763f35ce9a947b4d0918b6 name": "Scope the Clearing",
+        "6a763f35ce9a947b4d0918b6 description": "Good thing you didn't disappear on me! I've got an idea how we can make sure we don't miss it when the smugglers start making a move on the lighthouse. You said yourself there's fuck-all going on there right now, but the train's still running, see?\n\nIf the smugglers decide to build themselves a base at the treatment plant, or start moving fighters in there, they're gonna need the train. So all we need to do is hide some proper cameras there, and that's it. Then I won't miss anything important.\n\nYou gonna set up surveillance. And put one by the road to the woods too, just in case. I heard some of your lot leaked that route to the smugglers.",
+        "6a763f35ce9a947b4d0918b6 failMessageText": "",
+        "6a763f35ce9a947b4d0918b6 successMessageText": "Good work, the feed's already coming through. I'll keep an eye on the clearing myself, so I don't need you for now. If there's more work, I'll give you a shout.",
+        "6a763f35ce9a947b4d0918b6 whileAvailableMessageText": "",
+        "6a763f75f576e81b8e6b8f67": "Plant the first Wi-Fi Camera at the smuggler train platform on Lighthouse",
+        "6a763f7f1ededcaf200ca692": "Plant the second Wi-Fi Camera at the smuggler train platform on Lighthouse",
+        "6a763f8ad239ab959b01b406": "Plant the third Wi-Fi Camera at the Woods transit on Lighthouse",
+        "6a763f35ce9a947b4d0918b6 acceptPlayerMessage": "",
+        "6a763f35ce9a947b4d0918b6 declinePlayerMessage": "",
+        "6a763f35ce9a947b4d0918b6 completePlayerMessage": ""
+      },
+      "es": {
+        "6a763f35ce9a947b4d0918b6 name": "Comprobando el Despeje",
+        "6a763f35ce9a947b4d0918b6 description": "¡Menos mal que no te has esfumado, chaval! Tengo una idea para asegurarnos de que no se nos pase cuando los contrabandistas empiecen a moverse hacia el faro. Tú mismo dijiste que no pasa una puta mierda allí ahora mismo, pero el tren sigue funcionando, ¿ves?\n\nSi los contrabandistas deciden montarse una base en la planta de tratamiento o empiezan a meter combatientes ahí, van a necesitar el tren. Así que lo único que tenemos que hacer es esconder unas buenas cámaras por allí y listo. Así no me perderé nada importante.\n\nVas a instalar vigilancia. Y pon una junto al camino a Woods también, por si acaso. He oído que algunos de los tuyos le filtraron esa ruta a los contrabandistas.",
+        "6a763f35ce9a947b4d0918b6 failMessageText": "",
+        "6a763f35ce9a947b4d0918b6 successMessageText": "Buen trabajo, la señal ya está llegando. Le echaré un ojo al claro yo mismo, así que por ahora no te necesito. Si hay más trabajo, te daré un toque.",
+        "6a763f35ce9a947b4d0918b6 whileAvailableMessageText": "",
+        "6a763f75f576e81b8e6b8f67": "Coloca la primera Cámara WI-FI en el andén de trenes de los contrabandistas en Lighthouse",
+        "6a763f7f1ededcaf200ca692": "Coloca la segunda Cámara WI-FI en el andén de trenes de los contrabandistas en Lighthouse",
+        "6a763f8ad239ab959b01b406": "Coloca la tercera Cámara WI-FI en el punto de tránsito de Lighthouse a Woods",
+        "6a763f35ce9a947b4d0918b6 acceptPlayerMessage": "",
+        "6a763f35ce9a947b4d0918b6 declinePlayerMessage": "",
+        "6a763f35ce9a947b4d0918b6 completePlayerMessage": ""
+      },
+      "es-mx": {
+        "6a763f35ce9a947b4d0918b6 name": "Comprobando el Despeje",
+        "6a763f35ce9a947b4d0918b6 description": "Good thing you didn't disappear on me! I've got an idea how we can make sure we don't miss it when the smugglers start making a move on the lighthouse. You said yourself there's fuck-all going on there right now, but the train's still running, see?\n\nIf the smugglers decide to build themselves a base at the treatment plant, or start moving fighters in there, they're gonna need the train. So all we need to do is hide some proper cameras there, and that's it. Then I won't miss anything important.\n\nYou gonna set up surveillance. And put one by the road to the woods too, just in case. I heard some of your lot leaked that route to the smugglers.",
+        "6a763f35ce9a947b4d0918b6 failMessageText": "",
+        "6a763f35ce9a947b4d0918b6 successMessageText": "Good work, the feed's already coming through. I'll keep an eye on the clearing myself, so I don't need you for now. If there's more work, I'll give you a shout.",
+        "6a763f35ce9a947b4d0918b6 whileAvailableMessageText": "",
+        "6a763f75f576e81b8e6b8f67": "Coloca la primera Cámara WI-FI en el andén de trenes de los contrabandistas en Faro",
+        "6a763f7f1ededcaf200ca692": "Coloca la segunda Cámara WI-FI en el andén de trenes de los contrabandistas en Faro",
+        "6a763f8ad239ab959b01b406": "Coloca la tercera Cámara WI-FI en el punto de tránsito de Faro a Bosque",
+        "6a763f35ce9a947b4d0918b6 acceptPlayerMessage": "",
+        "6a763f35ce9a947b4d0918b6 declinePlayerMessage": "",
+        "6a763f35ce9a947b4d0918b6 completePlayerMessage": ""
+      },
+      "tu": {
+        "6a763f35ce9a947b4d0918b6 name": "Scope the Clearing",
+        "6a763f35ce9a947b4d0918b6 description": "Good thing you didn't disappear on me! I've got an idea how we can make sure we don't miss it when the smugglers start making a move on the lighthouse. You said yourself there's fuck-all going on there right now, but the train's still running, see?\n\nIf the smugglers decide to build themselves a base at the treatment plant, or start moving fighters in there, they're gonna need the train. So all we need to do is hide some proper cameras there, and that's it. Then I won't miss anything important.\n\nYou gonna set up surveillance. And put one by the road to the woods too, just in case. I heard some of your lot leaked that route to the smugglers.",
+        "6a763f35ce9a947b4d0918b6 failMessageText": "",
+        "6a763f35ce9a947b4d0918b6 successMessageText": "Good work, the feed's already coming through. I'll keep an eye on the clearing myself, so I don't need you for now. If there's more work, I'll give you a shout.",
+        "6a763f35ce9a947b4d0918b6 whileAvailableMessageText": "",
+        "6a763f75f576e81b8e6b8f67": "Plant the first Wi-Fi Camera at the smuggler train platform on Lighthouse",
+        "6a763f7f1ededcaf200ca692": "Plant the second Wi-Fi Camera at the smuggler train platform on Lighthouse",
+        "6a763f8ad239ab959b01b406": "Plant the third Wi-Fi Camera at the Woods transit on Lighthouse",
+        "6a763f35ce9a947b4d0918b6 acceptPlayerMessage": "",
+        "6a763f35ce9a947b4d0918b6 declinePlayerMessage": "",
+        "6a763f35ce9a947b4d0918b6 completePlayerMessage": ""
+      },
+      "ru": {
+        "6a763f35ce9a947b4d0918b6 name": "Сечь поляну",
+        "6a763f35ce9a947b4d0918b6 description": "Хорошо, что ты никуда не пропал! Мысль у меня есть, как не просрать момент, когда контрабандисты суету наводить на маяке начнут. Сейчас ты сам сказал, что там нихера толком не происходит, но поезд-то на ходу, шаришь?\n\nЕсли контрабандисты захотят базу себе отстроить у очистных, или бойцов туда сгонять начнут, без поезда точно не обойдётся. Так что нам достаточно камеры качественно там заныкать, и всё. Тогда я ничего важного не пропущу. \n\nОформишь наблюдение? Ну и у дороги к лесу тоже на всякий, я слышал, что какие-то бойцы из ваших слили контрабандистам этот маршрут.",
+        "6a763f35ce9a947b4d0918b6 failMessageText": "",
+        "6a763f35ce9a947b4d0918b6 successMessageText": "Нормальная работа, картинка уже вроде пошла. Я за ними поляну сечь буду, а ты пока не нужен. Если ещё работа будет, я тебе маякну сам.",
+        "6a763f35ce9a947b4d0918b6 whileAvailableMessageText": "",
+        "6a763f75f576e81b8e6b8f67": "Установить первую Wi-Fi камеру у перрона контрабандистов на локации Маяк",
+        "6a763f7f1ededcaf200ca692": "Установить вторую Wi-Fi камеру у перрона контрабандистов на локации Маяк",
+        "6a763f8ad239ab959b01b406": "Установить третью Wi-Fi камеру у перехода на лес на локации Маяк",
+        "6a763f35ce9a947b4d0918b6 acceptPlayerMessage": "",
+        "6a763f35ce9a947b4d0918b6 declinePlayerMessage": "",
+        "6a763f35ce9a947b4d0918b6 completePlayerMessage": ""
+      },
+      "ro": {
+        "6a763f35ce9a947b4d0918b6 name": "Scope the Clearing",
+        "6a763f35ce9a947b4d0918b6 description": "Good thing you didn't disappear on me! I've got an idea how we can make sure we don't miss it when the smugglers start making a move on the lighthouse. You said yourself there's fuck-all going on there right now, but the train's still running, see?\n\nIf the smugglers decide to build themselves a base at the treatment plant, or start moving fighters in there, they're gonna need the train. So all we need to do is hide some proper cameras there, and that's it. Then I won't miss anything important.\n\nYou gonna set up surveillance. And put one by the road to the woods too, just in case. I heard some of your lot leaked that route to the smugglers.",
+        "6a763f35ce9a947b4d0918b6 failMessageText": "",
+        "6a763f35ce9a947b4d0918b6 successMessageText": "Good work, the feed's already coming through. I'll keep an eye on the clearing myself, so I don't need you for now. If there's more work, I'll give you a shout.",
+        "6a763f35ce9a947b4d0918b6 whileAvailableMessageText": "",
+        "6a763f75f576e81b8e6b8f67": "Plant the first Wi-Fi Camera at the smuggler train platform on Lighthouse",
+        "6a763f7f1ededcaf200ca692": "Plant the second Wi-Fi Camera at the smuggler train platform on Lighthouse",
+        "6a763f8ad239ab959b01b406": "Plant the third Wi-Fi Camera at the Woods transit on Lighthouse",
+        "6a763f35ce9a947b4d0918b6 acceptPlayerMessage": "",
+        "6a763f35ce9a947b4d0918b6 declinePlayerMessage": "",
+        "6a763f35ce9a947b4d0918b6 completePlayerMessage": ""
+      },
+      "vi": {
+        "6a763f35ce9a947b4d0918b6 name": "Scope the Clearing",
+        "6a763f35ce9a947b4d0918b6 description": "Good thing you didn't disappear on me! I've got an idea how we can make sure we don't miss it when the smugglers start making a move on the lighthouse. You said yourself there's fuck-all going on there right now, but the train's still running, see?\n\nIf the smugglers decide to build themselves a base at the treatment plant, or start moving fighters in there, they're gonna need the train. So all we need to do is hide some proper cameras there, and that's it. Then I won't miss anything important.\n\nYou gonna set up surveillance. And put one by the road to the woods too, just in case. I heard some of your lot leaked that route to the smugglers.",
+        "6a763f35ce9a947b4d0918b6 failMessageText": "",
+        "6a763f35ce9a947b4d0918b6 successMessageText": "Good work, the feed's already coming through. I'll keep an eye on the clearing myself, so I don't need you for now. If there's more work, I'll give you a shout.",
+        "6a763f35ce9a947b4d0918b6 whileAvailableMessageText": "",
+        "6a763f75f576e81b8e6b8f67": "Plant the first Wi-Fi Camera at the smuggler train platform on Lighthouse",
+        "6a763f7f1ededcaf200ca692": "Plant the second Wi-Fi Camera at the smuggler train platform on Lighthouse",
+        "6a763f8ad239ab959b01b406": "Plant the third Wi-Fi Camera at the Woods transit on Lighthouse",
+        "6a763f35ce9a947b4d0918b6 acceptPlayerMessage": "",
+        "6a763f35ce9a947b4d0918b6 declinePlayerMessage": "",
+        "6a763f35ce9a947b4d0918b6 completePlayerMessage": ""
+      },
+      "in": {
+        "6a763f35ce9a947b4d0918b6 name": "Scope the Clearing",
+        "6a763f35ce9a947b4d0918b6 description": "Good thing you didn't disappear on me! I've got an idea how we can make sure we don't miss it when the smugglers start making a move on the lighthouse. You said yourself there's fuck-all going on there right now, but the train's still running, see?\n\nIf the smugglers decide to build themselves a base at the treatment plant, or start moving fighters in there, they're gonna need the train. So all we need to do is hide some proper cameras there, and that's it. Then I won't miss anything important.\n\nYou gonna set up surveillance. And put one by the road to the woods too, just in case. I heard some of your lot leaked that route to the smugglers.",
+        "6a763f35ce9a947b4d0918b6 failMessageText": "",
+        "6a763f35ce9a947b4d0918b6 successMessageText": "Good work, the feed's already coming through. I'll keep an eye on the clearing myself, so I don't need you for now. If there's more work, I'll give you a shout.",
+        "6a763f35ce9a947b4d0918b6 whileAvailableMessageText": "",
+        "6a763f75f576e81b8e6b8f67": "Plant the first Wi-Fi Camera at the smuggler train platform on Lighthouse",
+        "6a763f7f1ededcaf200ca692": "Plant the second Wi-Fi Camera at the smuggler train platform on Lighthouse",
+        "6a763f8ad239ab959b01b406": "Plant the third Wi-Fi Camera at the Woods transit on Lighthouse",
+        "6a763f35ce9a947b4d0918b6 acceptPlayerMessage": "",
+        "6a763f35ce9a947b4d0918b6 declinePlayerMessage": "",
+        "6a763f35ce9a947b4d0918b6 completePlayerMessage": ""
+      },
+      "th": {
+        "6a763f35ce9a947b4d0918b6 name": "Scope the Clearing",
+        "6a763f35ce9a947b4d0918b6 description": "Good thing you didn't disappear on me! I've got an idea how we can make sure we don't miss it when the smugglers start making a move on the lighthouse. You said yourself there's fuck-all going on there right now, but the train's still running, see?\n\nIf the smugglers decide to build themselves a base at the treatment plant, or start moving fighters in there, they're gonna need the train. So all we need to do is hide some proper cameras there, and that's it. Then I won't miss anything important.\n\nYou gonna set up surveillance. And put one by the road to the woods too, just in case. I heard some of your lot leaked that route to the smugglers.",
+        "6a763f35ce9a947b4d0918b6 failMessageText": "",
+        "6a763f35ce9a947b4d0918b6 successMessageText": "Good work, the feed's already coming through. I'll keep an eye on the clearing myself, so I don't need you for now. If there's more work, I'll give you a shout.",
+        "6a763f35ce9a947b4d0918b6 whileAvailableMessageText": "",
+        "6a763f75f576e81b8e6b8f67": "Plant the first Wi-Fi Camera at the smuggler train platform on Lighthouse",
+        "6a763f7f1ededcaf200ca692": "Plant the second Wi-Fi Camera at the smuggler train platform on Lighthouse",
+        "6a763f8ad239ab959b01b406": "Plant the third Wi-Fi Camera at the Woods transit on Lighthouse",
+        "6a763f35ce9a947b4d0918b6 acceptPlayerMessage": "",
+        "6a763f35ce9a947b4d0918b6 declinePlayerMessage": "",
+        "6a763f35ce9a947b4d0918b6 completePlayerMessage": ""
+      }
+    },
+    "notDisplayedQuest": false,
+    "notes": {
+      "Started": null,
+      "Success": null,
+      "Fail": null
+    },
+    "rewardsInfo": [
+      {
+        "value": 1,
+        "id": "6a913fe13ef95a077c458beb",
+        "type": "Item",
+        "target": "cdc91f4edfe8897bc085bbc2",
+        "items": [
+          {
+            "_id": "cdc91f4edfe8897bc085bbc2",
+            "_tpl": "5d235bb686f77443f4331278",
+            "upd": {
+              "StackObjectsCount": 1,
+              "SpawnedInSession": true
+            }
+          }
+        ],
+        "isEncoded": false,
+        "unknown": false,
+        "findInRaid": true,
+        "gameMode": [
+          "regular",
+          "pve",
+          "pvp-season"
+        ],
+        "availableInGameEditions": [],
+        "illustrationConfig": {
+          "image": "",
+          "bigImage": "",
+          "isBigImage": false
+        },
+        "isHidden": false,
+        "isImportant": false,
+        "isDeliverByMail": true
+      },
+      {
+        "value": 2,
+        "id": "6a913fec103de4dda149e298",
+        "type": "Item",
+        "target": "134987048bcdcbd8629230ee",
+        "items": [
+          {
+            "_id": "e3783250ab0379d08d851aa6",
+            "_tpl": "59faff1d86f7746c51718c9c",
+            "upd": {
+              "StackObjectsCount": 1,
+              "SpawnedInSession": true
+            }
+          },
+          {
+            "_id": "134987048bcdcbd8629230ee",
+            "_tpl": "59faff1d86f7746c51718c9c",
+            "upd": {
+              "StackObjectsCount": 1,
+              "SpawnedInSession": true
+            }
+          }
+        ],
+        "isEncoded": false,
+        "unknown": false,
+        "findInRaid": true,
+        "gameMode": [
+          "regular",
+          "pve",
+          "pvp-season"
+        ],
+        "availableInGameEditions": [],
+        "illustrationConfig": {
+          "image": "",
+          "bigImage": "",
+          "isBigImage": false
+        },
+        "isHidden": false,
+        "isImportant": false,
+        "isDeliverByMail": true
+      },
+      {
+        "value": 1,
+        "id": "6a914001e999edaedc891641",
+        "type": "Item",
+        "target": "4a29040078288c5472d9760b",
+        "items": [
+          {
+            "_id": "4a29040078288c5472d9760b",
+            "_tpl": "65290f395ae2ae97b80fdf2d",
+            "upd": {
+              "StackObjectsCount": 1,
+              "Repairable": {
+                "Durability": 100,
+                "MaxDurability": 100
+              },
+              "FireMode": {
+                "FireMode": "single"
+              }
+            }
+          },
+          {
+            "_id": "e13cb5c31eb8c51574e3dae4",
+            "_tpl": "652911675ae2ae97b80fdf3c",
+            "parentId": "4a29040078288c5472d9760b",
+            "slotId": "mod_pistol_grip"
+          },
+          {
+            "_id": "05154e88f2c9b288b58c7ac5",
+            "_tpl": "65293c38fc460e50a509cb25",
+            "parentId": "4a29040078288c5472d9760b",
+            "slotId": "mod_magazine"
+          },
+          {
+            "_id": "911ca3e4b41a1ff076ed1356",
+            "_tpl": "6529119424cbe3c74a05e5bb",
+            "parentId": "4a29040078288c5472d9760b",
+            "slotId": "mod_reciever"
+          },
+          {
+            "_id": "013e44cfc377f4eecde2f4e2",
+            "_tpl": "6567e751a715f85433025998",
+            "parentId": "911ca3e4b41a1ff076ed1356",
+            "slotId": "mod_scope"
+          },
+          {
+            "_id": "71b5766a8decce124649a57e",
+            "_tpl": "6567e7681265c8a131069b0f",
+            "parentId": "013e44cfc377f4eecde2f4e2",
+            "slotId": "mod_scope"
+          },
+          {
+            "_id": "92eeb7c33a00d734a99487c5",
+            "_tpl": "652910565ae2ae97b80fdf35",
+            "parentId": "911ca3e4b41a1ff076ed1356",
+            "slotId": "mod_barrel"
+          },
+          {
+            "_id": "2eb941285eb5b34e00dc6df7",
+            "_tpl": "6529113b5ae2ae97b80fdf39",
+            "parentId": "92eeb7c33a00d734a99487c5",
+            "slotId": "mod_muzzle"
+          },
+          {
+            "_id": "bc35032791b161e3f1a39be7",
+            "_tpl": "652911e650dc782999054b9d",
+            "parentId": "2eb941285eb5b34e00dc6df7",
+            "slotId": "mod_muzzle"
+          },
+          {
+            "_id": "2d029811461db6ac01f39876",
+            "_tpl": "652910bc24cbe3c74a05e5b9",
+            "parentId": "92eeb7c33a00d734a99487c5",
+            "slotId": "mod_gas_block"
+          },
+          {
+            "_id": "324792633a11419cddda0a19",
+            "_tpl": "652910ef50dc782999054b97",
+            "parentId": "911ca3e4b41a1ff076ed1356",
+            "slotId": "mod_handguard"
+          },
+          {
+            "_id": "3e07c51c08746d2321345a3d",
+            "_tpl": "6529348224cbe3c74a05e5c4",
+            "parentId": "4a29040078288c5472d9760b",
+            "slotId": "mod_stock_000"
+          },
+          {
+            "_id": "8e9839b55f35190b77fb309f",
+            "_tpl": "6529366450dc782999054ba0",
+            "parentId": "3e07c51c08746d2321345a3d",
+            "slotId": "mod_stock"
+          },
+          {
+            "_id": "67e78142afa201d07e8e51b2",
+            "_tpl": "6529370c405a5f51dd023db8",
+            "parentId": "8e9839b55f35190b77fb309f",
+            "slotId": "mod_stock_000"
+          },
+          {
+            "_id": "eea408d5267e46c2fcafa432",
+            "_tpl": "6529109524cbe3c74a05e5b7",
+            "parentId": "4a29040078288c5472d9760b",
+            "slotId": "mod_charge"
+          }
+        ],
+        "isEncoded": false,
+        "unknown": false,
+        "findInRaid": true,
+        "gameMode": [
+          "regular",
+          "pve",
+          "pvp-season"
+        ],
+        "availableInGameEditions": [],
+        "illustrationConfig": {
+          "image": "",
+          "bigImage": "",
+          "isBigImage": false
+        },
+        "isHidden": false,
+        "isImportant": false,
+        "isDeliverByMail": true
+      },
+      {
+        "value": 1,
+        "id": "6a91401965072c22f1ab0a5e",
+        "type": "Item",
+        "target": "e42b2349c3c7c5c6d656c6e1",
+        "items": [
+          {
+            "_id": "e42b2349c3c7c5c6d656c6e1",
+            "_tpl": "62987dfc402c7f69bf010923",
+            "upd": {
+              "StackObjectsCount": 1,
+              "SpawnedInSession": true
+            }
+          }
+        ],
+        "isEncoded": false,
+        "unknown": false,
+        "findInRaid": true,
+        "gameMode": [
+          "regular",
+          "pve",
+          "pvp-season"
+        ],
+        "availableInGameEditions": [],
+        "illustrationConfig": {
+          "image": "",
+          "bigImage": "",
+          "isBigImage": false
+        },
+        "isHidden": false,
+        "isImportant": false,
+        "isDeliverByMail": true
+      }
+    ],
+    "tierAccessory": 0
+  },
   "6aba7f65443c3da4df01bb3e": {
     "_id": "6aba7f65443c3da4df01bb3e",
     "canShowNotificationsInGame": true,
