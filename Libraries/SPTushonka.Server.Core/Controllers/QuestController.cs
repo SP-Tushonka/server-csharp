@@ -367,8 +367,8 @@ public class QuestController(
         }
 
         var output = eventOutputHolder.GetOutput(sessionId);
-        var changedQuests = output.ProfileChanges[sessionId].Quests ??= [];
-        var earlierCount = changedQuests.Count;
+        output.ProfileChanges[sessionId].Quests ??= [];
+        var questsBefore = questHelper.GetClientQuests(sessionId);
         questHelper.FailQuest(
             pmcData,
             new FailQuestRequestData { QuestId = request.QuestId, RemoveExcessItems = false },
@@ -378,7 +378,7 @@ public class QuestController(
 
         return new FailStoryQuestResponse
         {
-            Quests = changedQuests[earlierCount..],
+            Quests = questHelper.GetOpenedQuests(questsBefore, sessionId),
             QuestsStatus = pmcData.Quests?.Where(quest => quest.QId == request.QuestId).ToList() ?? [],
         };
     }

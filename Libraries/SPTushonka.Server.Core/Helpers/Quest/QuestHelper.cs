@@ -69,6 +69,27 @@ public class QuestHelper(
     }
 
     /// <summary>
+    ///     Get the quests that opened for the player since an earlier quest list, ready to send to the client
+    /// </summary>
+    /// <param name="before">Quest list from before the change</param>
+    /// <param name="sessionId">Session/Player id</param>
+    /// <returns>Quests that opened</returns>
+    public List<Models.Eft.Common.Tables.Quest> GetOpenedQuests(IEnumerable<Models.Eft.Common.Tables.Quest> before, MongoId sessionId)
+    {
+        var openedQuests = GetDeltaQuests(before, GetClientQuests(sessionId)).ToList();
+        foreach (var quest in openedQuests)
+        {
+            // The client only runs a quest from a response when its template already says Started
+            if (quest.SptStatus == QuestStatusEnum.Started)
+            {
+                quest.Status = QuestStatusEnum.Started;
+            }
+        }
+
+        return openedQuests;
+    }
+
+    /// <summary>
     /// Look up quest in db by accepted quest id and construct a profile-ready object ready to store in profile
     /// </summary>
     /// <param name="pmcData">Player profile</param>
@@ -749,13 +770,7 @@ public class QuestHelper(
         SendSuccessDialogMessageOnQuestComplete(sessionId, pmcData, completedQuestId, questRewards.ToList());
 
         // Add diff of quests before completion vs after for client response
-        var questDelta = GetDeltaQuests(clientQuestsClone!, GetClientQuests(sessionId)).ToList();
-
-        // The client only runs a quest from this response when its template already says Started
-        foreach (var startedQuest in questDelta.Where(quest => quest.SptStatus == QuestStatusEnum.Started))
-        {
-            startedQuest.Status = QuestStatusEnum.Started;
-        }
+        var questDelta = GetOpenedQuests(clientQuestsClone, sessionId);
 
         // Check newly available + failed quests for timegates and add them to profile
         AddTimeLockedQuestsToProfile(pmcData, questDelta, request.QuestId);

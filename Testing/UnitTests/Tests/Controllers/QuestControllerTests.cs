@@ -61,6 +61,18 @@ public class QuestControllerTests
         Assert.That(openedByFailure.Intersect(startedByCompletion), Is.Empty);
     }
 
+    [Test]
+    public async Task FailStoryQuest_EighthTourTask_SendsTheLastTaskAsStarted()
+    {
+        var eighthTask = new MongoId("69029e0aede95b6cf90c04f7");
+        var lastTask = new MongoId("68c6a8551dfbf3fb78018562");
+        var sessionId = await CreateProfile(new MongoId("68cbd33676fe74b1e80bfd91"), eighthTask);
+
+        var opened = _questController.FailStoryQuest(sessionId, new FailStoryQuestRequest { QuestId = eighthTask }).Quests;
+
+        Assert.That(opened.Single(quest => quest.Id == lastTask).Status, Is.EqualTo(QuestStatusEnum.Started));
+    }
+
     private static async Task<MongoId> CreateProfile(params MongoId[] startedQuests)
     {
         var sessionId = await DeveloperProfile.Create("Usec");
