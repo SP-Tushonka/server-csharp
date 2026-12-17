@@ -648,6 +648,272 @@ public class QuestChapterStartTests
         Assert.That(_questHelper.GetClientQuests(sessionId).Any(q => q.Id == bigGame), Is.EqualTo(listed));
     }
 
+    [TestCase(1, QuestStatusEnum.Started, null, false, false)]
+    [TestCase(2, null, null, false, false)]
+    [TestCase(2, QuestStatusEnum.Started, null, true, false)]
+    [TestCase(2, QuestStatusEnum.Success, QuestStatusEnum.Started, true, false)]
+    [TestCase(2, QuestStatusEnum.Success, QuestStatusEnum.Success, true, true)]
+    public void GetClientQuests_HiddenGate_OpensFactoryChiefThenBigGameForBears(
+        int loyaltyLevel,
+        QuestStatusEnum? justiceStatus,
+        QuestStatusEnum? factoryChiefStatus,
+        bool factoryChiefListed,
+        bool bigGameListed
+    )
+    {
+        var justice = new MongoId("5d25e43786f7740a212217fa");
+        var factoryChief = new MongoId("60c0c018f7afb4354815096a");
+        var bigGame = new MongoId("64e7b971f9d6fa49d6769b44");
+        var sessionId = AddProfile();
+        var pmc = _saveServer.GetProfile(sessionId).CharacterData!.PmcData!;
+        pmc.Info!.Side = "Bear";
+        pmc.TradersInfo![Traders.JAEGER] = new TraderInfo
+        {
+            LoyaltyLevel = loyaltyLevel,
+            Standing = 0,
+            Unlocked = true,
+        };
+        if (justiceStatus is not null)
+        {
+            AddQuest(sessionId, justice, justiceStatus.Value);
+        }
+
+        if (factoryChiefStatus is not null)
+        {
+            AddQuest(sessionId, factoryChief, factoryChiefStatus.Value);
+        }
+
+        var quests = _questHelper.GetClientQuests(sessionId).Select(q => q.Id).ToHashSet();
+
+        Assert.That(quests.Contains(factoryChief), Is.EqualTo(factoryChiefListed), "Factory Chief");
+        Assert.That(quests.Contains(bigGame), Is.EqualTo(bigGameListed), "Big Game");
+    }
+
+    [TestCase("Bear", "639136d68ba6894d155e77cf", "6391359b9444fb141f4e6ee6")]
+    [TestCase("Usec", "6391359b9444fb141f4e6ee6", "639136d68ba6894d155e77cf")]
+    public void GetClientQuests_PraporsSecondSet_HoldsTheQuestOfThePlayersSide(string side, string own, string other)
+    {
+        var sessionId = AddProfile();
+        var pmc = _saveServer.GetProfile(sessionId).CharacterData!.PmcData!;
+        pmc.Info!.Side = side;
+        pmc.TradersInfo![Traders.PRAPOR].LoyaltyLevel = 2;
+
+        pmc.TradersInfo[Traders.PRAPOR].Standing = 1;
+        Assert.That(_questHelper.GetClientQuests(sessionId).Any(q => q.Id == own), Is.False, "standing too low");
+
+        pmc.TradersInfo[Traders.PRAPOR].Standing = 1.05;
+        var quests = _questHelper.GetClientQuests(sessionId).Select(q => q.Id).ToHashSet();
+
+        Assert.That(quests.Contains(own), Is.True, "own side");
+        Assert.That(quests.Contains(other), Is.False, "other side");
+    }
+
+    [TestCase("Bear", 0, false)]
+    [TestCase("Bear", 1, true)]
+    [TestCase("Usec", 1, false)]
+    public void GetClientQuests_NewPaths_OfferedToBearsAfterAPeacekeeperQuest(string side, int finishedQuests, bool listed)
+    {
+        var newPaths = new MongoId("66aa58245ab22944110db6e9");
+        var firstTier = DI.GetInstance()
+            .GetService<SPTarkov.Server.Core.Models.Spt.Tables.TemplateTable>()
+            .VariableGroups.First(entry => entry.Id == "6a5ba40fe5c4eaef5610f232")
+            .Variables;
+        var sessionId = AddProfile();
+        var pmc = _saveServer.GetProfile(sessionId).CharacterData!.PmcData!;
+        pmc.Info!.Side = side;
+        pmc.TradersInfo![Traders.PEACEKEEPER] = new TraderInfo
+        {
+            LoyaltyLevel = 1,
+            Standing = 0,
+            Unlocked = true,
+        };
+        foreach (var member in firstTier.Take(finishedQuests))
+        {
+            pmc.Variables![member] = 1;
+        }
+
+        Assert.That(_questHelper.GetClientQuests(sessionId).Any(q => q.Id == newPaths), Is.EqualTo(listed));
+    }
+
+    [TestCase(false)]
+    [TestCase(true)]
+    public void GetClientQuests_AHelpingHand_WaitsForIntroduction(bool introductionDone)
+    {
+        var savingTheMole = new MongoId("657315e4a6af4ab4b50f3459");
+        var introduction = new MongoId("5d2495a886f77425cd51e403");
+        var aHelpingHand = new MongoId("6752f6d83038f7df520c83e8");
+        var sessionId = introductionDone ? AddProfile(savingTheMole, introduction) : AddProfile(savingTheMole);
+        _saveServer.GetProfile(sessionId).CharacterData!.PmcData!.Info!.Level = 20;
+
+        Assert.That(_questHelper.GetClientQuests(sessionId).Any(q => q.Id == aHelpingHand), Is.EqualTo(introductionDone));
+    }
+
+    [TestCase("5d25e2e286f77444001e2e48", "6a43a095bfef0cd74c298963", 4, false)]
+    [TestCase("5d25e2e286f77444001e2e48", "6a43a095bfef0cd74c298963", 5, true)]
+    [TestCase("5a27b7d686f77460d847e6a6", "6a5ba450a7851e16ce0bde44", 2, false)]
+    [TestCase("5a27b7d686f77460d847e6a6", "6a5ba450a7851e16ce0bde44", 3, true)]
+    public void GetClientQuests_GroupGate_OffersTheQuestAfterEnoughTraderQuests(string quest, string group, int finishedQuests, bool listed)
+    {
+        var members = DI.GetInstance()
+            .GetService<SPTarkov.Server.Core.Models.Spt.Tables.TemplateTable>()
+            .VariableGroups.First(entry => entry.Id == group)
+            .Variables;
+        var sessionId = AddProfile();
+        var pmc = _saveServer.GetProfile(sessionId).CharacterData!.PmcData!;
+        pmc.Info!.Side = "Bear";
+        foreach (var trader in new[] { Traders.JAEGER, Traders.PEACEKEEPER })
+        {
+            pmc.TradersInfo![trader] = new TraderInfo
+            {
+                LoyaltyLevel = 2,
+                Standing = 0,
+                Unlocked = true,
+            };
+        }
+
+        foreach (var member in members.Take(finishedQuests))
+        {
+            pmc.Variables![member] = 1;
+        }
+
+        Assert.That(_questHelper.GetClientQuests(sessionId).Any(q => q.Id == quest), Is.EqualTo(listed));
+    }
+
+    [TestCase(null, false)]
+    [TestCase("6a8b0c564305286c149f1afb", true)]
+    [TestCase("6a8b0be1f0aede6d537ffcad", true)]
+    public void GetClientQuests_TrustButVerify_OfferedAfterTalkingToMechanic(string? variable, bool listed)
+    {
+        var trustButVerify = new MongoId("6a880acc9216d0f5aa078305");
+        var sessionId = AddProfile();
+        var pmc = _saveServer.GetProfile(sessionId).CharacterData!.PmcData!;
+        foreach (
+            var trader in new[]
+            {
+                Traders.PRAPOR,
+                Traders.THERAPIST,
+                Traders.SKIER,
+                Traders.PEACEKEEPER,
+                Traders.MECHANIC,
+                Traders.RAGMAN,
+                Traders.JAEGER,
+            }
+        )
+        {
+            pmc.TradersInfo![trader] = new TraderInfo
+            {
+                LoyaltyLevel = 3,
+                Standing = 3,
+                Unlocked = true,
+            };
+        }
+
+        if (variable is not null)
+        {
+            pmc.Variables![new MongoId(variable)] = 1;
+        }
+
+        Assert.That(_questHelper.GetClientQuests(sessionId).Any(q => q.Id == trustButVerify), Is.EqualTo(listed));
+    }
+
+    [TestCase(24, 1, false)]
+    [TestCase(25, 0.9, false)]
+    [TestCase(25, 1, true)]
+    public void GetClientQuests_HiddenFenceQuest_NeedsLevelAndStanding(int level, double standing, bool listed)
+    {
+        var fenceQuest = new MongoId("6902443b0d98240ccf07e8b4");
+        var members = DI.GetInstance()
+            .GetService<SPTarkov.Server.Core.Models.Spt.Tables.TemplateTable>()
+            .VariableGroups.First(entry => entry.Id == "69094225d8145bc52f99ca4f")
+            .Variables;
+        var sessionId = AddProfile();
+        var pmc = _saveServer.GetProfile(sessionId).CharacterData!.PmcData!;
+        pmc.Info!.Level = level;
+        pmc.TradersInfo![Traders.FENCE] = new TraderInfo
+        {
+            LoyaltyLevel = 1,
+            Standing = standing,
+            Unlocked = true,
+        };
+        foreach (var member in members.Take(4))
+        {
+            pmc.Variables![member] = 1;
+        }
+
+        Assert.That(_questHelper.GetClientQuests(sessionId).Any(q => q.Id == fenceQuest), Is.EqualTo(listed));
+    }
+
+    [Test]
+    public void GetClientQuests_CombatMedic_IsNotOffered()
+    {
+        var eagleOwl = new MongoId("5d25e29d86f7740a22516326");
+        var combatMedic = new MongoId("5d25e2a986f77409dd5cdf2a");
+        var sessionId = AddProfile(eagleOwl);
+
+        Assert.That(_questHelper.GetClientQuests(sessionId).Any(q => q.Id == combatMedic), Is.False);
+    }
+
+    [TestCase(QuestStatusEnum.Started, false)]
+    [TestCase(QuestStatusEnum.Success, true)]
+    public void GetClientQuests_ScopeTheClearing_OfferedAfterAFamiliarFace(QuestStatusEnum status, bool listed)
+    {
+        var aFamiliarFace = new MongoId("6a763df2161e4b45b1015663");
+        var scopeTheClearing = new MongoId("6a763f35ce9a947b4d0918b6");
+        var sessionId = AddProfile();
+        _saveServer.GetProfile(sessionId).CharacterData!.PmcData!.TradersInfo![Traders.SKIER] = new TraderInfo
+        {
+            LoyaltyLevel = 2,
+            Standing = 0,
+            Unlocked = true,
+        };
+        AddQuest(sessionId, aFamiliarFace, status);
+
+        Assert.That(_questHelper.GetClientQuests(sessionId).Any(q => q.Id == scopeTheClearing), Is.EqualTo(listed));
+    }
+
+    [TestCase(QuestStatusEnum.Started, false)]
+    [TestCase(QuestStatusEnum.Success, true)]
+    [TestCase(QuestStatusEnum.Fail, true)]
+    public void GetClientQuests_LastTourTask_StartsOnceTheEighthIsClosed(QuestStatusEnum eighthStatus, bool started)
+    {
+        var tourChapter = new MongoId("68cbd33676fe74b1e80bfd91");
+        var eighthTask = new MongoId("69029e0aede95b6cf90c04f7");
+        var lastTask = new MongoId("68c6a8551dfbf3fb78018562");
+        var sessionId = AddProfile(
+            TourQuest,
+            "6895bed8e7dac53c7c08797d",
+            "6895bf0872e2151e9e0a59fa",
+            "6895bf1ecfb48128340d5a89",
+            "6895bf42a3de8e8f1d0426a8",
+            "6895bf915bcf5c38e90b83d8",
+            "68c6a4ece3e3d7f69d0a5bd9",
+            "6895bfa355ad4ab76001a1c9",
+            "6895bfd30cb3a157480db00a",
+            "68c6aa0e2f0a1d31380ad618"
+        );
+        AddQuest(sessionId, tourChapter, QuestStatusEnum.Started);
+        AddQuest(sessionId, eighthTask, eighthStatus);
+
+        _questHelper.GetClientQuests(sessionId);
+
+        var quests = _saveServer.GetProfile(sessionId).CharacterData!.PmcData!.Quests!;
+        Assert.That(quests.Any(q => q.QId == lastTask && q.Status == QuestStatusEnum.Started), Is.EqualTo(started), "last task");
+        Assert.That(quests.Single(q => q.QId == tourChapter).Status, Is.EqualTo(QuestStatusEnum.Started), "chapter");
+    }
+
+    [TestCase(false)]
+    [TestCase(true)]
+    public void GetClientQuests_HiddenMechanicQuest_StartsAfterTheSecondTourTask(bool secondDone)
+    {
+        var hiddenQuest = new MongoId("6909e9db9ce51fc8cd014c6e");
+        var sessionId = secondDone ? AddProfile(TourQuest, "6895bed8e7dac53c7c08797d") : AddProfile(TourQuest);
+
+        _questHelper.GetClientQuests(sessionId);
+
+        var quests = _saveServer.GetProfile(sessionId).CharacterData!.PmcData!.Quests!;
+        Assert.That(quests.Any(q => q.QId == hiddenQuest && q.Status == QuestStatusEnum.Started), Is.EqualTo(secondDone));
+    }
+
     [Test]
     public void GetClientQuests_HiddenGate_OpensPraporsFirstQuestsOnTheFirstVisit()
     {
@@ -719,21 +985,6 @@ public class QuestChapterStartTests
         var listed = _questHelper.GetClientQuests(sessionId).FirstOrDefault(q => q.Id == tracker);
 
         Assert.That(listed?.SptStatus, Is.EqualTo(boreasRunning ? QuestStatusEnum.Started : (QuestStatusEnum?)null));
-    }
-
-    [Test]
-    public void GetClientQuests_HiddenGate_OpensAtTheTraderLoyalty()
-    {
-        var greenCorridor = new MongoId("639136d68ba6894d155e77cf");
-        var sessionId = AddProfile();
-        var pmc = _saveServer.GetProfile(sessionId).CharacterData!.PmcData!;
-        pmc.Info!.Side = "Bear";
-
-        Assert.That(_questHelper.GetClientQuests(sessionId).Any(q => q.Id == greenCorridor), Is.False, "loyalty 1");
-
-        pmc.TradersInfo![Traders.PRAPOR].LoyaltyLevel = 2;
-
-        Assert.That(_questHelper.GetClientQuests(sessionId).Any(q => q.Id == greenCorridor), Is.True, "loyalty 2");
     }
 
     [Test]

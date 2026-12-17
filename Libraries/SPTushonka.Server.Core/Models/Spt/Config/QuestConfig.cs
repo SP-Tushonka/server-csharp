@@ -717,6 +717,10 @@ public record BossInfo
 
 public record HiddenVariableGate
 {
+    /// <summary>The side the player must be on, Bear or Usec</summary>
+    [JsonPropertyName("side")]
+    public string? Side { get; set; }
+
     /// <summary>The variable group whose sum is compared</summary>
     [JsonPropertyName("target")]
     public MongoId? Target { get; set; }

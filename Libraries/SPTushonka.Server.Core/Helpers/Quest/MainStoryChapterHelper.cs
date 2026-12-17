@@ -327,6 +327,11 @@ public class MainStoryChapterHelper(TemplateTable templateTable, TimeUtil timeUt
 
     private bool GateMet(HiddenVariableGate gate, PmcData profile)
     {
+        if (gate.Side is not null && !string.Equals(gate.Side, profile.Info?.Side, StringComparison.OrdinalIgnoreCase))
+        {
+            return false;
+        }
+
         if (gate.AnyOf is not null && !gate.AnyOf.Any(alternative => GateMet(alternative, profile)))
         {
             return false;

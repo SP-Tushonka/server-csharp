@@ -43,7 +43,7 @@ public static class StoryRoutes
 
     public static readonly IReadOnlyList<StoryRoute> All =
     [
-        new("tour", new("68cbd33676fe74b1e80bfd91")),
+        new("tour", new("68cbd33676fe74b1e80bfd91")) { Fails = [new("69029e0aede95b6cf90c04f7")] },
         new("falling-skies-keep", _fallingSkies, "profiles-story-route-keep-case")
         {
             Helpers = [new("6914f60df06f0ee753006191")],

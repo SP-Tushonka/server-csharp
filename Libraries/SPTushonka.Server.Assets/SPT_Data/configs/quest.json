@@ -25,7 +25,8 @@
     "5a27b7a786f774579c3eb376",
     "67af4c1405c58dc6f7056667",
     "67af4c17f4f1fb58a907f8f6",
-    "67af4c1991ee75c6d7060a16"
+    "67af4c1991ee75c6d7060a16",
+    "6391359b9444fb141f4e6ee6"
   ],
   "bearOnlyQuests": [
     "6179b5b06e9dd54ac275e409",
@@ -49,7 +50,8 @@
     "5a27b7d686f77460d847e6a6",
     "67af4c169d95ad16e004fd86",
     "67af4c1cc0e59d55e2010b97",
-    "67af4c1a6c3ebfd8e6034916"
+    "67af4c1a6c3ebfd8e6034916",
+    "66aa58245ab22944110db6e9"
   ],
   "profileBlacklist": {
     "unheard_edition": [
@@ -68,11 +70,10 @@
     "694a6c7b2ff4f21af6040103",
     "67a09761e720611a6a01f288",
     "596a101f86f7741ddb481582",
-    "66aa58245ab22944110db6e9",
     "675c1ec7a46173572a0bf20a",
     "5a03173786f77451cb427172",
     "669fa394e0c9f9fafa082897",
-    "5a27b7d686f77460d847e6a6",
+    "5d25e2a986f77409dd5cdf2a",
     "5ac3479086f7742880308199",
     "5a27ba9586f7741b543d8e85",
     "5d25e48d86f77408251c4bfb",
@@ -113,21 +114,32 @@
     "6a91840a740be0cff50e0310"
   ],
   "hiddenVariableGates": {
-    "6902443b0d98240ccf07e8b4": { "target": "69094225d8145bc52f99ca4f", "value": 4 },
+    "6902443b0d98240ccf07e8b4": { "target": "69094225d8145bc52f99ca4f", "value": 4, "trader": "579dc571d53a0658a154fbec", "standing": 1.0, "level": 25 },
+    "6a880acc9216d0f5aa078305": { "anyOf": [{ "target": "6a8b0c564305286c149f1afb", "value": 1 }, { "target": "6a8b0be1f0aede6d537ffcad", "value": 1 }] },
     "5a68661a86f774500f48afb0": { "target": "6a4e4ab3ecd1145894d00990", "value": 3 },
-    "64e7b971f9d6fa49d6769b44": { "trader": "5c0647fdd443bc2504c2d371", "loyalty": 2 },
+    "64e7b971f9d6fa49d6769b44": {
+      "anyOf": [
+        { "side": "Bear", "quests": ["60c0c018f7afb4354815096a"] },
+        { "side": "Usec", "trader": "5c0647fdd443bc2504c2d371", "loyalty": 2 }
+      ]
+    },
     "59c512ad86f7741f0d09de9b": { "trader": "54cb50c76803fa8b248b4571", "loyalty": 2, "anyOf": [{ "target": "6a2688488bba18e0b0187a04", "value": 1 }, { "trader": "54cb50c76803fa8b248b4571", "standing": 1.05 }] },
     "669fa399033a3ce9870338a8": { "trader": "54cb50c76803fa8b248b4571", "loyalty": 2, "anyOf": [{ "target": "6a2688488bba18e0b0187a04", "value": 1 }, { "trader": "54cb50c76803fa8b248b4571", "standing": 1.05 }] },
     "6391359b9444fb141f4e6ee6": { "trader": "54cb50c76803fa8b248b4571", "loyalty": 2, "anyOf": [{ "target": "6a2688488bba18e0b0187a04", "value": 1 }, { "trader": "54cb50c76803fa8b248b4571", "standing": 1.05 }] },
     "60e71b9bbd90872cb85440f3": { "trader": "54cb50c76803fa8b248b4571", "loyalty": 2, "anyOf": [{ "target": "6a2688488bba18e0b0187a04", "value": 1 }, { "trader": "54cb50c76803fa8b248b4571", "standing": 1.05 }] },
     "64e7b9bffd30422ed03dad38": { "trader": "54cb50c76803fa8b248b4571", "loyalty": 2, "anyOf": [{ "target": "6a2688488bba18e0b0187a04", "value": 1 }, { "trader": "54cb50c76803fa8b248b4571", "standing": 1.05 }] },
-    "5d25e2e286f77444001e2e48": { "quests": ["5d25e2cc86f77443e47ae019", "5ae449c386f7744bde357697"] },
-    "60c0c018f7afb4354815096a": { "quests": ["5d25e2cc86f77443e47ae019", "5ac3477486f7741d651d6885"] },
+    "5d25e2e286f77444001e2e48": { "target": "6a43a095bfef0cd74c298963", "value": 5 },
+    "60c0c018f7afb4354815096a": {
+      "anyOf": [
+        { "side": "Bear", "trader": "5c0647fdd443bc2504c2d371", "loyalty": 2, "accepted": ["5d25e43786f7740a212217fa"] },
+        { "side": "Usec", "quests": ["5d25e2cc86f77443e47ae019", "5ac3477486f7741d651d6885"] }
+      ]
+    },
     "6578eb36e5020875d64645cd": { "quests": ["5d25e2d886f77442734d335e"] },
-    "6752f6d83038f7df520c83e8": { "quests": ["657315e4a6af4ab4b50f3459"], "level": 20 },
+    "6752f6d83038f7df520c83e8": { "quests": ["657315e4a6af4ab4b50f3459", "5d2495a886f77425cd51e403"], "level": 20 },
     "67af4c1d8c9482eca103e477": { "anyQuests": ["67af4c1a6c3ebfd8e6034916", "67af4c1991ee75c6d7060a16"] },
     "6864fcef9809a149400dd2ee": { "quests": ["686404d348e7bb4146002cac"] },
-    "639136d68ba6894d155e77cf": { "trader": "54cb50c76803fa8b248b4571", "loyalty": 2 },
+    "639136d68ba6894d155e77cf": { "trader": "54cb50c76803fa8b248b4571", "loyalty": 2, "anyOf": [{ "target": "6a2688488bba18e0b0187a04", "value": 1 }, { "trader": "54cb50c76803fa8b248b4571", "standing": 1.05 }] },
     "68dbf539675bd8efd403ec10": { "started": ["67bc86024e7dbc3aa202431b"] },
     "69b052349776545e5a02076a": { "target": "69b297fd9fd8730942edc1f7", "value": 1, "exact": true },
     "69b1ba3074141c146c03f9af": { "target": "69b297fd9fd8730942edc1f7", "value": 2, "exact": true },
@@ -155,6 +167,10 @@
     "67bdf2cecf0cc29475092199": { "trader": "579dc571d53a0658a154fbec", "standing": 4.0, "quests": ["68ea9b0b8bfb4ae0aa04ddf9"] },
     "68e9156369a053d132045c56": { "quests": ["69247ccc803723e83c0439fd", "6924820dbf8cf5498b05dac0"] },
     "68c6aa0e2f0a1d31380ad618": { "anyQuests": ["6895bfd30cb3a157480db00a", "6909e9db9ce51fc8cd014c6e"] },
+    "6909e9db9ce51fc8cd014c6e": { "quests": ["6895bed8e7dac53c7c08797d"] },
+    "68c6a8551dfbf3fb78018562": {
+      "anyOf": [{ "quests": ["69029e0aede95b6cf90c04f7"] }, { "failed": ["69029e0aede95b6cf90c04f7"] }]
+    },
     "68ffdaf2853a782081039a16": { "anyQuests": ["68e3a3d2ff05916c250a898b", "68e3a3e51edf1ca810009a99"] },
     "67ced01df816f16d9a00d586": { "anyQuests": ["67ced01a39a6a1807f093ec5", "67ced01bc23108bd9e031725"] },
     "67b892b832f50fb7ec084426": { "anyQuests": ["6a04b0b7d4b07b5ef1064e38", "6a04fa8fdbe08101c1015160"] },
