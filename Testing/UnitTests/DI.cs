@@ -69,6 +69,9 @@ public class DI
         var mockLogger = new MockLogger<DI>();
         var configuration = ConfigLoader.Initialize(true, mockLogger).GetAwaiter().GetResult();
 
+        // Events would otherwise switch on by the date the tests run and change bot and loot data, tests that need one force it
+        ((SeasonalEventConfig)configuration[typeof(SeasonalEventConfig)]).EnableSeasonalEventDetection = false;
+
         var services = new ServiceCollection();
         services.AddSingleton(mockLogger);
         services.AddSingleton(typeof(ILogger<>), typeof(MockLogger<>));
