@@ -438,14 +438,14 @@ public class QuestHelper(
     }
 
     /// <summary>
-    ///     Get the items a quest's find, hand over and leave item conditions ask for
+    ///     Get the items a quest's find, carry, hand over and leave item conditions ask for
     /// </summary>
     /// <param name="quest">Quest to read</param>
     /// <returns>Item templates the quest asks for</returns>
     protected static IEnumerable<MongoId> GetQuestItemTargets(Models.Eft.Common.Tables.Quest? quest)
     {
         return (quest?.Conditions.AvailableForFinish ?? [])
-            .Where(condition => condition.ConditionType is "FindItem" or "HandoverItem" or "LeaveItemAtLocation")
+            .Where(condition => condition.ConditionType is "FindItem" or "HasItem" or "HandoverItem" or "LeaveItemAtLocation")
             .SelectMany(condition => condition.Target?.IsItem == true ? [condition.Target.Item!] : condition.Target?.List ?? [])
             .Select(tpl => new MongoId(tpl));
     }

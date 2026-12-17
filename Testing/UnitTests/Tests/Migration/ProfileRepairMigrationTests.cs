@@ -27,6 +27,9 @@ public class ProfileRepairMigrationTests
     private const string SkyfallCaseHandOver = "679cdee4ce3a208fee0ad657";
     private const string LabyrinthResearchNote = "68d2fdbbf8817df4690db3d5";
     private const string LabyrinthResearchNoteTask = "68e3a3e51edf1ca810009a99";
+    private const string EvidenceContainer = "67c033719dacd7c19f0f9f46";
+    private const string EvidenceContainerTask = "692d64d15848ea322008ffd1";
+    private const string SaviorLastMission = "67bdf8c066ca1d79a202463a";
     private const string QuestStash = "5fe4977574f15b4ad31b66b8";
     private const string AShooterBornInHeaven = "5c0bde0986f77479cf22c2f8";
     private const string ChemicalPart4 = "597a0f5686f774273b74f676";
@@ -228,6 +231,28 @@ public class ProfileRepairMigrationTests
         migration.PostMigrate(new SptProfile { CharacterData = new Characters { PmcData = pmc } });
 
         Assert.That(pmc.Inventory!.Items, Is.Empty);
+    }
+
+    [Test]
+    public void RemoveFailedQuestItems_EvidenceContainerDuringTheLastMission_IsKept()
+    {
+        var migration = DI.GetInstance().GetService<RemoveFailedQuestItems>();
+        var profile = Profile(Quest(EvidenceContainerTask, 5), Quest(SaviorLastMission, 2));
+        profile["characters"]!["pmc"]!["Inventory"] = new JsonObject
+        {
+            ["questStashItems"] = QuestStash,
+            ["items"] = new JsonArray(
+                new JsonObject
+                {
+                    ["_id"] = "676db384777490e23c45b657",
+                    ["_tpl"] = EvidenceContainer,
+                    ["parentId"] = QuestStash,
+                    ["slotId"] = "hideout",
+                }
+            ),
+        };
+
+        Assert.That(CanMigrate(migration, profile), Is.False);
     }
 
     [TestCase(true, null, true)]
