@@ -1,4 +1,5 @@
 using SPTarkov.DI.Annotations;
+using SPTarkov.Server.Core.Extensions;
 using SPTarkov.Server.Core.Models.Eft.Profile;
 using SPTarkov.Server.Core.Models.Enums;
 using SPTarkov.Server.Core.Models.Spt.Tables;
@@ -93,7 +94,7 @@ public sealed class DialogueContentHandler(DisabledModdedItemHelper itemHelper, 
 
     private static bool IsClaimable(Message message, long timestamp)
     {
-        return message.RewardCollected != true && timestamp <= message.DateTime + (message.MaxStorageTime ?? 0);
+        return message.RewardCollected != true && !message.HasExpired(timestamp);
     }
 
     // The system sender and chat bots are not traders either, so only trader dialogues count

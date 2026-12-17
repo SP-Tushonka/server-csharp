@@ -105,7 +105,7 @@ public class MailSendService(
     /// <param name="messageType"> What type the message will assume (e.g. QUEST_SUCCESS) </param>
     /// <param name="messageLocaleId"> The localised text to send to player </param>
     /// <param name="items"> Optional items to send to player </param>
-    /// <param name="maxStorageTimeSeconds"> Optional time to collect items before they expire </param>
+    /// <param name="maxStorageTimeSeconds"> Optional time to collect items before they expire, 0 keeps them forever </param>
     /// <param name="systemData"></param>
     /// <param name="ragfair"></param>
     public void SendLocalisedNpcMessageToPlayer(
@@ -140,7 +140,7 @@ public class MailSendService(
         if (items is not null && items.Any())
         {
             details.Items.AddRange(items);
-            details.ItemsMaxStorageLifetimeSeconds = maxStorageTimeSeconds > 0 ? maxStorageTimeSeconds : 172800;
+            details.ItemsMaxStorageLifetimeSeconds = maxStorageTimeSeconds >= 0 ? maxStorageTimeSeconds : 172800;
         }
 
         if (systemData is not null)

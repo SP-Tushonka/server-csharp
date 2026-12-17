@@ -346,8 +346,9 @@ public class DisabledModdedContentServiceTests
         Assert.That(profile.DisabledModdedContent, Is.Null);
     }
 
-    [Test]
-    public void ModdedAttachmentInMailFromInstalledTrader_IsPulledOut()
+    [TestCase(604800)]
+    [TestCase(0)]
+    public void ModdedAttachmentInMailFromInstalledTrader_IsPulledOut(int maxStorageTime)
     {
         var profile = CreateProfile();
         var modItem = new MongoId();
@@ -363,8 +364,8 @@ public class DisabledModdedContentServiceTests
         {
             Id = new MongoId(),
             UserId = Traders.PRAPOR,
-            DateTime = TimeNow(),
-            MaxStorageTime = 604800,
+            DateTime = TimeNow() - 3600,
+            MaxStorageTime = maxStorageTime,
             HasRewards = true,
             Items = new MessageItems { Stash = stashId, Data = [attachment] },
         };

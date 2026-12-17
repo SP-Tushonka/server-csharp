@@ -1,6 +1,7 @@
 using Microsoft.Extensions.Logging;
 using SPTarkov.Common.Models.Logging;
 using SPTarkov.DI.Annotations;
+using SPTarkov.Server.Core.Extensions;
 using SPTarkov.Server.Core.Helpers;
 using SPTarkov.Server.Core.Helpers.Dialogue;
 using SPTarkov.Server.Core.Helpers.Profile;
@@ -408,16 +409,9 @@ public class DialogueController(
     /// <returns>Message array</returns>
     protected List<Message> GetActiveMessagesFromDialog(MongoId sessionId, MongoId dialogueId)
     {
-        var timeNow = timeUtil.GetTimeStamp();
         var dialogs = dialogueHelper.GetDialogsForProfile(sessionId);
 
-        return dialogs[dialogueId]
-                .Messages?.Where(message =>
-                {
-                    var checkTime = message.DateTime + (message.MaxStorageTime ?? 0);
-                    return timeNow < checkTime;
-                })
-                .ToList() ?? [];
+        return dialogs[dialogueId].Messages?.Where(message => !MessageHasExpired(message)).ToList() ?? [];
     }
 
     /// <summary>
@@ -727,7 +721,7 @@ public class DialogueController(
     /// <returns>True = expired</returns>
     protected bool MessageHasExpired(Message message)
     {
-        return timeUtil.GetTimeStamp() > message.DateTime + (message.MaxStorageTime ?? 0);
+        return message.HasExpired(timeUtil.GetTimeStamp());
     }
 
     /// <summary>
