@@ -72,6 +72,11 @@ public class DI
         // Events would otherwise switch on by the date the tests run and change bot and loot data, tests that need one force it
         ((SeasonalEventConfig)configuration[typeof(SeasonalEventConfig)]).EnableSeasonalEventDetection = false;
 
+        // The "system" locale would follow the language of the machine running the tests, tests expect English text
+        var localeConfig = (LocaleConfig)configuration[typeof(LocaleConfig)];
+        localeConfig.GameLocale = "en";
+        localeConfig.ServerLocale = "en";
+
         var services = new ServiceCollection();
         services.AddSingleton(mockLogger);
         services.AddSingleton(typeof(ILogger<>), typeof(MockLogger<>));
