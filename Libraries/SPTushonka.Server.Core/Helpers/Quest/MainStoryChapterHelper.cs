@@ -296,6 +296,23 @@ public class MainStoryChapterHelper(TemplateTable templateTable, TimeUtil timeUt
     }
 
     /// <summary>
+    ///     Check whether a hidden task that can start again has to be running, such as the one that replaces a lost
+    ///     evidence container during the last mission
+    /// </summary>
+    /// <param name="profile">Player profile</param>
+    /// <param name="taskId">Task to check</param>
+    /// <returns>True while the task's hidden gate is open and nothing fails it</returns>
+    public bool HiddenTaskShouldRun(PmcData profile, MongoId taskId)
+    {
+        return questConfig.HiddenVariableGates.ContainsKey(taskId)
+            && templateTable.Quests.TryGetValue(taskId, out var task)
+            && task.NotDisplayedQuest == true
+            && task.Restartable
+            && HiddenGateMet(taskId, profile)
+            && !FailConditionsMet(profile, task);
+    }
+
+    /// <summary>
     ///     Check every GlobalVariableValue start condition of a quest
     /// </summary>
     /// <param name="quest">Quest to check</param>

@@ -852,6 +852,15 @@ public class QuestHelper(
                     continue;
                 }
 
+                // No trader screen lists a hidden task, so players can't restart it themselves
+                if (
+                    questInProfile.Status is QuestStatusEnum.Fail or QuestStatusEnum.FailRestartable
+                    && mainStoryChapterHelper.HiddenTaskShouldRun(profile, quest.Id)
+                )
+                {
+                    ResetQuestState(profile, QuestStatusEnum.Started, quest.Id);
+                }
+
                 quest.SptStatus = questInProfile.Status;
                 storyProgressHelper.StartChapterOfActiveTask(profile, quest.Id, quest.SptStatus.Value);
                 questsToShowPlayer.Add(quest);

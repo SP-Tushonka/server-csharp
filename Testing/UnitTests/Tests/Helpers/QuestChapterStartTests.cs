@@ -34,6 +34,9 @@ public class QuestChapterStartTests
     private static readonly MongoId Doxed = new("6ac4c726a3ea5ab42a074d3a");
     private static readonly MongoId UnheardDocumentsTask = new("67ced01df816f16d9a00d586");
     private static readonly MongoId UnheardDocumentsGate = new("694a6c7b2ff4f21af6040103");
+    private static readonly MongoId SaviorLastMission = new("67bdf8c066ca1d79a202463a");
+    private static readonly MongoId EvidenceContainerTask = new("692d64d15848ea322008ffd1");
+    private static readonly MongoId EvidenceContainerRequested = new("692d6e97fd26fb2545858071");
 
     private QuestHelper _questHelper = default!;
     private RepairStoryChapters _repairStoryChapters = default!;
@@ -534,6 +537,28 @@ public class QuestChapterStartTests
 
         Assert.That(shown.Single(q => q.Id == dialogueTask).SptStatus, Is.EqualTo(QuestStatusEnum.AvailableForStart));
         Assert.That(_saveServer.GetProfile(sessionId).CharacterData!.PmcData!.Quests!.Any(q => q.QId == dialogueTask), Is.False);
+    }
+
+    [TestCase(QuestStatusEnum.Started, 0, QuestStatusEnum.Started)]
+    [TestCase(QuestStatusEnum.Started, 1, QuestStatusEnum.Fail)]
+    [TestCase(QuestStatusEnum.FailRestartable, 0, QuestStatusEnum.Fail)]
+    [TestCase(QuestStatusEnum.Success, 0, QuestStatusEnum.Fail)]
+    public void GetClientQuests_EvidenceContainerTaskFailed_RestartsWhileTheLastMissionRuns(
+        QuestStatusEnum lastMission,
+        int containerRequested,
+        QuestStatusEnum expected
+    )
+    {
+        var sessionId = AddProfile();
+        AddQuest(sessionId, SaviorLastMission, lastMission);
+        AddQuest(sessionId, EvidenceContainerTask, QuestStatusEnum.Fail);
+        var pmc = _saveServer.GetProfile(sessionId).CharacterData!.PmcData!;
+        pmc.Variables![EvidenceContainerRequested] = containerRequested;
+
+        var shown = _questHelper.GetClientQuests(sessionId);
+
+        Assert.That(shown.Single(q => q.Id == EvidenceContainerTask).SptStatus, Is.EqualTo(expected));
+        Assert.That(pmc.GetQuestStatus(EvidenceContainerTask), Is.EqualTo(expected));
     }
 
     [Test]
