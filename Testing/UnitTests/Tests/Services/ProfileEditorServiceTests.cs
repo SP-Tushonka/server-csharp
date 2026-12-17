@@ -116,6 +116,25 @@ public class ProfileEditorServiceTests
     }
 
     [Test]
+    public void EditModel_ProfileWithQuestRecordedTwice_ShowsTheFirstRecord()
+    {
+        Pmc.Quests!.Single().Status = QuestStatusEnum.Success;
+        Pmc.Quests!.Add(
+            new QuestStatus
+            {
+                QId = _questId,
+                StartTime = 1,
+                Status = QuestStatusEnum.Started,
+                StatusTimers = [],
+            }
+        );
+
+        var quest = _service.BuildEditModel(_profileId).Quests.Single(quest => quest.Id == _questId.ToString());
+
+        Assert.That((quest.InProfile, quest.Status), Is.EqualTo((true, QuestStatusEnum.Success)));
+    }
+
+    [Test]
     public async Task EditingAnObjective_AddsTheQuestWithItsCounter()
     {
         var original = _service.BuildEditModel(_profileId);
