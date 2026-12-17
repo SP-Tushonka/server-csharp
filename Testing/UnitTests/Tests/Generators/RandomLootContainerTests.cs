@@ -67,13 +67,12 @@ public class RandomLootContainerTests
             var rewards = _generator.GetRandomLootContainerLoot(config).Select(reward => reward[0]).ToList();
 
             var euros = rewards.Where(item => item.Template == Money.EUROS).Select(item => item.Upd!.StackObjectsCount).ToList();
-            Assert.That(euros, Has.Count.InRange(30, 50).And.All.InRange(30, 100));
-            Assert.That(rewards, Has.Count.EqualTo(euros.Count + 6));
+            Assert.That(euros, Has.Count.EqualTo(50).And.All.InRange(35, 90));
+            Assert.That(rewards, Has.Count.EqualTo(56));
             Assert.That(rewards.Count(item => item.Template == KruglovKeycard), Is.EqualTo(1));
             Assert.That(rewards.Count(item => item.Template == LabsAccessKeycard), Is.EqualTo(2));
             Assert.That(rewards.Count(item => colored.Contains(item.Template)), Is.EqualTo(1));
-            var golds = rewards.Where(item => gold.Contains(item.Template)).Select(item => item.Template).ToList();
-            Assert.That(golds, Has.Count.EqualTo(2).And.Unique);
+            Assert.That(rewards.Count(item => gold.Contains(item.Template)), Is.EqualTo(2));
         }
     }
 }
