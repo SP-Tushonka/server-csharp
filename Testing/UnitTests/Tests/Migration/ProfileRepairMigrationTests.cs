@@ -30,6 +30,7 @@ public class ProfileRepairMigrationTests
     private const string EvidenceContainer = "67c033719dacd7c19f0f9f46";
     private const string EvidenceContainerTask = "692d64d15848ea322008ffd1";
     private const string SaviorLastMission = "67bdf8c066ca1d79a202463a";
+    private const string LastMissionFinishedStep = "692d6e251f203308915f0d97";
     private const string QuestStash = "5fe4977574f15b4ad31b66b8";
     private const string AShooterBornInHeaven = "5c0bde0986f77479cf22c2f8";
     private const string ChemicalPart4 = "597a0f5686f774273b74f676";
@@ -111,13 +112,31 @@ public class ProfileRepairMigrationTests
     [TestCase(5, false)]
     public void RepairStoryChapters_AlternativeLeftRunning_IsPickedUp(int sellStatus, bool expected)
     {
-        var migration = new RepairStoryChapters(
-            DI.GetInstance().GetService<MainStoryChapterHelper>(),
-            DI.GetInstance().GetService<JsonUtil>(),
-            DI.GetInstance().GetService<TimeUtil>()
-        );
+        var migration = DI.GetInstance().GetService<RepairStoryChapters>();
 
         Assert.That(CanMigrate(migration, Profile(Quest(BlueFireKeep, 4), Quest(BlueFireSell, sellStatus))), Is.EqualTo(expected));
+    }
+
+    [TestCase(2, true, 2)]
+    [TestCase(2, false, 4)]
+    [TestCase(4, true, 4)]
+    public void RepairStoryChapters_EvidenceContainerTaskFinished_ReopensItWhileTheLastMissionRuns(
+        int lastMissionStatus,
+        bool lastMissionCounted,
+        int expectedStatus
+    )
+    {
+        var migration = DI.GetInstance().GetService<RepairStoryChapters>();
+        var containerTask = Quest(EvidenceContainerTask, 4);
+        containerTask["completedConditions"] = lastMissionCounted ? new JsonArray(LastMissionFinishedStep) : [];
+        var profile = Profile(containerTask, Quest(SaviorLastMission, lastMissionStatus));
+
+        Assert.That(CanMigrate(migration, profile), Is.EqualTo(expectedStatus == 2));
+
+        var pmc = DI.GetInstance().GetService<JsonUtil>().Deserialize<PmcData>(profile["characters"]!["pmc"]!.ToJsonString())!;
+        migration.Repair(pmc);
+
+        Assert.That(pmc.GetQuestStatus(new MongoId(EvidenceContainerTask)), Is.EqualTo((QuestStatusEnum)expectedStatus));
     }
 
     [TestCase(4, true)]

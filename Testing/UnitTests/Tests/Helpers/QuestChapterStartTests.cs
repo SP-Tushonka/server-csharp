@@ -46,11 +46,7 @@ public class QuestChapterStartTests
     public void Setup()
     {
         _questHelper = DI.GetInstance().GetService<QuestHelper>();
-        _repairStoryChapters = new RepairStoryChapters(
-            DI.GetInstance().GetService<MainStoryChapterHelper>(),
-            DI.GetInstance().GetService<JsonUtil>(),
-            DI.GetInstance().GetService<TimeUtil>()
-        );
+        _repairStoryChapters = DI.GetInstance().GetService<RepairStoryChapters>();
         _saveServer = DI.GetInstance().GetService<SaveServer>();
     }
 

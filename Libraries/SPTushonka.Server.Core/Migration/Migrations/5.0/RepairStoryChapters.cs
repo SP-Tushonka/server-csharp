@@ -7,17 +7,23 @@ using SPTarkov.Server.Core.Models.Eft.Common;
 using SPTarkov.Server.Core.Models.Eft.Common.Tables;
 using SPTarkov.Server.Core.Models.Eft.Profile;
 using SPTarkov.Server.Core.Models.Enums;
+using SPTarkov.Server.Core.Models.Spt.Tables;
 using SPTarkov.Server.Core.Utils;
 
 namespace SPTarkov.Server.Core.Migration.Migrations._5._0;
 
 /// <summary>
-///     Earlier 5.0 builds closed story chapters while a task was still to come and left the alternative to a chosen task
-///     running. Reopen those chapters and fail those alternatives.
+///     Earlier 5.0 builds closed story chapters while a task was still to come, left the alternative to a chosen task
+///     running and made developer characters with a hidden task already finished. Reopen those chapters and hidden tasks,
+///     and fail those alternatives.
 /// </summary>
 [Injectable]
-public sealed class RepairStoryChapters(MainStoryChapterHelper mainStoryChapterHelper, JsonUtil jsonUtil, TimeUtil timeUtil)
-    : AbstractProfileMigration
+public sealed class RepairStoryChapters(
+    MainStoryChapterHelper mainStoryChapterHelper,
+    TemplateTable templateTable,
+    JsonUtil jsonUtil,
+    TimeUtil timeUtil
+) : AbstractProfileMigration
 {
     public override string MigrationName
     {
@@ -38,7 +44,9 @@ public sealed class RepairStoryChapters(MainStoryChapterHelper mainStoryChapterH
             Variables = pmc.TryGetObject(out var variables, "Variables") ? jsonUtil.Deserialize<Dictionary<MongoId, int>>(variables.ToJsonString()) : [],
         };
 
-        return ChaptersClosedTooEarly(questData).Count > 0 || RunningAlternatives(questData).Count > 0;
+        return ChaptersClosedTooEarly(questData).Count > 0
+            || RunningAlternatives(questData).Count > 0
+            || HiddenTasksFinishedTooEarly(questData).Count > 0;
     }
 
     // Quest logic needs the typed profile
@@ -54,8 +62,8 @@ public sealed class RepairStoryChapters(MainStoryChapterHelper mainStoryChapterH
     }
 
     /// <summary>
-    ///     Reopen chapters closed while a task was still to come, and fail chapter alternatives left running next to
-    ///     the one the player finished
+    ///     Reopen chapters closed while a task was still to come and hidden tasks finished before the quest they follow.
+    ///     Fail chapter alternatives left running next to the one the player finished
     /// </summary>
     /// <param name="profile">Player profile</param>
     public void Repair(PmcData profile)
@@ -70,6 +78,50 @@ public sealed class RepairStoryChapters(MainStoryChapterHelper mainStoryChapterH
         {
             profile.SetQuestStatus(alternative.Id, QuestStatusEnum.Fail, timeUtil.GetTimeStamp());
         }
+
+        foreach (var task in HiddenTasksFinishedTooEarly(profile))
+        {
+            task.Status = QuestStatusEnum.Started;
+            task.StatusTimers.Remove(QuestStatusEnum.Success);
+            task.CompletedConditions = [];
+        }
+    }
+
+    // A task someone finished with the quest command has no steps recorded. It has to stay finished
+    private List<QuestStatus> HiddenTasksFinishedTooEarly(PmcData profile)
+    {
+        List<QuestStatus> tasks = [];
+        foreach (var task in profile.Quests ?? [])
+        {
+            if (
+                task.Status == QuestStatusEnum.Success
+                && mainStoryChapterHelper.HiddenTaskShouldRun(profile, task.QId)
+                && CountsUnfinishedQuestAsDone(profile, task)
+            )
+            {
+                tasks.Add(task);
+            }
+        }
+
+        return tasks;
+    }
+
+    private bool CountsUnfinishedQuestAsDone(PmcData profile, QuestStatus task)
+    {
+        foreach (var condition in templateTable.Quests[task.QId].Conditions.AvailableForFinish ?? [])
+        {
+            if (
+                condition.ConditionType == "Quest"
+                && condition.Target?.Item is not null
+                && task.CompletedConditions?.Contains(condition.Id.ToString()) == true
+                && condition.Status?.Contains(profile.GetQuestStatus(new MongoId(condition.Target.Item))) != true
+            )
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     /// <summary>
