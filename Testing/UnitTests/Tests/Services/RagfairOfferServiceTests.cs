@@ -1,8 +1,8 @@
 using NUnit.Framework;
 using SPTarkov.Server.Core.Controllers;
 using SPTarkov.Server.Core.Helpers.Ragfair;
-using SPTarkov.Server.Core.Models.Eft.Common;
 using SPTarkov.Server.Core.Models.Common;
+using SPTarkov.Server.Core.Models.Eft.Common;
 using SPTarkov.Server.Core.Models.Eft.Common.Tables;
 using SPTarkov.Server.Core.Models.Eft.Profile;
 using SPTarkov.Server.Core.Models.Eft.Ragfair;
@@ -89,17 +89,20 @@ public class RagfairOfferServiceTests
         Assert.That(returnedItems.Sum(item => item.Upd?.StackObjectsCount ?? 1), Is.EqualTo(7));
     }
 
-    [Test]
-    public async Task CompleteOffer_PaymentMail_StaysCollectableForThreeDays()
+    [TestCase("standard", 3)]
+    [TestCase("edge_of_darkness", 7)]
+    [TestCase("eod_tue_edition", 14)]
+    public async Task CompleteOffer_PaymentMail_StaysCollectableByEdition(string gameVersion, int days)
     {
         var sessionId = await CreateUsec();
         var pmc = _saveServer.GetProfile(sessionId).CharacterData!.PmcData!;
+        pmc.Info!.GameVersion = gameVersion;
         var offer = CreateOffer(pmc.Id!.Value, _timeUtil.GetTimeStamp() + 3600);
 
         DI.GetInstance().GetService<RagfairOfferHelper>().CompleteOffer(sessionId, offer, 1);
 
         var payment = _saveServer.GetProfile(sessionId).DialogueRecords![Traders.RAGMAN].Messages!.Single();
-        Assert.That(payment.MaxStorageTime, Is.EqualTo(3 * 24 * 3600));
+        Assert.That(payment.MaxStorageTime, Is.EqualTo(days * 24 * 3600));
     }
 
     [Test]

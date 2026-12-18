@@ -67,6 +67,13 @@ public record Sell
     /// </summary>
     [JsonPropertyName("expireSeconds")]
     public int ExpireSeconds { get; set; }
+
+    /// <summary>
+    ///     Hours the payment for a sold offer can be collected from the mail, by game edition. Other editions use the
+    ///     value in globals
+    /// </summary>
+    [JsonPropertyName("paymentStorageTimeHours")]
+    public Dictionary<string, double> PaymentStorageTimeHours { get; set; } = [];
 }
 
 public record Chance

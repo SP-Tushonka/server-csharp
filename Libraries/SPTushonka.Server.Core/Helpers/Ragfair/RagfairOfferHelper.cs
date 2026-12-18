@@ -668,7 +668,10 @@ public class RagfairOfferHelper(
             HandbookId = itemTpl,
         };
 
-        var storageTimeHours = globalTable.Configuration.RagFair.YouSellOfferMaxStorageTimeInHour;
+        var storageTimeHours = ragfairConfig.Sell.PaymentStorageTimeHours.GetValueOrDefault(
+            sellerProfile.Info!.GameVersion!,
+            globalTable.Configuration.RagFair.YouSellOfferMaxStorageTimeInHour
+        );
         mailSendService.SendDirectNpcMessageToPlayer(
             offerOwnerSessionId,
             Models.Enums.Traders.RAGMAN,
