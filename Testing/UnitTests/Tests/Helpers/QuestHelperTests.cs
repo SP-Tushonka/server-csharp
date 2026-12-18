@@ -230,6 +230,25 @@ public class QuestHelperTests
         return pmc;
     }
 
+    [Test]
+    public void AcceptQuest_QuestWithATimerOnTheAcceptedOne_StartsOnTheFirstAccept()
+    {
+        var sessionId = AddProfileFulfillingGoodTimes(GameEditions.STANDARD);
+        var pmc = _saveServer.GetProfile(sessionId).CharacterData!.PmcData!;
+        pmc.Bonuses = [];
+        var controller = DI.GetInstance().GetService<QuestController>();
+
+        var waiting = controller
+            .AcceptQuest(pmc, new AcceptQuestRequestData { QuestId = QuestTpl.A_HELPING_HAND }, sessionId)
+            .ProfileChanges[sessionId]
+            .QuestsStatus!.Single(quest => quest.QId == QuestTpl.SHIPPING_DELAY_PART_2)
+            .Status;
+        controller.AcceptQuest(pmc, new AcceptQuestRequestData { QuestId = QuestTpl.SHIPPING_DELAY_PART_2 }, sessionId);
+
+        Assert.That(waiting, Is.EqualTo(QuestStatusEnum.AvailableAfter));
+        Assert.That(pmc.Quests!.Single(quest => quest.QId == QuestTpl.SHIPPING_DELAY_PART_2).Status, Is.EqualTo(QuestStatusEnum.Started));
+    }
+
     private MongoId AddProfileFulfillingGoodTimes(string gameVersion)
     {
         var sessionId = new MongoId();

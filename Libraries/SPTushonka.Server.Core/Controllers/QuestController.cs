@@ -111,6 +111,11 @@ public class QuestController(
         if (newlyAccessibleQuests.Count > 0)
         {
             acceptQuestResponse.ProfileChanges[sessionID].Quests.AddRange(newlyAccessibleQuests);
+
+            // The client shows a waiting quest by itself once the time in its state has passed
+            acceptQuestResponse
+                .ProfileChanges[sessionID]
+                .QuestsStatus.AddRange(questHelper.StoreWaitingQuests(pmcData, newlyAccessibleQuests, acceptedQuest.QuestId));
         }
 
         return acceptQuestResponse;

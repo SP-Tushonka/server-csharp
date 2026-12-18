@@ -1473,6 +1473,31 @@ public class QuestHelper(
     }
 
     /// <summary>
+    ///     Store quests that open some time after the accepted quest as waiting in the profile
+    /// </summary>
+    /// <param name="pmcData">Player profile to update</param>
+    /// <param name="openedQuests">Quests the accepted quest opened</param>
+    /// <param name="acceptedQuestId">Quest just accepted</param>
+    /// <returns>States of the quests that now wait</returns>
+    public List<QuestStatus> StoreWaitingQuests(PmcData pmcData, List<Models.Eft.Common.Tables.Quest> openedQuests, MongoId acceptedQuestId)
+    {
+        List<Models.Eft.Common.Tables.Quest> newQuests = [];
+        foreach (var openedQuest in openedQuests)
+        {
+            if (!pmcData.Quests!.Exists(quest => quest.QId == openedQuest.Id))
+            {
+                // Opened quests only keep their level condition. The wait time is in the database
+                newQuests.Add(templateTable.Quests[openedQuest.Id]);
+            }
+        }
+
+        var storedQuests = pmcData.Quests!.Count;
+        AddTimeLockedQuestsToProfile(pmcData, newQuests, acceptedQuestId);
+
+        return pmcData.Quests[storedQuests..];
+    }
+
+    /// <summary>
     /// Look for newly available quests after completing a quest with a requirement to wait x minutes (time-locked) before being available and add data to profile
     /// </summary>
     /// <param name="pmcData">Player profile to update</param>
