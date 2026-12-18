@@ -149,13 +149,23 @@
       "notFailed": ["69fb04933bca906c71052ddc", "69eb680847f27502e600de57"]
     },
     "69b3e0d4eeea23ab5601d62d": { "quests": ["69b04c7ff4183ed66406e50c"], "failed": ["69eb680847f27502e600de57"] },
-    "673f629c5b555b53460cf827": { "quests": ["6745fcded0fbbc74ca0f721d"], "delay": 15 },
-    "6745fae369a58fceba10343d": { "quests": ["6745fcded0fbbc74ca0f721d"], "delay": 43200 },
+    "673f629c5b555b53460cf827": {
+      "anyOf": [
+        { "quests": ["6745fcded0fbbc74ca0f721d"], "delay": 15 },
+        { "quests": ["673f6027352b4da8e00322d2"], "delay": 15 }
+      ]
+    },
+    "6745fae369a58fceba10343d": {
+      "anyOf": [
+        { "quests": ["6745fcded0fbbc74ca0f721d"], "delay": 43200 },
+        { "quests": ["673f6027352b4da8e00322d2"], "delay": 43200 }
+      ]
+    },
     "674600a366e6a521aa05eb66": { "quests": ["6745fae369a58fceba10343d"], "delay": 21600 },
     "674602307e3818d5bb069489": { "quests": ["674600a366e6a521aa05eb66"], "delay": 21600 },
     "6746053b5b555b53460d9896": { "quests": ["674602307e3818d5bb069489"], "delay": 21600 },
     "674605df60a98cad1b0ec799": { "quests": ["6746053b5b555b53460d9896"], "delay": 21600 },
-    "6744ab1def61d56e020b5c56": { "quests": ["6744a728352b4da8e003eda9"] },
+    "6744ab1def61d56e020b5c56": { "anyQuests": ["6744a728352b4da8e003eda9", "6744a9dfef61d56e020b5c4a"] },
     "67a0970744893b9f3f0d9b68": { "quests": ["67a096577e86e067eb045733"] },
     "63966faeea19ac7ed845db2c": { "anyQuests": ["6a88255e8636c03a2d09ba37", "625d7005a4eb80027c4f2e09"] },
     "63966fbeea19ac7ed845db2e": { "quests": ["63966faeea19ac7ed845db2c"], "delay": 36000 },

@@ -1080,6 +1080,71 @@ public class QuestChapterStartTests
         Assert.That(_questHelper.GetClientQuests(AddProfile(new MongoId(prerequisiteId))).Any(q => q.Id == quest), Is.True, "with");
     }
 
+    [TestCase("6745fae369a58fceba10343d", "6745fcded0fbbc74ca0f721d", 43200)]
+    [TestCase("6745fae369a58fceba10343d", "673f6027352b4da8e00322d2", 43200)]
+    public void GetClientQuests_HiddenGateWithADelay_OpensOnceTheWaitIsOver(string questId, string prerequisiteId, int wait)
+    {
+        var sessionId = AddProfile(QuestTpl.A_HELPING_HAND, new MongoId(prerequisiteId));
+        var pmc = _saveServer.GetProfile(sessionId).CharacterData!.PmcData!;
+        pmc.TradersInfo![Traders.SKIER] = new TraderInfo
+        {
+            LoyaltyLevel = 1,
+            Standing = 0,
+            Unlocked = true,
+        };
+        var finished = pmc.Quests!.Single(quest => quest.QId == new MongoId(prerequisiteId));
+
+        Assert.That(ListedAfter(wait - 60), Is.False, "a minute early");
+        Assert.That(ListedAfter(wait + 60), Is.True, "a minute later");
+
+        bool ListedAfter(int seconds)
+        {
+            finished.StatusTimers[QuestStatusEnum.Success] = DateTimeOffset.UtcNow.ToUnixTimeSeconds() - seconds;
+
+            return _questHelper.GetClientQuests(sessionId).Any(quest => quest.Id == new MongoId(questId));
+        }
+    }
+
+    [Test]
+    public void GetClientQuests_HotWheelsFailed_OffersTheOtherBtrRouteInOrder()
+    {
+        MongoId[] route =
+        [
+            new("673f5a4976553f78350bdac1"),
+            new("673f6027352b4da8e00322d2"),
+            new("673f629c5b555b53460cf827"),
+            new("6740a02a69a58fceba0ff399"),
+            new("6740b60c60a98cad1b0e0aa0"),
+            new("674492b6909d2013670a347a"),
+            new("6744a4717e3818d5bb0680bb"),
+            new("6744a9dfef61d56e020b5c4a"),
+            new("6744ab1def61d56e020b5c56"),
+            new("6744aca8d3346c216702c583"),
+            new("6745cbee909d2013670a4a55"),
+        ];
+        var sessionId = AddProfile(QuestTpl.A_HELPING_HAND);
+        var traders = _saveServer.GetProfile(sessionId).CharacterData!.PmcData!.TradersInfo!;
+        foreach (var trader in new[] { Traders.BTR, Traders.RAGMAN })
+        {
+            traders[trader] = new TraderInfo
+            {
+                LoyaltyLevel = 1,
+                Standing = 0,
+                Unlocked = true,
+            };
+        }
+
+        AddQuest(sessionId, QuestTpl.HOT_WHEELS, QuestStatusEnum.Fail);
+        for (var step = 0; step < route.Length; step++)
+        {
+            var offered = _questHelper.GetClientQuests(sessionId).Select(quest => quest.Id).ToHashSet();
+
+            Assert.That(offered, Does.Contain(route[step]));
+            Assert.That(step + 1 < route.Length && offered.Contains(route[step + 1]), Is.False, $"step {step + 1} came early");
+            AddQuest(sessionId, route[step], QuestStatusEnum.Success);
+        }
+    }
+
     [TestCase(QuestStatusEnum.Started, false)]
     [TestCase(QuestStatusEnum.Success, true)]
     public void GetClientQuests_SecondMakeAmendsDone_StartsTheLastLightkeeperChecks(QuestStatusEnum makeAmends, bool started)

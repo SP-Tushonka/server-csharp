@@ -415,6 +415,9 @@ public static class QuestTpl
     public static readonly MongoId TO_THE_LIGHT_GETTING_ACQUAINTED = new MongoId("625d700cc48e6c62a440fab5");
     public static readonly MongoId CLAUSTROPHOBIA = new MongoId("669fa3979b0ce3feae01a130");
     public static readonly MongoId HOT_WHEELS = new MongoId("673f4e956f1b89c7bc0f56ef");
+    public static readonly MongoId HOT_WHEELS_LETS_TRY_AGAIN = new MongoId("673f5a4976553f78350bdac1");
+    public static readonly MongoId INEVITABLE_RESPONSE = new MongoId("673f6027352b4da8e00322d2");
+    public static readonly MongoId ORDER_FROM_OUTSIDE = new MongoId("673f61a066e6a521aa04b62b");
     public static readonly MongoId SWIFT_RETRIBUTION = new MongoId("6745fcded0fbbc74ca0f721d");
     public static readonly MongoId BUILDING_FOUNDATIONS = new MongoId("673f629c5b555b53460cf827");
     public static readonly MongoId SIMPLE_SIDE_JOB = new MongoId("6745fdddd3346c216702e0bf");
@@ -422,6 +425,9 @@ public static class QuestTpl
     public static readonly MongoId RETURN_THE_FAVOR = new MongoId("63966fe7ea74a47c2d3fc0e6");
     public static readonly MongoId MISSING_INFORMANT = new MongoId("63966fbeea19ac7ed845db2e");
     public static readonly MongoId NATURAL_EXCHANGE = new MongoId("6740a02a69a58fceba0ff399");
+    public static readonly MongoId ANOTHER_SHIPPING_DELAY = new MongoId("6740b60c60a98cad1b0e0aa0");
+    public static readonly MongoId ASK_FOR_DIRECTIONS = new MongoId("674492b6909d2013670a347a");
+    public static readonly MongoId STABILIZE_BUSINESS = new MongoId("6744a4717e3818d5bb0680bb");
     public static readonly MongoId INFORMATION_SOURCE = new MongoId("63966faeea19ac7ed845db2c");
     public static readonly MongoId SENSORY_ANALYSIS_PART_2 = new MongoId("67a096ed77dd677f600804ba");
     public static readonly MongoId SNATCH = new MongoId("63966fccac6f8f3c677b9d89");
@@ -461,6 +467,7 @@ public static class QuestTpl
     public static readonly MongoId THE_CHOICE = new MongoId("60effd818b669d08a35bfad5");
     public static readonly MongoId HOLD_THE_LEAD_PVE_ZONE = new MongoId("69789660b2187365e70bb94a");
     public static readonly MongoId THE_PRICE_OF_INDEPENDENCE = new MongoId("6744af0969a58fceba101fed");
+    public static readonly MongoId THE_PRICE_OF_INDEPENDENCE_2 = new MongoId("6745cbee909d2013670a4a55");
     public static readonly MongoId SAFETY_GUARANTEE = new MongoId("67af4c169d95ad16e004fd86");
     public static readonly MongoId A_LIFE_LESSON = new MongoId("67af4c1cc0e59d55e2010b97");
     public static readonly MongoId PROFESSIONAL_FITNESS_PART_2_PVE_ZONE = new MongoId("6978907718bd6d7cbd0e8b8e");
@@ -473,6 +480,7 @@ public static class QuestTpl
     public static readonly MongoId PROTECT_THE_SKY = new MongoId("6744ab1def61d56e020b5c56");
     public static readonly MongoId HALF_EMPTY = new MongoId("6740a2c17e3818d5bb0648b6");
     public static readonly MongoId BATTERY_CHANGE = new MongoId("6744a728352b4da8e003eda9");
+    public static readonly MongoId BATTERY_CHANGE_2 = new MongoId("6744a9dfef61d56e020b5c4a");
     public static readonly MongoId STICK_IN_THE_WHEEL = new MongoId("6740a3f4eca8acb2d2055159");
     public static readonly MongoId BETWEEN_TWO_FIRES_PVE_ZONE = new MongoId("683425dd8f5b18d29a05d9d1");
     public static readonly MongoId SURPRISE_GIFT_PVE_ZONE = new MongoId("683427418f5b18d29a05d9e3");
