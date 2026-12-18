@@ -3,6 +3,7 @@ using SPTarkov.Common.Models.Logging;
 using SPTarkov.DI.Annotations;
 using SPTarkov.Server.Core.Extensions;
 using SPTarkov.Server.Core.Helpers.Items;
+using SPTarkov.Server.Core.Helpers.Profile;
 using SPTarkov.Server.Core.Models.Common;
 using SPTarkov.Server.Core.Models.Eft.Common.Tables;
 using SPTarkov.Server.Core.Models.Eft.Dialog;
@@ -22,6 +23,7 @@ public class GiveSptCommand(
     ISptLogger<GiveSptCommand> logger,
     TemplateTable templateTable,
     ItemHelper itemHelper,
+    InventoryHelper inventoryHelper,
     PresetHelper presetHelper,
     ItemFilterService itemFilterService,
     MailSendService mailSendService,
@@ -369,12 +371,11 @@ public class GiveSptCommand(
             && !itemFilterService.IsItemBlacklisted(templateItem.Id)
             && !itemHelper.IsOfBaseclasses(
                 templateItem.Id,
-                [
-                    BaseClasses.HIDEOUT_AREA_CONTAINER,
-                    BaseClasses.LOOT_CONTAINER,
-                    BaseClasses.RANDOM_LOOT_CONTAINER,
-                    BaseClasses.BUILT_IN_INSERTS,
-                ]
+                [BaseClasses.HIDEOUT_AREA_CONTAINER, BaseClasses.LOOT_CONTAINER, BaseClasses.BUILT_IN_INSERTS]
+            )
+            && (
+                !itemHelper.IsOfBaseclass(templateItem.Id, BaseClasses.RANDOM_LOOT_CONTAINER)
+                || inventoryHelper.CanOpenRandomLootContainer(templateItem)
             );
     }
 }
