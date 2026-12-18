@@ -1,6 +1,7 @@
 using SPTarkov.DI.Annotations;
 using SPTarkov.Server.Core.Extensions;
 using SPTarkov.Server.Core.Helpers.Items;
+using SPTarkov.Server.Core.Helpers.Profile;
 using SPTarkov.Server.Core.Models.Common;
 using SPTarkov.Server.Core.Models.Eft.Common.Tables;
 using SPTarkov.Server.Core.Models.Enums;
@@ -21,6 +22,7 @@ namespace SPTarkov.Server.Web.Services;
 public class ItemGiveService(
     TemplateTable templateTable,
     ItemHelper itemHelper,
+    InventoryHelper inventoryHelper,
     PresetHelper presetHelper,
     ItemFilterService itemFilterService,
     LocaleService localeService,
@@ -39,7 +41,6 @@ public class ItemGiveService(
     [
         BaseClasses.HIDEOUT_AREA_CONTAINER,
         BaseClasses.LOOT_CONTAINER,
-        BaseClasses.RANDOM_LOOT_CONTAINER,
         BaseClasses.BUILT_IN_INSERTS,
         BaseClasses.MOB_CONTAINER,
         BaseClasses.STASH,
@@ -331,6 +332,10 @@ public class ItemGiveService(
             && !string.IsNullOrEmpty(template.Properties?.Prefab?.Path)
             && !template.IsQuestItem()
             && !itemFilterService.IsItemBlacklisted(template.Id)
-            && !itemHelper.IsOfBaseclasses(template.Id, _excludedBaseClasses);
+            && !itemHelper.IsOfBaseclasses(template.Id, _excludedBaseClasses)
+            && (
+                !itemHelper.IsOfBaseclass(template.Id, BaseClasses.RANDOM_LOOT_CONTAINER)
+                || inventoryHelper.CanOpenRandomLootContainer(template)
+            );
     }
 }

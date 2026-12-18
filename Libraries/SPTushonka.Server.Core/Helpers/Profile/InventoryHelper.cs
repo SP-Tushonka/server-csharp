@@ -32,6 +32,13 @@ public class InventoryHelper(
 {
     private static readonly HashSet<MongoId> _variableSizeItemTypes = [BaseClasses.WEAPON, BaseClasses.FUNCTIONAL_MOD, BaseClasses.MOD];
 
+    private static readonly HashSet<MongoId> _unlockedWeaponCrates =
+    [
+        ItemTpl.ARENACONTAINER_ARENA_WEAPONCRATE_VIOLET_OPEN,
+        ItemTpl.ARENACONTAINER_ARENA_WEAPONCRATE_BLUE_OPEN,
+        ItemTpl.ARENACONTAINER_ARENA_WEAPONCRATE_GREEN_OPEN,
+    ];
+
     /// <summary>
     ///     Add multiple items to player stash (assuming they all fit)
     /// </summary>
@@ -1234,6 +1241,26 @@ public class InventoryHelper(
         inventoryConfig.RandomLootContainers.TryGetValue(itemTpl, out var result);
 
         return result;
+    }
+
+    /// <summary>
+    ///     Check whether a random loot container gives a weapon, like a sealed weapon case does
+    /// </summary>
+    /// <param name="container">Container template</param>
+    /// <returns>True for sealed weapon cases and unlocked weapon crates</returns>
+    public static bool IsWeaponCase(TemplateItem container)
+    {
+        return container.Name?.Contains("event_container_airdrop") == true || _unlockedWeaponCrates.Contains(container.Id);
+    }
+
+    /// <summary>
+    ///     Check whether the server has loot for a random loot container. The player can't open one without it
+    /// </summary>
+    /// <param name="container">Container template</param>
+    /// <returns>True when the player can open the container</returns>
+    public bool CanOpenRandomLootContainer(TemplateItem container)
+    {
+        return IsWeaponCase(container) || GetRandomLootContainerRewardDetails(container.Id) is not null;
     }
 
     /// <summary>

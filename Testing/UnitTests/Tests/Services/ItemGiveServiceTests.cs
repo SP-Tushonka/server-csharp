@@ -1,5 +1,6 @@
 using NUnit.Framework;
 using SPTarkov.Server.Core.Helpers.Items;
+using SPTarkov.Server.Core.Helpers.Profile;
 using SPTarkov.Server.Core.Models.Common;
 using SPTarkov.Server.Core.Models.Eft.Common;
 using SPTarkov.Server.Core.Models.Eft.Profile;
@@ -31,6 +32,7 @@ public class ItemGiveServiceTests
         _service = new ItemGiveService(
             di.GetService<TemplateTable>(),
             di.GetService<ItemHelper>(),
+            di.GetService<InventoryHelper>(),
             di.GetService<PresetHelper>(),
             di.GetService<ItemFilterService>(),
             di.GetService<LocaleService>(),
@@ -65,6 +67,15 @@ public class ItemGiveServiceTests
             _service.Search("stash").All(option => !option.Category.Contains("Stash", StringComparison.OrdinalIgnoreCase)),
             Is.True
         );
+    }
+
+    [TestCase("64897ffc3656831810043165", true)]
+    [TestCase("665829424de4820934746ce6", true)]
+    [TestCase("634959225289190e5e773b3b", true)]
+    [TestCase("66a3896972c8e72507028806", false)]
+    public void GetOption_RandomLootContainer_NeedsLootToBeGiveable(string tpl, bool giveable)
+    {
+        Assert.That(_service.GetOption(tpl) is not null, Is.EqualTo(giveable));
     }
 
     [Test]

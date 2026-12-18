@@ -375,18 +375,10 @@ public class InventoryController(
         // Container player opened in their inventory
         var openedItem = pmcData.Inventory.Items.FirstOrDefault(item => item.Id == request.Item);
         var containerDetailsDb = itemHelper.GetItem(openedItem.Template);
-        var isSealedWeaponBox = containerDetailsDb.Value.Name.Contains("event_container_airdrop");
 
         var foundInRaid = openedItem.Upd?.SpawnedInSession;
         var rewards = new List<List<Item>>();
-        var unlockedWeaponCrates = new HashSet<MongoId>
-        {
-            ItemTpl.ARENACONTAINER_ARENA_WEAPONCRATE_VIOLET_OPEN,
-            ItemTpl.ARENACONTAINER_ARENA_WEAPONCRATE_BLUE_OPEN,
-            ItemTpl.ARENACONTAINER_ARENA_WEAPONCRATE_GREEN_OPEN,
-        };
-        // Temp fix for unlocked weapon crate hideout craft
-        if (isSealedWeaponBox || unlockedWeaponCrates.Contains(containerDetailsDb.Value.Id))
+        if (InventoryHelper.IsWeaponCase(containerDetailsDb.Value))
         {
             var containerSettings = inventoryHelper.GetInventoryConfig().SealedAirdropContainer;
             rewards.AddRange(lootGenerator.GetSealedWeaponCaseLoot(containerSettings));
