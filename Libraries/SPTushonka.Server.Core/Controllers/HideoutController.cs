@@ -166,6 +166,12 @@ public class HideoutController(
             return;
         }
 
+        // The client also reports the first wall stage, which the server has already finished by then
+        if (hideoutHelper.IsAutoUpgradeRunning(profileHideoutArea))
+        {
+            return;
+        }
+
         var nextLevel = profileHideoutArea.Level + 1;
 
         var hideoutData = hideoutTable.Areas.FirstOrDefault(area => area.Type == profileHideoutArea.Type);
@@ -185,10 +191,15 @@ public class HideoutController(
             return;
         }
 
+        var finishedAt = profileHideoutArea.CompleteTime > 0 ? profileHideoutArea.CompleteTime.Value : timeUtil.GetTimeStamp();
+
         // Upgrade profile values
         profileHideoutArea.Level = nextLevel;
         profileHideoutArea.CompleteTime = 0;
         profileHideoutArea.Constructing = false;
+
+        // The client counts down a stage that builds by itself without asking the server to start it
+        hideoutHelper.StartAutoUpgrade(profileHideoutArea, finishedAt);
 
         var bonuses = hideoutStage.Bonuses;
         if (bonuses?.Count > 0)
@@ -227,21 +238,12 @@ public class HideoutController(
     }
 
     /// <summary>
-    ///     Upgrade wall status to visible in profile if medstation/water collector are both level 1
+    ///     Put the wall on level 1 and start building its next stage if medstation/water collector are both level 1
     /// </summary>
     /// <param name="pmcData">Player profile</param>
     protected void SetWallVisibleIfPrereqsMet(PmcData pmcData)
     {
-        var medStation = pmcData.Hideout.Areas.FirstOrDefault(area => area.Type == HideoutAreas.MedStation);
-        var waterCollector = pmcData.Hideout.Areas.FirstOrDefault(area => area.Type == HideoutAreas.WaterCollector);
-        if (medStation?.Level >= 1 && waterCollector?.Level >= 1)
-        {
-            var wall = pmcData.Hideout.Areas.FirstOrDefault(area => area.Type == HideoutAreas.EmergencyWall);
-            if (wall?.Level == 0)
-            {
-                wall.Level = 3;
-            }
-        }
+        hideoutHelper.StartHideoutWall(pmcData);
     }
 
     /// <summary>

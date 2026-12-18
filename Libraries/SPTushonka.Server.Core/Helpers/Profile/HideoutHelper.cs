@@ -1427,6 +1427,111 @@ public class HideoutHelper(
     }
 
     /// <summary>
+    ///     Put the defective wall on level 1 and start building its next stage once the medstation and water collector are built
+    /// </summary>
+    /// <param name="pmcData">Player profile</param>
+    public void StartHideoutWall(PmcData pmcData)
+    {
+        BotHideoutArea? medStation = null;
+        BotHideoutArea? waterCollector = null;
+        BotHideoutArea? wall = null;
+        foreach (var area in pmcData.Hideout?.Areas ?? [])
+        {
+            switch (area.Type)
+            {
+                case HideoutAreas.MedStation:
+                    medStation = area;
+                    break;
+                case HideoutAreas.WaterCollector:
+                    waterCollector = area;
+                    break;
+                case HideoutAreas.EmergencyWall:
+                    wall = area;
+                    break;
+            }
+        }
+
+        if (medStation?.Level >= 1 && waterCollector?.Level >= 1 && wall?.Level == 0)
+        {
+            wall.Level = 1;
+            StartAutoUpgrade(wall, timeUtil.GetTimeStamp());
+        }
+    }
+
+    /// <summary>
+    ///     Start building the next stage of an area when that stage builds by itself, like stages 2 and 3 of the defective wall
+    /// </summary>
+    /// <param name="area">Profile area to start the next stage of</param>
+    /// <param name="startedAt">Unix time the stage starts at</param>
+    public void StartAutoUpgrade(BotHideoutArea area, long startedAt)
+    {
+        var stage = GetNextAutoStage(area);
+        if (stage is null)
+        {
+            return;
+        }
+
+        area.CompleteTime = (int)Math.Round(startedAt + (stage.ConstructionTime ?? 0));
+        area.Constructing = true;
+    }
+
+    /// <summary>
+    ///     Check whether an area is still building a stage that builds by itself
+    /// </summary>
+    /// <param name="area">Profile area to check</param>
+    /// <returns>True while the stage is not finished</returns>
+    public bool IsAutoUpgradeRunning(BotHideoutArea area)
+    {
+        return area.Constructing == true && area.CompleteTime > timeUtil.GetTimeStamp() && GetNextAutoStage(area) is not null;
+    }
+
+    /// <summary>
+    ///     Finish the stages that built by themselves while the player was away
+    /// </summary>
+    /// <param name="pmcData">Player profile</param>
+    public void FinishAutoUpgrades(PmcData pmcData)
+    {
+        foreach (var area in pmcData.Hideout?.Areas ?? [])
+        {
+            while (area.Constructing == true && area.CompleteTime <= timeUtil.GetTimeStamp())
+            {
+                var stage = GetNextAutoStage(area);
+                if (stage is null)
+                {
+                    break;
+                }
+
+                var finishedAt = area.CompleteTime.Value;
+                area.Level++;
+                area.CompleteTime = 0;
+                area.Constructing = false;
+                foreach (var bonus in stage.Bonuses ?? [])
+                {
+                    ApplyPlayerUpgradesBonus(pmcData, bonus);
+                }
+
+                StartAutoUpgrade(area, finishedAt);
+            }
+        }
+    }
+
+    private Stage? GetNextAutoStage(BotHideoutArea area)
+    {
+        Stage? stage = null;
+        foreach (var dbArea in hideoutTable.Areas)
+        {
+            if (dbArea.Type == area.Type)
+            {
+                dbArea.Stages?.TryGetValue((area.Level + 1).ToString(), out stage);
+                break;
+            }
+        }
+
+        // The second gun rack has stages without a build time. They follow the first gun rack
+        return stage?.AutoUpgrade == true && stage.ConstructionTime > 0 ? stage : null;
+    }
+
+    /// <summary>
     ///     Add/remove bonus combat skill based on number of dogtags in place of fame hideout area
     /// </summary>
     /// <param name="pmcData">Player profile</param>
