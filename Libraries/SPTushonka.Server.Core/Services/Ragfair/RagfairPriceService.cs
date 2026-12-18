@@ -65,7 +65,7 @@ public class RagfairPriceService(
 
     /// <summary>
     /// Replace base item price used for flea
-    /// Use handbook as a base price
+    /// Use handbook as a base price, prices set by mods are kept
     /// </summary>
     public void ReplaceFleaBasePrices()
     {
@@ -84,6 +84,12 @@ public class RagfairPriceService(
             var newBasePrice =
                 (handbookPrice + GetAmmoBoxContentsPrice(itemTpl))
                 * (GetFleaBasePriceMultiplier(itemTpl, config) + GetHideoutCraftMultiplier(itemTpl, config, hideoutCraftItems));
+            var setByMod = pricePool.TryGetValue(itemTpl, out var price) && price != templateTable.ServerPrices.GetValueOrDefault(itemTpl);
+            if (setByMod)
+            {
+                newBasePrice = price;
+            }
+
             if (newBasePrice == 0)
             {
                 continue;
@@ -101,6 +107,10 @@ public class RagfairPriceService(
             }
 
             pricePool[itemTpl] = newBasePrice;
+            if (!setByMod)
+            {
+                templateTable.ServerPrices[itemTpl] = newBasePrice;
+            }
         }
     }
 

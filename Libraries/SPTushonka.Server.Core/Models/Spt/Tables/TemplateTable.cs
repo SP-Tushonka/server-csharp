@@ -44,7 +44,18 @@ public record TemplateTable
     ///     Flea prices of items - gathered from online flea market dump
     /// </summary>
     [JsonPropertyName("prices")]
-    public required Dictionary<MongoId, double> Prices { get; init; }
+    public required Dictionary<MongoId, double> Prices
+    {
+        get;
+        init
+        {
+            field = value;
+            ServerPrices = new Dictionary<MongoId, double>(value);
+        }
+    }
+
+    // Last price the server set for each item. A different price in Prices comes from a mod
+    internal Dictionary<MongoId, double> ServerPrices { get; private init; } = [];
 
     /// <summary>
     ///     Default equipment loadouts that show on main inventory screen
