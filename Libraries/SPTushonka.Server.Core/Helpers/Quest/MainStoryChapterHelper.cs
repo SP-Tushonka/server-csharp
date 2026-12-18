@@ -363,7 +363,18 @@ public class MainStoryChapterHelper(TemplateTable templateTable, TimeUtil timeUt
             return true;
         }
 
-        return profile is not null && GateMet(gate, profile);
+        if (profile is null)
+        {
+            return false;
+        }
+
+        // Standing from another quest would take back the only way to regain access to the trader
+        if (gate.MaxStanding is not null && profile.GetQuestStatus(questId) == QuestStatusEnum.AvailableForStart)
+        {
+            return true;
+        }
+
+        return GateMet(gate, profile);
     }
 
     private bool GateMet(HiddenVariableGate gate, PmcData profile)
@@ -385,9 +396,11 @@ public class MainStoryChapterHelper(TemplateTable templateTable, TimeUtil timeUt
                 return false;
             }
 
-            var traderMet = gate.Loyalty is not null
-                ? (traderInfo.LoyaltyLevel ?? 1) >= gate.Loyalty.Value
-                : (traderInfo.Standing ?? 0) >= (gate.Standing ?? 0);
+            var standing = traderInfo.Standing ?? 0;
+            var traderMet =
+                gate.Loyalty is not null ? (traderInfo.LoyaltyLevel ?? 1) >= gate.Loyalty.Value
+                : gate.MaxStanding is not null ? standing <= gate.MaxStanding.Value
+                : standing >= (gate.Standing ?? 0);
             if (!traderMet)
             {
                 return false;

@@ -741,6 +741,10 @@ public record HiddenVariableGate
     [JsonPropertyName("standing")]
     public double? Standing { get; set; }
 
+    /// <summary>The highest standing that offers the quest, used instead of the lowest</summary>
+    [JsonPropertyName("maxStanding")]
+    public double? MaxStanding { get; set; }
+
     /// <summary>The lowest loyalty level with the trader that offers the quest, used instead of the standing</summary>
     [JsonPropertyName("loyalty")]
     public int? Loyalty { get; set; }
