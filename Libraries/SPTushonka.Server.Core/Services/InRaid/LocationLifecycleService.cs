@@ -1369,10 +1369,11 @@ public class LocationLifecycleService(
     /// </summary>
     /// <param name="questsToProcess"> Quests data from client </param>
     /// <returns> List of adjusted QuestStatus post-raid </returns>
-    protected List<QuestStatus> ProcessPostRaidQuests(List<QuestStatus> questsToProcess)
+    protected internal List<QuestStatus> ProcessPostRaidQuests(List<QuestStatus> questsToProcess)
     {
         // The client sends its whole quest book, including quests it only evaluated as Locked
-        questsToProcess = questsToProcess.Where(quest => quest.Status != QuestStatusEnum.Locked).ToList();
+        // A quest it sends more than once would stay duplicated in the profile, keep the first record as the server reads that one
+        questsToProcess = questsToProcess.Where(quest => quest.Status != QuestStatusEnum.Locked).DistinctBy(quest => quest.QId).ToList();
 
         var failedQuests = questsToProcess.Where(quest => quest.Status == QuestStatusEnum.MarkedAsFailed);
         foreach (var failedQuest in failedQuests)
