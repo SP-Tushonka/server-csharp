@@ -1061,6 +1061,47 @@ public class QuestChapterStartTests
         Assert.That(_questHelper.GetClientQuests(AddProfile(new MongoId(prerequisiteId))).Any(q => q.Id == quest), Is.True, "with");
     }
 
+    [TestCase(QuestStatusEnum.Started, false)]
+    [TestCase(QuestStatusEnum.Success, true)]
+    public void GetClientQuests_SecondMakeAmendsDone_StartsTheLastLightkeeperChecks(QuestStatusEnum makeAmends, bool started)
+    {
+        string[] earlierChecks =
+        [
+            "68fc08a688ef1cb18e0ca60f",
+            "68f2e289eb1fc89c530d1e35",
+            "68f4d99acae3aff9900d2144",
+            "68fc089d55f505875901b8bf",
+        ];
+        string[] lastChecks =
+        [
+            "68fc08e1ef27fb1d220085e0",
+            "68f2e29b14d336a214013a78",
+            "68f4d9b3f334bd6cdc0c5a15",
+            "68fc08dc7cbd2b92350f804d",
+            "69bae6f648e354755f08a0ec",
+        ];
+        var sessionId = AddProfile();
+        var pmc = _saveServer.GetProfile(sessionId).CharacterData!.PmcData!;
+        pmc.TradersInfo![Traders.LIGHTHOUSEKEEPER] = new TraderInfo
+        {
+            LoyaltyLevel = 1,
+            Standing = 0.02,
+            Unlocked = false,
+        };
+        AddQuest(sessionId, new MongoId("6391d912f8e5dd32bf4e3ab2"), makeAmends);
+        foreach (var check in earlierChecks)
+        {
+            AddQuest(sessionId, new MongoId(check), started ? QuestStatusEnum.Fail : QuestStatusEnum.Started);
+        }
+
+        _questHelper.GetClientQuests(sessionId);
+
+        Assert.That(
+            lastChecks.Select(check => pmc.GetQuestStatus(new MongoId(check))),
+            Has.All.EqualTo(started ? QuestStatusEnum.Started : QuestStatusEnum.Locked)
+        );
+    }
+
     [TestCase("Bear", true)]
     [TestCase("Usec", false)]
     public void GetClientQuests_Insomnia_IsOfferedToBearsOnly(string side, bool listed)
