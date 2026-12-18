@@ -1226,7 +1226,10 @@ public class QuestHelper(
 
                 // Prereq does not have its status requirement fulfilled
                 // Some bsg status ids are strings, MUST convert to number before doing includes check
-                if (!conditionToFulfil.Status!.Contains(prerequisiteQuest.Status))
+                if (
+                    !conditionToFulfil.Status!.Contains(prerequisiteQuest.Status)
+                    && !StaysOpenAfterPrerequisite(profile, quest.Id, conditionToFulfil, prerequisiteQuest)
+                )
                 {
                     haveCompletedPreviousQuest = false;
                     break;
@@ -1279,6 +1282,26 @@ public class QuestHelper(
         }
 
         return UpdateQuestsForGameEdition(CopyForClient(questsToShowPlayer), profile.Info!.GameVersion!);
+    }
+
+    /// <summary>
+    ///     Check whether a quest that opened once another quest was accepted stays on offer after that other quest is done
+    /// </summary>
+    /// <param name="profile">Player profile</param>
+    /// <param name="questId">Quest that may already be open</param>
+    /// <param name="condition">Start condition on the other quest</param>
+    /// <param name="prerequisiteQuest">State of the other quest</param>
+    /// <returns>True when the quest stays on offer</returns>
+    protected static bool StaysOpenAfterPrerequisite(
+        PmcData profile,
+        MongoId questId,
+        QuestCondition condition,
+        QuestStatus prerequisiteQuest
+    )
+    {
+        return prerequisiteQuest.Status is QuestStatusEnum.AvailableForFinish or QuestStatusEnum.Success
+            && condition.Status!.Contains(QuestStatusEnum.Started)
+            && profile.Quests!.Exists(quest => quest.QId == questId && quest.Status == QuestStatusEnum.AvailableForStart);
     }
 
     /// <summary>
