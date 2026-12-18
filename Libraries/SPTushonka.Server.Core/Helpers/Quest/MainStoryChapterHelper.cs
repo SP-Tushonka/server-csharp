@@ -172,7 +172,7 @@ public class MainStoryChapterHelper(TemplateTable templateTable, TimeUtil timeUt
             .ToList();
         if (prerequisites.Count == 0)
         {
-            return false;
+            return GateQuestDoneOrRunning(profile, taskId);
         }
 
         foreach (var prerequisite in prerequisites)
@@ -200,6 +200,30 @@ public class MainStoryChapterHelper(TemplateTable templateTable, TimeUtil timeUt
         }
 
         return true;
+    }
+
+    private bool GateQuestDoneOrRunning(PmcData profile, MongoId taskId)
+    {
+        if (!questConfig.HiddenVariableGates.TryGetValue(taskId, out var gate))
+        {
+            return false;
+        }
+
+        foreach (var quest in gate.AnyQuests ?? [])
+        {
+            if (
+                profile.GetQuestStatus(quest)
+                is QuestStatusEnum.Success
+                    or QuestStatusEnum.Started
+                    or QuestStatusEnum.AvailableForFinish
+                    or QuestStatusEnum.AvailableAfter
+            )
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     /// <summary>

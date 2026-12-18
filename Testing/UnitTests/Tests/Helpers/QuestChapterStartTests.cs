@@ -1256,6 +1256,34 @@ public class QuestChapterStartTests
     }
 
     [Test]
+    public void GetClientQuests_TicketHiddenCaseStepStillRunning_KeepsTheChapterRunning()
+    {
+        var sessionId = AddProfile(TicketTasksUpToTheCase.Select(id => new MongoId(id)).ToArray());
+        AddQuest(sessionId, TicketChapter, QuestStatusEnum.Started);
+        AddQuest(sessionId, new MongoId("690b65b50bb26b80c40db801"), QuestStatusEnum.Started);
+
+        _questHelper.GetClientQuests(sessionId);
+
+        Assert.That(
+            _saveServer.GetProfile(sessionId).CharacterData!.PmcData!.GetQuestStatus(TicketChapter),
+            Is.EqualTo(QuestStatusEnum.Started)
+        );
+    }
+
+    [Test]
+    public void RepairStoryChapters_TicketClosedDuringTheHiddenCaseStep_ReopensIt()
+    {
+        var sessionId = AddProfile(TicketTasksUpToTheCase.Select(id => new MongoId(id)).ToArray());
+        AddQuest(sessionId, TicketChapter, QuestStatusEnum.Success);
+        AddQuest(sessionId, new MongoId("690b65b50bb26b80c40db801"), QuestStatusEnum.Success);
+        var pmc = _saveServer.GetProfile(sessionId).CharacterData!.PmcData!;
+
+        _repairStoryChapters.Repair(pmc);
+
+        Assert.That(pmc.GetQuestStatus(TicketChapter), Is.EqualTo(QuestStatusEnum.Started));
+    }
+
+    [Test]
     public void CompleteQuest_BlueFireFragmentKept_FailsTheRunningHandOver()
     {
         var sessionId = AddProfile(new MongoId("67b892b338076c36e50abfb5"), new MongoId("67b892b4884d39aaea04ef26"), BlueFireTalk);
@@ -1538,6 +1566,18 @@ public class QuestChapterStartTests
     }
 
     private static readonly MongoId TicketChapter = new("68da33fe00868edcb6025ac4");
+    private static readonly string[] TicketTasksUpToTheCase =
+    [
+        "68d82d29d34befa7d30b8771",
+        "68d922a310451b42200b33bf",
+        "67bc646c6e34475fea09d2a5",
+        "67bc6acd21692c74e700bc66",
+        "68f4de9df50153689f033320",
+        "67bc79321d99d6ebe5014b5a",
+        "67bc798e612537def10eac17",
+        "67bc7abc7801bf5c41017b68",
+        "68dac755bf449210f60f0e6e",
+    ];
 
     private MongoId AddProfile(params MongoId[] completed)
     {
