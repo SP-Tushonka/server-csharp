@@ -3644,14 +3644,7 @@ public record Perception
     public double UniqueLoot { get; set; }
 }
 
-public record SkillRatio
-{
-    [JsonPropertyName("Ratio")]
-    public double Ratio { get; set; }
-
-    [JsonPropertyName("SkillId")]
-    public string SkillId { get; set; }
-}
+public record SkillRatio : DependentSkillRatio;
 
 public record Intellect
 {

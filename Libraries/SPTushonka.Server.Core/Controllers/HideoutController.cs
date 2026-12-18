@@ -948,18 +948,6 @@ public class HideoutController(
         if (craftingExpAmount > 0)
         {
             profileHelper.AddSkillPointsToPlayer(pmcData, SkillTypes.Crafting, craftingExpAmount, true);
-
-            // TODO: verify this is still giving intellect skill points on live
-            var intellectAmountToGive = 0.5 * Math.Round((double)(craftingExpAmount / 15));
-            if (intellectAmountToGive > 0)
-            {
-                profileHelper.AddSkillPointsToPlayer(
-                    pmcData,
-                    SkillTypes.Intellect,
-                    intellectAmountToGive,
-                    useSkillProgressRateMultiplier: false
-                );
-            }
         }
 
         area.LastRecipe = request.RecipeId;
