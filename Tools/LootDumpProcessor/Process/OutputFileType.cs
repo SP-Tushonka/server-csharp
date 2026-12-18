@@ -7,4 +7,5 @@ public enum OutputFileType
     StaticLoot,
     StaticAmmo,
     Statics,
+    Airdrop,
 }

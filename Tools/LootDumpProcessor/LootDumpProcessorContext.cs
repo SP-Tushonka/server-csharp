@@ -13,6 +13,7 @@ public static class LootDumpProcessorContext
 
     // Working directories, all rooted at the build's base directory.
     public static readonly string DumpInputDirectory = Path.Combine(AppContext.BaseDirectory, "Dumps", "Input");
+    public static readonly string AirdropInputDirectory = Path.Combine(AppContext.BaseDirectory, "Dumps", "Airdrops");
     public static readonly string CollectorTempDirectory = Path.Combine(AppContext.BaseDirectory, "Dumps", "Temp");
     public static readonly string OutputDirectory = Path.Combine(AppContext.BaseDirectory, "Dumps", "Output");
     public static readonly string StorageCacheDirectory = Path.Combine(AppContext.BaseDirectory, "Dumps", "Cache");

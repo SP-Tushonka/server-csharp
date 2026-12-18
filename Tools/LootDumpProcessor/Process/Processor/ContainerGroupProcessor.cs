@@ -1,7 +1,6 @@
-using System.Text.Encodings.Web;
-using System.Text.Json;
 using System.Text.Json.Nodes;
 using LootDumpProcessor.Logger;
+using LootDumpProcessor.Utils;
 using SPTarkov.Server.Core.Models.Eft.Common;
 
 namespace LootDumpProcessor.Process.Processor;
@@ -10,13 +9,6 @@ public static class ContainerGroupProcessor
 {
     // Maps with fewer raid starts keep the group sizes from the client scenes
     private const int MinimumRaids = 50;
-
-    private static readonly JsonSerializerOptions _writeOptions = new()
-    {
-        WriteIndented = true,
-        Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping,
-        NewLine = "\n",
-    };
 
     /// <summary>
     ///     Size every container group of the server's statics.json from the raid starts. The scenes set smaller groups than
@@ -86,8 +78,7 @@ public static class ContainerGroupProcessor
                 sizes["maxContainers"] = size.Max;
             }
 
-            // Keep whatever the file ended with, some end without a newline
-            result[mapId] = statics.ToJsonString(_writeOptions) + text[text.TrimEnd('\r', '\n').Length..];
+            result[mapId] = ServerJson.Write(statics, text);
         }
 
         return result;

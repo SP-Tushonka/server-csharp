@@ -39,6 +39,11 @@ public class TarkovItems(string items)
         return Find(tpl, nameof(AmmoCaliber))?.Properties?.Caliber;
     }
 
+    public virtual MongoId? ItemClass(string tpl)
+    {
+        return Find(tpl, nameof(ItemClass))?.Parent;
+    }
+
     private TemplateItem? Find(string tpl, string caller)
     {
         if (_items == null)

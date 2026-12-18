@@ -11,6 +11,7 @@ public class AirdropServiceTests
     [TestCase(SptAirdropTypeEnum.barter)]
     [TestCase(SptAirdropTypeEnum.weaponArmor)]
     [TestCase(SptAirdropTypeEnum.foodMedical)]
+    [TestCase(SptAirdropTypeEnum.mixed)]
     public void GenerateAirdropLoot_NeverRepeatsAnItemInACrate(SptAirdropTypeEnum type)
     {
         var service = DI.GetInstance().GetService<AirdropService>();

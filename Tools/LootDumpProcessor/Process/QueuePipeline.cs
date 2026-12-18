@@ -3,6 +3,7 @@ using LootDumpProcessor.Logger;
 using LootDumpProcessor.Model.Input;
 using LootDumpProcessor.Process.Collector;
 using LootDumpProcessor.Process.Processor;
+using LootDumpProcessor.Process.Processor.AirdropProcessor;
 using LootDumpProcessor.Process.Processor.DumpProcessor;
 using LootDumpProcessor.Process.Processor.FileProcessor;
 using LootDumpProcessor.Process.Reader;
@@ -37,6 +38,12 @@ public class QueuePipeline : IPipeline
         if (LoggerFactory.GetInstance().CanBeLogged(LogLevel.Info))
         {
             LoggerFactory.GetInstance().Log("Gathering files to begin processing", LogLevel.Info);
+        }
+
+        var airdropConfig = AirdropLootProcessor.CreateAirdropConfig();
+        if (airdropConfig is not null)
+        {
+            WriterFactory.GetInstance().Write(OutputFileType.Airdrop, airdropConfig);
         }
 
         FixFilesFromDumps(threads);

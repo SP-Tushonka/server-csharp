@@ -83,6 +83,11 @@ public class FileWriter : IWriter
                 }
 
                 break;
+            case OutputFileType.Airdrop:
+                Directory.CreateDirectory($@"{_outputPath}\configs");
+                File.WriteAllText($@"{_outputPath}\configs\airdrop.json", (string)data);
+
+                break;
             default:
                 throw new ArgumentOutOfRangeException(nameof(type), type, null);
         }
