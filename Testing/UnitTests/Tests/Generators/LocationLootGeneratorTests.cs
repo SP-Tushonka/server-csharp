@@ -1,5 +1,7 @@
 using NUnit.Framework;
 using SPTarkov.Server.Core.Generators.Loot;
+using SPTarkov.Server.Core.Models.Common;
+using SPTarkov.Server.Core.Models.Eft.Common;
 using SPTarkov.Server.Core.Models.Enums;
 using SPTarkov.Server.Core.Models.Spt.Tables;
 using SPTarkov.Server.Core.Services.Server;
@@ -63,6 +65,81 @@ public class LocationLootGeneratorTests
         }
 
         Assert.That(positions, Has.Count.EqualTo(2), "the suitcase alternates between its two spots");
+    }
+
+    [TestCase("bigmap")]
+    [TestCase("factory4_day")]
+    [TestCase("factory4_night")]
+    [TestCase("factory_event")]
+    [TestCase("icebreaker")]
+    [TestCase("interchange")]
+    [TestCase("laboratory")]
+    [TestCase("laboratory_dark")]
+    [TestCase("laboratory_event")]
+    [TestCase("labyrinth")]
+    [TestCase("lighthouse")]
+    [TestCase("rezervbase")]
+    [TestCase("sandbox")]
+    [TestCase("sandbox_high")]
+    [TestCase("sandbox_start")]
+    [TestCase("shoreline")]
+    [TestCase("tarkovstreets")]
+    [TestCase("terminal")]
+    [TestCase("woods")]
+    public void GenerateDynamicLoot_EveryMap_SpawnsTheLiveAmountAndAllForcedLoot(string locationId)
+    {
+        var looseLoot = _locations.GetLocation(locationId)!.LooseLoot!.Value!;
+        var live = looseLoot.SpawnpointCount!.Mean;
+        var forced = looseLoot
+            .SpawnpointsForced!.Concat(looseLoot.Spawnpoints!.Where(point => point.Probability == 1))
+            .Select(point => point.Template!.Id)
+            .Where(id => !id.Contains("scourge", StringComparison.OrdinalIgnoreCase))
+            .ToHashSet();
+
+        foreach (
+            var loot in GenerateRaids(
+                locationId,
+                looseLoot with
+                {
+                    SpawnpointCount = new SpawnpointCount { Mean = live, Std = 0 },
+                },
+                2
+            )
+        )
+        {
+            Assert.Multiple(() =>
+            {
+                Assert.That(loot, Has.Count.EqualTo(live).Within(3).Percent);
+                Assert.That(forced.Except(loot.Select(point => point.Id)), Is.Empty);
+            });
+        }
+    }
+
+    [Test]
+    public void GenerateDynamicLoot_Customs_SpawnsHalfOfTheDocuments()
+    {
+        var looseLoot = _locations.GetLocation("bigmap")!.LooseLoot!.Value!;
+        var documents = looseLoot.Spawnpoints!.Where(point => point.Template!.Id.StartsWith("Barter_Info")).ToList();
+        var average = GenerateRaids("bigmap", looseLoot with { Spawnpoints = documents }, 60)
+            .Average(loot => loot.Count(point => point.Id.StartsWith("Barter_Info")));
+
+        Assert.That(documents, Has.Count.EqualTo(30));
+        Assert.That(average, Is.EqualTo(14).Within(2));
+    }
+
+    [Test]
+    public void GenerateDynamicLoot_TerminalWeaponSpot_AlwaysFilledWithVaryingWeapons()
+    {
+        var weapons = new HashSet<MongoId>();
+
+        foreach (var loot in GenerateRaids("terminal", _locations.GetLocation("terminal")!.LooseLoot!.Value!, 20))
+        {
+            var spot = loot.Where(point => point.Id == "weapon (3) [8a8a54fc-7df1-4b25-8ebb-59da7d59aac7]").ToList();
+            Assert.That(spot, Has.Count.EqualTo(1));
+            weapons.Add(spot[0].Items!.First().Template);
+        }
+
+        Assert.That(weapons, Has.Count.GreaterThan(2));
     }
 
     [Test]
@@ -146,17 +223,31 @@ public class LocationLootGeneratorTests
         }
     }
 
+    private List<List<SpawnpointTemplate>> GenerateRaids(string locationId, LooseLoot looseLoot, int count)
+    {
+        var staticAmmo = _locations.GetLocation(locationId)!.StaticAmmo;
+        var raids = new List<List<SpawnpointTemplate>>();
+        for (var raid = 0; raid < count; raid++)
+        {
+            raids.Add(_generator.GenerateDynamicLoot(_cloner.Clone(looseLoot)!, _cloner.Clone(staticAmmo)!, locationId));
+        }
+
+        return raids;
+    }
+
     private HashSet<(double, double, double)> LoosePositions(string locationId)
     {
         var looseLoot = _locations.GetLocation(locationId)!.LooseLoot!.Value!;
 
         return looseLoot
             .Spawnpoints!.Concat(looseLoot.SpawnpointsForced!)
-            .Select(point => (
-                Math.Round(point.Template!.Position!.X, 2),
-                Math.Round(point.Template.Position.Y, 2),
-                Math.Round(point.Template.Position.Z, 2)
-            ))
+            .Select(point =>
+                (
+                    Math.Round(point.Template!.Position!.X, 2),
+                    Math.Round(point.Template.Position.Y, 2),
+                    Math.Round(point.Template.Position.Z, 2)
+                )
+            )
             .ToHashSet();
     }
 }

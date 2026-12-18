@@ -682,22 +682,25 @@ public class LocationLootGenerator(
         // Scourge quest items spawn only while that event runs
         if (!seasonalEventService.ScourgeEventEnabled())
         {
-            dynamicLootDist.SpawnpointsForced = dynamicLootDist.SpawnpointsForced.Where(point =>
-                !point.Template.Id.Contains("scourge", StringComparison.OrdinalIgnoreCase)
-            );
+            dynamicLootDist.Spawnpoints = dynamicLootDist.Spawnpoints.Where(point => !IsScourgePoint(point));
+            dynamicLootDist.SpawnpointsForced = dynamicLootDist.SpawnpointsForced.Where(point => !IsScourgePoint(point));
         }
 
-        // Build the list of forced loot from both `SpawnpointsForced` and any point marked `IsAlwaysSpawn`
+        // Build the list of forced loot from both `SpawnpointsForced` and the points marked `IsAlwaysSpawn` that are filled this raid
         dynamicForcedSpawnPoints.AddRange(dynamicLootDist.SpawnpointsForced);
-        dynamicForcedSpawnPoints.AddRange(dynamicLootDist.Spawnpoints.Where(point => point.Template.IsAlwaysSpawn));
+        dynamicForcedSpawnPoints.AddRange(ChooseAlwaysSpawnPoints(dynamicLootDist.Spawnpoints));
 
         loot.AddRange(GetForcedDynamicLoot(dynamicForcedSpawnPoints, locationName, staticAmmoDist));
 
-        // Draw from random distribution
-        var desiredSpawnPointCount = Math.Round(
-            GetLooseLootMultiplierForLocation(locationName)
-                * randomUtil.GetNormallyDistributedRandomNumber(dynamicLootDist.SpawnpointCount.Mean, dynamicLootDist.SpawnpointCount.Std)
-        );
+        // Draw from random distribution. The count covers all loose loot on the map, so the forced loot comes out of it
+        var desiredSpawnPointCount =
+            Math.Round(
+                GetLooseLootMultiplierForLocation(locationName)
+                    * randomUtil.GetNormallyDistributedRandomNumber(
+                        dynamicLootDist.SpawnpointCount.Mean,
+                        dynamicLootDist.SpawnpointCount.Std
+                    )
+            ) - loot.Count;
 
         var blacklistedSpawnPoints = locationConfig.LooseLootBlacklist.GetValueOrDefault(locationName);
 
@@ -808,36 +811,9 @@ public class LocationLootGenerator(
                 continue;
             }
 
-            // Get an array of allowed IDs after above filtering has occured
-            var validComposedKeys = spawnPoint.Template.Items.Select(item => item.ComposedKey).ToHashSet();
-
-            // Construct container to hold above filtered items, letting us pick an item for the spot
-            var itemArray = new ProbabilityObjectArray<string, double?>(cloner);
-            foreach (var itemDist in spawnPoint.ItemDistribution)
-            {
-                if (!validComposedKeys.Contains(itemDist.ComposedKey.Key))
-                {
-                    continue;
-                }
-
-                itemArray.Add(new ProbabilityObject<string, double?>(itemDist.ComposedKey.Key, itemDist.RelativeProbability ?? 0, null));
-            }
-
-            if (itemArray.Count == 0)
-            {
-                logger.Warning(serverLocalisationService.GetText("location-loot_pool_is_empty_skipping", spawnPoint.Template.Id));
-
-                continue;
-            }
-
-            // Draw a random item from the spawn points possible items
-            var chosenComposedKey = itemArray.Draw().FirstOrDefault();
-            var chosenItem = spawnPoint.Template.Items.FirstOrDefault(item => item.ComposedKey == chosenComposedKey);
+            var chosenItem = DrawSpawnPointItem(spawnPoint);
             if (chosenItem is null)
             {
-                logger.Warning(
-                    $"Unable to find item with composed key: {chosenComposedKey}, skipping spawn point: {spawnPoint.LocationId} "
-                );
                 continue;
             }
 
@@ -864,6 +840,71 @@ public class LocationLootGenerator(
         return loot;
     }
 
+    private static bool IsScourgePoint(Spawnpoint point)
+    {
+        return point.Template.Id.Contains("scourge", StringComparison.OrdinalIgnoreCase);
+    }
+
+    /// <summary>
+    ///     Draw the item a spawn point holds this raid by the chance of each item it can hold
+    /// </summary>
+    /// <param name="spawnPoint">Spawn point to draw an item for</param>
+    /// <returns>Root of the drawn item, null when the spawn point has nothing to draw</returns>
+    protected SptLootItem? DrawSpawnPointItem(Spawnpoint spawnPoint)
+    {
+        // Items can be filtered out of the template, so only draw from the ones it still has
+        var validComposedKeys = spawnPoint.Template.Items.Select(item => item.ComposedKey).ToHashSet();
+
+        var itemArray = new ProbabilityObjectArray<string, double?>(cloner);
+        foreach (var itemDist in spawnPoint.ItemDistribution)
+        {
+            if (!validComposedKeys.Contains(itemDist.ComposedKey.Key))
+            {
+                continue;
+            }
+
+            itemArray.Add(new ProbabilityObject<string, double?>(itemDist.ComposedKey.Key, itemDist.RelativeProbability ?? 0, null));
+        }
+
+        if (itemArray.Count == 0)
+        {
+            logger.Warning(serverLocalisationService.GetText("location-loot_pool_is_empty_skipping", spawnPoint.Template.Id));
+
+            return null;
+        }
+
+        var chosenComposedKey = itemArray.Draw().FirstOrDefault();
+        var chosenItem = spawnPoint.Template.Items.FirstOrDefault(item => item.ComposedKey == chosenComposedKey);
+        if (chosenItem is null)
+        {
+            logger.Warning($"Unable to find item with composed key: {chosenComposedKey}, skipping spawn point: {spawnPoint.LocationId} ");
+        }
+
+        return chosenItem;
+    }
+
+    /// <summary>
+    ///     Pick the points marked `IsAlwaysSpawn` that hold loot this raid. A point that can appear in several places is
+    ///     listed once per place under the same template id, and its chance is the sum of those entries
+    /// </summary>
+    /// <param name="spawnPoints">Spawn points of the location</param>
+    /// <returns>Every entry of the points that hold loot</returns>
+    protected List<Spawnpoint> ChooseAlwaysSpawnPoints(IEnumerable<Spawnpoint> spawnPoints)
+    {
+        var chosen = new List<Spawnpoint>();
+
+        foreach (var positions in spawnPoints.Where(point => point.Template.IsAlwaysSpawn).GroupBy(point => point.Template.Id))
+        {
+            // The chance of a Scourge point also counts raids outside the event, but the event fills it every raid
+            if (IsScourgePoint(positions.First()) || randomUtil.GetDouble(0, 1) < positions.Sum(point => point.Probability ?? 1))
+            {
+                chosen.AddRange(positions);
+            }
+        }
+
+        return chosen;
+    }
+
     /// <summary>
     ///     Force items to be added to loot spawn points, primarily quest items
     /// </summary>
@@ -885,9 +926,10 @@ public class LocationLootGenerator(
         foreach (var forcedLootLocation in ChooseForcedPositions(forcedSpawnPoints))
         {
             var locationTemplateToAdd = forcedLootLocation.Template;
-            var rootItem = locationTemplateToAdd.Items.FirstOrDefault();
-
-            if (counterTrackerHelper.IncrementCount(rootItem.Template))
+            var rootItem = forcedLootLocation.ItemDistribution is null
+                ? locationTemplateToAdd.Items.FirstOrDefault()
+                : DrawSpawnPointItem(forcedLootLocation);
+            if (rootItem is null || counterTrackerHelper.IncrementCount(rootItem.Template))
             {
                 continue;
             }
@@ -898,8 +940,7 @@ public class LocationLootGenerator(
                 continue;
             }
 
-            var chosenItem = forcedLootLocation.Template.Items.FirstOrDefault(item => item.Id == rootItem.Id);
-            var createItemResult = CreateDynamicLootItem(chosenItem, forcedLootLocation.Template.Items, staticAmmoDist);
+            var createItemResult = CreateDynamicLootItem(rootItem, forcedLootLocation.Template.Items, staticAmmoDist);
 
             // Update root ID with the above dynamically generated ID
             forcedLootLocation.Template.Root = createItemResult.Items.FirstOrDefault().Id;
