@@ -125,6 +125,21 @@ public class QuestVariableHelperTests
         );
     }
 
+    [Test]
+    public void SyncAll_EveryTraderUnlocked_ReachesTheSumTheTicketAsksFor()
+    {
+        var traderAccess = new MongoId("69169566ac9cac5b598a8a57");
+        var everyTrader = new MongoId("67c87a7228d3adac2e09a16f");
+        var group = _templates.QuestVariables[traderAccess];
+        var members = _templates.VariableGroups.First(entry => entry.Id == traderAccess).Variables;
+        var pmc = ProfileWithCompleted([.. group.Quests.Keys, .. group.Fillers.SelectMany(fillers => fillers.Quests)]);
+        var asked = _templates.Quests[everyTrader].Conditions!.AvailableForFinish!.Single(c => c.Target?.Item == traderAccess.ToString());
+
+        _helper.SyncAll(pmc);
+
+        Assert.That(members.Sum(member => pmc.Variables!.GetValueOrDefault(member)), Is.EqualTo(asked.Value));
+    }
+
     [TestCase("6916913beb80878779ec9b2b")]
     [TestCase("69168e94736c369c5f8e723d")]
     [TestCase("69169b434ad46aceaff758b6")]
