@@ -37,6 +37,7 @@ public class QuestHelper(
     SeasonalEventService seasonalEventService,
     MailSendService mailSendService,
     QuestConfig questConfig,
+    GlobalTable globalTable,
     ICloner cloner
 )
 {
@@ -1092,8 +1093,11 @@ public class QuestHelper(
                 activeRepeatable.Id == completedQuestId
             );
             if (repeatableQuest is not null)
-            // Need to remove redundant scav quest object as its no longer necessary, is tracked in pmc profile
             {
+                var counter = globalTable.Configuration.SkillsSettings.Charisma.Counters.RepeatableQuestCompleteCount;
+                profileHelper.AddSkillPointsToPlayer(pmcData, SkillTypes.Charisma, counter.Points / counter.Divisor, true);
+
+                // Need to remove redundant scav quest object as its no longer necessary, is tracked in pmc profile
                 if (repeatableQuest.Side == "Scav")
                 {
                     RemoveQuestFromScavProfile(sessionId, repeatableQuest.Id);
