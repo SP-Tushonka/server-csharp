@@ -90,6 +90,19 @@ public class RagfairOfferServiceTests
     }
 
     [Test]
+    public async Task CompleteOffer_PaymentMail_StaysCollectableForThreeDays()
+    {
+        var sessionId = await CreateUsec();
+        var pmc = _saveServer.GetProfile(sessionId).CharacterData!.PmcData!;
+        var offer = CreateOffer(pmc.Id!.Value, _timeUtil.GetTimeStamp() + 3600);
+
+        DI.GetInstance().GetService<RagfairOfferHelper>().CompleteOffer(sessionId, offer, 1);
+
+        var payment = _saveServer.GetProfile(sessionId).DialogueRecords![Traders.RAGMAN].Messages!.Single();
+        Assert.That(payment.MaxStorageTime, Is.EqualTo(3 * 24 * 3600));
+    }
+
+    [Test]
     public async Task ExtendOffer_AfterPartialSale_ChargesTheRenewFeeForUnsoldItems()
     {
         var sessionId = await CreateUsec();

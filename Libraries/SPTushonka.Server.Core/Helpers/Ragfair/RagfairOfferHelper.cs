@@ -6,7 +6,6 @@ using SPTarkov.Server.Core.Helpers.Bot;
 using SPTarkov.Server.Core.Helpers.Commerce;
 using SPTarkov.Server.Core.Helpers.Items;
 using SPTarkov.Server.Core.Helpers.Profile;
-using SPTarkov.Server.Core.Helpers.Quest;
 using SPTarkov.Server.Core.Helpers.Traders;
 using SPTarkov.Server.Core.Models.Common;
 using SPTarkov.Server.Core.Models.Eft.Common;
@@ -37,7 +36,6 @@ public class RagfairOfferHelper(
     RagfairHelper ragfairHelper,
     PaymentHelper paymentHelper,
     TraderHelper traderHelper,
-    QuestHelper questHelper,
     RagfairServerHelper ragfairServerHelper,
     ItemHelper itemHelper,
     RagfairOfferService ragfairOfferService,
@@ -793,14 +791,14 @@ public class RagfairOfferHelper(
             HandbookId = itemTpl,
         };
 
-        var storageTimeSeconds = timeUtil.GetHoursAsSeconds((int)questHelper.GetMailItemRedeemTimeHoursForProfile(sellerProfile));
+        var storageTimeHours = globalTable.Configuration.RagFair.YouSellOfferMaxStorageTimeInHour;
         mailSendService.SendDirectNpcMessageToPlayer(
             offerOwnerSessionId,
             Models.Enums.Traders.RAGMAN,
             MessageType.FleamarketMessage,
             GetLocalisedOfferSoldMessage(itemTpl, boughtAmount),
             paymentItemsToSendToPlayer,
-            storageTimeSeconds,
+            timeUtil.GetHoursAsSeconds((int)storageTimeHours),
             null,
             ragfairDetails
         );
