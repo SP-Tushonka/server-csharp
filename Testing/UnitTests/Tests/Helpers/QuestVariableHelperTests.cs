@@ -125,6 +125,34 @@ public class QuestVariableHelperTests
         );
     }
 
+    [TestCase("6916913beb80878779ec9b2b")]
+    [TestCase("69168e94736c369c5f8e723d")]
+    [TestCase("69169b434ad46aceaff758b6")]
+    public void SyncAll_SideQuestsDone_LeavesTheStoryGroupEmpty(string groupId)
+    {
+        var members = _templates.VariableGroups.First(entry => entry.Id == groupId).Variables;
+        var pmc = ProfileWithCompleted(
+            QuestTpl.TEXTILE_PART_2_BEAR,
+            QuestTpl.DRIP_OUT_PART_1_BEAR,
+            QuestTpl.DRIP_OUT_PART_2_BEAR,
+            QuestTpl.MAKE_AMENDS
+        );
+
+        _helper.SyncAll(pmc);
+
+        Assert.That(members.Sum(member => pmc.Variables!.GetValueOrDefault(member)), Is.Zero);
+    }
+
+    [Test]
+    public void SyncAll_AkimboOrSisyphusDone_SetsTheSameFlag([Values] bool akimbo)
+    {
+        var pmc = ProfileWithCompleted(akimbo ? QuestTpl.AKIMBO : QuestTpl.SISYPHUS);
+
+        _helper.SyncAll(pmc);
+
+        Assert.That(pmc.Variables!.GetValueOrDefault(new MongoId("6a4b9c63831c7de2744ce6f5")), Is.EqualTo(1));
+    }
+
     private static PmcData ProfileWithCompleted(params MongoId[] quests)
     {
         return new PmcData
