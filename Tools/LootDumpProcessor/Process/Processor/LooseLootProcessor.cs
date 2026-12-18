@@ -156,6 +156,7 @@ public static class LooseLootProcessor
                 var itemDistribution = itemsCounts
                     .Select(kv => new LooseLootItemDistribution { ComposedKey = kv.Key, RelativeProbability = kv.Value })
                     .ToList();
+                var alwaysFilled = probabilities[mapName][spawnPoint] > forcedConfidence;
 
                 // If any of the items is a quest item or forced loose loot items, or the item normally appreas 99.5%
                 // Only add position to forced loot if it has only 1 item in the array.
@@ -173,7 +174,7 @@ public static class LooseLootProcessor
                     };
                     spawnpointsForced.Add(spawnPointToAdd);
                 }
-                else if (probabilities[mapName][spawnPoint] > forcedConfidence)
+                else if (alwaysFilled && itemDistribution.Count == 1)
                 {
                     var spawnPointToAdd = new Spawnpoint
                     {
@@ -195,7 +196,8 @@ public static class LooseLootProcessor
                     var spawnPointToAdd = new Spawnpoint
                     {
                         LocationId = locationId,
-                        Probability = probabilities[mapName][spawnPoint],
+                        // The server only guarantees loot on a normal spawn point when its chance is exactly 1
+                        Probability = alwaysFilled ? 1 : probabilities[mapName][spawnPoint],
                         Template = template,
                         ItemDistribution = itemDistribution,
                     };
