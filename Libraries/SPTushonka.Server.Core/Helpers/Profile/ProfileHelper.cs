@@ -616,7 +616,8 @@ public class ProfileHelper(
     }
 
     /// <summary>
-    ///     Add points to a specific skill in player profile, adjusted for low levels by default
+    ///     Add points to a specific skill in player profile and to the skills that grow with it, adjusted for low levels by
+    ///     default
     /// </summary>
     /// <param name="pmcProfile">Player profile with skill</param>
     /// <param name="skill">Skill to add points to</param>
@@ -633,7 +634,7 @@ public class ProfileHelper(
     }
 
     /// <summary>
-    ///     Add points to a specific skill in player profile
+    ///     Add points to a specific skill in player profile and to the skills that grow with it
     /// </summary>
     /// <param name="pmcProfile">Player profile with skill</param>
     /// <param name="skill">Skill to add points to</param>
@@ -705,6 +706,33 @@ public class ProfileHelper(
         }
 
         profileSkill.LastAccess = timeUtil.GetTimeStamp();
+
+        foreach (var dependent in GetDependentSkills(skill))
+        {
+            AddSkillPointsToPlayer(
+                pmcProfile,
+                Enum.Parse<SkillTypes>(dependent.SkillId),
+                adjustedSkillProgress * dependent.Ratio,
+                useSkillProgressRateMultiplier,
+                adjustSkillExpForLowLevels
+            );
+        }
+    }
+
+    private IEnumerable<DependentSkillRatio> GetDependentSkills(SkillTypes skill)
+    {
+        var settings = globalTable.Configuration.SkillsSettings;
+
+        return skill switch
+        {
+            SkillTypes.Attention => settings.Attention.DependentSkillRatios,
+            SkillTypes.Crafting => settings.Crafting.DependentSkillRatios,
+            SkillTypes.Endurance => settings.Endurance.DependentSkillRatios,
+            SkillTypes.Intellect => settings.Intellect.DependentSkillRatios,
+            SkillTypes.Perception => settings.Perception.DependentSkillRatios,
+            SkillTypes.Strength => settings.Strength.DependentSkillRatios,
+            _ => [],
+        };
     }
 
     /// <summary>

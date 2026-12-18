@@ -39,6 +39,7 @@ public class QuestHelper(
     ServerLocalisationService serverLocalisationService,
     QuestConfig questConfig,
     MainStoryChapterHelper mainStoryChapterHelper,
+    GlobalTable globalTable,
     ICloner cloner
 )
 {
@@ -785,8 +786,11 @@ public class QuestHelper(
                 activeRepeatable.Id == completedQuestId
             );
             if (repeatableQuest is not null)
-            // Need to remove redundant scav quest object as its no longer necessary, is tracked in pmc profile
             {
+                var counter = globalTable.Configuration.SkillsSettings.Charisma.Counters.RepeatableQuestCompleteCount;
+                profileHelper.AddSkillPointsToPlayer(pmcData, SkillTypes.Charisma, counter.Points / counter.Divisor, true);
+
+                // Need to remove redundant scav quest object as its no longer necessary, is tracked in pmc profile
                 if (repeatableQuest.Side == "Scav")
                 {
                     RemoveQuestFromScavProfile(sessionId, repeatableQuest.Id);
@@ -1012,7 +1016,10 @@ public class QuestHelper(
 
                 // Prereq does not have its status requirement fulfilled
                 // Some bsg status ids are strings, MUST convert to number before doing includes check
-                if (!conditionToFulfil.Status!.Contains(prerequisiteQuest.Status))
+                if (
+                    !conditionToFulfil.Status!.Contains(prerequisiteQuest.Status)
+                    && !StaysOpenAfterPrerequisite(profile, quest.Id, conditionToFulfil, prerequisiteQuest)
+                )
                 {
                     haveCompletedPreviousQuest = false;
                     break;
@@ -1097,6 +1104,26 @@ public class QuestHelper(
         }
 
         return UpdateQuestsForGameEdition(CopyForClient(questsToShowPlayer), profile.Info!.GameVersion!);
+    }
+
+    /// <summary>
+    ///     Check whether a quest that opened once another quest was accepted stays on offer after that other quest is done
+    /// </summary>
+    /// <param name="profile">Player profile</param>
+    /// <param name="questId">Quest that may already be open</param>
+    /// <param name="condition">Start condition on the other quest</param>
+    /// <param name="prerequisiteQuest">State of the other quest</param>
+    /// <returns>True when the quest stays on offer</returns>
+    protected static bool StaysOpenAfterPrerequisite(
+        PmcData profile,
+        MongoId questId,
+        QuestCondition condition,
+        QuestStatus prerequisiteQuest
+    )
+    {
+        return prerequisiteQuest.Status is QuestStatusEnum.AvailableForFinish or QuestStatusEnum.Success
+            && condition.Status!.Contains(QuestStatusEnum.Started)
+            && profile.Quests!.Exists(quest => quest.QId == questId && quest.Status == QuestStatusEnum.AvailableForStart);
     }
 
     /// <summary>
@@ -1280,6 +1307,31 @@ public class QuestHelper(
         {
             questMessageHelper.SendQuestSuccessMessage(sessionId, pmcData, quest, questRewards);
         }
+    }
+
+    /// <summary>
+    ///     Store quests that open some time after the accepted quest as waiting in the profile
+    /// </summary>
+    /// <param name="pmcData">Player profile to update</param>
+    /// <param name="openedQuests">Quests the accepted quest opened</param>
+    /// <param name="acceptedQuestId">Quest just accepted</param>
+    /// <returns>States of the quests that now wait</returns>
+    public List<QuestStatus> StoreWaitingQuests(PmcData pmcData, List<Models.Eft.Common.Tables.Quest> openedQuests, MongoId acceptedQuestId)
+    {
+        List<Models.Eft.Common.Tables.Quest> newQuests = [];
+        foreach (var openedQuest in openedQuests)
+        {
+            if (!pmcData.Quests!.Exists(quest => quest.QId == openedQuest.Id))
+            {
+                // Opened quests only keep their level condition. The wait time is in the database
+                newQuests.Add(templateTable.Quests[openedQuest.Id]);
+            }
+        }
+
+        var storedQuests = pmcData.Quests!.Count;
+        AddTimeLockedQuestsToProfile(pmcData, newQuests, acceptedQuestId);
+
+        return pmcData.Quests[storedQuests..];
     }
 
     /// <summary>

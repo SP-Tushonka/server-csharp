@@ -191,6 +191,8 @@ public class QuestController(
         var newlyAccessibleQuests = questHelper.GetNewlyAccessibleQuestsWhenStartingQuest(acceptedQuest.QuestId, sessionID);
         if (newlyAccessibleQuests.Count > 0)
         {
+            var waitingQuests = questHelper.StoreWaitingQuests(pmcData, newlyAccessibleQuests, acceptedQuest.QuestId);
+            newlyAccessibleQuests.RemoveAll(quest => waitingQuests.Exists(waiting => waiting.QId == quest.Id));
             acceptQuestResponse.ProfileChanges[sessionID].Quests.AddRange(newlyAccessibleQuests);
         }
 

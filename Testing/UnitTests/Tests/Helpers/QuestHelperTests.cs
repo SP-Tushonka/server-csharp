@@ -300,6 +300,62 @@ public class QuestHelperTests
         return pmc;
     }
 
+    [Test]
+    public void AcceptQuest_QuestWithATimerOnTheAcceptedOne_StartsOnTheFirstAccept()
+    {
+        var sessionId = AddProfileFulfillingGoodTimes(GameEditions.STANDARD);
+        var pmc = _saveServer.GetProfile(sessionId).CharacterData!.PmcData!;
+        pmc.Bonuses = [];
+        var controller = DI.GetInstance().GetService<QuestController>();
+
+        var opened = controller
+            .AcceptQuest(pmc, new AcceptQuestRequestData { QuestId = QuestTpl.A_HELPING_HAND }, sessionId)
+            .ProfileChanges[sessionId]
+            .Quests!.Select(quest => quest.Id)
+            .ToList();
+        var waiting = pmc.Quests!.Single(quest => quest.QId == QuestTpl.SHIPPING_DELAY_PART_2).Status;
+        controller.AcceptQuest(pmc, new AcceptQuestRequestData { QuestId = QuestTpl.SHIPPING_DELAY_PART_2 }, sessionId);
+
+        Assert.That(opened, Does.Not.Contain(QuestTpl.SHIPPING_DELAY_PART_2));
+        Assert.That(waiting, Is.EqualTo(QuestStatusEnum.AvailableAfter));
+        Assert.That(pmc.Quests!.Single(quest => quest.QId == QuestTpl.SHIPPING_DELAY_PART_2).Status, Is.EqualTo(QuestStatusEnum.Started));
+    }
+
+    [Test]
+    public void GetClientQuests_QuestItOpenedWithIsDone_KeepsAnOpenQuestOnOffer([Values] bool alreadyOpen)
+    {
+        var sessionId = AddProfileFulfillingGoodTimes(GameEditions.STANDARD);
+        var pmc = _saveServer.GetProfile(sessionId).CharacterData!.PmcData!;
+        pmc.TradersInfo![Traders.BTR] = new TraderInfo
+        {
+            LoyaltyLevel = 1,
+            Standing = 0,
+            Unlocked = true,
+        };
+        AddQuest(QuestTpl.A_HELPING_HAND, QuestStatusEnum.Success);
+        if (alreadyOpen)
+        {
+            AddQuest(QuestTpl.SHIPPING_DELAY_PART_2, QuestStatusEnum.AvailableForStart);
+        }
+
+        var quests = _questHelper.GetClientQuests(sessionId);
+
+        Assert.That(quests.Any(quest => quest.Id == QuestTpl.SHIPPING_DELAY_PART_2), Is.EqualTo(alreadyOpen));
+
+        void AddQuest(MongoId questId, QuestStatusEnum status)
+        {
+            pmc.Quests!.Add(
+                new QuestStatus
+                {
+                    QId = questId,
+                    StartTime = 0,
+                    Status = status,
+                    StatusTimers = new Dictionary<QuestStatusEnum, double> { { status, 0 } },
+                }
+            );
+        }
+    }
+
     private MongoId AddProfileFulfillingGoodTimes(string gameVersion)
     {
         var sessionId = new MongoId();

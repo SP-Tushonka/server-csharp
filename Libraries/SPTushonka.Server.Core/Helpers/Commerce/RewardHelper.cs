@@ -371,8 +371,11 @@ public class RewardHelper(
         {
             rewardItem.AddUpd();
 
-            // Reward items are granted Found in Raid status
-            itemHelper.SetFoundInRaid(rewardItem);
+            // Custom quests often leave the flag out, their rewards stay found in raid
+            if (reward.FindInRaid != false)
+            {
+                itemHelper.SetFoundInRaid(rewardItem);
+            }
 
             // Is root item, fix stacks
             if (rewardItem.Id == reward.Target!)

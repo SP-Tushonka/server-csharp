@@ -135,7 +135,8 @@ public class GameController(
         {
             profileFixerService.AddMissingHideoutBonusesToProfile(pmcProfile, hideoutTable.Areas);
             hideoutHelper.SetHideoutImprovementsToCompleted(pmcProfile);
-            pmcProfile.UnlockHideoutWallInProfile();
+            hideoutHelper.StartHideoutWall(pmcProfile);
+            hideoutHelper.FinishAutoUpgrades(pmcProfile);
 
             // Handle if player has been inactive for a long time, catch up on hideout update before the user goes to his hideout
             if (!profileActivityService.ActiveWithinLastMinutes(sessionId, hideoutConfig.UpdateProfileHideoutWhenActiveWithinMinutes))

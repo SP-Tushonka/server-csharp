@@ -45,6 +45,46 @@ public class ProfileHelperTests
         Assert.AreEqual(expectedAdjustedProgress, result, 0.001);
     }
 
+    [TestCase(SkillTypes.Intellect)]
+    [TestCase(SkillTypes.Attention)]
+    public void AddSkillPointsToPlayer_QuestReward_RaisesCharismaByAFifth(SkillTypes rewarded)
+    {
+        var pmc = CreatePmcWithSkills(1000);
+
+        _sut.AddSkillPointsToPlayer(pmc, rewarded, 400, useSkillProgressRateMultiplier: false, adjustSkillExpForLowLevels: false);
+
+        Assert.That(GetProgress(pmc, rewarded), Is.EqualTo(1400));
+        Assert.That(GetProgress(pmc, SkillTypes.Charisma), Is.EqualTo(1080));
+    }
+
+    [Test]
+    public void AddSkillPointsToPlayer_Craft_RaisesIntellectAndThenCharisma()
+    {
+        var pmc = CreatePmcWithSkills(1000);
+        var rate = DI.GetInstance().GetService<GlobalTable>().Configuration.SkillsSettings.SkillProgressRate;
+        var crafting = 13 * rate;
+        var intellect = crafting * 0.066 * rate;
+        var charisma = intellect * 0.2 * rate;
+
+        _sut.AddSkillPointsToPlayer(pmc, SkillTypes.Crafting, 13, useSkillProgressRateMultiplier: true);
+
+        Assert.That(GetProgress(pmc, SkillTypes.Crafting), Is.EqualTo(1000 + crafting).Within(0.001));
+        Assert.That(GetProgress(pmc, SkillTypes.Intellect), Is.EqualTo(1000 + intellect).Within(0.001));
+        Assert.That(GetProgress(pmc, SkillTypes.Charisma), Is.EqualTo(1000 + charisma).Within(0.001));
+    }
+
+    private static PmcData CreatePmcWithSkills(double progress)
+    {
+        SkillTypes[] skills = [SkillTypes.Crafting, SkillTypes.Intellect, SkillTypes.Attention, SkillTypes.Charisma];
+
+        return new PmcData { Skills = new Skills { Common = [.. skills.Select(id => new CommonSkill { Id = id, Progress = progress })] } };
+    }
+
+    private static double GetProgress(PmcData pmc, SkillTypes skill)
+    {
+        return pmc.Skills!.Common!.Single(common => common.Id == skill).Progress;
+    }
+
     [Test]
     public void AddHideoutCustomisationUnlock_LowerSuit_StoresSuiteType()
     {
