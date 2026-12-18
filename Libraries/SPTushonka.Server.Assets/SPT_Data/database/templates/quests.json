@@ -499160,6 +499160,1782 @@
     ],
     "tierAccessory": 0
   },
+  "6a764462e432ba0a190a7fe9": {
+    "_id": "6a764462e432ba0a190a7fe9",
+    "canShowNotificationsInGame": true,
+    "conditions": {
+      "AvailableForFinish": [
+        {
+          "id": "6a7644d7cd5859d2bae67b94",
+          "index": 0,
+          "dynamicLocale": false,
+          "globalQuestCounterId": "",
+          "visibilityConditions": [],
+          "parentId": "",
+          "target": [
+            "5991b51486f77447b112d44f"
+          ],
+          "value": 1,
+          "plantTime": 15,
+          "conditionType": "PlaceBeacon",
+          "props": {
+            "index": 0,
+            "dynamicLocale": false,
+            "visibilityConditions": [],
+            "globalQuestCounterId": "",
+            "parentId": ""
+          },
+          "zoneIds": [
+            "lighthouse_ms_cache_01"
+          ]
+        },
+        {
+          "id": "6a7644e7e4bd2d87892d3cfb",
+          "index": 1,
+          "dynamicLocale": false,
+          "globalQuestCounterId": "",
+          "visibilityConditions": [],
+          "parentId": "",
+          "target": [
+            "5991b51486f77447b112d44f"
+          ],
+          "value": 1,
+          "plantTime": 15,
+          "conditionType": "PlaceBeacon",
+          "props": {
+            "index": 1,
+            "dynamicLocale": false,
+            "visibilityConditions": [],
+            "globalQuestCounterId": "",
+            "parentId": ""
+          },
+          "zoneIds": [
+            "lighthouse_ms_cache_02"
+          ]
+        },
+        {
+          "id": "6a7644f49281c8eb4d773659",
+          "index": 2,
+          "dynamicLocale": false,
+          "globalQuestCounterId": "",
+          "visibilityConditions": [],
+          "parentId": "",
+          "target": [
+            "5991b51486f77447b112d44f"
+          ],
+          "value": 1,
+          "plantTime": 15,
+          "conditionType": "PlaceBeacon",
+          "props": {
+            "index": 2,
+            "dynamicLocale": false,
+            "visibilityConditions": [],
+            "globalQuestCounterId": "",
+            "parentId": ""
+          },
+          "zoneIds": [
+            "lighthouse_ms_cache_03"
+          ]
+        }
+      ],
+      "AvailableForStart": [
+        {
+          "id": "6a763a6ec5d3fa8d6cef45cc",
+          "index": 0,
+          "dynamicLocale": false,
+          "globalQuestCounterId": "",
+          "visibilityConditions": [],
+          "parentId": "",
+          "target": "6a763f35ce9a947b4d0918b6",
+          "status": [
+            4
+          ],
+          "availableAfter": 0,
+          "dispersion": 0,
+          "conditionType": "Quest",
+          "props": {
+            "index": 0,
+            "dynamicLocale": false,
+            "visibilityConditions": [],
+            "globalQuestCounterId": "",
+            "parentId": ""
+          },
+          "isFinisher": false
+        }
+      ],
+      "Fail": [],
+      "AutoStart": []
+    },
+    "description": "6a764462e432ba0a190a7fe9 description",
+    "failMessageText": "6a764462e432ba0a190a7fe9 failMessageText",
+    "name": "6a764462e432ba0a190a7fe9 name",
+    "note": "6a764462e432ba0a190a7fe9 note",
+    "traderId": "5935c25fb3acc3127c3d8cd9",
+    "location": "5704e4dad2720bb55b8b4567",
+    "image": "/files/quest/icon/6a8ee7c8e56fccb59401785c.png",
+    "type": "Exploration",
+    "isStoryQuest": false,
+    "isKey": false,
+    "restartable": false,
+    "instantComplete": false,
+    "secretQuest": false,
+    "startedMessageText": "6a764462e432ba0a190a7fe9 startedMessageText",
+    "successMessageText": "6a764462e432ba0a190a7fe9 successMessageText",
+    "acceptPlayerMessage": "6a764462e432ba0a190a7fe9 acceptPlayerMessage",
+    "acceptanceAndFinishingSource": "eft",
+    "declinePlayerMessage": "6a764462e432ba0a190a7fe9 declinePlayerMessage",
+    "completePlayerMessage": "6a764462e432ba0a190a7fe9 completePlayerMessage",
+    "rewards": {
+      "Started": [],
+      "Success": [
+        {
+          "value": 20000,
+          "id": "6a91422cd7fad4b8402baa3c",
+          "type": "Experience",
+          "unknown": false,
+          "gameMode": [
+            "regular",
+            "pve",
+            "pvp-season"
+          ],
+          "availableInGameEditions": [],
+          "illustrationConfig": {
+            "image": "",
+            "bigImage": "",
+            "isBigImage": false
+          },
+          "isHidden": false,
+          "isImportant": false
+        },
+        {
+          "value": 2000,
+          "id": "6a914239e3fdc0106cec4fcd",
+          "type": "Item",
+          "target": "9787ee688c9bb6a705980729",
+          "items": [
+            {
+              "_id": "9787ee688c9bb6a705980729",
+              "_tpl": "5696686a4bdc2da3298b456a",
+              "upd": {
+                "StackObjectsCount": 2000
+              }
+            }
+          ],
+          "isEncoded": false,
+          "unknown": false,
+          "findInRaid": false,
+          "gameMode": [
+            "regular",
+            "pve",
+            "pvp-season"
+          ],
+          "availableInGameEditions": [],
+          "illustrationConfig": {
+            "image": "",
+            "bigImage": "",
+            "isBigImage": false
+          },
+          "isHidden": false,
+          "isImportant": false,
+          "isDeliverByMail": true
+        },
+        {
+          "value": 1,
+          "id": "6a9142441fe156dfd76bfc67",
+          "type": "Item",
+          "target": "3854ba21d61592d0eaddca6b",
+          "items": [
+            {
+              "_id": "3854ba21d61592d0eaddca6b",
+              "_tpl": "65290f395ae2ae97b80fdf2d",
+              "upd": {
+                "StackObjectsCount": 1,
+                "Repairable": {
+                  "Durability": 100,
+                  "MaxDurability": 100
+                },
+                "FireMode": {
+                  "FireMode": "single"
+                }
+              }
+            },
+            {
+              "_id": "bc7edd5093276cbe5d83e887",
+              "_tpl": "652911675ae2ae97b80fdf3c",
+              "parentId": "3854ba21d61592d0eaddca6b",
+              "slotId": "mod_pistol_grip"
+            },
+            {
+              "_id": "addbfd65d9df54411e9894dd",
+              "_tpl": "65293c38fc460e50a509cb25",
+              "parentId": "3854ba21d61592d0eaddca6b",
+              "slotId": "mod_magazine"
+            },
+            {
+              "_id": "10bb1329de6e8ab246e2006e",
+              "_tpl": "6529119424cbe3c74a05e5bb",
+              "parentId": "3854ba21d61592d0eaddca6b",
+              "slotId": "mod_reciever"
+            },
+            {
+              "_id": "3a2f85f620cf47da1bff98bc",
+              "_tpl": "6567e751a715f85433025998",
+              "parentId": "10bb1329de6e8ab246e2006e",
+              "slotId": "mod_scope"
+            },
+            {
+              "_id": "c354e6d7dee54b30462138eb",
+              "_tpl": "6567e7681265c8a131069b0f",
+              "parentId": "3a2f85f620cf47da1bff98bc",
+              "slotId": "mod_scope"
+            },
+            {
+              "_id": "f8fb6c9401054f58cec79c14",
+              "_tpl": "652910565ae2ae97b80fdf35",
+              "parentId": "10bb1329de6e8ab246e2006e",
+              "slotId": "mod_barrel"
+            },
+            {
+              "_id": "5a806298cf49fc8cfb00bdf9",
+              "_tpl": "6529113b5ae2ae97b80fdf39",
+              "parentId": "f8fb6c9401054f58cec79c14",
+              "slotId": "mod_muzzle"
+            },
+            {
+              "_id": "a81623234b0a4f4faa8d1bfe",
+              "_tpl": "652911e650dc782999054b9d",
+              "parentId": "5a806298cf49fc8cfb00bdf9",
+              "slotId": "mod_muzzle"
+            },
+            {
+              "_id": "e8d5051600431aeffb1b085a",
+              "_tpl": "652910bc24cbe3c74a05e5b9",
+              "parentId": "f8fb6c9401054f58cec79c14",
+              "slotId": "mod_gas_block"
+            },
+            {
+              "_id": "ab480f6244211c4a72817c2c",
+              "_tpl": "652910ef50dc782999054b97",
+              "parentId": "10bb1329de6e8ab246e2006e",
+              "slotId": "mod_handguard"
+            },
+            {
+              "_id": "ac148008ce7f57732f569adb",
+              "_tpl": "6529348224cbe3c74a05e5c4",
+              "parentId": "3854ba21d61592d0eaddca6b",
+              "slotId": "mod_stock_000"
+            },
+            {
+              "_id": "0795b8f4f737d3b9cb3e7a62",
+              "_tpl": "6529366450dc782999054ba0",
+              "parentId": "ac148008ce7f57732f569adb",
+              "slotId": "mod_stock"
+            },
+            {
+              "_id": "bd00b5213d78c97d605dc7f8",
+              "_tpl": "6529370c405a5f51dd023db8",
+              "parentId": "0795b8f4f737d3b9cb3e7a62",
+              "slotId": "mod_stock_000"
+            },
+            {
+              "_id": "7171190a82e851cc3d38bd08",
+              "_tpl": "6529109524cbe3c74a05e5b7",
+              "parentId": "3854ba21d61592d0eaddca6b",
+              "slotId": "mod_charge"
+            }
+          ],
+          "isEncoded": false,
+          "unknown": false,
+          "findInRaid": true,
+          "gameMode": [
+            "regular",
+            "pve",
+            "pvp-season"
+          ],
+          "availableInGameEditions": [],
+          "illustrationConfig": {
+            "image": "",
+            "bigImage": "",
+            "isBigImage": false
+          },
+          "isHidden": false,
+          "isImportant": false,
+          "isDeliverByMail": true
+        },
+        {
+          "value": 3,
+          "id": "6a914254fdf22a5cdc39ad7e",
+          "type": "Item",
+          "target": "8f1a19552c02028a548f0bb6",
+          "items": [
+            {
+              "_id": "91843f1cce8313f9d18a26cb",
+              "_tpl": "65293c38fc460e50a509cb25",
+              "upd": {
+                "StackObjectsCount": 1,
+                "SpawnedInSession": true
+              }
+            },
+            {
+              "_id": "57c7ce208d93675411a3011e",
+              "_tpl": "65293c38fc460e50a509cb25",
+              "upd": {
+                "StackObjectsCount": 1,
+                "SpawnedInSession": true
+              }
+            },
+            {
+              "_id": "8f1a19552c02028a548f0bb6",
+              "_tpl": "65293c38fc460e50a509cb25",
+              "upd": {
+                "StackObjectsCount": 1,
+                "SpawnedInSession": true
+              }
+            }
+          ],
+          "isEncoded": false,
+          "unknown": false,
+          "findInRaid": true,
+          "gameMode": [
+            "regular",
+            "pve",
+            "pvp-season"
+          ],
+          "availableInGameEditions": [],
+          "illustrationConfig": {
+            "image": "",
+            "bigImage": "",
+            "isBigImage": false
+          },
+          "isHidden": false,
+          "isImportant": false,
+          "isDeliverByMail": true
+        },
+        {
+          "value": 3,
+          "id": "6a9142642d455434d567fbec",
+          "type": "Item",
+          "target": "3ad23f2672a954eae0d5f6e1",
+          "items": [
+            {
+              "_id": "ee074526ff69170b4bec4f21",
+              "_tpl": "67600a42b32eb5d23e0eb459",
+              "upd": {
+                "StackObjectsCount": 1,
+                "SpawnedInSession": true
+              }
+            },
+            {
+              "_id": "6d0176b2cd903419209b8730",
+              "_tpl": "6529302b8c26af6326029fb7",
+              "parentId": "ee074526ff69170b4bec4f21",
+              "slotId": "cartridges",
+              "upd": {
+                "StackObjectsCount": 20
+              }
+            },
+            {
+              "_id": "28cd468ee7e3498d11fe9ead",
+              "_tpl": "67600a42b32eb5d23e0eb459",
+              "upd": {
+                "StackObjectsCount": 1,
+                "SpawnedInSession": true
+              }
+            },
+            {
+              "_id": "e69a3723ced226659c734f70",
+              "_tpl": "6529302b8c26af6326029fb7",
+              "parentId": "28cd468ee7e3498d11fe9ead",
+              "slotId": "cartridges",
+              "upd": {
+                "StackObjectsCount": 20
+              }
+            },
+            {
+              "_id": "3ad23f2672a954eae0d5f6e1",
+              "_tpl": "67600a42b32eb5d23e0eb459",
+              "upd": {
+                "StackObjectsCount": 1,
+                "SpawnedInSession": true
+              }
+            },
+            {
+              "_id": "a04fec96c8c9f86b55981a4f",
+              "_tpl": "6529302b8c26af6326029fb7",
+              "parentId": "3ad23f2672a954eae0d5f6e1",
+              "slotId": "cartridges",
+              "upd": {
+                "StackObjectsCount": 20
+              }
+            }
+          ],
+          "isEncoded": false,
+          "unknown": false,
+          "findInRaid": true,
+          "gameMode": [
+            "regular",
+            "pve",
+            "pvp-season"
+          ],
+          "availableInGameEditions": [],
+          "illustrationConfig": {
+            "image": "",
+            "bigImage": "",
+            "isBigImage": false
+          },
+          "isHidden": false,
+          "isImportant": false,
+          "isDeliverByMail": true
+        }
+      ],
+      "Fail": []
+    },
+    "status": 0,
+    "changeQuestMessageText": "6a764462e432ba0a190a7fe9 changeQuestMessageText",
+    "side": "Pmc",
+    "progressSource": "eft",
+    "rankingModes": [],
+    "gameModes": [],
+    "arenaLocations": [],
+    "icon": "",
+    "inBufferZoneOnly": false,
+    "localization": {
+      "ch": {
+        "6a764462e432ba0a190a7fe9 name": "顺利搬迁",
+        "6a764462e432ba0a190a7fe9 description": "你好，雇佣兵。灯塔附近最近发生的事情你应该已经听说了。那些前 USEC 逃兵们被迫放弃了他们原来占据的地盘，转移到高处的度假村一带。就我掌握的情况来看，他们撤离得相当匆忙。\n\n不过考虑到游荡者盘踞在污水处理厂已经有相当长的时间了，因此不可能在短短几天内就把所有物资全部转移到别墅区。这就意味着，他们势必要在污水处理厂与度假村之间设立一些藏匿点，用来存放他们带不走的东西。\n\n如果你能找到这些物资藏匿点，并且帮我们用信标标记出来，无疑会对维和部队在本地的行动起到极大的帮助。",
+        "6a764462e432ba0a190a7fe9 failMessageText": "",
+        "6a764462e432ba0a190a7fe9 successMessageText": "干得漂亮！现在我们就能赶在游荡者回到这些藏匿点之前，咳咳……让这些高价值物资和电子设备派上另外的用场了。",
+        "6a764462e432ba0a190a7fe9 whileAvailableMessageText": "",
+        "6a7644d7cd5859d2bae67b94": "在灯塔废弃村庄内找到第一个游荡者物资藏匿点，并使用 MS2000 指示器标记",
+        "6a7644e7e4bd2d87892d3cfb": "在灯塔废弃村庄内找到第二个游荡者物资藏匿点，并使用 MS2000 指示器标记",
+        "6a7644f49281c8eb4d773659": "在灯塔海边洞穴内找到游荡者物资藏匿点，并使用 MS2000 指示器标记",
+        "6a764462e432ba0a190a7fe9 acceptPlayerMessage": "",
+        "6a764462e432ba0a190a7fe9 declinePlayerMessage": "",
+        "6a764462e432ba0a190a7fe9 completePlayerMessage": ""
+      },
+      "cz": {
+        "6a764462e432ba0a190a7fe9 name": "Ease the Move",
+        "6a764462e432ba0a190a7fe9 description": "Good day. You're certainly aware of what's happening around the lighthouse. The ex-USEC personnel had to abandon their old positions higher up in the mountains. According to my information, they left in quite a hurry.\n\nBut they were stationed there for too long to move all their supplies to the chalets within a couple of days. This means there should be stashes somewhere between the treatment plant and the chalets, where the Rogues hid cargo they didn't have time to move to the chalets.\n\nIf you can help us locate these stashes and mark them with beacons, you will be of great assistance to our mission.",
+        "6a764462e432ba0a190a7fe9 failMessageText": "",
+        "6a764462e432ba0a190a7fe9 successMessageText": "Well done! Now we'll be able to, ahem, evacuate quite a lot of valuable materials and electronics before the Rogues return to these stashes.",
+        "6a764462e432ba0a190a7fe9 whileAvailableMessageText": "",
+        "6a7644d7cd5859d2bae67b94": "Locate and mark the first Rogue stash at the abandoned island village with an MS2000 Marker on Lighthouse",
+        "6a7644e7e4bd2d87892d3cfb": "Locate and mark the second Rogue stash at the abandoned island village with an MS2000 Marker on Lighthouse",
+        "6a7644f49281c8eb4d773659": "Locate and mark the Rogue stash at the grotto with an MS2000 Marker on Lighthouse",
+        "6a764462e432ba0a190a7fe9 acceptPlayerMessage": "",
+        "6a764462e432ba0a190a7fe9 declinePlayerMessage": "",
+        "6a764462e432ba0a190a7fe9 completePlayerMessage": ""
+      },
+      "en": {
+        "6a764462e432ba0a190a7fe9 name": "Ease the Move",
+        "6a764462e432ba0a190a7fe9 description": "Good day. You're certainly aware of what's happening around the lighthouse. The ex-USEC personnel had to abandon their old positions higher up in the mountains. According to my information, they left in quite a hurry.\n\nBut they were stationed there for too long to move all their supplies to the chalets within a couple of days. This means there should be stashes somewhere between the treatment plant and the chalets, where the Rogues hid cargo they didn't have time to move to the chalets.\n\nIf you can help us locate these stashes and mark them with beacons, you will be of great assistance to our mission.",
+        "6a764462e432ba0a190a7fe9 failMessageText": "",
+        "6a764462e432ba0a190a7fe9 successMessageText": "Well done! Now we'll be able to, ahem, evacuate quite a lot of valuable materials and electronics before the Rogues return to these stashes.",
+        "6a764462e432ba0a190a7fe9 whileAvailableMessageText": "",
+        "6a7644d7cd5859d2bae67b94": "Locate and mark the first Rogue stash at the abandoned island village with an MS2000 Marker on Lighthouse",
+        "6a7644e7e4bd2d87892d3cfb": "Locate and mark the second Rogue stash at the abandoned island village with an MS2000 Marker on Lighthouse",
+        "6a7644f49281c8eb4d773659": "Locate and mark the Rogue stash at the grotto with an MS2000 Marker on Lighthouse",
+        "6a764462e432ba0a190a7fe9 acceptPlayerMessage": "",
+        "6a764462e432ba0a190a7fe9 declinePlayerMessage": "",
+        "6a764462e432ba0a190a7fe9 completePlayerMessage": ""
+      },
+      "fr": {
+        "6a764462e432ba0a190a7fe9 name": "Ease the Move",
+        "6a764462e432ba0a190a7fe9 description": "Good day. You're certainly aware of what's happening around the lighthouse. The ex-USEC personnel had to abandon their old positions higher up in the mountains. According to my information, they left in quite a hurry.\n\nBut they were stationed there for too long to move all their supplies to the chalets within a couple of days. This means there should be stashes somewhere between the treatment plant and the chalets, where the Rogues hid cargo they didn't have time to move to the chalets.\n\nIf you can help us locate these stashes and mark them with beacons, you will be of great assistance to our mission.",
+        "6a764462e432ba0a190a7fe9 failMessageText": "",
+        "6a764462e432ba0a190a7fe9 successMessageText": "Well done! Now we'll be able to, ahem, evacuate quite a lot of valuable materials and electronics before the Rogues return to these stashes.",
+        "6a764462e432ba0a190a7fe9 whileAvailableMessageText": "",
+        "6a7644d7cd5859d2bae67b94": "Locate and mark the first Rogue stash at the abandoned island village with an MS2000 Marker on Lighthouse",
+        "6a7644e7e4bd2d87892d3cfb": "Locate and mark the second Rogue stash at the abandoned island village with an MS2000 Marker on Lighthouse",
+        "6a7644f49281c8eb4d773659": "Locate and mark the Rogue stash at the grotto with an MS2000 Marker on Lighthouse",
+        "6a764462e432ba0a190a7fe9 acceptPlayerMessage": "",
+        "6a764462e432ba0a190a7fe9 declinePlayerMessage": "",
+        "6a764462e432ba0a190a7fe9 completePlayerMessage": ""
+      },
+      "ge": {
+        "6a764462e432ba0a190a7fe9 name": "Ease the Move",
+        "6a764462e432ba0a190a7fe9 description": "Good day. You're certainly aware of what's happening around the lighthouse. The ex-USEC personnel had to abandon their old positions higher up in the mountains. According to my information, they left in quite a hurry.\n\nBut they were stationed there for too long to move all their supplies to the chalets within a couple of days. This means there should be stashes somewhere between the treatment plant and the chalets, where the Rogues hid cargo they didn't have time to move to the chalets.\n\nIf you can help us locate these stashes and mark them with beacons, you will be of great assistance to our mission.",
+        "6a764462e432ba0a190a7fe9 failMessageText": "",
+        "6a764462e432ba0a190a7fe9 successMessageText": "Well done! Now we'll be able to, ahem, evacuate quite a lot of valuable materials and electronics before the Rogues return to these stashes.",
+        "6a764462e432ba0a190a7fe9 whileAvailableMessageText": "",
+        "6a7644d7cd5859d2bae67b94": "Locate and mark the first Rogue stash at the abandoned island village with an MS2000 Marker on Lighthouse",
+        "6a7644e7e4bd2d87892d3cfb": "Locate and mark the second Rogue stash at the abandoned island village with an MS2000 Marker on Lighthouse",
+        "6a7644f49281c8eb4d773659": "Locate and mark the Rogue stash at the grotto with an MS2000 Marker on Lighthouse",
+        "6a764462e432ba0a190a7fe9 acceptPlayerMessage": "",
+        "6a764462e432ba0a190a7fe9 declinePlayerMessage": "",
+        "6a764462e432ba0a190a7fe9 completePlayerMessage": ""
+      },
+      "hu": {
+        "6a764462e432ba0a190a7fe9 name": "Ease the Move",
+        "6a764462e432ba0a190a7fe9 description": "Good day. You're certainly aware of what's happening around the lighthouse. The ex-USEC personnel had to abandon their old positions higher up in the mountains. According to my information, they left in quite a hurry.\n\nBut they were stationed there for too long to move all their supplies to the chalets within a couple of days. This means there should be stashes somewhere between the treatment plant and the chalets, where the Rogues hid cargo they didn't have time to move to the chalets.\n\nIf you can help us locate these stashes and mark them with beacons, you will be of great assistance to our mission.",
+        "6a764462e432ba0a190a7fe9 failMessageText": "",
+        "6a764462e432ba0a190a7fe9 successMessageText": "Well done! Now we'll be able to, ahem, evacuate quite a lot of valuable materials and electronics before the Rogues return to these stashes.",
+        "6a764462e432ba0a190a7fe9 whileAvailableMessageText": "",
+        "6a7644d7cd5859d2bae67b94": "Locate and mark the first Rogue stash at the abandoned island village with an MS2000 Marker on Lighthouse",
+        "6a7644e7e4bd2d87892d3cfb": "Locate and mark the second Rogue stash at the abandoned island village with an MS2000 Marker on Lighthouse",
+        "6a7644f49281c8eb4d773659": "Locate and mark the Rogue stash at the grotto with an MS2000 Marker on Lighthouse",
+        "6a764462e432ba0a190a7fe9 acceptPlayerMessage": "",
+        "6a764462e432ba0a190a7fe9 declinePlayerMessage": "",
+        "6a764462e432ba0a190a7fe9 completePlayerMessage": ""
+      },
+      "it": {
+        "6a764462e432ba0a190a7fe9 name": "Facilitare il trasferimento",
+        "6a764462e432ba0a190a7fe9 description": "Buongiorno. Sicuramente saprai cosa sta succedendo nei pressi del faro. Gli ex membri dell’USEC hanno dovuto abbandonare le loro vecchie postazioni più in alto sulle montagne. Secondo le mie informazioni, se ne sono andati piuttosto in fretta.\n\nMa sono rimasti di stanza lì troppo a lungo per poter trasferire tutte le loro provviste agli chalet nel giro di un paio di giorni. Ciò significa che dovrebbero esserci dei nascondigli da qualche parte tra l'impianto di trattamento e gli chalet, dove i Rogue hanno nascosto il carico che non hanno avuto il tempo di spostare negli chalet.\n\nSe potete aiutarci a localizzare questi nascondigli e a contrassegnarli con dei segnalatori, sarete di grande aiuto per la nostra missione.",
+        "6a764462e432ba0a190a7fe9 failMessageText": "",
+        "6a764462e432ba0a190a7fe9 successMessageText": "Ottimo lavoro! Ora potremo, ehm, evacuare una quantità considerevole di materiali preziosi e apparecchiature elettroniche prima che i Rogue tornino a questi nascondigli.",
+        "6a764462e432ba0a190a7fe9 whileAvailableMessageText": "",
+        "6a7644d7cd5859d2bae67b94": "Individua e segnala il primo nascondiglio dei Rogue nel villaggio abbandonato dell’isola con un marcatore MS2000 a Lighthouse",
+        "6a7644e7e4bd2d87892d3cfb": "Individua e segnala il secondo nascondiglio dei Rogue nel villaggio abbandonato dell’isola con un marcatore MS2000 a Lighthouse",
+        "6a7644f49281c8eb4d773659": "Individua e segnala il nascondiglio dei Rogue presso la grotta con un marcatore MS2000 a Lighthouse",
+        "6a764462e432ba0a190a7fe9 acceptPlayerMessage": "",
+        "6a764462e432ba0a190a7fe9 declinePlayerMessage": "",
+        "6a764462e432ba0a190a7fe9 completePlayerMessage": ""
+      },
+      "jp": {
+        "6a764462e432ba0a190a7fe9 name": "Ease the Move",
+        "6a764462e432ba0a190a7fe9 description": "Good day. You're certainly aware of what's happening around the lighthouse. The ex-USEC personnel had to abandon their old positions higher up in the mountains. According to my information, they left in quite a hurry.\n\nBut they were stationed there for too long to move all their supplies to the chalets within a couple of days. This means there should be stashes somewhere between the treatment plant and the chalets, where the Rogues hid cargo they didn't have time to move to the chalets.\n\nIf you can help us locate these stashes and mark them with beacons, you will be of great assistance to our mission.",
+        "6a764462e432ba0a190a7fe9 failMessageText": "",
+        "6a764462e432ba0a190a7fe9 successMessageText": "Well done! Now we'll be able to, ahem, evacuate quite a lot of valuable materials and electronics before the Rogues return to these stashes.",
+        "6a764462e432ba0a190a7fe9 whileAvailableMessageText": "",
+        "6a7644d7cd5859d2bae67b94": "Locate and mark the first Rogue stash at the abandoned island village with an MS2000 Marker on Lighthouse",
+        "6a7644e7e4bd2d87892d3cfb": "Locate and mark the second Rogue stash at the abandoned island village with an MS2000 Marker on Lighthouse",
+        "6a7644f49281c8eb4d773659": "Locate and mark the Rogue stash at the grotto with an MS2000 Marker on Lighthouse",
+        "6a764462e432ba0a190a7fe9 acceptPlayerMessage": "",
+        "6a764462e432ba0a190a7fe9 declinePlayerMessage": "",
+        "6a764462e432ba0a190a7fe9 completePlayerMessage": ""
+      },
+      "kr": {
+        "6a764462e432ba0a190a7fe9 name": "이송 보조",
+        "6a764462e432ba0a190a7fe9 description": "[이송 보조 (Ease the Move)]\n좋은 하루요. 등대 주변에서 무슨 일이 벌어지고 있는지는 알고 있으리라 믿소. 그 전직 USEC 대원들이 산 정상 부근의 옛 진지를 버리고 철수해야만 했소. 내 정보에 의하면, 그들은 꽤 급하게 자리를 떠난 것으로 파악되오.\n\n하지만 그곳에 오래 주둔한 만큼, 며칠 만에 모든 물자를 별장으로 옮기지는 못했을 것이오. 그 말인 즉, 하수 처리장과 별장 사이에 로그들이 미쳐 별장으로 옮기지 못하고 숨겨준 은닉처가 있다는 뜻이오.\n\n당신이 이 은닉처들의 위치를 알아내 비콘으로 표시해 준다면, 우리 임무에 매우 큰 도움이 될 것이오.",
+        "6a764462e432ba0a190a7fe9 failMessageText": "",
+        "6a764462e432ba0a190a7fe9 successMessageText": "[이송 보조 (Ease the Move), 성공]\n정말 잘 했소! 이제 로그들이 은닉처로 돌오기 전에, 흠흠, 상당한 양의 귀중품과 전자부품을 확보할 수 있게 됐소.",
+        "6a764462e432ba0a190a7fe9 whileAvailableMessageText": "",
+        "6a7644d7cd5859d2bae67b94": "등대(Lighthouse)에서 MS2000 마커로 버려진 섬 마을에 있는 첫 번째 로그 은닉처를 표시하기",
+        "6a7644e7e4bd2d87892d3cfb": "등대(Lighthouse)에서 MS2000 마커로 버려진 섬 마을에 있는 두 번째 로그 은닉처를 표시하기",
+        "6a7644f49281c8eb4d773659": "등대(Lighthouse)에서 MS2000 마커로 동굴에 있는 세 번째 로그 은닉처를 표시하기",
+        "6a764462e432ba0a190a7fe9 acceptPlayerMessage": "",
+        "6a764462e432ba0a190a7fe9 declinePlayerMessage": "",
+        "6a764462e432ba0a190a7fe9 completePlayerMessage": ""
+      },
+      "pl": {
+        "6a764462e432ba0a190a7fe9 name": "Ease the Move",
+        "6a764462e432ba0a190a7fe9 description": "Good day. You're certainly aware of what's happening around the lighthouse. The ex-USEC personnel had to abandon their old positions higher up in the mountains. According to my information, they left in quite a hurry.\n\nBut they were stationed there for too long to move all their supplies to the chalets within a couple of days. This means there should be stashes somewhere between the treatment plant and the chalets, where the Rogues hid cargo they didn't have time to move to the chalets.\n\nIf you can help us locate these stashes and mark them with beacons, you will be of great assistance to our mission.",
+        "6a764462e432ba0a190a7fe9 failMessageText": "",
+        "6a764462e432ba0a190a7fe9 successMessageText": "Well done! Now we'll be able to, ahem, evacuate quite a lot of valuable materials and electronics before the Rogues return to these stashes.",
+        "6a764462e432ba0a190a7fe9 whileAvailableMessageText": "",
+        "6a7644d7cd5859d2bae67b94": "Locate and mark the first Rogue stash at the abandoned island village with an MS2000 Marker on Lighthouse",
+        "6a7644e7e4bd2d87892d3cfb": "Locate and mark the second Rogue stash at the abandoned island village with an MS2000 Marker on Lighthouse",
+        "6a7644f49281c8eb4d773659": "Locate and mark the Rogue stash at the grotto with an MS2000 Marker on Lighthouse",
+        "6a764462e432ba0a190a7fe9 acceptPlayerMessage": "",
+        "6a764462e432ba0a190a7fe9 declinePlayerMessage": "",
+        "6a764462e432ba0a190a7fe9 completePlayerMessage": ""
+      },
+      "po": {
+        "6a764462e432ba0a190a7fe9 name": "Facilite a Mudança",
+        "6a764462e432ba0a190a7fe9 description": "Bom dia. Você com certeza sabe o que está acontecendo ao redor do farol. O antigo pessoal da USEC teve que abandonar as posições antigas mais no alto das montanhas. Segundo minhas informações, saíram com bastante pressa.\n\nMas ficaram estacionados lá por tempo demais pra conseguir mover todos os suprimentos para os chalés em poucos dias. Isso significa que devem existir esconderijos em algum lugar entre a estação de tratamento e os chalés, onde os Rogues esconderam carga que não tiveram tempo de levar para os chalés.\n\nSe você puder nos ajudar a localizar esses esconderijos e marcá-los com marcadores, você vai nos ajudar muito na nossa missão.",
+        "6a764462e432ba0a190a7fe9 failMessageText": "",
+        "6a764462e432ba0a190a7fe9 successMessageText": "Muito bem! Agora vamos conseguir, ahn, evacuar bastante material valioso e eletrônicos antes que os Rogues voltem pra esses esconderijos.",
+        "6a764462e432ba0a190a7fe9 whileAvailableMessageText": "",
+        "6a7644d7cd5859d2bae67b94": "Localize e marque o primeiro esconderijo dos Rogues na vila abandonada da ilha com um Marcador MS2000 em Lighthouse",
+        "6a7644e7e4bd2d87892d3cfb": "Localize e marque o segundo esconderijo dos Rogues na vila abandonada da ilha com um Marcador MS2000 em Lighthouse",
+        "6a7644f49281c8eb4d773659": "Localize e marque o esconderijo dos Rogues na gruta com um Marcador MS2000 em Lighthouse",
+        "6a764462e432ba0a190a7fe9 acceptPlayerMessage": "",
+        "6a764462e432ba0a190a7fe9 declinePlayerMessage": "",
+        "6a764462e432ba0a190a7fe9 completePlayerMessage": ""
+      },
+      "sk": {
+        "6a764462e432ba0a190a7fe9 name": "Ease the Move",
+        "6a764462e432ba0a190a7fe9 description": "Good day. You're certainly aware of what's happening around the lighthouse. The ex-USEC personnel had to abandon their old positions higher up in the mountains. According to my information, they left in quite a hurry.\n\nBut they were stationed there for too long to move all their supplies to the chalets within a couple of days. This means there should be stashes somewhere between the treatment plant and the chalets, where the Rogues hid cargo they didn't have time to move to the chalets.\n\nIf you can help us locate these stashes and mark them with beacons, you will be of great assistance to our mission.",
+        "6a764462e432ba0a190a7fe9 failMessageText": "",
+        "6a764462e432ba0a190a7fe9 successMessageText": "Well done! Now we'll be able to, ahem, evacuate quite a lot of valuable materials and electronics before the Rogues return to these stashes.",
+        "6a764462e432ba0a190a7fe9 whileAvailableMessageText": "",
+        "6a7644d7cd5859d2bae67b94": "Locate and mark the first Rogue stash at the abandoned island village with an MS2000 Marker on Lighthouse",
+        "6a7644e7e4bd2d87892d3cfb": "Locate and mark the second Rogue stash at the abandoned island village with an MS2000 Marker on Lighthouse",
+        "6a7644f49281c8eb4d773659": "Locate and mark the Rogue stash at the grotto with an MS2000 Marker on Lighthouse",
+        "6a764462e432ba0a190a7fe9 acceptPlayerMessage": "",
+        "6a764462e432ba0a190a7fe9 declinePlayerMessage": "",
+        "6a764462e432ba0a190a7fe9 completePlayerMessage": ""
+      },
+      "es": {
+        "6a764462e432ba0a190a7fe9 name": "Facilitando la Mudanza",
+        "6a764462e432ba0a190a7fe9 description": "Buenos días. Sin duda estará al tanto de lo que ocurre alrededor de Lighthouse. El personal ex-USEC tuvo que abandonar sus antiguas posiciones en lo alto de las montañas. Según mis informaciones, se marcharon a toda prisa.\n\nSin embargo, estuvieron apostados allí demasiado tiempo como para trasladar todos sus suministros a los chalés en cuestión de dos días. Esto significa que debe de haber escondites en algún lugar entre la planta de tratamiento y los chalés, donde los Rogues ocultaron la carga que no les dio tiempo a mover.\n\nSi puede ayudarnos a localizar estos escondites y marcarlos con balizas, prestará una gran ayuda a nuestra misión.",
+        "6a764462e432ba0a190a7fe9 failMessageText": "",
+        "6a764462e432ba0a190a7fe9 successMessageText": "¡Bien hecho! Ahora podremos, ejem, evacuar una gran cantidad de materiales valiosos y productos electrónicos antes de que los Rogues regresen a por esos escondites.",
+        "6a764462e432ba0a190a7fe9 whileAvailableMessageText": "",
+        "6a7644d7cd5859d2bae67b94": "Localiza y marca el primer alijo Rogue en el pueblo abandonado de la isla con un Marcador MS2000 en Lighthouse",
+        "6a7644e7e4bd2d87892d3cfb": "Localiza y marca el segundo alijo Rogue en el pueblo abandonado de la isla con un Marcador MS2000 en Lighthouse",
+        "6a7644f49281c8eb4d773659": "Localiza y marca el alijo Rogue en la Gruta con un Marcador MS2000 en Lighthouse",
+        "6a764462e432ba0a190a7fe9 acceptPlayerMessage": "",
+        "6a764462e432ba0a190a7fe9 declinePlayerMessage": "",
+        "6a764462e432ba0a190a7fe9 completePlayerMessage": ""
+      },
+      "es-mx": {
+        "6a764462e432ba0a190a7fe9 name": "Facilitando la Mudanza",
+        "6a764462e432ba0a190a7fe9 description": "Good day. You're certainly aware of what's happening around the lighthouse. The ex-USEC personnel had to abandon their old positions higher up in the mountains. According to my information, they left in quite a hurry.\n\nBut they were stationed there for too long to move all their supplies to the chalets within a couple of days. This means there should be stashes somewhere between the treatment plant and the chalets, where the Rogues hid cargo they didn't have time to move to the chalets.\n\nIf you can help us locate these stashes and mark them with beacons, you will be of great assistance to our mission.",
+        "6a764462e432ba0a190a7fe9 failMessageText": "",
+        "6a764462e432ba0a190a7fe9 successMessageText": "Well done! Now we'll be able to, ahem, evacuate quite a lot of valuable materials and electronics before the Rogues return to these stashes.",
+        "6a764462e432ba0a190a7fe9 whileAvailableMessageText": "",
+        "6a7644d7cd5859d2bae67b94": "Localiza y coloca un Marcador MS2000 en el primer alijo Rogue en la aldea abandonada de la isla de Faro",
+        "6a7644e7e4bd2d87892d3cfb": "Localiza y coloca un Marcador MS2000 en el segundo alijo Rogue en la aldea abandonada de la isla de Faro",
+        "6a7644f49281c8eb4d773659": "Localiza y coloca un Marcador MS2000 en el alijo Rogue en la Gruta de Faro",
+        "6a764462e432ba0a190a7fe9 acceptPlayerMessage": "",
+        "6a764462e432ba0a190a7fe9 declinePlayerMessage": "",
+        "6a764462e432ba0a190a7fe9 completePlayerMessage": ""
+      },
+      "tu": {
+        "6a764462e432ba0a190a7fe9 name": "Ease the Move",
+        "6a764462e432ba0a190a7fe9 description": "Good day. You're certainly aware of what's happening around the lighthouse. The ex-USEC personnel had to abandon their old positions higher up in the mountains. According to my information, they left in quite a hurry.\n\nBut they were stationed there for too long to move all their supplies to the chalets within a couple of days. This means there should be stashes somewhere between the treatment plant and the chalets, where the Rogues hid cargo they didn't have time to move to the chalets.\n\nIf you can help us locate these stashes and mark them with beacons, you will be of great assistance to our mission.",
+        "6a764462e432ba0a190a7fe9 failMessageText": "",
+        "6a764462e432ba0a190a7fe9 successMessageText": "Well done! Now we'll be able to, ahem, evacuate quite a lot of valuable materials and electronics before the Rogues return to these stashes.",
+        "6a764462e432ba0a190a7fe9 whileAvailableMessageText": "",
+        "6a7644d7cd5859d2bae67b94": "Locate and mark the first Rogue stash at the abandoned island village with an MS2000 Marker on Lighthouse",
+        "6a7644e7e4bd2d87892d3cfb": "Locate and mark the second Rogue stash at the abandoned island village with an MS2000 Marker on Lighthouse",
+        "6a7644f49281c8eb4d773659": "Locate and mark the Rogue stash at the grotto with an MS2000 Marker on Lighthouse",
+        "6a764462e432ba0a190a7fe9 acceptPlayerMessage": "",
+        "6a764462e432ba0a190a7fe9 declinePlayerMessage": "",
+        "6a764462e432ba0a190a7fe9 completePlayerMessage": ""
+      },
+      "ru": {
+        "6a764462e432ba0a190a7fe9 name": "Облегчить переезд",
+        "6a764462e432ba0a190a7fe9 description": "Гуд дей. Вы точно в курсе того, что сейчас происходит в районе маяка. Экс-юсекс пришлось уйти со старых позиций выше в горы. По моей информации они уходили очень быстро. \n\nНо они слишком долго находились на своём старом месте, чтобы за капл дейс перевезти все свои запасы в шале. Значит, где-то между очистными сооружениями и шале должны быть тайники, в которых роугс спрятали грузы, которые не успевали доставить до шале.\n\nЕсли вы поможете нам найти эти схроны и отметите их маячками, то очень поможете нашей миссии.",
+        "6a764462e432ba0a190a7fe9 failMessageText": "",
+        "6a764462e432ba0a190a7fe9 successMessageText": "Велл дан! Теперь мы сможем, кхм, эвакуировать немало ценных материалов и электроники до того, как роугс вернутся к этим тайникам.",
+        "6a764462e432ba0a190a7fe9 whileAvailableMessageText": "",
+        "6a7644d7cd5859d2bae67b94": "Найти и пометить маяком MS2000 первый схрон отступников в заброшенной деревне на острове",
+        "6a7644e7e4bd2d87892d3cfb": "Найти и пометить маяком MS2000 второй схрон отступников в заброшенной деревне на острове",
+        "6a7644f49281c8eb4d773659": "Найти и пометить маяком MS2000 схрон отступников в гроте\n",
+        "6a764462e432ba0a190a7fe9 acceptPlayerMessage": "",
+        "6a764462e432ba0a190a7fe9 declinePlayerMessage": "",
+        "6a764462e432ba0a190a7fe9 completePlayerMessage": ""
+      },
+      "ro": {
+        "6a764462e432ba0a190a7fe9 name": "Ease the Move",
+        "6a764462e432ba0a190a7fe9 description": "Good day. You're certainly aware of what's happening around the lighthouse. The ex-USEC personnel had to abandon their old positions higher up in the mountains. According to my information, they left in quite a hurry.\n\nBut they were stationed there for too long to move all their supplies to the chalets within a couple of days. This means there should be stashes somewhere between the treatment plant and the chalets, where the Rogues hid cargo they didn't have time to move to the chalets.\n\nIf you can help us locate these stashes and mark them with beacons, you will be of great assistance to our mission.",
+        "6a764462e432ba0a190a7fe9 failMessageText": "",
+        "6a764462e432ba0a190a7fe9 successMessageText": "Well done! Now we'll be able to, ahem, evacuate quite a lot of valuable materials and electronics before the Rogues return to these stashes.",
+        "6a764462e432ba0a190a7fe9 whileAvailableMessageText": "",
+        "6a7644d7cd5859d2bae67b94": "Locate and mark the first Rogue stash at the abandoned island village with an MS2000 Marker on Lighthouse",
+        "6a7644e7e4bd2d87892d3cfb": "Locate and mark the second Rogue stash at the abandoned island village with an MS2000 Marker on Lighthouse",
+        "6a7644f49281c8eb4d773659": "Locate and mark the Rogue stash at the grotto with an MS2000 Marker on Lighthouse",
+        "6a764462e432ba0a190a7fe9 acceptPlayerMessage": "",
+        "6a764462e432ba0a190a7fe9 declinePlayerMessage": "",
+        "6a764462e432ba0a190a7fe9 completePlayerMessage": ""
+      },
+      "vi": {
+        "6a764462e432ba0a190a7fe9 name": "Ease the Move",
+        "6a764462e432ba0a190a7fe9 description": "Good day. You're certainly aware of what's happening around the lighthouse. The ex-USEC personnel had to abandon their old positions higher up in the mountains. According to my information, they left in quite a hurry.\n\nBut they were stationed there for too long to move all their supplies to the chalets within a couple of days. This means there should be stashes somewhere between the treatment plant and the chalets, where the Rogues hid cargo they didn't have time to move to the chalets.\n\nIf you can help us locate these stashes and mark them with beacons, you will be of great assistance to our mission.",
+        "6a764462e432ba0a190a7fe9 failMessageText": "",
+        "6a764462e432ba0a190a7fe9 successMessageText": "Well done! Now we'll be able to, ahem, evacuate quite a lot of valuable materials and electronics before the Rogues return to these stashes.",
+        "6a764462e432ba0a190a7fe9 whileAvailableMessageText": "",
+        "6a7644d7cd5859d2bae67b94": "Locate and mark the first Rogue stash at the abandoned island village with an MS2000 Marker on Lighthouse",
+        "6a7644e7e4bd2d87892d3cfb": "Locate and mark the second Rogue stash at the abandoned island village with an MS2000 Marker on Lighthouse",
+        "6a7644f49281c8eb4d773659": "Locate and mark the Rogue stash at the grotto with an MS2000 Marker on Lighthouse",
+        "6a764462e432ba0a190a7fe9 acceptPlayerMessage": "",
+        "6a764462e432ba0a190a7fe9 declinePlayerMessage": "",
+        "6a764462e432ba0a190a7fe9 completePlayerMessage": ""
+      },
+      "in": {
+        "6a764462e432ba0a190a7fe9 name": "Ease the Move",
+        "6a764462e432ba0a190a7fe9 description": "Good day. You're certainly aware of what's happening around the lighthouse. The ex-USEC personnel had to abandon their old positions higher up in the mountains. According to my information, they left in quite a hurry.\n\nBut they were stationed there for too long to move all their supplies to the chalets within a couple of days. This means there should be stashes somewhere between the treatment plant and the chalets, where the Rogues hid cargo they didn't have time to move to the chalets.\n\nIf you can help us locate these stashes and mark them with beacons, you will be of great assistance to our mission.",
+        "6a764462e432ba0a190a7fe9 failMessageText": "",
+        "6a764462e432ba0a190a7fe9 successMessageText": "Well done! Now we'll be able to, ahem, evacuate quite a lot of valuable materials and electronics before the Rogues return to these stashes.",
+        "6a764462e432ba0a190a7fe9 whileAvailableMessageText": "",
+        "6a7644d7cd5859d2bae67b94": "Locate and mark the first Rogue stash at the abandoned island village with an MS2000 Marker on Lighthouse",
+        "6a7644e7e4bd2d87892d3cfb": "Locate and mark the second Rogue stash at the abandoned island village with an MS2000 Marker on Lighthouse",
+        "6a7644f49281c8eb4d773659": "Locate and mark the Rogue stash at the grotto with an MS2000 Marker on Lighthouse",
+        "6a764462e432ba0a190a7fe9 acceptPlayerMessage": "",
+        "6a764462e432ba0a190a7fe9 declinePlayerMessage": "",
+        "6a764462e432ba0a190a7fe9 completePlayerMessage": ""
+      },
+      "th": {
+        "6a764462e432ba0a190a7fe9 name": "Ease the Move",
+        "6a764462e432ba0a190a7fe9 description": "Good day. You're certainly aware of what's happening around the lighthouse. The ex-USEC personnel had to abandon their old positions higher up in the mountains. According to my information, they left in quite a hurry.\n\nBut they were stationed there for too long to move all their supplies to the chalets within a couple of days. This means there should be stashes somewhere between the treatment plant and the chalets, where the Rogues hid cargo they didn't have time to move to the chalets.\n\nIf you can help us locate these stashes and mark them with beacons, you will be of great assistance to our mission.",
+        "6a764462e432ba0a190a7fe9 failMessageText": "",
+        "6a764462e432ba0a190a7fe9 successMessageText": "Well done! Now we'll be able to, ahem, evacuate quite a lot of valuable materials and electronics before the Rogues return to these stashes.",
+        "6a764462e432ba0a190a7fe9 whileAvailableMessageText": "",
+        "6a7644d7cd5859d2bae67b94": "Locate and mark the first Rogue stash at the abandoned island village with an MS2000 Marker on Lighthouse",
+        "6a7644e7e4bd2d87892d3cfb": "Locate and mark the second Rogue stash at the abandoned island village with an MS2000 Marker on Lighthouse",
+        "6a7644f49281c8eb4d773659": "Locate and mark the Rogue stash at the grotto with an MS2000 Marker on Lighthouse",
+        "6a764462e432ba0a190a7fe9 acceptPlayerMessage": "",
+        "6a764462e432ba0a190a7fe9 declinePlayerMessage": "",
+        "6a764462e432ba0a190a7fe9 completePlayerMessage": ""
+      }
+    },
+    "notDisplayedQuest": false,
+    "notes": {
+      "Started": null,
+      "Success": null,
+      "Fail": null
+    },
+    "rewardsInfo": [
+      {
+        "value": 1,
+        "id": "6a91426fc57d3c6aa6122431",
+        "type": "Item",
+        "target": "5b230c935eadecbf02e67222",
+        "items": [
+          {
+            "_id": "5b230c935eadecbf02e67222",
+            "_tpl": "5d235bb686f77443f4331278",
+            "upd": {
+              "StackObjectsCount": 1,
+              "SpawnedInSession": true
+            }
+          }
+        ],
+        "isEncoded": false,
+        "unknown": false,
+        "findInRaid": true,
+        "gameMode": [
+          "regular",
+          "pve",
+          "pvp-season"
+        ],
+        "availableInGameEditions": [],
+        "illustrationConfig": {
+          "image": "",
+          "bigImage": "",
+          "isBigImage": false
+        },
+        "isHidden": false,
+        "isImportant": false,
+        "isDeliverByMail": true
+      },
+      {
+        "value": 2,
+        "id": "6a914279f1f303a372004404",
+        "type": "Item",
+        "target": "01f97f61fb7f3a178c80145e",
+        "items": [
+          {
+            "_id": "3dd15d48072445b3f6aa9c49",
+            "_tpl": "59faff1d86f7746c51718c9c",
+            "upd": {
+              "StackObjectsCount": 1,
+              "SpawnedInSession": true
+            }
+          },
+          {
+            "_id": "01f97f61fb7f3a178c80145e",
+            "_tpl": "59faff1d86f7746c51718c9c",
+            "upd": {
+              "StackObjectsCount": 1,
+              "SpawnedInSession": true
+            }
+          }
+        ],
+        "isEncoded": false,
+        "unknown": false,
+        "findInRaid": true,
+        "gameMode": [
+          "regular",
+          "pve",
+          "pvp-season"
+        ],
+        "availableInGameEditions": [],
+        "illustrationConfig": {
+          "image": "",
+          "bigImage": "",
+          "isBigImage": false
+        },
+        "isHidden": false,
+        "isImportant": false,
+        "isDeliverByMail": true
+      },
+      {
+        "value": 1,
+        "id": "6a914284d0e4b17628754a44",
+        "type": "Item",
+        "target": "452991f6f32b0399b6c25b1b",
+        "items": [
+          {
+            "_id": "452991f6f32b0399b6c25b1b",
+            "_tpl": "62987dfc402c7f69bf010923",
+            "upd": {
+              "StackObjectsCount": 1,
+              "SpawnedInSession": true
+            }
+          }
+        ],
+        "isEncoded": false,
+        "unknown": false,
+        "findInRaid": true,
+        "gameMode": [
+          "regular",
+          "pve",
+          "pvp-season"
+        ],
+        "availableInGameEditions": [],
+        "illustrationConfig": {
+          "image": "",
+          "bigImage": "",
+          "isBigImage": false
+        },
+        "isHidden": false,
+        "isImportant": false,
+        "isDeliverByMail": true
+      }
+    ],
+    "tierAccessory": 0
+  },
+  "6a76466e752258ce02073d07": {
+    "_id": "6a76466e752258ce02073d07",
+    "canShowNotificationsInGame": true,
+    "conditions": {
+      "AvailableForFinish": [
+        {
+          "id": "6a76466e752258ce02073d0b",
+          "index": 1,
+          "dynamicLocale": false,
+          "globalQuestCounterId": "",
+          "visibilityConditions": [],
+          "parentId": "",
+          "value": 15,
+          "type": "Completion",
+          "oneSessionOnly": false,
+          "isResetOnConditionFailed": false,
+          "isNecessary": false,
+          "doNotResetIfCounterCompleted": false,
+          "counter": {
+            "id": "6a76466e752258ce02073d0c",
+            "conditions": [
+              {
+                "id": "6a7646c539b56be1a58b133d",
+                "dynamicLocale": false,
+                "target": "Savage",
+                "compareMethod": ">=",
+                "value": 0,
+                "weapon": [],
+                "distance": {
+                  "value": 0,
+                  "compareMethod": ">="
+                },
+                "weaponModsInclusive": [],
+                "weaponModsExclusive": [],
+                "enemyEquipmentInclusive": [],
+                "enemyEquipmentExclusive": [],
+                "weaponCaliber": [],
+                "savageRole": [
+                  "exUsec",
+                  "exUsecFree",
+                  "followerBigPipe",
+                  "followerBirdEye",
+                  "bossKnight"
+                ],
+                "bodyPart": [],
+                "daytime": {
+                  "from": 0,
+                  "to": 0
+                },
+                "conditionType": "Kills",
+                "enemyHealthEffects": [],
+                "enemyHealthBuffs": [],
+                "resetOnSessionEnd": false
+              },
+              {
+                "id": "6a7646dd885fae6e307db0e1",
+                "dynamicLocale": false,
+                "target": [
+                  "Lighthouse"
+                ],
+                "conditionType": "Location"
+              }
+            ]
+          },
+          "completeInSeconds": 0,
+          "conditionType": "CounterCreator",
+          "props": {
+            "index": 1,
+            "dynamicLocale": false,
+            "visibilityConditions": [],
+            "globalQuestCounterId": "",
+            "parentId": ""
+          },
+          "isNotGroupProgress": false
+        }
+      ],
+      "AvailableForStart": [
+        {
+          "id": "6a763a6ec5d3fa8d6cef45cc",
+          "index": 0,
+          "dynamicLocale": false,
+          "globalQuestCounterId": "",
+          "visibilityConditions": [],
+          "parentId": "",
+          "target": "6a763f35ce9a947b4d0918b6",
+          "status": [
+            4
+          ],
+          "availableAfter": 0,
+          "dispersion": 0,
+          "conditionType": "Quest",
+          "props": {
+            "index": 0,
+            "dynamicLocale": false,
+            "visibilityConditions": [],
+            "globalQuestCounterId": "",
+            "parentId": ""
+          },
+          "isFinisher": false
+        }
+      ],
+      "Fail": [
+        {
+          "id": "6a885cb77a04e88acf792a55",
+          "index": 0,
+          "dynamicLocale": false,
+          "globalQuestCounterId": "",
+          "visibilityConditions": [],
+          "parentId": "",
+          "target": "6a885ad91006f9d30a0ed61b",
+          "status": [
+            4
+          ],
+          "availableAfter": 0,
+          "dispersion": 0,
+          "conditionType": "Quest",
+          "props": {
+            "index": 0,
+            "dynamicLocale": false,
+            "visibilityConditions": [],
+            "globalQuestCounterId": "",
+            "parentId": ""
+          },
+          "isFinisher": false
+        }
+      ],
+      "AutoStart": []
+    },
+    "description": "6a76466e752258ce02073d07 description",
+    "failMessageText": "6a76466e752258ce02073d07 failMessageText",
+    "name": "6a76466e752258ce02073d07 name",
+    "note": "6a76466e752258ce02073d07 note",
+    "traderId": "5c0647fdd443bc2504c2d371",
+    "location": "5704e4dad2720bb55b8b4567",
+    "image": "/files/quest/icon/6a8f1049385a7884dc018d8b.png",
+    "type": "Elimination",
+    "isStoryQuest": false,
+    "isKey": false,
+    "restartable": false,
+    "instantComplete": false,
+    "secretQuest": false,
+    "startedMessageText": "6a76466e752258ce02073d07 startedMessageText",
+    "successMessageText": "6a76466e752258ce02073d07 successMessageText",
+    "acceptPlayerMessage": "6a76466e752258ce02073d07 acceptPlayerMessage",
+    "acceptanceAndFinishingSource": "eft",
+    "declinePlayerMessage": "6a76466e752258ce02073d07 declinePlayerMessage",
+    "completePlayerMessage": "6a76466e752258ce02073d07 completePlayerMessage",
+    "rewards": {
+      "Started": [],
+      "Success": [
+        {
+          "value": 30000,
+          "id": "6a9142eefbbe7cd9a7ec6c26",
+          "type": "Experience",
+          "unknown": false,
+          "gameMode": [
+            "regular",
+            "pve",
+            "pvp-season"
+          ],
+          "availableInGameEditions": [],
+          "illustrationConfig": {
+            "image": "",
+            "bigImage": "",
+            "isBigImage": false
+          },
+          "isHidden": false,
+          "isImportant": false
+        },
+        {
+          "value": 450000,
+          "id": "6a9142ff7201e76af0b42a71",
+          "type": "Item",
+          "target": "2659ad37ec0ed8dd902f9837",
+          "items": [
+            {
+              "_id": "2659ad37ec0ed8dd902f9837",
+              "_tpl": "5449016a4bdc2d6f028b456f",
+              "upd": {
+                "StackObjectsCount": 450000
+              }
+            }
+          ],
+          "isEncoded": false,
+          "unknown": false,
+          "findInRaid": false,
+          "gameMode": [
+            "regular",
+            "pve",
+            "pvp-season"
+          ],
+          "availableInGameEditions": [],
+          "illustrationConfig": {
+            "image": "",
+            "bigImage": "",
+            "isBigImage": false
+          },
+          "isHidden": false,
+          "isImportant": false,
+          "isDeliverByMail": true
+        },
+        {
+          "value": 1,
+          "id": "6a91430adddd1b1e8bbeb872",
+          "type": "Item",
+          "target": "5dad0c1909aa781889fdb131",
+          "items": [
+            {
+              "_id": "5dad0c1909aa781889fdb131",
+              "_tpl": "5d235bb686f77443f4331278",
+              "upd": {
+                "StackObjectsCount": 1,
+                "SpawnedInSession": true
+              }
+            }
+          ],
+          "isEncoded": false,
+          "unknown": false,
+          "findInRaid": true,
+          "gameMode": [
+            "regular",
+            "pve",
+            "pvp-season"
+          ],
+          "availableInGameEditions": [],
+          "illustrationConfig": {
+            "image": "",
+            "bigImage": "",
+            "isBigImage": false
+          },
+          "isHidden": false,
+          "isImportant": false,
+          "isDeliverByMail": true
+        },
+        {
+          "value": 2,
+          "id": "6a914314164d7e243f19d5c6",
+          "type": "Item",
+          "target": "7d1f0d1b1056f06525af6edb",
+          "items": [
+            {
+              "_id": "4bd8b9efc9e824c650e6ea48",
+              "_tpl": "59faff1d86f7746c51718c9c",
+              "upd": {
+                "StackObjectsCount": 1,
+                "SpawnedInSession": true
+              }
+            },
+            {
+              "_id": "7d1f0d1b1056f06525af6edb",
+              "_tpl": "59faff1d86f7746c51718c9c",
+              "upd": {
+                "StackObjectsCount": 1,
+                "SpawnedInSession": true
+              }
+            }
+          ],
+          "isEncoded": false,
+          "unknown": false,
+          "findInRaid": true,
+          "gameMode": [
+            "regular",
+            "pve",
+            "pvp-season"
+          ],
+          "availableInGameEditions": [],
+          "illustrationConfig": {
+            "image": "",
+            "bigImage": "",
+            "isBigImage": false
+          },
+          "isHidden": false,
+          "isImportant": false,
+          "isDeliverByMail": true
+        }
+      ],
+      "Fail": []
+    },
+    "status": 0,
+    "changeQuestMessageText": "6a76466e752258ce02073d07 changeQuestMessageText",
+    "side": "Pmc",
+    "progressSource": "eft",
+    "rankingModes": [],
+    "gameModes": [],
+    "arenaLocations": [],
+    "icon": "",
+    "inBufferZoneOnly": false,
+    "localization": {
+      "ch": {
+        "6a76466e752258ce02073d07 name": "斩草除根",
+        "6a76466e752258ce02073d07 description": "嘿，孩子，你好吗？我听说最近驻扎在灯塔的游荡者失手了，这伙强盗严重高估了自己的实力，结果折损了不少人手。现在灯塔周边算是能安全通行了，这可真是个好消息，很多人对此都很高兴。\n\n但我们得考虑接下来会发生的情况，提前采取行动应对才行。虽然游荡者元气大伤，但只要给他们喘息的机会，那么迟早会在 Knight 的带领下想尽一切办法重新补充物资，然后招募新的人手加入他们。不过只要我们不浪费时间，现在就有机会彻底解决这群祸害。\n\n我自己是没法赶到海边去对付他们，至于 Partisan 面对他们的人数优势也可能招架不住。所以如果你能出手帮忙，那就再好不过了。不过要记住，他们的新阵地比以前更易守难攻，千万小心行事。",
+        "6a76466e752258ce02073d07 failMessageText": "真没想到那个 Lightkeeper 三言两语就让你失去了明辨是非的能力。我们本来有机会彻底除掉这群外来者，将塔科夫从他们手中解救出来，可你却选择了袖手旁观，只为了在他虚构出来的空中楼阁里一个劲往上爬！\n\n别来烦我了，小子。",
+        "6a76466e752258ce02073d07 successMessageText": "很高兴你又一次站在了正义这一边。听说不知出于什么原因，灯塔上的那些人正在帮助游荡者重整旗鼓。至于现在我也不敢确定，我们是否真的能把他们逐出我们的土地……不过就算是这样，我们先前的努力仍然不算白费。",
+        "6a76466e752258ce02073d07 whileAvailableMessageText": "真没想到那个 Lightkeeper 三言两语就让你失去了明辨是非的能力。我们本来有机会彻底除掉这群外来者，将塔科夫从他们手中解救出来，可你却选择了袖手旁观，只为了在他虚构出来的空中楼阁里一个劲往上爬！\n\n别来烦我了，小子。",
+        "6a76466e752258ce02073d0b": "在灯塔消灭游荡者",
+        "6a76466e752258ce02073d07 acceptPlayerMessage": "",
+        "6a76466e752258ce02073d07 declinePlayerMessage": "",
+        "6a76466e752258ce02073d07 completePlayerMessage": ""
+      },
+      "cz": {
+        "6a76466e752258ce02073d07 name": "Cut Down to the Root",
+        "6a76466e752258ce02073d07 description": "Hey, kid. The Rogues have badly overestimated their strength lately and lost a lot of men. Many are glad that it's now easier to move through the territory around the lighthouse.\n\nBut we need to look at the consequences and act ahead of time. Given enough time under Knight's leadership, they'll certainly replenish their supplies and recruit new fighters. We can put an end to that right now, if we don't waste any time.\n\nI can't get to the coast myself right now, and Partisan could still be overwhelmed by their numbers. So your help would be most welcome. But keep in mind that their new positions are much easier to defend. Be careful.",
+        "6a76466e752258ce02073d07 failMessageText": "Never thought Lightkeeper could cloud your judgment. We could've gotten rid of a serious threat to Tarkov, but you chose to walk away so you could climb higher in some imaginary hierarchy.\n\nLeave me be, kid.",
+        "6a76466e752258ce02073d07 successMessageText": "I'm glad you're on our side. I hear the men from the lighthouse island are helping the Rogues for some reason, and I'm no longer so sure we'll be able to finish them for good. But even if that's the case, we're doing important work.",
+        "6a76466e752258ce02073d07 whileAvailableMessageText": "Never thought Lightkeeper could cloud your judgment. We could've gotten rid of a serious threat to Tarkov, but you chose to walk away so you could climb higher in some imaginary hierarchy.\n\nLeave me be, kid.",
+        "6a76466e752258ce02073d0b": "Eliminate Rogues on Lighthouse",
+        "6a76466e752258ce02073d07 acceptPlayerMessage": "",
+        "6a76466e752258ce02073d07 declinePlayerMessage": "",
+        "6a76466e752258ce02073d07 completePlayerMessage": ""
+      },
+      "en": {
+        "6a76466e752258ce02073d07 name": "Cut Down to the Root",
+        "6a76466e752258ce02073d07 description": "Hey, kid. The Rogues have badly overestimated their strength lately and lost a lot of men. Many are glad that it's now easier to move through the territory around the lighthouse.\n\nBut we need to look at the consequences and act ahead of time. Given enough time under Knight's leadership, they'll certainly replenish their supplies and recruit new fighters. We can put an end to that right now, if we don't waste any time.\n\nI can't get to the coast myself right now, and Partisan could still be overwhelmed by their numbers. So your help would be most welcome. But keep in mind that their new positions are much easier to defend. Be careful.",
+        "6a76466e752258ce02073d07 failMessageText": "Never thought Lightkeeper could cloud your judgment. We could've gotten rid of a serious threat to Tarkov, but you chose to walk away so you could climb higher in some imaginary hierarchy.\n\nLeave me be, kid.",
+        "6a76466e752258ce02073d07 successMessageText": "I'm glad you're on our side. I hear the men from the lighthouse island are helping the Rogues for some reason, and I'm no longer so sure we'll be able to finish them for good. But even if that's the case, we're doing important work.",
+        "6a76466e752258ce02073d07 whileAvailableMessageText": "",
+        "6a76466e752258ce02073d0b": "Eliminate Rogues on Lighthouse",
+        "6a76466e752258ce02073d07 acceptPlayerMessage": "",
+        "6a76466e752258ce02073d07 declinePlayerMessage": "",
+        "6a76466e752258ce02073d07 completePlayerMessage": ""
+      },
+      "fr": {
+        "6a76466e752258ce02073d07 name": "Cut Down to the Root",
+        "6a76466e752258ce02073d07 description": "Hey, kid. The Rogues have badly overestimated their strength lately and lost a lot of men. Many are glad that it's now easier to move through the territory around the lighthouse.\n\nBut we need to look at the consequences and act ahead of time. Given enough time under Knight's leadership, they'll certainly replenish their supplies and recruit new fighters. We can put an end to that right now, if we don't waste any time.\n\nI can't get to the coast myself right now, and Partisan could still be overwhelmed by their numbers. So your help would be most welcome. But keep in mind that their new positions are much easier to defend. Be careful.",
+        "6a76466e752258ce02073d07 failMessageText": "Never thought Lightkeeper could cloud your judgment. We could've gotten rid of a serious threat to Tarkov, but you chose to walk away so you could climb higher in some imaginary hierarchy.\n\nLeave me be, kid.",
+        "6a76466e752258ce02073d07 successMessageText": "I'm glad you're on our side. I hear the men from the lighthouse island are helping the Rogues for some reason, and I'm no longer so sure we'll be able to finish them for good. But even if that's the case, we're doing important work.",
+        "6a76466e752258ce02073d07 whileAvailableMessageText": "",
+        "6a76466e752258ce02073d0b": "Eliminate Rogues on Lighthouse",
+        "6a76466e752258ce02073d07 acceptPlayerMessage": "",
+        "6a76466e752258ce02073d07 declinePlayerMessage": "",
+        "6a76466e752258ce02073d07 completePlayerMessage": ""
+      },
+      "ge": {
+        "6a76466e752258ce02073d07 name": "Cut Down to the Root",
+        "6a76466e752258ce02073d07 description": "Hey, kid. The Rogues have badly overestimated their strength lately and lost a lot of men. Many are glad that it's now easier to move through the territory around the lighthouse.\n\nBut we need to look at the consequences and act ahead of time. Given enough time under Knight's leadership, they'll certainly replenish their supplies and recruit new fighters. We can put an end to that right now, if we don't waste any time.\n\nI can't get to the coast myself right now, and Partisan could still be overwhelmed by their numbers. So your help would be most welcome. But keep in mind that their new positions are much easier to defend. Be careful.",
+        "6a76466e752258ce02073d07 failMessageText": "Never thought Lightkeeper could cloud your judgment. We could've gotten rid of a serious threat to Tarkov, but you chose to walk away so you could climb higher in some imaginary hierarchy.\n\nLeave me be, kid.",
+        "6a76466e752258ce02073d07 successMessageText": "I'm glad you're on our side. I hear the men from the lighthouse island are helping the Rogues for some reason, and I'm no longer so sure we'll be able to finish them for good. But even if that's the case, we're doing important work.",
+        "6a76466e752258ce02073d07 whileAvailableMessageText": "Never thought Lightkeeper could cloud your judgment. We could've gotten rid of a serious threat to Tarkov, but you chose to walk away so you could climb higher in some imaginary hierarchy.\n\nLeave me be, kid.",
+        "6a76466e752258ce02073d0b": "Eliminate Rogues on Lighthouse",
+        "6a76466e752258ce02073d07 acceptPlayerMessage": "",
+        "6a76466e752258ce02073d07 declinePlayerMessage": "",
+        "6a76466e752258ce02073d07 completePlayerMessage": ""
+      },
+      "hu": {
+        "6a76466e752258ce02073d07 name": "Cut Down to the Root",
+        "6a76466e752258ce02073d07 description": "Hey, kid. The Rogues have badly overestimated their strength lately and lost a lot of men. Many are glad that it's now easier to move through the territory around the lighthouse.\n\nBut we need to look at the consequences and act ahead of time. Given enough time under Knight's leadership, they'll certainly replenish their supplies and recruit new fighters. We can put an end to that right now, if we don't waste any time.\n\nI can't get to the coast myself right now, and Partisan could still be overwhelmed by their numbers. So your help would be most welcome. But keep in mind that their new positions are much easier to defend. Be careful.",
+        "6a76466e752258ce02073d07 failMessageText": "Never thought Lightkeeper could cloud your judgment. We could've gotten rid of a serious threat to Tarkov, but you chose to walk away so you could climb higher in some imaginary hierarchy.\n\nLeave me be, kid.",
+        "6a76466e752258ce02073d07 successMessageText": "I'm glad you're on our side. I hear the men from the lighthouse island are helping the Rogues for some reason, and I'm no longer so sure we'll be able to finish them for good. But even if that's the case, we're doing important work.",
+        "6a76466e752258ce02073d07 whileAvailableMessageText": "",
+        "6a76466e752258ce02073d0b": "Eliminate Rogues on Lighthouse",
+        "6a76466e752258ce02073d07 acceptPlayerMessage": "",
+        "6a76466e752258ce02073d07 declinePlayerMessage": "",
+        "6a76466e752258ce02073d07 completePlayerMessage": ""
+      },
+      "it": {
+        "6a76466e752258ce02073d07 name": "Estirpare alla radice",
+        "6a76466e752258ce02073d07 description": "Ehi, ragazzo. Ultimamente i Rogue hanno decisamente sopravvalutato la loro forza e hanno perso molti uomini. Molti sono contenti che ora sia più facile muoversi nel territorio intorno al faro.\n\nMa dobbiamo considerare le conseguenze e agire in anticipo. Se avranno abbastanza tempo sotto la guida di Knight, riusciranno sicuramente a rifornirsi e a reclutare nuovi combattenti. Possiamo porre fine a tutto questo subito, se non perdiamo tempo.\n\nAl momento non posso raggiungere la costa da solo, e Partisan potrebbe comunque essere sopraffatto dal loro numero. Quindi il tuo aiuto sarebbe più che benvenuto. Ma tieni presente che le loro nuove posizioni sono molto più facili da difendere. Stai attento.",
+        "6a76466e752258ce02073d07 failMessageText": "Non avrei mai pensato che Lightkeeper potesse offuscare il tuo giudizio. Avremmo potuto sbarazzarci di una grave minaccia per Tarkov, ma hai preferito voltare le spalle pur di scalare una gerarchia immaginaria.\n\nLasciami in pace, ragazzo.",
+        "6a76466e752258ce02073d07 successMessageText": "Sono contento che tu sia dalla nostra parte. Ho sentito dire che gli uomini dell’isola del faro stanno aiutando i Rogues per qualche motivo, e non sono più così sicuro che riusciremo a sbarazzarci di loro una volta per tutte. Ma anche se fosse così, stiamo facendo un lavoro importante.",
+        "6a76466e752258ce02073d07 whileAvailableMessageText": "Non avrei mai pensato che Lightkeeper potesse offuscare il tuo giudizio. Avremmo potuto sbarazzarci di una grave minaccia per Tarkov, ma hai preferito voltare le spalle pur di scalare una gerarchia immaginaria.\n\nLasciami in pace, ragazzo.",
+        "6a76466e752258ce02073d0b": "Elimina i Rogues a Lighthouse",
+        "6a76466e752258ce02073d07 acceptPlayerMessage": "",
+        "6a76466e752258ce02073d07 declinePlayerMessage": "",
+        "6a76466e752258ce02073d07 completePlayerMessage": ""
+      },
+      "jp": {
+        "6a76466e752258ce02073d07 name": "Cut Down to the Root",
+        "6a76466e752258ce02073d07 description": "Hey, kid. The Rogues have badly overestimated their strength lately and lost a lot of men. Many are glad that it's now easier to move through the territory around the lighthouse.\n\nBut we need to look at the consequences and act ahead of time. Given enough time under Knight's leadership, they'll certainly replenish their supplies and recruit new fighters. We can put an end to that right now, if we don't waste any time.\n\nI can't get to the coast myself right now, and Partisan could still be overwhelmed by their numbers. So your help would be most welcome. But keep in mind that their new positions are much easier to defend. Be careful.",
+        "6a76466e752258ce02073d07 failMessageText": "Never thought Lightkeeper could cloud your judgment. We could've gotten rid of a serious threat to Tarkov, but you chose to walk away so you could climb higher in some imaginary hierarchy.\n\nLeave me be, kid.",
+        "6a76466e752258ce02073d07 successMessageText": "I'm glad you're on our side. I hear the men from the lighthouse island are helping the Rogues for some reason, and I'm no longer so sure we'll be able to finish them for good. But even if that's the case, we're doing important work.",
+        "6a76466e752258ce02073d07 whileAvailableMessageText": "Never thought Lightkeeper could cloud your judgment. We could've gotten rid of a serious threat to Tarkov, but you chose to walk away so you could climb higher in some imaginary hierarchy.\n\nLeave me be, kid.",
+        "6a76466e752258ce02073d0b": "Eliminate Rogues on Lighthouse",
+        "6a76466e752258ce02073d07 acceptPlayerMessage": "",
+        "6a76466e752258ce02073d07 declinePlayerMessage": "",
+        "6a76466e752258ce02073d07 completePlayerMessage": ""
+      },
+      "kr": {
+        "6a76466e752258ce02073d07 name": "뿌리째 뽑아내기",
+        "6a76466e752258ce02073d07 description": "[뿌리째 뽑아내기 (Cut Down to the Root)]\n어서 오게. 최근 로그들이 제 세력을 과신하다가 수많은 전투 병력들을 잃었다네. 등대 주변 지역을 오가는 게 훨씬 쉬워졌다며 다들 기뻐하고 있네. \n\n하지만 우리는 그 여파를 내다보고 한발 앞서 움직여야 하네. 나이트의 지휘 아래 시간만 충분히 주어진다면, 놈들은 틀림없이 보급품을 채우고 새 전투 병력들을 모을 걸세. 시간을 지체하지만 않는다면 지금 당장 놈들의 싹을 자를 수 있네.\n\n내가 직접 해안가로 갈 수는 없고, 파르티잔 혼자서는 놈들의 머릿수에 밀릴 수 있다네. 그러니 자네의 도움이 아주 큰 힘이 될 걸세. 다만, 놈들의 새로운 진지는 방어하기가 훨씬 쉽다는 점을 명심하게나. 조심하게.",
+        "6a76466e752258ce02073d07 failMessageText": "[뿌리째 뽑아내기 (Cut Down to the Root), 실패]\n등대지기가 자네의 판단력을 흐려놓을 거라곤 생각도 못 헀다네. 타르코프의 중대한 위협을 제거할수도 있었건만, 자네는 그 잘난 가상의 위계질서에서 더 높이 올라가겠답시고 발을 빼기로 한 모양이지.\n\n날 혼자 내버려 두게.",
+        "6a76466e752258ce02073d07 successMessageText": "[뿌리째 뽑아내기 (Cut Down to the Root), 성공]\n자네가 우리 편이라 다행일세. 등대 섬의 녀석들이 무슨 이유에서인지 로그 놈들을 돕고 있다는 소식이 들린다네. 그래서 놈들을 완전히 끝장낼 수 있는지는 이젠 장담할 순 없지만, 설령 그렇다 하더라도, 우리는 중요한 일을 해낸 걸세.",
+        "6a76466e752258ce02073d07 whileAvailableMessageText": "[뿌리째 뽑아내기 (Cut Down to the Root), 실패]\n등대지기가 자네의 판단력을 흐려놓을 거라곤 생각도 못 헀다네. 타르코프의 중대한 위협을 제거할수도 있었건만, 자네는 그 잘난 가상의 위계질서에서 더 높이 올라가겠답시고 발을 빼기로 한 모양이지.\n\n날 혼자 내버려 두게.",
+        "6a76466e752258ce02073d0b": "등대(Lighthouse)에서 로그 사살하기",
+        "6a76466e752258ce02073d07 acceptPlayerMessage": "",
+        "6a76466e752258ce02073d07 declinePlayerMessage": "",
+        "6a76466e752258ce02073d07 completePlayerMessage": ""
+      },
+      "pl": {
+        "6a76466e752258ce02073d07 name": "Cut Down to the Root",
+        "6a76466e752258ce02073d07 description": "Hey, kid. The Rogues have badly overestimated their strength lately and lost a lot of men. Many are glad that it's now easier to move through the territory around the lighthouse.\n\nBut we need to look at the consequences and act ahead of time. Given enough time under Knight's leadership, they'll certainly replenish their supplies and recruit new fighters. We can put an end to that right now, if we don't waste any time.\n\nI can't get to the coast myself right now, and Partisan could still be overwhelmed by their numbers. So your help would be most welcome. But keep in mind that their new positions are much easier to defend. Be careful.",
+        "6a76466e752258ce02073d07 failMessageText": "Never thought Lightkeeper could cloud your judgment. We could've gotten rid of a serious threat to Tarkov, but you chose to walk away so you could climb higher in some imaginary hierarchy.\n\nLeave me be, kid.",
+        "6a76466e752258ce02073d07 successMessageText": "I'm glad you're on our side. I hear the men from the lighthouse island are helping the Rogues for some reason, and I'm no longer so sure we'll be able to finish them for good. But even if that's the case, we're doing important work.",
+        "6a76466e752258ce02073d07 whileAvailableMessageText": "",
+        "6a76466e752258ce02073d0b": "Eliminate Rogues on Lighthouse",
+        "6a76466e752258ce02073d07 acceptPlayerMessage": "",
+        "6a76466e752258ce02073d07 declinePlayerMessage": "",
+        "6a76466e752258ce02073d07 completePlayerMessage": ""
+      },
+      "po": {
+        "6a76466e752258ce02073d07 name": "Cortar pela Raiz",
+        "6a76466e752258ce02073d07 description": "E aí, garoto. Os Rogues superestimaram muito a força deles ultimamente e perderam muitos homens. Muita gente está feliz que agora é mais fácil se mover pelo território ao redor do farol.\n\nMas precisamos olhar pras consequências e agir com antecedência. Com tempo suficiente sob a liderança do Knight, eles certamente vão repor os suprimentos e recrutar novos combatentes. Podemos pôr um fim nisso agora mesmo, se não perdermos tempo.\n\nEu não consigo chegar até a costa agora, e o Partisan ainda pode ser dominado pelo número deles. Então sua ajuda seria muito bem-vinda. Mas tenha em mente que as novas posições deles são muito mais fáceis de defender. Tenha cuidado.",
+        "6a76466e752258ce02073d07 failMessageText": "Nunca pensei que o Lightkeeper pudesse turvar seu julgamento. A gente podia ter se livrado de uma ameaça séria pra Tarkov, mas você escolheu dar as costas só pra subir numa hierarquia imaginária.\n\nMe deixa em paz, garoto.",
+        "6a76466e752258ce02073d07 successMessageText": "Fico feliz que você esteja do nosso lado. Ouvi dizer que o pessoal da ilha do farol está ajudando os Rogues por algum motivo, e não tenho mais tanta certeza de que vamos conseguir acabar com eles de vez. Mas mesmo que seja esse o caso, estamos fazendo um trabalho importante.",
+        "6a76466e752258ce02073d07 whileAvailableMessageText": "Nunca pensei que o Lightkeeper pudesse turvar seu julgamento. A gente podia ter se livrado de uma ameaça séria pra Tarkov, mas você escolheu dar as costas só pra subir numa hierarquia imaginária.\n\nMe deixa em paz, garoto.",
+        "6a76466e752258ce02073d0b": "Elimine Rogues em Lighthouse",
+        "6a76466e752258ce02073d07 acceptPlayerMessage": "",
+        "6a76466e752258ce02073d07 declinePlayerMessage": "",
+        "6a76466e752258ce02073d07 completePlayerMessage": ""
+      },
+      "sk": {
+        "6a76466e752258ce02073d07 name": "Cut Down to the Root",
+        "6a76466e752258ce02073d07 description": "Hey, kid. The Rogues have badly overestimated their strength lately and lost a lot of men. Many are glad that it's now easier to move through the territory around the lighthouse.\n\nBut we need to look at the consequences and act ahead of time. Given enough time under Knight's leadership, they'll certainly replenish their supplies and recruit new fighters. We can put an end to that right now, if we don't waste any time.\n\nI can't get to the coast myself right now, and Partisan could still be overwhelmed by their numbers. So your help would be most welcome. But keep in mind that their new positions are much easier to defend. Be careful.",
+        "6a76466e752258ce02073d07 failMessageText": "Never thought Lightkeeper could cloud your judgment. We could've gotten rid of a serious threat to Tarkov, but you chose to walk away so you could climb higher in some imaginary hierarchy.\n\nLeave me be, kid.",
+        "6a76466e752258ce02073d07 successMessageText": "I'm glad you're on our side. I hear the men from the lighthouse island are helping the Rogues for some reason, and I'm no longer so sure we'll be able to finish them for good. But even if that's the case, we're doing important work.",
+        "6a76466e752258ce02073d07 whileAvailableMessageText": "",
+        "6a76466e752258ce02073d0b": "Eliminate Rogues on Lighthouse",
+        "6a76466e752258ce02073d07 acceptPlayerMessage": "",
+        "6a76466e752258ce02073d07 declinePlayerMessage": "",
+        "6a76466e752258ce02073d07 completePlayerMessage": ""
+      },
+      "es": {
+        "6a76466e752258ce02073d07 name": "Cortar de Raíz",
+        "6a76466e752258ce02073d07 description": "Oye, chaval. Los Rogues han sobreestimado mucho sus fuerzas últimamente y han perdido a bastantes hombres. Muchos se alegran de que ahora sea más fácil moverse por el territorio alrededor del faro.\n\nPero tenemos que sopesar las consecuencias y actuar con antelación. Si se les da el tiempo suficiente bajo el mando de Knight, seguro que repondrán sus suministros y reclutarán a nuevos combatientes. Podemos poner fin a eso ahora mismo, si no perdemos el tiempo.\n\nYo no puedo llegar a la costa en este momento y Partisan aún podría verse superado por su número. Así que tu ayuda será más que bienvenida. Pero ten en cuenta que sus nuevas posiciones son mucho más fáciles de defender. Ten cuidado.",
+        "6a76466e752258ce02073d07 failMessageText": "Nunca pensé que Lightkeeper pudiera nublar tu juicio. Podríamos habernos librado de una amenaza seria para Tarkov, pero preferiste dar la espalda para poder escalar en alguna jerarquía imaginaria.\n\nDéjame en paz, chaval.",
+        "6a76466e752258ce02073d07 successMessageText": "Me alegra que estés de nuestro lado. He oído que los hombres de la isla del faro están ayudando a los Rogues por alguna razón, y ya no estoy tan seguro de que podamos acabar con ellos para siempre. Pero aunque así sea, estamos haciendo un trabajo importante.",
+        "6a76466e752258ce02073d07 whileAvailableMessageText": "Nunca pensé que Lightkeeper pudiera nublar tu juicio. Podríamos habernos librado de una amenaza seria para Tarkov, pero preferiste dar la espalda para poder escalar en alguna jerarquía imaginaria.\n\nDéjame en paz, chaval.",
+        "6a76466e752258ce02073d0b": "Elimina Rogues en Lighthouse",
+        "6a76466e752258ce02073d07 acceptPlayerMessage": "",
+        "6a76466e752258ce02073d07 declinePlayerMessage": "",
+        "6a76466e752258ce02073d07 completePlayerMessage": ""
+      },
+      "es-mx": {
+        "6a76466e752258ce02073d07 name": "Cortar de Raíz",
+        "6a76466e752258ce02073d07 description": "Hey, kid. The Rogues have badly overestimated their strength lately and lost a lot of men. Many are glad that it's now easier to move through the territory around the lighthouse.\n\nBut we need to look at the consequences and act ahead of time. Given enough time under Knight's leadership, they'll certainly replenish their supplies and recruit new fighters. We can put an end to that right now, if we don't waste any time.\n\nI can't get to the coast myself right now, and Partisan could still be overwhelmed by their numbers. So your help would be most welcome. But keep in mind that their new positions are much easier to defend. Be careful.",
+        "6a76466e752258ce02073d07 failMessageText": "Never thought Lightkeeper could cloud your judgment. We could've gotten rid of a serious threat to Tarkov, but you chose to walk away so you could climb higher in some imaginary hierarchy.\n\nLeave me be, kid.",
+        "6a76466e752258ce02073d07 successMessageText": "I'm glad you're on our side. I hear the men from the lighthouse island are helping the Rogues for some reason, and I'm no longer so sure we'll be able to finish them for good. But even if that's the case, we're doing important work.",
+        "6a76466e752258ce02073d07 whileAvailableMessageText": "Never thought Lightkeeper could cloud your judgment. We could've gotten rid of a serious threat to Tarkov, but you chose to walk away so you could climb higher in some imaginary hierarchy.\n\nLeave me be, kid.",
+        "6a76466e752258ce02073d0b": "Elimina Rogues en Faro",
+        "6a76466e752258ce02073d07 acceptPlayerMessage": "",
+        "6a76466e752258ce02073d07 declinePlayerMessage": "",
+        "6a76466e752258ce02073d07 completePlayerMessage": ""
+      },
+      "tu": {
+        "6a76466e752258ce02073d07 name": "Cut Down to the Root",
+        "6a76466e752258ce02073d07 description": "Hey, kid. The Rogues have badly overestimated their strength lately and lost a lot of men. Many are glad that it's now easier to move through the territory around the lighthouse.\n\nBut we need to look at the consequences and act ahead of time. Given enough time under Knight's leadership, they'll certainly replenish their supplies and recruit new fighters. We can put an end to that right now, if we don't waste any time.\n\nI can't get to the coast myself right now, and Partisan could still be overwhelmed by their numbers. So your help would be most welcome. But keep in mind that their new positions are much easier to defend. Be careful.",
+        "6a76466e752258ce02073d07 failMessageText": "Never thought Lightkeeper could cloud your judgment. We could've gotten rid of a serious threat to Tarkov, but you chose to walk away so you could climb higher in some imaginary hierarchy.\n\nLeave me be, kid.",
+        "6a76466e752258ce02073d07 successMessageText": "I'm glad you're on our side. I hear the men from the lighthouse island are helping the Rogues for some reason, and I'm no longer so sure we'll be able to finish them for good. But even if that's the case, we're doing important work.",
+        "6a76466e752258ce02073d07 whileAvailableMessageText": "",
+        "6a76466e752258ce02073d0b": "Eliminate Rogues on Lighthouse",
+        "6a76466e752258ce02073d07 acceptPlayerMessage": "",
+        "6a76466e752258ce02073d07 declinePlayerMessage": "",
+        "6a76466e752258ce02073d07 completePlayerMessage": ""
+      },
+      "ru": {
+        "6a76466e752258ce02073d07 name": "Вырубить под корень",
+        "6a76466e752258ce02073d07 description": "Здравствуй. В последнее время отступники сильно переоценили свои силы и потеряли много людей. Многие рады, что теперь по территории рядом с маяком можно перемещаться более свободно. \n\nНо мы должны смотреть на последствия и действовать наперёд. Спустя время под руководством Найта они точно восстановят свои запасы и завербуют новых бойцов. Мы можем положить этому конец прямо сейчас, если не будем тормозить.\n\nЯ сам сейчас не могу выбраться на побережье, а Партизана они всё ещё могут задавить числом. Так что твоя помощь будет очень кстати. Но учти, что их новые позиции гораздо проще защищать. Будь осторожен.",
+        "6a76466e752258ce02073d07 failMessageText": "Не думал, что Смотритель способен затуманить тебе голову. Мы могли бы избавиться от серьёзной угрозы для Таркова, но ты отказался ради того, чтобы подняться повыше в выдуманной иерархии. \n\nСейчас тебе лучше уйти.",
+        "6a76466e752258ce02073d07 successMessageText": "Рад, что ты на нашей стороне. Я слышал, что бойцы с маяка зачем-то помогают отступникам, и уже не так уверен, что у нас получится навсегда покончить с ними. Но даже если так — мы делаем важное дело.",
+        "6a76466e752258ce02073d07 whileAvailableMessageText": "",
+        "6a76466e752258ce02073d0b": "Устранить Отступников на локации Маяк",
+        "6a76466e752258ce02073d07 acceptPlayerMessage": "",
+        "6a76466e752258ce02073d07 declinePlayerMessage": "",
+        "6a76466e752258ce02073d07 completePlayerMessage": ""
+      },
+      "ro": {
+        "6a76466e752258ce02073d07 name": "Cut Down to the Root",
+        "6a76466e752258ce02073d07 description": "Hey, kid. The Rogues have badly overestimated their strength lately and lost a lot of men. Many are glad that it's now easier to move through the territory around the lighthouse.\n\nBut we need to look at the consequences and act ahead of time. Given enough time under Knight's leadership, they'll certainly replenish their supplies and recruit new fighters. We can put an end to that right now, if we don't waste any time.\n\nI can't get to the coast myself right now, and Partisan could still be overwhelmed by their numbers. So your help would be most welcome. But keep in mind that their new positions are much easier to defend. Be careful.",
+        "6a76466e752258ce02073d07 failMessageText": "Never thought Lightkeeper could cloud your judgment. We could've gotten rid of a serious threat to Tarkov, but you chose to walk away so you could climb higher in some imaginary hierarchy.\n\nLeave me be, kid.",
+        "6a76466e752258ce02073d07 successMessageText": "I'm glad you're on our side. I hear the men from the lighthouse island are helping the Rogues for some reason, and I'm no longer so sure we'll be able to finish them for good. But even if that's the case, we're doing important work.",
+        "6a76466e752258ce02073d07 whileAvailableMessageText": "",
+        "6a76466e752258ce02073d0b": "Eliminate Rogues on Lighthouse",
+        "6a76466e752258ce02073d07 acceptPlayerMessage": "",
+        "6a76466e752258ce02073d07 declinePlayerMessage": "",
+        "6a76466e752258ce02073d07 completePlayerMessage": ""
+      },
+      "vi": {
+        "6a76466e752258ce02073d07 name": "Cut Down to the Root",
+        "6a76466e752258ce02073d07 description": "Hey, kid. The Rogues have badly overestimated their strength lately and lost a lot of men. Many are glad that it's now easier to move through the territory around the lighthouse.\n\nBut we need to look at the consequences and act ahead of time. Given enough time under Knight's leadership, they'll certainly replenish their supplies and recruit new fighters. We can put an end to that right now, if we don't waste any time.\n\nI can't get to the coast myself right now, and Partisan could still be overwhelmed by their numbers. So your help would be most welcome. But keep in mind that their new positions are much easier to defend. Be careful.",
+        "6a76466e752258ce02073d07 failMessageText": "Never thought Lightkeeper could cloud your judgment. We could've gotten rid of a serious threat to Tarkov, but you chose to walk away so you could climb higher in some imaginary hierarchy.\n\nLeave me be, kid.",
+        "6a76466e752258ce02073d07 successMessageText": "I'm glad you're on our side. I hear the men from the lighthouse island are helping the Rogues for some reason, and I'm no longer so sure we'll be able to finish them for good. But even if that's the case, we're doing important work.",
+        "6a76466e752258ce02073d07 whileAvailableMessageText": "",
+        "6a76466e752258ce02073d0b": "Eliminate Rogues on Lighthouse",
+        "6a76466e752258ce02073d07 acceptPlayerMessage": "",
+        "6a76466e752258ce02073d07 declinePlayerMessage": "",
+        "6a76466e752258ce02073d07 completePlayerMessage": ""
+      },
+      "in": {
+        "6a76466e752258ce02073d07 name": "Cut Down to the Root",
+        "6a76466e752258ce02073d07 description": "Hey, kid. The Rogues have badly overestimated their strength lately and lost a lot of men. Many are glad that it's now easier to move through the territory around the lighthouse.\n\nBut we need to look at the consequences and act ahead of time. Given enough time under Knight's leadership, they'll certainly replenish their supplies and recruit new fighters. We can put an end to that right now, if we don't waste any time.\n\nI can't get to the coast myself right now, and Partisan could still be overwhelmed by their numbers. So your help would be most welcome. But keep in mind that their new positions are much easier to defend. Be careful.",
+        "6a76466e752258ce02073d07 failMessageText": "Never thought Lightkeeper could cloud your judgment. We could've gotten rid of a serious threat to Tarkov, but you chose to walk away so you could climb higher in some imaginary hierarchy.\n\nLeave me be, kid.",
+        "6a76466e752258ce02073d07 successMessageText": "I'm glad you're on our side. I hear the men from the lighthouse island are helping the Rogues for some reason, and I'm no longer so sure we'll be able to finish them for good. But even if that's the case, we're doing important work.",
+        "6a76466e752258ce02073d07 whileAvailableMessageText": "",
+        "6a76466e752258ce02073d0b": "Eliminate Rogues on Lighthouse",
+        "6a76466e752258ce02073d07 acceptPlayerMessage": "",
+        "6a76466e752258ce02073d07 declinePlayerMessage": "",
+        "6a76466e752258ce02073d07 completePlayerMessage": ""
+      },
+      "th": {
+        "6a76466e752258ce02073d07 name": "Cut Down to the Root",
+        "6a76466e752258ce02073d07 description": "Hey, kid. The Rogues have badly overestimated their strength lately and lost a lot of men. Many are glad that it's now easier to move through the territory around the lighthouse.\n\nBut we need to look at the consequences and act ahead of time. Given enough time under Knight's leadership, they'll certainly replenish their supplies and recruit new fighters. We can put an end to that right now, if we don't waste any time.\n\nI can't get to the coast myself right now, and Partisan could still be overwhelmed by their numbers. So your help would be most welcome. But keep in mind that their new positions are much easier to defend. Be careful.",
+        "6a76466e752258ce02073d07 failMessageText": "Never thought Lightkeeper could cloud your judgment. We could've gotten rid of a serious threat to Tarkov, but you chose to walk away so you could climb higher in some imaginary hierarchy.\n\nLeave me be, kid.",
+        "6a76466e752258ce02073d07 successMessageText": "I'm glad you're on our side. I hear the men from the lighthouse island are helping the Rogues for some reason, and I'm no longer so sure we'll be able to finish them for good. But even if that's the case, we're doing important work.",
+        "6a76466e752258ce02073d07 whileAvailableMessageText": "",
+        "6a76466e752258ce02073d0b": "Eliminate Rogues on Lighthouse",
+        "6a76466e752258ce02073d07 acceptPlayerMessage": "",
+        "6a76466e752258ce02073d07 declinePlayerMessage": "",
+        "6a76466e752258ce02073d07 completePlayerMessage": ""
+      }
+    },
+    "notDisplayedQuest": false,
+    "notes": {
+      "Started": null,
+      "Success": null,
+      "Fail": null
+    },
+    "rewardsInfo": [],
+    "tierAccessory": 0
+  },
+  "6a885ad91006f9d30a0ed61b": {
+    "_id": "6a885ad91006f9d30a0ed61b",
+    "canShowNotificationsInGame": true,
+    "conditions": {
+      "AvailableForFinish": [
+        {
+          "id": "6a885ad91006f9d30a0ed61d",
+          "index": 1,
+          "dynamicLocale": false,
+          "globalQuestCounterId": "",
+          "visibilityConditions": [],
+          "parentId": "",
+          "value": 7,
+          "type": "Completion",
+          "oneSessionOnly": false,
+          "isResetOnConditionFailed": false,
+          "isNecessary": false,
+          "doNotResetIfCounterCompleted": false,
+          "counter": {
+            "id": "6a885ad91006f9d30a0ed61e",
+            "conditions": [
+              {
+                "id": "6a7646c539b56be1a58b133d",
+                "dynamicLocale": false,
+                "target": "AnyPmc",
+                "compareMethod": ">=",
+                "value": 0,
+                "weapon": [],
+                "distance": {
+                  "value": 0,
+                  "compareMethod": ">="
+                },
+                "weaponModsInclusive": [],
+                "weaponModsExclusive": [],
+                "enemyEquipmentInclusive": [],
+                "enemyEquipmentExclusive": [],
+                "weaponCaliber": [],
+                "savageRole": [],
+                "bodyPart": [],
+                "daytime": {
+                  "from": 0,
+                  "to": 0
+                },
+                "conditionType": "Kills",
+                "enemyHealthEffects": [],
+                "enemyHealthBuffs": [],
+                "resetOnSessionEnd": false
+              },
+              {
+                "id": "6a7646dd885fae6e307db0e1",
+                "dynamicLocale": false,
+                "target": [
+                  "Lighthouse"
+                ],
+                "conditionType": "Location"
+              }
+            ]
+          },
+          "completeInSeconds": 0,
+          "conditionType": "CounterCreator",
+          "props": {
+            "index": 1,
+            "dynamicLocale": false,
+            "visibilityConditions": [],
+            "globalQuestCounterId": "",
+            "parentId": ""
+          },
+          "isNotGroupProgress": false
+        }
+      ],
+      "AvailableForStart": [
+        {
+          "id": "6a992c3aea5e8f7b5a576bda",
+          "index": 0,
+          "dynamicLocale": false,
+          "globalQuestCounterId": "",
+          "visibilityConditions": [],
+          "parentId": "",
+          "target": "6a76466e752258ce02073d07",
+          "status": [
+            2
+          ],
+          "availableAfter": 5,
+          "dispersion": 0,
+          "conditionType": "Quest",
+          "props": {
+            "index": 0,
+            "dynamicLocale": false,
+            "visibilityConditions": [],
+            "globalQuestCounterId": "",
+            "parentId": ""
+          },
+          "isFinisher": false
+        }
+      ],
+      "Fail": [
+        {
+          "id": "6a885c4c5e697e17aae6524a",
+          "index": 0,
+          "dynamicLocale": false,
+          "globalQuestCounterId": "",
+          "visibilityConditions": [],
+          "parentId": "",
+          "target": "6a76466e752258ce02073d07",
+          "status": [
+            4
+          ],
+          "availableAfter": 0,
+          "dispersion": 0,
+          "conditionType": "Quest",
+          "props": {
+            "index": 0,
+            "dynamicLocale": false,
+            "visibilityConditions": [],
+            "globalQuestCounterId": "",
+            "parentId": ""
+          },
+          "isFinisher": false
+        }
+      ],
+      "AutoStart": []
+    },
+    "description": "6a885ad91006f9d30a0ed61b description",
+    "failMessageText": "6a885ad91006f9d30a0ed61b failMessageText",
+    "name": "6a885ad91006f9d30a0ed61b name",
+    "note": "6a885ad91006f9d30a0ed61b note",
+    "traderId": "638f541a29ffd1183d187f57",
+    "location": "5704e4dad2720bb55b8b4567",
+    "image": "/files/quest/icon/6a8ee7df33c087220a0f8264.png",
+    "type": "Elimination",
+    "isStoryQuest": false,
+    "isKey": false,
+    "restartable": false,
+    "instantComplete": false,
+    "secretQuest": false,
+    "startedMessageText": "6a885ad91006f9d30a0ed61b startedMessageText",
+    "successMessageText": "6a885ad91006f9d30a0ed61b successMessageText",
+    "acceptPlayerMessage": "6a885ad91006f9d30a0ed61b acceptPlayerMessage",
+    "acceptanceAndFinishingSource": "eft",
+    "declinePlayerMessage": "6a885ad91006f9d30a0ed61b declinePlayerMessage",
+    "completePlayerMessage": "6a885ad91006f9d30a0ed61b completePlayerMessage",
+    "rewards": {
+      "Started": [],
+      "Success": [
+        {
+          "value": 40000,
+          "id": "6a914337fb6a784a35d7220f",
+          "type": "Experience",
+          "unknown": false,
+          "gameMode": [
+            "regular",
+            "pve",
+            "pvp-season"
+          ],
+          "availableInGameEditions": [],
+          "illustrationConfig": {
+            "image": "",
+            "bigImage": "",
+            "isBigImage": false
+          },
+          "isHidden": false,
+          "isImportant": false
+        },
+        {
+          "value": 1,
+          "id": "6a91434a95cddcbd7a206383",
+          "type": "Item",
+          "target": "dabf5af3a5326e00b5c4cdbb",
+          "items": [
+            {
+              "_id": "dabf5af3a5326e00b5c4cdbb",
+              "_tpl": "62987dfc402c7f69bf010923",
+              "upd": {
+                "StackObjectsCount": 1,
+                "SpawnedInSession": true
+              }
+            }
+          ],
+          "isEncoded": false,
+          "unknown": false,
+          "findInRaid": true,
+          "gameMode": [
+            "regular",
+            "pve",
+            "pvp-season"
+          ],
+          "availableInGameEditions": [],
+          "illustrationConfig": {
+            "image": "",
+            "bigImage": "",
+            "isBigImage": false
+          },
+          "isHidden": false,
+          "isImportant": false,
+          "isDeliverByMail": false
+        }
+      ],
+      "Fail": []
+    },
+    "status": 0,
+    "changeQuestMessageText": "6a885ad91006f9d30a0ed61b changeQuestMessageText",
+    "side": "Pmc",
+    "progressSource": "eft",
+    "rankingModes": [],
+    "gameModes": [],
+    "arenaLocations": [],
+    "dialogueId": "6a885b90bb89f1c762d22929",
+    "icon": "",
+    "inBufferZoneOnly": true,
+    "localization": {
+      "ch": {
+        "6a885ad91006f9d30a0ed61b name": "棋留一着",
+        "6a885ad91006f9d30a0ed61b description": "考虑到游荡者当时面临的局势，撤退到度假村一带恐怕是他们唯一合理的选择了。很高兴看到地盘上的各方势力又形成了新的平衡，虽然那些游荡者自己八成是不怎么满意的。\n\n不过我也清楚，有些人想要彻底消灭游荡者，好让其中一个阵营从冲突中彻底退场。绝不能允许这种情况发生。所以，如果你有兴趣巩固自己在灯塔这边的地位，也许你可以参与到这场自卫行动中来。\n\n你不需要跑到度假村区域以身试险——游荡者并不会因为你出手帮忙就客气多少。但如果你能在灯塔地带消灭几个不长眼的 PMC，我倒是愿意给些报酬。记住，不要试图和我作对。",
+        "6a885ad91006f9d30a0ed61b failMessageText": "真没想到，在做出那样的选择之后，你居然还有胆子出现在这里。不过我得说，即使你肆意抗命，也没能掀起什么浪花——如果真的造成了什么严重后果，Zryachiy 早就把你拒之门外了。\n\n不过，像你这样任性行事的雇佣兵，我从一开始就没打算真正信任你。以后如果没有什么紧急情况，就不用到灯塔这儿来了。我会把真正重要的任务交给其他可靠的人。",
+        "6a885ad91006f9d30a0ed61b successMessageText": "很好，看来整个过程没出什么意外。要是没有你的介入，游荡者恐怕连头几个星期都撑不过去，更别提站稳脚跟了。",
+        "6a885ad91006f9d30a0ed61b whileAvailableMessageText": "真没想到，在做出那样的选择之后，你居然还有胆子出现在这里。不过我得说，即使你肆意抗命，也没能掀起什么浪花——如果真的造成了什么严重后果，Zryachiy 早就把你拒之门外了。\n\n不过，像你这样任性行事的雇佣兵，我从一开始就没打算真正信任你。以后如果没有什么紧急情况，就不用到灯塔这儿来了。我会把真正重要的任务交给其他可靠的人。",
+        "6a885ad91006f9d30a0ed61d": "在灯塔消灭 PMC 行动人员",
+        "6a885ad91006f9d30a0ed61b acceptPlayerMessage": "",
+        "6a885ad91006f9d30a0ed61b declinePlayerMessage": "",
+        "6a885ad91006f9d30a0ed61b completePlayerMessage": ""
+      },
+      "cz": {
+        "6a885ad91006f9d30a0ed61b name": "Preserve a Valuable Piece",
+        "6a885ad91006f9d30a0ed61b description": "The Rogues' retreat to the chalets was the only correct move given the situation they found themselves in. And I'm quite satisfied with the new balance of power on my territory.\n\nBut I know some people want to destroy the Rogues completely, removing one of the factions from the conflict. That cannot be allowed. So, if you're interested in strengthening your position at the lighthouse, you may take part in their defense.\n\nYou don't need to enter the chalets themselves. The Rogues will shoot at you as well. But I'm willing to pay for eliminating PMC operatives in this part of the coast. Just don't work against me.",
+        "6a885ad91006f9d30a0ed61b failMessageText": "It's surprising that you decided to come here after the choice you made. If your disobedience had led to serious consequences, Zryachiy would've intercepted you by now.\n\nBut I never intended to rely heavily on a mercenary like you in the first place. You needn't come unless there's an urgent reason. I'll entrust serious work to others.",
+        "6a885ad91006f9d30a0ed61b successMessageText": "It's good that you managed to avoid any surprises. Without your involvement, the Rogues would've had a much harder time surviving those first few weeks.",
+        "6a885ad91006f9d30a0ed61b whileAvailableMessageText": "It's surprising that you decided to come here after the choice you made. If your disobedience had led to serious consequences, Zryachiy would've intercepted you by now.\n\nBut I never intended to rely heavily on a mercenary like you in the first place. You needn't come unless there's an urgent reason. I'll entrust serious work to others.",
+        "6a885ad91006f9d30a0ed61d": "Eliminate PMC operatives on Lighthouse",
+        "6a885ad91006f9d30a0ed61b acceptPlayerMessage": "",
+        "6a885ad91006f9d30a0ed61b declinePlayerMessage": "",
+        "6a885ad91006f9d30a0ed61b completePlayerMessage": ""
+      },
+      "en": {
+        "6a885ad91006f9d30a0ed61b name": "Preserve a Valuable Piece",
+        "6a885ad91006f9d30a0ed61b description": "The Rogues' retreat to the chalets was the only correct move given the situation they found themselves in. And I'm quite satisfied with the new balance of power on my territory.\n\nBut I know some people want to destroy the Rogues completely, removing one of the factions from the conflict. That cannot be allowed. So, if you're interested in strengthening your position at the lighthouse, you may take part in their defense.\n\nYou don't need to enter the chalets themselves. The Rogues will shoot at you as well. But I'm willing to pay for eliminating PMC operatives in this part of the coast. Just don't work against me.",
+        "6a885ad91006f9d30a0ed61b failMessageText": "It's surprising that you decided to come here after the choice you made. If your disobedience had led to serious consequences, Zryachiy would've intercepted you by now.\n\nBut I never intended to rely heavily on a mercenary like you in the first place. You needn't come unless there's an urgent reason. I'll entrust serious work to others.",
+        "6a885ad91006f9d30a0ed61b successMessageText": "It's good that you managed to avoid any surprises. Without your involvement, the Rogues would've had a much harder time surviving those first few weeks.",
+        "6a885ad91006f9d30a0ed61b whileAvailableMessageText": "",
+        "6a885ad91006f9d30a0ed61d": "Eliminate PMC operatives on Lighthouse",
+        "6a885ad91006f9d30a0ed61b acceptPlayerMessage": "",
+        "6a885ad91006f9d30a0ed61b declinePlayerMessage": "",
+        "6a885ad91006f9d30a0ed61b completePlayerMessage": ""
+      },
+      "fr": {
+        "6a885ad91006f9d30a0ed61b name": "Preserve a Valuable Piece",
+        "6a885ad91006f9d30a0ed61b description": "The Rogues' retreat to the chalets was the only correct move given the situation they found themselves in. And I'm quite satisfied with the new balance of power on my territory.\n\nBut I know some people want to destroy the Rogues completely, removing one of the factions from the conflict. That cannot be allowed. So, if you're interested in strengthening your position at the lighthouse, you may take part in their defense.\n\nYou don't need to enter the chalets themselves. The Rogues will shoot at you as well. But I'm willing to pay for eliminating PMC operatives in this part of the coast. Just don't work against me.",
+        "6a885ad91006f9d30a0ed61b failMessageText": "It's surprising that you decided to come here after the choice you made. If your disobedience had led to serious consequences, Zryachiy would've intercepted you by now.\n\nBut I never intended to rely heavily on a mercenary like you in the first place. You needn't come unless there's an urgent reason. I'll entrust serious work to others.",
+        "6a885ad91006f9d30a0ed61b successMessageText": "It's good that you managed to avoid any surprises. Without your involvement, the Rogues would've had a much harder time surviving those first few weeks.",
+        "6a885ad91006f9d30a0ed61b whileAvailableMessageText": "",
+        "6a885ad91006f9d30a0ed61d": "Eliminate PMC operatives on Lighthouse",
+        "6a885ad91006f9d30a0ed61b acceptPlayerMessage": "",
+        "6a885ad91006f9d30a0ed61b declinePlayerMessage": "",
+        "6a885ad91006f9d30a0ed61b completePlayerMessage": ""
+      },
+      "ge": {
+        "6a885ad91006f9d30a0ed61b name": "Preserve a Valuable Piece",
+        "6a885ad91006f9d30a0ed61b description": "The Rogues' retreat to the chalets was the only correct move given the situation they found themselves in. And I'm quite satisfied with the new balance of power on my territory.\n\nBut I know some people want to destroy the Rogues completely, removing one of the factions from the conflict. That cannot be allowed. So, if you're interested in strengthening your position at the lighthouse, you may take part in their defense.\n\nYou don't need to enter the chalets themselves. The Rogues will shoot at you as well. But I'm willing to pay for eliminating PMC operatives in this part of the coast. Just don't work against me.",
+        "6a885ad91006f9d30a0ed61b failMessageText": "It's surprising that you decided to come here after the choice you made. If your disobedience had led to serious consequences, Zryachiy would've intercepted you by now.\n\nBut I never intended to rely heavily on a mercenary like you in the first place. You needn't come unless there's an urgent reason. I'll entrust serious work to others.",
+        "6a885ad91006f9d30a0ed61b successMessageText": "It's good that you managed to avoid any surprises. Without your involvement, the Rogues would've had a much harder time surviving those first few weeks.",
+        "6a885ad91006f9d30a0ed61b whileAvailableMessageText": "It's surprising that you decided to come here after the choice you made. If your disobedience had led to serious consequences, Zryachiy would've intercepted you by now.\n\nBut I never intended to rely heavily on a mercenary like you in the first place. You needn't come unless there's an urgent reason. I'll entrust serious work to others.",
+        "6a885ad91006f9d30a0ed61d": "Eliminate PMC operatives on Lighthouse",
+        "6a885ad91006f9d30a0ed61b acceptPlayerMessage": "",
+        "6a885ad91006f9d30a0ed61b declinePlayerMessage": "",
+        "6a885ad91006f9d30a0ed61b completePlayerMessage": ""
+      },
+      "hu": {
+        "6a885ad91006f9d30a0ed61b name": "Preserve a Valuable Piece",
+        "6a885ad91006f9d30a0ed61b description": "The Rogues' retreat to the chalets was the only correct move given the situation they found themselves in. And I'm quite satisfied with the new balance of power on my territory.\n\nBut I know some people want to destroy the Rogues completely, removing one of the factions from the conflict. That cannot be allowed. So, if you're interested in strengthening your position at the lighthouse, you may take part in their defense.\n\nYou don't need to enter the chalets themselves. The Rogues will shoot at you as well. But I'm willing to pay for eliminating PMC operatives in this part of the coast. Just don't work against me.",
+        "6a885ad91006f9d30a0ed61b failMessageText": "It's surprising that you decided to come here after the choice you made. If your disobedience had led to serious consequences, Zryachiy would've intercepted you by now.\n\nBut I never intended to rely heavily on a mercenary like you in the first place. You needn't come unless there's an urgent reason. I'll entrust serious work to others.",
+        "6a885ad91006f9d30a0ed61b successMessageText": "It's good that you managed to avoid any surprises. Without your involvement, the Rogues would've had a much harder time surviving those first few weeks.",
+        "6a885ad91006f9d30a0ed61b whileAvailableMessageText": "",
+        "6a885ad91006f9d30a0ed61d": "Eliminate PMC operatives on Lighthouse",
+        "6a885ad91006f9d30a0ed61b acceptPlayerMessage": "",
+        "6a885ad91006f9d30a0ed61b declinePlayerMessage": "",
+        "6a885ad91006f9d30a0ed61b completePlayerMessage": ""
+      },
+      "it": {
+        "6a885ad91006f9d30a0ed61b name": "Preserva un pezzo prezioso",
+        "6a885ad91006f9d30a0ed61b description": "La ritirata dei Rogue negli chalet è stata l’unica mossa corretta, vista la situazione in cui si trovavano. E sono piuttosto soddisfatto del nuovo equilibrio di potere sul mio territorio.\n\nMa so che alcuni vogliono distruggere completamente i Rogues, eliminando una delle fazioni dal conflitto. Questo non può essere permesso. Quindi, se siete interessati a rafforzare la vostra posizione al faro, potete partecipare alla loro difesa.\n\nNon è necessario entrare negli chalet stessi. Anche i Rogues vi spareranno. Ma sono disposto a pagare per l’eliminazione degli agenti PMC in questa parte della costa. Basta che non agiate contro di me.",
+        "6a885ad91006f9d30a0ed61b failMessageText": "È sorprendente che tu abbia deciso di venire qui dopo la scelta che hai fatto. Se la tua disobbedienza avesse portato a gravi conseguenze, Zryachiy ti avrebbe già intercettato.\n\nMa, in ogni caso, non avevo mai avuto intenzione di fare troppo affidamento su un mercenario come te. Non c’è bisogno che tu venga, a meno che non ci sia un motivo urgente. Affiderò i lavori importanti ad altri.",
+        "6a885ad91006f9d30a0ed61b successMessageText": "È un bene che tu sia riuscito a evitare qualsiasi sorpresa. Senza il tuo contributo, i Rogue avrebbero avuto molte più difficoltà a sopravvivere in quelle prime settimane.",
+        "6a885ad91006f9d30a0ed61b whileAvailableMessageText": "È sorprendente che tu abbia deciso di venire qui dopo la scelta che hai fatto. Se la tua disobbedienza avesse portato a gravi conseguenze, Zryachiy ti avrebbe già intercettato.\n\nMa, in ogni caso, non avevo mai avuto intenzione di fare troppo affidamento su un mercenario come te. Non c’è bisogno che tu venga, a meno che non ci sia un motivo urgente. Affiderò i lavori importanti ad altri.",
+        "6a885ad91006f9d30a0ed61d": "Elimina gli agenti PMC a Lighthouse",
+        "6a885ad91006f9d30a0ed61b acceptPlayerMessage": "",
+        "6a885ad91006f9d30a0ed61b declinePlayerMessage": "",
+        "6a885ad91006f9d30a0ed61b completePlayerMessage": ""
+      },
+      "jp": {
+        "6a885ad91006f9d30a0ed61b name": "Preserve a Valuable Piece",
+        "6a885ad91006f9d30a0ed61b description": "The Rogues' retreat to the chalets was the only correct move given the situation they found themselves in. And I'm quite satisfied with the new balance of power on my territory.\n\nBut I know some people want to destroy the Rogues completely, removing one of the factions from the conflict. That cannot be allowed. So, if you're interested in strengthening your position at the lighthouse, you may take part in their defense.\n\nYou don't need to enter the chalets themselves. The Rogues will shoot at you as well. But I'm willing to pay for eliminating PMC operatives in this part of the coast. Just don't work against me.",
+        "6a885ad91006f9d30a0ed61b failMessageText": "It's surprising that you decided to come here after the choice you made. If your disobedience had led to serious consequences, Zryachiy would've intercepted you by now.\n\nBut I never intended to rely heavily on a mercenary like you in the first place. You needn't come unless there's an urgent reason. I'll entrust serious work to others.",
+        "6a885ad91006f9d30a0ed61b successMessageText": "It's good that you managed to avoid any surprises. Without your involvement, the Rogues would've had a much harder time surviving those first few weeks.",
+        "6a885ad91006f9d30a0ed61b whileAvailableMessageText": "It's surprising that you decided to come here after the choice you made. If your disobedience had led to serious consequences, Zryachiy would've intercepted you by now.\n\nBut I never intended to rely heavily on a mercenary like you in the first place. You needn't come unless there's an urgent reason. I'll entrust serious work to others.",
+        "6a885ad91006f9d30a0ed61d": "Eliminate PMC operatives on Lighthouse",
+        "6a885ad91006f9d30a0ed61b acceptPlayerMessage": "",
+        "6a885ad91006f9d30a0ed61b declinePlayerMessage": "",
+        "6a885ad91006f9d30a0ed61b completePlayerMessage": ""
+      },
+      "kr": {
+        "6a885ad91006f9d30a0ed61b name": "귀중 자산 보호",
+        "6a885ad91006f9d30a0ed61b description": "[귀중 자산 보호 (Preserve a Valuable Piece)]\n로그들이 별장으로 후퇴한 건 당시 그들이 처했던 상황을 고려했을 때 유일하게 올바른 선택이었네. 그리고 난 내 영토 내의 새로운 세력 균형에 아주 만족하고 있지.\n\n하지만 일각에서는 로그를 완전히 소탕해서 이 지역의 분쟁에서 한 세력을 아예 제거해버리기를 바라고 있다는 건 알고 있네. 하지만 그건 용납할 수 없는 일일세. 그러니 자네가 등대에서의 자리를 확고히 하는 데 관심이 있다면, 놈들을 방어하는 일에 참여하게.\n\n별장 내부로까지 갈 필요는 없네. 어차피 로그들은 자네한테 사격을 가할 걸세. 다만 해안가 구역에서 PMC 대원들을 사살해 준다면 기꺼이 수고비를 지급하겠네. 그저, 나하고 돌아서는 선택만 하지 말게나.",
+        "6a885ad91006f9d30a0ed61b failMessageText": "[귀중 자산 보호 (Preserve a Valuable Piece), 실패]\n자네가 한 선택을 두고도 감히 이곳에 다시 찾아오다니 놀랍군. 자네의 불복종이 심각한 결과를 초래했다면, 즈랴치가 이미 자네를 제거했을 걸세.\n\n하지만 난 애초부터 자네 같은 용병에게 크게 의지할 생각이 없었네. 긴급한 용건이 없다면 찾아오지 말게나. 중요한 작업은 다른 이들에게 맡길 테니.",
+        "6a885ad91006f9d30a0ed61b successMessageText": "[귀중 자산 보호 (Preserve a Valuable Piece), 성공]\n어떠한 돌발 상황도 없이 잘 조치해서 다행이군. 자네가 개입하지 않았더라면 로그들이 처음의 몇 주 동안 버텨내기가 훨씬 더 어려웠을 걸세.\n",
+        "6a885ad91006f9d30a0ed61b whileAvailableMessageText": "[귀중 자산 보호 (Preserve a Valuable Piece), 실패]\n자네가 한 선택을 두고도 감히 이곳에 다시 찾아오다니 놀랍군. 자네의 불복종이 심각한 결과를 초래했다면, 즈랴치가 이미 자네를 제거했을 걸세.\n\n하지만 난 애초부터 자네 같은 용병에게 크게 의지할 생각이 없었네. 긴급한 용건이 없다면 찾아오지 말게나. 중요한 작업은 다른 이들에게 맡길 테니.",
+        "6a885ad91006f9d30a0ed61d": "등대(Lighthouse)에서 PMC 사살하기",
+        "6a885ad91006f9d30a0ed61b acceptPlayerMessage": "",
+        "6a885ad91006f9d30a0ed61b declinePlayerMessage": "",
+        "6a885ad91006f9d30a0ed61b completePlayerMessage": ""
+      },
+      "pl": {
+        "6a885ad91006f9d30a0ed61b name": "Preserve a Valuable Piece",
+        "6a885ad91006f9d30a0ed61b description": "The Rogues' retreat to the chalets was the only correct move given the situation they found themselves in. And I'm quite satisfied with the new balance of power on my territory.\n\nBut I know some people want to destroy the Rogues completely, removing one of the factions from the conflict. That cannot be allowed. So, if you're interested in strengthening your position at the lighthouse, you may take part in their defense.\n\nYou don't need to enter the chalets themselves. The Rogues will shoot at you as well. But I'm willing to pay for eliminating PMC operatives in this part of the coast. Just don't work against me.",
+        "6a885ad91006f9d30a0ed61b failMessageText": "It's surprising that you decided to come here after the choice you made. If your disobedience had led to serious consequences, Zryachiy would've intercepted you by now.\n\nBut I never intended to rely heavily on a mercenary like you in the first place. You needn't come unless there's an urgent reason. I'll entrust serious work to others.",
+        "6a885ad91006f9d30a0ed61b successMessageText": "It's good that you managed to avoid any surprises. Without your involvement, the Rogues would've had a much harder time surviving those first few weeks.",
+        "6a885ad91006f9d30a0ed61b whileAvailableMessageText": "",
+        "6a885ad91006f9d30a0ed61d": "Eliminate PMC operatives on Lighthouse",
+        "6a885ad91006f9d30a0ed61b acceptPlayerMessage": "",
+        "6a885ad91006f9d30a0ed61b declinePlayerMessage": "",
+        "6a885ad91006f9d30a0ed61b completePlayerMessage": ""
+      },
+      "po": {
+        "6a885ad91006f9d30a0ed61b name": "Preserve uma Peça Valiosa",
+        "6a885ad91006f9d30a0ed61b description": "A retirada dos Rogues para os chalés foi a única jogada correta dada a situação em que se encontravam. E estou bastante satisfeito com o novo equilíbrio de poder no meu território.\n\nMas eu sei que algumas pessoas querem destruir os Rogues completamente, removendo uma das facções do conflito. Isso não pode ser permitido. Então, se você está interessado em fortalecer sua posição no farol, pode participar da defesa deles.\n\nVocê não precisa entrar nos chalés em si. Os Rogues vão atirar em você também. Mas estou disposto a pagar por eliminar operadores PMC nessa parte da costa. Só não trabalhe contra mim.",
+        "6a885ad91006f9d30a0ed61b failMessageText": "É surpreendente que você tenha decidido vir aqui depois da escolha que fez. Se sua desobediência tivesse levado a consequências sérias, o Zryachiy já teria te interceptado.\n\nMas eu nunca pretendi depender muito de um mercenário como você, pra começar. Você não precisa vir a menos que haja um motivo urgente. Vou confiar trabalhos sérios a outros.",
+        "6a885ad91006f9d30a0ed61b successMessageText": "É bom que você tenha conseguido evitar surpresas. Sem o seu envolvimento, os Rogues teriam tido muito mais dificuldade pra sobreviver àquelas primeiras semanas.",
+        "6a885ad91006f9d30a0ed61b whileAvailableMessageText": "É surpreendente que você tenha decidido vir aqui depois da escolha que fez. Se sua desobediência tivesse levado a consequências sérias, o Zryachiy já teria te interceptado.\n\nMas eu nunca pretendi depender muito de um mercenário como você, pra começar. Você não precisa vir a menos que haja um motivo urgente. Vou confiar trabalhos sérios a outros.",
+        "6a885ad91006f9d30a0ed61d": "Elimine operadores PMC em Lighthouse",
+        "6a885ad91006f9d30a0ed61b acceptPlayerMessage": "",
+        "6a885ad91006f9d30a0ed61b declinePlayerMessage": "",
+        "6a885ad91006f9d30a0ed61b completePlayerMessage": ""
+      },
+      "sk": {
+        "6a885ad91006f9d30a0ed61b name": "Preserve a Valuable Piece",
+        "6a885ad91006f9d30a0ed61b description": "The Rogues' retreat to the chalets was the only correct move given the situation they found themselves in. And I'm quite satisfied with the new balance of power on my territory.\n\nBut I know some people want to destroy the Rogues completely, removing one of the factions from the conflict. That cannot be allowed. So, if you're interested in strengthening your position at the lighthouse, you may take part in their defense.\n\nYou don't need to enter the chalets themselves. The Rogues will shoot at you as well. But I'm willing to pay for eliminating PMC operatives in this part of the coast. Just don't work against me.",
+        "6a885ad91006f9d30a0ed61b failMessageText": "It's surprising that you decided to come here after the choice you made. If your disobedience had led to serious consequences, Zryachiy would've intercepted you by now.\n\nBut I never intended to rely heavily on a mercenary like you in the first place. You needn't come unless there's an urgent reason. I'll entrust serious work to others.",
+        "6a885ad91006f9d30a0ed61b successMessageText": "It's good that you managed to avoid any surprises. Without your involvement, the Rogues would've had a much harder time surviving those first few weeks.",
+        "6a885ad91006f9d30a0ed61b whileAvailableMessageText": "",
+        "6a885ad91006f9d30a0ed61d": "Eliminate PMC operatives on Lighthouse",
+        "6a885ad91006f9d30a0ed61b acceptPlayerMessage": "",
+        "6a885ad91006f9d30a0ed61b declinePlayerMessage": "",
+        "6a885ad91006f9d30a0ed61b completePlayerMessage": ""
+      },
+      "es": {
+        "6a885ad91006f9d30a0ed61b name": "Preservar una Pieza Valiosa",
+        "6a885ad91006f9d30a0ed61b description": "La retirada de los Rogues hacia los chalés fue el único movimiento correcto dada la situación en la que se encontraban. Y estoy bastante satisfecho con el nuevo equilibrio de poder en mi territorio.\n\nSin embargo, sé que algunas personas quieren destruir a los Rogues por completo, eliminando a una de las facciones del conflicto. Eso no se puede permitir. Por lo tanto, si estás interesado en reforzar tu posición en el faro, puedes participar en su defensa.\n\nNo necesitas entrar en los propios chalés. Los Rogues también te dispararán a ti. Pero estoy dispuesto a pagar por la eliminación de operadores PMC en esta zona de la costa. Tan solo no trabajes en mi contra.",
+        "6a885ad91006f9d30a0ed61b failMessageText": "Es sorprendente que hayas decidido venir aquí tras la elección que tomaste. Si tu desobediencia hubiera tenido consecuencias graves, Zryachiy ya te habría interceptado a estas alturas.\n\nPero, en cualquier caso, nunca tuve la intención de confiar en exceso en un mercenario como tú. No hace falta que vengas salvo que haya un motivo urgente. Enmendaré los trabajos serios a otros.",
+        "6a885ad91006f9d30a0ed61b successMessageText": "Es bueno que hayas conseguido evitar cualquier sorpresa. Sin tu implicación, los Rogues lo habrían tenido mucho más difícil para sobrevivir a esas primeras semanas.",
+        "6a885ad91006f9d30a0ed61b whileAvailableMessageText": "Es sorprendente que hayas decidido venir aquí tras la elección que tomaste. Si tu desobediencia hubiera tenido consecuencias graves, Zryachiy ya te habría interceptado a estas alturas.\n\nPero, en cualquier caso, nunca tuve la intención de confiar en exceso en un mercenario como tú. No hace falta que vengas salvo que haya un motivo urgente. Enmendaré los trabajos serios a otros.",
+        "6a885ad91006f9d30a0ed61d": "Elimina operadores PMC en Lighthouse",
+        "6a885ad91006f9d30a0ed61b acceptPlayerMessage": "",
+        "6a885ad91006f9d30a0ed61b declinePlayerMessage": "",
+        "6a885ad91006f9d30a0ed61b completePlayerMessage": ""
+      },
+      "es-mx": {
+        "6a885ad91006f9d30a0ed61b name": "Preservar una Pieza Valiosa",
+        "6a885ad91006f9d30a0ed61b description": "The Rogues' retreat to the chalets was the only correct move given the situation they found themselves in. And I'm quite satisfied with the new balance of power on my territory.\n\nBut I know some people want to destroy the Rogues completely, removing one of the factions from the conflict. That cannot be allowed. So, if you're interested in strengthening your position at the lighthouse, you may take part in their defense.\n\nYou don't need to enter the chalets themselves. The Rogues will shoot at you as well. But I'm willing to pay for eliminating PMC operatives in this part of the coast. Just don't work against me.",
+        "6a885ad91006f9d30a0ed61b failMessageText": "It's surprising that you decided to come here after the choice you made. If your disobedience had led to serious consequences, Zryachiy would've intercepted you by now.\n\nBut I never intended to rely heavily on a mercenary like you in the first place. You needn't come unless there's an urgent reason. I'll entrust serious work to others.",
+        "6a885ad91006f9d30a0ed61b successMessageText": "It's good that you managed to avoid any surprises. Without your involvement, the Rogues would've had a much harder time surviving those first few weeks.",
+        "6a885ad91006f9d30a0ed61b whileAvailableMessageText": "It's surprising that you decided to come here after the choice you made. If your disobedience had led to serious consequences, Zryachiy would've intercepted you by now.\n\nBut I never intended to rely heavily on a mercenary like you in the first place. You needn't come unless there's an urgent reason. I'll entrust serious work to others.",
+        "6a885ad91006f9d30a0ed61d": "Elimina operadores PMC en Faro",
+        "6a885ad91006f9d30a0ed61b acceptPlayerMessage": "",
+        "6a885ad91006f9d30a0ed61b declinePlayerMessage": "",
+        "6a885ad91006f9d30a0ed61b completePlayerMessage": ""
+      },
+      "tu": {
+        "6a885ad91006f9d30a0ed61b name": "Preserve a Valuable Piece",
+        "6a885ad91006f9d30a0ed61b description": "The Rogues' retreat to the chalets was the only correct move given the situation they found themselves in. And I'm quite satisfied with the new balance of power on my territory.\n\nBut I know some people want to destroy the Rogues completely, removing one of the factions from the conflict. That cannot be allowed. So, if you're interested in strengthening your position at the lighthouse, you may take part in their defense.\n\nYou don't need to enter the chalets themselves. The Rogues will shoot at you as well. But I'm willing to pay for eliminating PMC operatives in this part of the coast. Just don't work against me.",
+        "6a885ad91006f9d30a0ed61b failMessageText": "It's surprising that you decided to come here after the choice you made. If your disobedience had led to serious consequences, Zryachiy would've intercepted you by now.\n\nBut I never intended to rely heavily on a mercenary like you in the first place. You needn't come unless there's an urgent reason. I'll entrust serious work to others.",
+        "6a885ad91006f9d30a0ed61b successMessageText": "It's good that you managed to avoid any surprises. Without your involvement, the Rogues would've had a much harder time surviving those first few weeks.",
+        "6a885ad91006f9d30a0ed61b whileAvailableMessageText": "",
+        "6a885ad91006f9d30a0ed61d": "Eliminate PMC operatives on Lighthouse",
+        "6a885ad91006f9d30a0ed61b acceptPlayerMessage": "",
+        "6a885ad91006f9d30a0ed61b declinePlayerMessage": "",
+        "6a885ad91006f9d30a0ed61b completePlayerMessage": ""
+      },
+      "ru": {
+        "6a885ad91006f9d30a0ed61b name": "Сберечь ценную фигуру",
+        "6a885ad91006f9d30a0ed61b description": "Ты вряд ли догадываешься, в чём именно я заинтересован. Их отступление к шале это единственно верный шаг в той ситуации, в которой они оказались. И меня новый расклад сил на моей территории вполне устраивает.\n\nНо я знаю, что некоторые хотят окончательно уничтожить отступников как одну из сторон конфликта, и уже этого допустить нельзя. Поэтому если ты заинтересован в том, чтобы укрепить своё положение на маяке, то можешь поучаствовать в их защите.\n\nВ сами шале лезть не надо, отступники будут стрелять и по тебе. Но за устранение бойцов ЧВК в этой части побережья я готов платить. Главное, не работай против меня.",
+        "6a885ad91006f9d30a0ed61b failMessageText": "Удивительно, что ты решился сюда прийти после такого выбора. Если бы твоё неповиновение привело к серьёзным последствиям, то Зрячий бы уже перехватил тебя.\n\nНо я с самого начала не собирался сильно полагаться на такого бойца, как ты. Без острой нужды можешь не приходить, серьёзную работу я лучше доверю другим.",
+        "6a885ad91006f9d30a0ed61b successMessageText": "Хорошо, что ты обошёлся без сюрпризов. Без твоего участия отступникам было бы куда сложнее продержаться первые недели.",
+        "6a885ad91006f9d30a0ed61b whileAvailableMessageText": "",
+        "6a885ad91006f9d30a0ed61d": "Устранить бойцов ЧВК на локации Маяк",
+        "6a885ad91006f9d30a0ed61b acceptPlayerMessage": "",
+        "6a885ad91006f9d30a0ed61b declinePlayerMessage": "",
+        "6a885ad91006f9d30a0ed61b completePlayerMessage": ""
+      },
+      "ro": {
+        "6a885ad91006f9d30a0ed61b name": "Preserve a Valuable Piece",
+        "6a885ad91006f9d30a0ed61b description": "The Rogues' retreat to the chalets was the only correct move given the situation they found themselves in. And I'm quite satisfied with the new balance of power on my territory.\n\nBut I know some people want to destroy the Rogues completely, removing one of the factions from the conflict. That cannot be allowed. So, if you're interested in strengthening your position at the lighthouse, you may take part in their defense.\n\nYou don't need to enter the chalets themselves. The Rogues will shoot at you as well. But I'm willing to pay for eliminating PMC operatives in this part of the coast. Just don't work against me.",
+        "6a885ad91006f9d30a0ed61b failMessageText": "It's surprising that you decided to come here after the choice you made. If your disobedience had led to serious consequences, Zryachiy would've intercepted you by now.\n\nBut I never intended to rely heavily on a mercenary like you in the first place. You needn't come unless there's an urgent reason. I'll entrust serious work to others.",
+        "6a885ad91006f9d30a0ed61b successMessageText": "It's good that you managed to avoid any surprises. Without your involvement, the Rogues would've had a much harder time surviving those first few weeks.",
+        "6a885ad91006f9d30a0ed61b whileAvailableMessageText": "",
+        "6a885ad91006f9d30a0ed61d": "Eliminate PMC operatives on Lighthouse",
+        "6a885ad91006f9d30a0ed61b acceptPlayerMessage": "",
+        "6a885ad91006f9d30a0ed61b declinePlayerMessage": "",
+        "6a885ad91006f9d30a0ed61b completePlayerMessage": ""
+      },
+      "vi": {
+        "6a885ad91006f9d30a0ed61b name": "Preserve a Valuable Piece",
+        "6a885ad91006f9d30a0ed61b description": "The Rogues' retreat to the chalets was the only correct move given the situation they found themselves in. And I'm quite satisfied with the new balance of power on my territory.\n\nBut I know some people want to destroy the Rogues completely, removing one of the factions from the conflict. That cannot be allowed. So, if you're interested in strengthening your position at the lighthouse, you may take part in their defense.\n\nYou don't need to enter the chalets themselves. The Rogues will shoot at you as well. But I'm willing to pay for eliminating PMC operatives in this part of the coast. Just don't work against me.",
+        "6a885ad91006f9d30a0ed61b failMessageText": "It's surprising that you decided to come here after the choice you made. If your disobedience had led to serious consequences, Zryachiy would've intercepted you by now.\n\nBut I never intended to rely heavily on a mercenary like you in the first place. You needn't come unless there's an urgent reason. I'll entrust serious work to others.",
+        "6a885ad91006f9d30a0ed61b successMessageText": "It's good that you managed to avoid any surprises. Without your involvement, the Rogues would've had a much harder time surviving those first few weeks.",
+        "6a885ad91006f9d30a0ed61b whileAvailableMessageText": "",
+        "6a885ad91006f9d30a0ed61d": "Eliminate PMC operatives on Lighthouse",
+        "6a885ad91006f9d30a0ed61b acceptPlayerMessage": "",
+        "6a885ad91006f9d30a0ed61b declinePlayerMessage": "",
+        "6a885ad91006f9d30a0ed61b completePlayerMessage": ""
+      },
+      "in": {
+        "6a885ad91006f9d30a0ed61b name": "Preserve a Valuable Piece",
+        "6a885ad91006f9d30a0ed61b description": "The Rogues' retreat to the chalets was the only correct move given the situation they found themselves in. And I'm quite satisfied with the new balance of power on my territory.\n\nBut I know some people want to destroy the Rogues completely, removing one of the factions from the conflict. That cannot be allowed. So, if you're interested in strengthening your position at the lighthouse, you may take part in their defense.\n\nYou don't need to enter the chalets themselves. The Rogues will shoot at you as well. But I'm willing to pay for eliminating PMC operatives in this part of the coast. Just don't work against me.",
+        "6a885ad91006f9d30a0ed61b failMessageText": "It's surprising that you decided to come here after the choice you made. If your disobedience had led to serious consequences, Zryachiy would've intercepted you by now.\n\nBut I never intended to rely heavily on a mercenary like you in the first place. You needn't come unless there's an urgent reason. I'll entrust serious work to others.",
+        "6a885ad91006f9d30a0ed61b successMessageText": "It's good that you managed to avoid any surprises. Without your involvement, the Rogues would've had a much harder time surviving those first few weeks.",
+        "6a885ad91006f9d30a0ed61b whileAvailableMessageText": "",
+        "6a885ad91006f9d30a0ed61d": "Eliminate PMC operatives on Lighthouse",
+        "6a885ad91006f9d30a0ed61b acceptPlayerMessage": "",
+        "6a885ad91006f9d30a0ed61b declinePlayerMessage": "",
+        "6a885ad91006f9d30a0ed61b completePlayerMessage": ""
+      },
+      "th": {
+        "6a885ad91006f9d30a0ed61b name": "Preserve a Valuable Piece",
+        "6a885ad91006f9d30a0ed61b description": "The Rogues' retreat to the chalets was the only correct move given the situation they found themselves in. And I'm quite satisfied with the new balance of power on my territory.\n\nBut I know some people want to destroy the Rogues completely, removing one of the factions from the conflict. That cannot be allowed. So, if you're interested in strengthening your position at the lighthouse, you may take part in their defense.\n\nYou don't need to enter the chalets themselves. The Rogues will shoot at you as well. But I'm willing to pay for eliminating PMC operatives in this part of the coast. Just don't work against me.",
+        "6a885ad91006f9d30a0ed61b failMessageText": "It's surprising that you decided to come here after the choice you made. If your disobedience had led to serious consequences, Zryachiy would've intercepted you by now.\n\nBut I never intended to rely heavily on a mercenary like you in the first place. You needn't come unless there's an urgent reason. I'll entrust serious work to others.",
+        "6a885ad91006f9d30a0ed61b successMessageText": "It's good that you managed to avoid any surprises. Without your involvement, the Rogues would've had a much harder time surviving those first few weeks.",
+        "6a885ad91006f9d30a0ed61b whileAvailableMessageText": "",
+        "6a885ad91006f9d30a0ed61d": "Eliminate PMC operatives on Lighthouse",
+        "6a885ad91006f9d30a0ed61b acceptPlayerMessage": "",
+        "6a885ad91006f9d30a0ed61b declinePlayerMessage": "",
+        "6a885ad91006f9d30a0ed61b completePlayerMessage": ""
+      }
+    },
+    "notDisplayedQuest": false,
+    "notes": {
+      "Started": null,
+      "Success": null,
+      "Fail": null
+    },
+    "rewardsInfo": [],
+    "tierAccessory": 0
+  },
   "6aba7f65443c3da4df01bb3e": {
     "_id": "6aba7f65443c3da4df01bb3e",
     "canShowNotificationsInGame": true,

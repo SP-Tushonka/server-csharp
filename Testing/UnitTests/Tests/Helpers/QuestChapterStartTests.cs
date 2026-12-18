@@ -894,6 +894,25 @@ public class QuestChapterStartTests
 
     [TestCase(QuestStatusEnum.Started, false)]
     [TestCase(QuestStatusEnum.Success, true)]
+    public void GetClientQuests_ScopeTheClearingDone_OffersTheQuestsBehindIt(QuestStatusEnum status, bool listed)
+    {
+        var scopeTheClearing = new MongoId("6a763f35ce9a947b4d0918b6");
+        var easeTheMove = new MongoId("6a764462e432ba0a190a7fe9");
+        var cutDownToTheRoot = new MongoId("6a76466e752258ce02073d07");
+        var sessionId = AddProfile();
+        var traders = _saveServer.GetProfile(sessionId).CharacterData!.PmcData!.TradersInfo!;
+        traders[Traders.PEACEKEEPER] = new TraderInfo { LoyaltyLevel = 1, Unlocked = true };
+        traders[Traders.JAEGER] = new TraderInfo { LoyaltyLevel = 1, Unlocked = true };
+        AddQuest(sessionId, scopeTheClearing, status);
+
+        var quests = _questHelper.GetClientQuests(sessionId);
+
+        Assert.That(quests.Any(q => q.Id == easeTheMove), Is.EqualTo(listed));
+        Assert.That(quests.Any(q => q.Id == cutDownToTheRoot), Is.EqualTo(listed));
+    }
+
+    [TestCase(QuestStatusEnum.Started, false)]
+    [TestCase(QuestStatusEnum.Success, true)]
     [TestCase(QuestStatusEnum.Fail, true)]
     public void GetClientQuests_LastTourTask_StartsOnceTheEighthIsClosed(QuestStatusEnum eighthStatus, bool started)
     {

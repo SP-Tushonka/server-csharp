@@ -562,4 +562,7 @@ public static class QuestTpl
     public static readonly MongoId HALLOWEEN_ENEMY_OF_MY_ENEMY = new MongoId("6abbbc647aea5f936906e29d");
     public static readonly MongoId HALLOWEEN_BLIND_THE_ENEMY = new MongoId("6abbc2bb71588b5b110f34a5");
     public static readonly MongoId HALLOWEEN_ENEMY_OF_MY_ENEMY_AN_AGREEMENT = new MongoId("6abbbde75f084d06ce014688");
+    public static readonly MongoId EASE_THE_MOVE = new MongoId("6a764462e432ba0a190a7fe9");
+    public static readonly MongoId CUT_DOWN_TO_THE_ROOT = new MongoId("6a76466e752258ce02073d07");
+    public static readonly MongoId PRESERVE_A_VALUABLE_PIECE = new MongoId("6a885ad91006f9d30a0ed61b");
 }
