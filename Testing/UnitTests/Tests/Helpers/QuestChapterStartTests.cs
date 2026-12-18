@@ -1080,6 +1080,25 @@ public class QuestChapterStartTests
         Assert.That(_questHelper.GetClientQuests(AddProfile(new MongoId(prerequisiteId))).Any(q => q.Id == quest), Is.True, "with");
     }
 
+    [TestCase("678f6bd1e8d46e40ff021605", "678f9df57252f8f0ae02f2d6", 1500)]
+    [TestCase("678fa2fe2e048957490ce617", "679cdd71af268e67ff086be8", 8100)]
+    [TestCase("679cdd71af268e67ff086be8", "679cdee4ce3a208fee0ad657", 1500)]
+    public void CompleteQuest_FallingSkiesTask_StartsTheWaitOfTheNextOne(string taskId, string nextTaskId, int wait)
+    {
+        var sessionId = AddProfile();
+        AddQuest(sessionId, new MongoId(taskId), QuestStatusEnum.AvailableForFinish);
+        var pmc = _saveServer.GetProfile(sessionId).CharacterData!.PmcData!;
+        pmc.Bonuses = [];
+        pmc.RepeatableQuests = [];
+        pmc.Achievements = [];
+
+        _questHelper.CompleteQuest(pmc, new CompleteQuestRequestData { QuestId = new MongoId(taskId) }, sessionId);
+
+        var next = pmc.Quests!.Single(quest => quest.QId == new MongoId(nextTaskId));
+        Assert.That(next.Status, Is.EqualTo(QuestStatusEnum.AvailableAfter));
+        Assert.That(next.AvailableAfter, Is.EqualTo(DateTimeOffset.UtcNow.ToUnixTimeSeconds() + wait).Within(30));
+    }
+
     [TestCase("6745fae369a58fceba10343d", "6745fcded0fbbc74ca0f721d", 43200)]
     [TestCase("6745fae369a58fceba10343d", "673f6027352b4da8e00322d2", 43200)]
     public void GetClientQuests_HiddenGateWithADelay_OpensOnceTheWaitIsOver(string questId, string prerequisiteId, int wait)
