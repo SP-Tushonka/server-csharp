@@ -1,0 +1,90 @@
+name: Remove malicious "run this command" posts
+
+on:
+  issue_comment:
+    types: [created, edited]
+  issues:
+    types: [opened, edited]
+
+permissions:
+  issues: write
+  pull-requests: write
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v8
+        env:
+          BLOCK_TOKEN: ${{ secrets.SPAM_BLOCK_TOKEN }}
+          POST_NOTICE: "true"
+        with:
+          script: |
+            const isComment = !!context.payload.comment;
+            const item = isComment ? context.payload.comment : context.payload.issue;
+
+            const trusted = ['OWNER', 'MEMBER', 'COLLABORATOR'];
+            if (trusted.includes(item.author_association)) return;
+
+            const raw = `${isComment ? '' : (item.title || '')}\n${item.body || ''}`;
+            const text = raw.replace(/[`^\u200b-\u200d\u2060\ufeff]/g, '').toLowerCase();
+
+            const rules = [
+              [/\b(iex|invoke-expression)\b/,                        'Invoke-Expression (iex)'],
+              [/\b(irm|iwr|invoke-restmethod|invoke-webrequest)\b[^\n]*\|\s*(iex|invoke-expression)\b/, 'download piped into iex'],
+              [/\s-e(nc|ncodedcommand)?\s+[a-z0-9+\/=]{20,}/,         'encoded PowerShell command'],
+              [/\bmshta(\.exe)?\b/,                                   'mshta'],
+              [/powershell[^\n]*\s-w(indowstyle)?\s+h(idden)?\b/,     'hidden PowerShell window'],
+              [/\b(curl|wget)\b[^\n|]*\|\s*(sudo\s+)?(ba|z)?sh\b/,    'curl/wget piped into a shell'],
+            ];
+
+            const hit = rules.find(([re]) => re.test(text));
+            if (!hit) return;
+
+            const user = item.user.login;
+            const kind = isComment ? 'comment' : 'issue';
+            core.warning(`Removing ${kind} by @${user}: matched "${hit[1]}"`);
+
+            if (isComment) {
+              await github.rest.issues.deleteComment({ ...context.repo, comment_id: item.id });
+            } else {
+              await github.rest.issues.update({
+                ...context.repo,
+                issue_number: item.number,
+                title: '[removed]',
+                body: 'Removed automatically: this issue asked readers to run a command that downloads and executes code.',
+                state: 'closed',
+                state_reason: 'not_planned',
+              });
+              await github.rest.issues.lock({ ...context.repo, issue_number: item.number, lock_reason: 'spam' });
+            }
+
+            if (isComment && process.env.POST_NOTICE === 'true') {
+              await github.rest.issues.createComment({
+                ...context.repo,
+                issue_number: context.payload.issue.number,
+                body: [
+                  '> [!WARNING]',
+                  '> A comment in this thread was removed automatically because it told readers to paste a command that downloads and runs code from the internet.',
+                  '> **Do not run it.** If you already did, disconnect the PC, change your passwords from another device, and run a full malware scan.',
+                ].join('\n'),
+              });
+            }
+
+            const token = process.env.BLOCK_TOKEN;
+            if (!token) return;
+            const owner = context.repo.owner;
+            const isOrg = context.payload.repository.owner.type === 'Organization';
+            const url = isOrg
+              ? `https://api.github.com/orgs/${owner}/blocks/${user}`
+              : `https://api.github.com/user/blocks/${user}`;
+            const res = await fetch(url, {
+              method: 'PUT',
+              headers: {
+                Authorization: `Bearer ${token}`,
+                Accept: 'application/vnd.github+json',
+                'X-GitHub-Api-Version': '2022-11-28',
+              },
+            });
+            if (res.ok) core.notice(`Blocked @${user}`);
+            else core.warning(`Could not block @${user}: ${res.status} ${await res.text()}`);
