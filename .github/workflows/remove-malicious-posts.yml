@@ -5,6 +5,12 @@ on:
     types: [created, edited]
   issues:
     types: [opened, edited]
+  workflow_dispatch:
+    inputs:
+      posts:
+        description: Links of the posts to remove, leave empty to only list the matches
+        type: string
+        required: false
 
 permissions:
   issues: write
@@ -20,14 +26,7 @@ jobs:
           POST_NOTICE: "true"
         with:
           script: |
-            const isComment = !!context.payload.comment;
-            const item = isComment ? context.payload.comment : context.payload.issue;
-
             const trusted = ['OWNER', 'MEMBER', 'COLLABORATOR'];
-            if (trusted.includes(item.author_association)) return;
-
-            const raw = `${isComment ? '' : (item.title || '')}\n${item.body || ''}`;
-            const text = raw.replace(/[`^\u200b-\u200d\u2060\ufeff]/g, '').toLowerCase();
 
             const rules = [
               [/\b(iex|invoke-expression)\b/,                        'Invoke-Expression (iex)'],
@@ -38,26 +37,66 @@ jobs:
               [/\b(curl|wget)\b[^\n|]*\|\s*(sudo\s+)?(ba|z)?sh\b/,    'curl/wget piped into a shell'],
             ];
 
-            const hit = rules.find(([re]) => re.test(text));
-            if (!hit) return;
+            const findRule = (post) => {
+              if (trusted.includes(post.author_association)) return null;
 
-            const user = item.user.login;
-            const kind = isComment ? 'comment' : 'issue';
-            core.warning(`Removing ${kind} by @${user}: matched "${hit[1]}"`);
+              const raw = `${post.title || ''}\n${post.body || ''}`;
+              const text = raw.replace(/[`^\u200b-\u200d\u2060\ufeff]/g, '').toLowerCase();
+              const hit = rules.find(([re]) => re.test(text));
+              return hit ? hit[1] : null;
+            };
 
-            if (isComment) {
-              await github.rest.issues.deleteComment({ ...context.repo, comment_id: item.id });
-            } else {
+            const removePost = async (post, isComment) => {
+              if (isComment) {
+                await github.rest.issues.deleteComment({ ...context.repo, comment_id: post.id });
+                return;
+              }
+
               await github.rest.issues.update({
                 ...context.repo,
-                issue_number: item.number,
+                issue_number: post.number,
                 title: '[removed]',
                 body: 'Removed automatically: this issue asked readers to run a command that downloads and executes code.',
                 state: 'closed',
                 state_reason: 'not_planned',
               });
-              await github.rest.issues.lock({ ...context.repo, issue_number: item.number, lock_reason: 'spam' });
+              await github.rest.issues.lock({ ...context.repo, issue_number: post.number, lock_reason: 'spam' });
+            };
+
+            if (context.eventName === 'workflow_dispatch') {
+              const linksToRemove = (context.payload.inputs?.posts || '').split(/[\s,]+/).filter(Boolean);
+              const issues = await github.paginate(github.rest.issues.listForRepo, { ...context.repo, state: 'all', per_page: 100 });
+              const comments = await github.paginate(github.rest.issues.listCommentsForRepo, { ...context.repo, per_page: 100 });
+              const posts = [
+                ...issues.filter((issue) => !issue.pull_request).map((post) => ({ post, isComment: false })),
+                ...comments.map((post) => ({ post, isComment: true })),
+              ];
+
+              const lines = [];
+              for (const { post, isComment } of posts) {
+                const rule = findRule(post);
+                if (!rule) continue;
+
+                const remove = linksToRemove.includes(post.html_url);
+                if (remove) await removePost(post, isComment);
+                lines.push(`- ${remove ? 'Removed' : 'Found'} ${post.html_url} by ${post.user?.login ?? 'ghost'}, matched "${rule}"`);
+              }
+
+              await core.summary
+                .addRaw(`Checked ${posts.length} posts, ${lines.length} matched\n\n${lines.join('\n')}\n`)
+                .write();
+              return;
             }
+
+            const isComment = !!context.payload.comment;
+            const item = isComment ? context.payload.comment : context.payload.issue;
+            const rule = findRule(item);
+            if (!rule) return;
+
+            const user = item.user.login;
+            const kind = isComment ? 'comment' : 'issue';
+            core.warning(`Removing ${kind} by @${user}: matched "${rule}"`);
+            await removePost(item, isComment);
 
             if (isComment && process.env.POST_NOTICE === 'true') {
               await github.rest.issues.createComment({
