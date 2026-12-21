@@ -1509,6 +1509,16 @@ public class QuestChapterStartTests
         Assert.That(shown, Is.EqualTo(listed));
     }
 
+    [Test]
+    public void GetClientQuests_PunisherSixDone_DoesNotOfferMallCop()
+    {
+        var sessionId = AddProfile(new MongoId("59ca2eb686f77445a80ed049"));
+
+        var shown = _questHelper.GetClientQuests(sessionId).Any(q => q.Id == new MongoId("64e7b99017ab941a6f7bf9d7"));
+
+        Assert.That(shown, Is.False);
+    }
+
     [TestCase(19700, QuestStatusEnum.Started, false)]
     [TestCase(19900, QuestStatusEnum.Started, true)]
     [TestCase(19900, QuestStatusEnum.Success, false)]
