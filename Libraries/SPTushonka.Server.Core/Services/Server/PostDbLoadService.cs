@@ -58,7 +58,6 @@ public class PostDbLoadService(
 
         MergeCustomAchievements();
 
-
         DisableForcedOnlineRaids();
 
         if (coreConfig.Fixes.FixShotgunDispersion)
@@ -104,6 +103,8 @@ public class PostDbLoadService(
         UnlockHideoutLootCrateCrafts(hideoutConfig.HideoutLootCrateCraftIdsToUnlockInHideout);
 
         CloneExistingCraftsAndAddNew();
+
+        LetUnheardUseUpgradeCrafts();
 
         RemovePrestigeQuestRequirementsIfQuestNotFound();
 
@@ -438,6 +439,29 @@ public class PostDbLoadService(
     private void KeepGarbageCollectorOnInRaid()
     {
         settingsTable.Configuration.MemoryManagementSettings.GigabytesRequiredToDisableGCDuringRaid = int.MaxValue;
+    }
+
+    /// <summary>
+    ///     Open the crafts of Edge of Darkness upgraded to Unheard to Unheard profiles, which stand for that upgrade.
+    ///     The client checks the profile's own edition
+    /// </summary>
+    private void LetUnheardUseUpgradeCrafts()
+    {
+        foreach (var recipe in hideoutTable.Production.Recipes)
+        {
+            foreach (var requirement in recipe.Requirements)
+            {
+                var editions = requirement.GameVersions;
+                if (
+                    editions is not null
+                    && editions.Contains(GameEditions.EDGE_OF_DARKNESS_TO_UNHEARD)
+                    && !editions.Contains(GameEditions.UNHEARD)
+                )
+                {
+                    editions.Add(GameEditions.UNHEARD);
+                }
+            }
+        }
     }
 
     protected void CloneExistingCraftsAndAddNew()
