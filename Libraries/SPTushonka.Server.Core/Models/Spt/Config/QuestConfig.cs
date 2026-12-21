@@ -749,6 +749,10 @@ public record HiddenVariableGate
     [JsonPropertyName("loyalty")]
     public int? Loyalty { get; set; }
 
+    /// <summary>The trader must be unlocked, for a quest only a trader the player knows hands out</summary>
+    [JsonPropertyName("unlocked")]
+    public bool? Unlocked { get; set; }
+
     /// <summary>Quests that must be completed, the prerequisites live stripped from the wire but still enforces</summary>
     [JsonPropertyName("quests")]
     public List<MongoId>? Quests { get; set; }

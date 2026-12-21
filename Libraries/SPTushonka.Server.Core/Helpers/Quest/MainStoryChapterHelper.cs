@@ -396,6 +396,11 @@ public class MainStoryChapterHelper(TemplateTable templateTable, TimeUtil timeUt
                 return false;
             }
 
+            if (gate.Unlocked == true && traderInfo.Unlocked != true)
+            {
+                return false;
+            }
+
             var standing = traderInfo.Standing ?? 0;
             var traderMet =
                 gate.Loyalty is not null ? (traderInfo.LoyaltyLevel ?? 1) >= gate.Loyalty.Value

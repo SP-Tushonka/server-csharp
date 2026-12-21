@@ -1462,8 +1462,12 @@ public class QuestChapterStartTests
         Assert.That(pmc.UnlockedLocations, Does.Contain("Icebreaker"));
     }
 
-    [Test]
-    public void GetClientQuests_UnheardWaitForElektronik_OffersTheTechFilesTask()
+    [TestCase(true, QuestStatusEnum.AvailableForStart)]
+    [TestCase(false, null)]
+    public void GetClientQuests_UnheardWaitForElektronik_OffersTheTechFilesTaskOnlyWhenKermanIsUnlocked(
+        bool kermanUnlocked,
+        QuestStatusEnum? expected
+    )
     {
         // The wait ends when the tech files task starts, and Elektronik's line only shows while that task is on offer
         var techFiles = new MongoId("67ced01a39a6a1807f093ec5");
@@ -1482,13 +1486,13 @@ public class QuestChapterStartTests
         _saveServer.GetProfile(sessionId).CharacterData!.PmcData!.TradersInfo![Traders.KERMAN] = new TraderInfo
         {
             LoyaltyLevel = 1,
-            Standing = 0,
-            Unlocked = true,
+            Standing = 0.2,
+            Unlocked = kermanUnlocked,
         };
 
-        var shown = _questHelper.GetClientQuests(sessionId);
+        var shown = _questHelper.GetClientQuests(sessionId).SingleOrDefault(q => q.Id == techFiles);
 
-        Assert.That(shown.Single(q => q.Id == techFiles).SptStatus, Is.EqualTo(QuestStatusEnum.AvailableForStart));
+        Assert.That(shown?.SptStatus, Is.EqualTo(expected));
     }
 
     [TestCase(19700, QuestStatusEnum.Started, false)]
