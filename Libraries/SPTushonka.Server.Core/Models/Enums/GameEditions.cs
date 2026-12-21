@@ -7,4 +7,5 @@ public record GameEditions
     public const string PREPARE_FOR_ESCAPE = "prepare_for_escape";
     public const string EDGE_OF_DARKNESS = "edge_of_darkness";
     public const string UNHEARD = "unheard_edition";
+    public const string EDGE_OF_DARKNESS_TO_UNHEARD = "eod_tue_edition";
 }

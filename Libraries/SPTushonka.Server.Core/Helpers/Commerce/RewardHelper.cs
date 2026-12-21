@@ -73,6 +73,11 @@ public class RewardHelper(
 
         foreach (var reward in rewards)
         {
+            if (!RewardIsForGameEdition(reward, gameVersion!))
+            {
+                continue;
+            }
+
             switch (reward.Type)
             {
                 case RewardType.Skill:
@@ -179,6 +184,25 @@ public class RewardHelper(
         }
 
         return GetRewardItems(rewards, gameVersion!).ToList();
+    }
+
+    /// <summary>
+    /// Does the provided reward have a game version requirement to be given and does it match.
+    /// </summary>
+    /// <param name="reward">Reward to check.</param>
+    /// <param name="gameVersion">Version of game to check reward against.</param>
+    /// <returns>True if the reward can be given to this game version.</returns>
+    public bool RewardIsForGameEdition(Reward reward, string gameVersion)
+    {
+        // Unheard profiles count as Edge of Darkness upgraded to Unheard, which has its own edition id
+        string[] editions = gameVersion == GameEditions.UNHEARD ? [gameVersion, GameEditions.EDGE_OF_DARKNESS_TO_UNHEARD] : [gameVersion];
+
+        if (reward.AvailableInGameEditions?.Count > 0 && !reward.AvailableInGameEditions.Overlaps(editions))
+        {
+            return false;
+        }
+
+        return reward.NotAvailableInGameEditions is null || !reward.NotAvailableInGameEditions.Overlaps(editions);
     }
 
     /// <summary>
@@ -339,7 +363,9 @@ public class RewardHelper(
     protected IEnumerable<Item> GetRewardItems(IEnumerable<Reward> rewards, string gameVersion)
     {
         // Iterate over all rewards with the desired status, flatten out items that have a type of Item
-        var rewardItems = rewards.SelectMany(reward => reward.Type == RewardType.Item ? ProcessReward(reward) : []);
+        var rewardItems = rewards.SelectMany(reward =>
+            reward.Type == RewardType.Item && RewardIsForGameEdition(reward, gameVersion) ? ProcessReward(reward) : []
+        );
 
         return rewardItems;
     }

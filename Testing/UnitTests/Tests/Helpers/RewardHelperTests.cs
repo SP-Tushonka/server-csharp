@@ -5,6 +5,7 @@ using SPTarkov.Server.Core.Models.Eft.Common;
 using SPTarkov.Server.Core.Models.Eft.Common.Tables;
 using SPTarkov.Server.Core.Models.Eft.Profile;
 using SPTarkov.Server.Core.Models.Enums;
+using SPTarkov.Server.Core.Models.Spt.Tables;
 
 namespace UnitTests.Tests.Helpers;
 
@@ -46,5 +47,51 @@ public class RewardHelperTests
             .ApplyRewards([reward], CustomisationSource.UNLOCKED_IN_GAME, profile, pmc, new MongoId());
 
         Assert.That(items.Single().Upd!.SpawnedInSession, Is.EqualTo(expected));
+    }
+
+    [TestCase("665eeca92f7aedcc900b0437", RewardType.Item, 6, GameEditions.STANDARD, false)]
+    [TestCase("665eeca92f7aedcc900b0437", RewardType.Item, 6, GameEditions.EDGE_OF_DARKNESS, true)]
+    [TestCase("665eeca92f7aedcc900b0437", RewardType.Item, 6, GameEditions.UNHEARD, true)]
+    [TestCase("66631493312343839d032d22", RewardType.Item, 6000, GameEditions.STANDARD, false)]
+    [TestCase("66631493312343839d032d22", RewardType.Item, 6000, GameEditions.EDGE_OF_DARKNESS, false)]
+    [TestCase("66631493312343839d032d22", RewardType.Item, 6000, GameEditions.UNHEARD, true)]
+    [TestCase("666314a50aa5c7436c00908a", RewardType.Pockets, null, GameEditions.STANDARD, true)]
+    [TestCase("666314a50aa5c7436c00908a", RewardType.Pockets, null, GameEditions.EDGE_OF_DARKNESS, true)]
+    [TestCase("666314a50aa5c7436c00908a", RewardType.Pockets, null, GameEditions.UNHEARD, false)]
+    public void RewardIsForGameEdition_EditionReward_OnlyGoesToItsEditions(
+        string questId,
+        RewardType type,
+        double? value,
+        string gameVersion,
+        bool expected
+    )
+    {
+        var reward = DI.GetInstance()
+            .GetService<TemplateTable>()
+            .Quests[new MongoId(questId)]
+            .Rewards!["Success"]
+            .Single(reward => reward.Type == type && reward.Value == value);
+
+        Assert.That(DI.GetInstance().GetService<RewardHelper>().RewardIsForGameEdition(reward, gameVersion), Is.EqualTo(expected));
+    }
+
+    [Test]
+    public void RewardIsForGameEdition_OtherQuestRewards_GoToEveryEdition()
+    {
+        string[] editionQuests = ["665eeca92f7aedcc900b0437", "66631493312343839d032d22", "666314a50aa5c7436c00908a"];
+        var rewardHelper = DI.GetInstance().GetService<RewardHelper>();
+
+        foreach (var (questId, quest) in DI.GetInstance().GetService<TemplateTable>().Quests)
+        {
+            if (editionQuests.Contains(questId.ToString()))
+            {
+                continue;
+            }
+
+            foreach (var reward in quest.Rewards!.Values.SelectMany(rewards => rewards))
+            {
+                Assert.That(rewardHelper.RewardIsForGameEdition(reward, GameEditions.STANDARD), Is.True, $"{questId} {reward.Id}");
+            }
+        }
     }
 }

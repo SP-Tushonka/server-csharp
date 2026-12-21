@@ -1166,7 +1166,10 @@ public class QuestHelper(
                     continue;
                 }
 
-                quest.Rewards[rewardType.Key] = quest.Rewards[rewardType.Key].ToList();
+                quest.Rewards[rewardType.Key] = quest
+                    .Rewards[rewardType.Key]
+                    .Where(reward => rewardHelper.RewardIsForGameEdition(reward, gameVersion))
+                    .ToList();
             }
         }
 
