@@ -343014,6 +343014,492 @@
     "rewardsInfo": [],
     "tierAccessory": 0
   },
+  "68ee528e14656881d50657bf": {
+    "_id": "68ee528e14656881d50657bf",
+    "canShowNotificationsInGame": true,
+    "conditions": {
+      "AvailableForFinish": [
+        {
+          "id": "68eef70673663555840e0dc1",
+          "index": 0,
+          "dynamicLocale": false,
+          "globalQuestCounterId": "",
+          "visibilityConditions": [],
+          "parentId": "",
+          "target": [
+            "68c14b734a7e0bada00f8fd4",
+            "68e7d904aded99fd1a0624f2",
+            "68e7d984308332889e0b5e71"
+          ],
+          "value": 1,
+          "onlyFoundInRaid": false,
+          "dogtagLevel": 0,
+          "maxDurability": 100,
+          "minDurability": 0,
+          "countInRaid": false,
+          "isEncoded": false,
+          "conditionType": "FindItem",
+          "props": {
+            "index": 0,
+            "dynamicLocale": false,
+            "visibilityConditions": [],
+            "globalQuestCounterId": "",
+            "parentId": ""
+          },
+          "includeEquipment": true
+        }
+      ],
+      "AvailableForStart": [],
+      "Fail": [],
+      "AutoStart": []
+    },
+    "description": "68ee528e14656881d50657bf description",
+    "failMessageText": "68ee528e14656881d50657bf failMessageText",
+    "name": "68ee528e14656881d50657bf name",
+    "note": "68ee528e14656881d50657bf note",
+    "traderId": "5a7c2eca46aef81a7ca2145d",
+    "location": "any",
+    "image": "/files/quest/icon/default.jpg",
+    "type": "Completion",
+    "isStoryQuest": true,
+    "isKey": false,
+    "restartable": false,
+    "instantComplete": true,
+    "secretQuest": false,
+    "startedMessageText": "68ee528e14656881d50657bf startedMessageText",
+    "successMessageText": "68ee528e14656881d50657bf successMessageText",
+    "acceptPlayerMessage": "68ee528e14656881d50657bf acceptPlayerMessage",
+    "acceptanceAndFinishingSource": "eft",
+    "declinePlayerMessage": "68ee528e14656881d50657bf declinePlayerMessage",
+    "completePlayerMessage": "68ee528e14656881d50657bf completePlayerMessage",
+    "rewards": {
+      "Started": [
+        {
+          "id": "68ef9cedf445f11f04de7b45",
+          "type": "ProductionScheme",
+          "target": "4d0e97cca2444ab1b56cbec2",
+          "items": [
+            {
+              "_id": "4d0e97cca2444ab1b56cbec2",
+              "_tpl": "68e7d984308332889e0b5e71",
+              "upd": {
+                "StackObjectsCount": 1,
+                "SpawnedInSession": true
+              }
+            }
+          ],
+          "loyaltyLevel": 1,
+          "traderId": 11,
+          "unknown": false,
+          "gameMode": [
+            "regular",
+            "pve",
+            "pvp-season"
+          ],
+          "availableInGameEditions": [],
+          "illustrationConfig": {
+            "image": "",
+            "bigImage": "",
+            "isBigImage": false
+          },
+          "isHidden": false,
+          "isImportant": false
+        },
+        {
+          "id": "68ef9cf3d7b7f1a05412f5a7",
+          "type": "ProductionScheme",
+          "target": "3e4cfe7e2eb62a3797cddff7",
+          "items": [
+            {
+              "_id": "3e4cfe7e2eb62a3797cddff7",
+              "_tpl": "68e7d904aded99fd1a0624f2",
+              "upd": {
+                "StackObjectsCount": 1,
+                "SpawnedInSession": true
+              }
+            }
+          ],
+          "loyaltyLevel": 1,
+          "traderId": 11,
+          "unknown": false,
+          "gameMode": [
+            "regular",
+            "pve",
+            "pvp-season"
+          ],
+          "availableInGameEditions": [],
+          "illustrationConfig": {
+            "image": "",
+            "bigImage": "",
+            "isBigImage": false
+          },
+          "isHidden": false,
+          "isImportant": false
+        },
+        {
+          "id": "68ef9cfbdada43ba31c6b9c8",
+          "type": "ProductionScheme",
+          "target": "2f0036a96b897f0360eff3fe",
+          "items": [
+            {
+              "_id": "2f0036a96b897f0360eff3fe",
+              "_tpl": "68c14b734a7e0bada00f8fd4",
+              "upd": {
+                "StackObjectsCount": 1,
+                "SpawnedInSession": true
+              }
+            }
+          ],
+          "loyaltyLevel": 1,
+          "traderId": 11,
+          "unknown": false,
+          "gameMode": [
+            "regular",
+            "pve",
+            "pvp-season"
+          ],
+          "availableInGameEditions": [],
+          "illustrationConfig": {
+            "image": "",
+            "bigImage": "",
+            "isBigImage": false
+          },
+          "isHidden": false,
+          "isImportant": false
+        },
+        {
+          "value": 1,
+          "id": "690aa2ae2f388d83183ab6e2",
+          "type": "GlobalVariable",
+          "target": "690aa263cdd4da559fbd571f",
+          "unknown": false,
+          "gameMode": [
+            "regular",
+            "pve",
+            "pvp-season"
+          ],
+          "availableInGameEditions": [],
+          "illustrationConfig": {
+            "image": "",
+            "bigImage": "",
+            "isBigImage": false
+          },
+          "isHidden": false,
+          "isImportant": false
+        }
+      ],
+      "Success": [],
+      "Fail": []
+    },
+    "status": 0,
+    "changeQuestMessageText": "68ee528e14656881d50657bf changeQuestMessageText",
+    "side": "Pmc",
+    "progressSource": "eft",
+    "rankingModes": [],
+    "gameModes": [],
+    "arenaLocations": [],
+    "dialogueId": "68ef9ee8bebc3b43324929e0",
+    "icon": "",
+    "inBufferZoneOnly": false,
+    "localization": {
+      "ch": {
+        "68ee528e14656881d50657bf name": "",
+        "68ee528e14656881d50657bf description": "",
+        "68ee528e14656881d50657bf failMessageText": "",
+        "68ee528e14656881d50657bf successMessageText": "",
+        "68ee528e14656881d50657bf whileAvailableMessageText": "Come by, I have news about the flash drive.",
+        "68eef70673663555840e0dc1": "将从 A.P. 的 U 盘里找到的技术文件写入 TerraGroup 钥匙卡中",
+        "68eef70673663555840e0dc1_hint": "我可以在藏身处的情报中心进行操作",
+        "68ee528e14656881d50657bf acceptPlayerMessage": "",
+        "68ee528e14656881d50657bf declinePlayerMessage": "",
+        "68ee528e14656881d50657bf completePlayerMessage": "",
+        "6911df9235dd7177c70e3ce8 questNoteText": "我一直没有收到 Elektronik 的回复。不过 Mechanic 自己检查了数据后说，闪存盘里包含的是某个访问代码的一部分。想要组装出完整的密钥，我得尝试把闪存盘里的文件整合进 TerraGroup 的门禁卡。但完全不知道哪张卡能用，所以只能不断试、不断犯错了。",
+        "6911dfa2461b770ecd07160a questNoteText": "我已经成功把 A.P. 的 U 盘里的文件和 TerraGroup 钥匙卡上的数据合并了。现在我得弄清楚这东西到底能打开什么，并确保它真的能用。\n\n如果这张钥匙卡没用的话，那我就得尝试其他办法了。"
+      },
+      "cz": {
+        "68ee528e14656881d50657bf name": "",
+        "68ee528e14656881d50657bf description": "",
+        "68ee528e14656881d50657bf failMessageText": "",
+        "68ee528e14656881d50657bf successMessageText": "",
+        "68ee528e14656881d50657bf whileAvailableMessageText": "Come by, I have news about the flash drive.",
+        "68eef70673663555840e0dc1": "Integrovat technické soubory z A.P. flashky do TerraGroup karty",
+        "68eef70673663555840e0dc1_hint": "Můžu to udělat ve svém Zpravodajském centru v Úkrytu",
+        "68ee528e14656881d50657bf acceptPlayerMessage": "",
+        "68ee528e14656881d50657bf declinePlayerMessage": "",
+        "68ee528e14656881d50657bf completePlayerMessage": "",
+        "6911df9235dd7177c70e3ce8 questNoteText": "Od Elektronika jsem se nedočkal žádné odpovědi. Ale Mechanik ty data prozkoumal sám a řekl, že flash disk obsahoval část přístupového kódu. Abych sestavil klíč, musím zkusit integrovat soubory z flash disku do karty TerraGroup. Netuším, která karta bude fungovat, takže to bude metoda pokus-omyl.",
+        "6911dfa2461b770ecd07160a questNoteText": "Podařilo se mi sloučit soubory z flash disku A.P. s daty na kartě TerraGroup. Teď musím zjistit, co to vlastně otevírá, a ujistit se, že to funguje.\n\nPokud to tahle karta nezvládne, budu muset zkusit jiný možnosti."
+      },
+      "en": {
+        "68ee528e14656881d50657bf name": "",
+        "68ee528e14656881d50657bf description": "",
+        "68ee528e14656881d50657bf failMessageText": "",
+        "68ee528e14656881d50657bf successMessageText": "",
+        "68ee528e14656881d50657bf whileAvailableMessageText": "Come by, I have news about the flash drive.",
+        "68eef70673663555840e0dc1": "Integrate the tech files from A.P.'s flash drive into a TerraGroup keycard",
+        "68eef70673663555840e0dc1_hint": "I can do this at my Intelligence Center in the Hideout",
+        "68ee528e14656881d50657bf acceptPlayerMessage": "",
+        "68ee528e14656881d50657bf declinePlayerMessage": "",
+        "68ee528e14656881d50657bf completePlayerMessage": "",
+        "6911df9235dd7177c70e3ce8 questNoteText": "I never got a response from Elektronik. But Mechanic examined the data himself and said the flash drive contained part of an access code. To assemble the key I need to try integrating the flash drive files into a TerraGroup keycard. No clue which card will work, so it’s going to be trial and error.",
+        "6911dfa2461b770ecd07160a questNoteText": "I managed to merge the files from A.P.’s flash drive with the data on the TerraGroup keycard. Now I need to figure out what it actually opens and make sure it works.\n\nIf this keycard doesn't do it, I'll have to try other options."
+      },
+      "fr": {
+        "68ee528e14656881d50657bf name": "",
+        "68ee528e14656881d50657bf description": "",
+        "68ee528e14656881d50657bf failMessageText": "",
+        "68ee528e14656881d50657bf successMessageText": "",
+        "68ee528e14656881d50657bf whileAvailableMessageText": "Come by, I have news about the flash drive.",
+        "68eef70673663555840e0dc1": "Integrate the tech files from A.P.'s flash drive into a TerraGroup keycard",
+        "68eef70673663555840e0dc1_hint": "Je peux faire ça dans le centre de renseignement de ma planque",
+        "68ee528e14656881d50657bf acceptPlayerMessage": "",
+        "68ee528e14656881d50657bf declinePlayerMessage": "",
+        "68ee528e14656881d50657bf completePlayerMessage": "",
+        "6911df9235dd7177c70e3ce8 questNoteText": "Je n’ai jamais eu de réponse d’Elektronik. Mais le Mécano a examiné les données lui-même et a dit que la clé USB contenait une partie d’un code d’accès. Pour assembler la clé, je dois essayer d’intégrer les fichiers de la clé USB dans une carte d’accès TerraGroup. Aucune idée de quelle carte marchera, donc ça va être par essais et erreurs.",
+        "6911dfa2461b770ecd07160a questNoteText": "J’ai réussi à fusionner les fichiers de la clé USB de A.P. avec les données de la carte d’accès TerraGroup. Maintenant, je dois comprendre ce que ça ouvre réellement et m’assurer que ça marche.\n\nSi cette carte d’accès ne suffit pas, je devrai essayer d’autres options."
+      },
+      "ge": {
+        "68ee528e14656881d50657bf name": "",
+        "68ee528e14656881d50657bf description": "",
+        "68ee528e14656881d50657bf failMessageText": "",
+        "68ee528e14656881d50657bf successMessageText": "",
+        "68ee528e14656881d50657bf whileAvailableMessageText": "Come by, I have news about the flash drive.",
+        "68eef70673663555840e0dc1": "Integrate the tech files from A.P.'s flash drive into a TerraGroup keycard",
+        "68eef70673663555840e0dc1_hint": "I can do this at my Intelligence Center in the Hideout",
+        "68ee528e14656881d50657bf acceptPlayerMessage": "",
+        "68ee528e14656881d50657bf declinePlayerMessage": "",
+        "68ee528e14656881d50657bf completePlayerMessage": "",
+        "6911df9235dd7177c70e3ce8 questNoteText": "I never got a response from Elektronik. But Mechanic examined the data himself and said the flash drive contained part of an access code. To assemble the key I need to try integrating the flash drive files into a TerraGroup keycard. No clue which card will work, so it’s going to be trial and error.",
+        "6911dfa2461b770ecd07160a questNoteText": "I managed to merge the files from A.P.’s flash drive with the data on the TerraGroup keycard. Now I need to figure out what it actually opens and make sure it works.\n\nIf this keycard doesn't do it, I'll have to try other options."
+      },
+      "hu": {
+        "68ee528e14656881d50657bf name": "",
+        "68ee528e14656881d50657bf description": "",
+        "68ee528e14656881d50657bf failMessageText": "",
+        "68ee528e14656881d50657bf successMessageText": "",
+        "68ee528e14656881d50657bf whileAvailableMessageText": "Come by, I have news about the flash drive.",
+        "68eef70673663555840e0dc1": "Integrate the tech files from A.P.'s flash drive into a TerraGroup keycard",
+        "68eef70673663555840e0dc1_hint": "I can do this at my Intelligence Center in the Hideout",
+        "68ee528e14656881d50657bf acceptPlayerMessage": "",
+        "68ee528e14656881d50657bf declinePlayerMessage": "",
+        "68ee528e14656881d50657bf completePlayerMessage": "",
+        "6911df9235dd7177c70e3ce8 questNoteText": "I never got a response from Elektronik. But Mechanic examined the data himself and said the flash drive contained part of an access code. To assemble the key I need to try integrating the flash drive files into a TerraGroup keycard. No clue which card will work, so it’s going to be trial and error.",
+        "6911dfa2461b770ecd07160a questNoteText": "I managed to merge the files from A.P.’s flash drive with the data on the TerraGroup keycard. Now I need to figure out what it actually opens and make sure it works.\n\nIf this keycard doesn't do it, I'll have to try other options."
+      },
+      "it": {
+        "68ee528e14656881d50657bf name": "",
+        "68ee528e14656881d50657bf description": "",
+        "68ee528e14656881d50657bf failMessageText": "",
+        "68ee528e14656881d50657bf successMessageText": "",
+        "68ee528e14656881d50657bf whileAvailableMessageText": "Come by, I have news about the flash drive.",
+        "68eef70673663555840e0dc1": "Integra i file tecnici dalla chiavetta USB di A.P. in una chiave magnetica TerraGroup",
+        "68eef70673663555840e0dc1_hint": "Posso farlo dal mio Centro di Intelligence nel rifugio",
+        "68ee528e14656881d50657bf acceptPlayerMessage": "",
+        "68ee528e14656881d50657bf declinePlayerMessage": "",
+        "68ee528e14656881d50657bf completePlayerMessage": "",
+        "6911df9235dd7177c70e3ce8 questNoteText": "Non ho mai ricevuto risposta da Elektronik. Ma Mechanic ha esaminato i dati personalmente e ha detto che la chiavetta USB conteneva parte di un codice di accesso. Per assemblare la chiave devo provare a integrare i file della chiavetta USB in una chiave magnetica TerraGroup. Non ho idea di quale chiave funzionerà, quindi dovrò procedere per tentativi.",
+        "6911dfa2461b770ecd07160a questNoteText": "Sono riuscito a unire i file dalla chiavetta USB di A.P. con i dati sulla chiave magnetica TerraGroup. Ora devo capire cosa apre effettivamente e assicurarmi che funzioni. \n\nSe questa chiave magnetica non funziona, dovrò provare altre opzioni."
+      },
+      "jp": {
+        "68ee528e14656881d50657bf name": "",
+        "68ee528e14656881d50657bf description": "",
+        "68ee528e14656881d50657bf failMessageText": "",
+        "68ee528e14656881d50657bf successMessageText": "",
+        "68ee528e14656881d50657bf whileAvailableMessageText": "Come by, I have news about the flash drive.",
+        "68eef70673663555840e0dc1": "A.P. のフラッシュドライブの技術ファイルを TerraGroup のキーカードに組み込む",
+        "68eef70673663555840e0dc1_hint": "ハイドアウトのインテリジェンスセンターでできる",
+        "68ee528e14656881d50657bf acceptPlayerMessage": "",
+        "68ee528e14656881d50657bf declinePlayerMessage": "",
+        "68ee528e14656881d50657bf completePlayerMessage": "",
+        "6911df9235dd7177c70e3ce8 questNoteText": "Elektronik からは返答がない。しかし Mechanic が自らデータを調べたところ、フラッシュドライブにはアクセスコードの一部が保存されていたらしい。鍵を組み立てるには、フラッシュドライブのファイルを TerraGroup のキーカードに組み込む必要がある。どのカードが使えるか見当がつかないから、試行錯誤するしかない。",
+        "6911dfa2461b770ecd07160a questNoteText": "A.P. のフラッシュドライブのファイルを TerraGroup のキーカードのデータに組み込むことが出来た。次に何が開けられるのかを特定して、動作を確認する必要がある。\n\nこのキーカードで上手く行かないなら、別の選択肢を試さなければ。"
+      },
+      "kr": {
+        "68ee528e14656881d50657bf name": "",
+        "68ee528e14656881d50657bf description": "",
+        "68ee528e14656881d50657bf failMessageText": "",
+        "68ee528e14656881d50657bf successMessageText": "",
+        "68ee528e14656881d50657bf whileAvailableMessageText": "Come by, I have news about the flash drive.",
+        "68eef70673663555840e0dc1": "Integrate the tech files from A.P.'s flash drive into a TerraGroup keycard",
+        "68eef70673663555840e0dc1_hint": "I can do this at my Intelligence Center in the Hideout",
+        "68ee528e14656881d50657bf acceptPlayerMessage": "",
+        "68ee528e14656881d50657bf declinePlayerMessage": "",
+        "68ee528e14656881d50657bf completePlayerMessage": "",
+        "6911df9235dd7177c70e3ce8 questNoteText": "일렉트로닉에게선 끝내 응답이 없었다. 대신 메카닉이 직접 데이터를 분석했고, 플래시 드라이브에는 접근 코드의 일부가 들어 있다고 말했다. 완전한 키를 만들려면 파일을 테라그룹 키카드에 통합해 봐야 한다고 했지만, 어떤 카드가 맞는지는 알 수 없다. 결국 시행착오다.",
+        "6911dfa2461b770ecd07160a questNoteText": "A.P.의 플래시 드라이브 데이터를 테라그룹 키카드에 통합하는 데 성공했다. 이제 이 카드가 제대로 작동하는지 확인해야 한다. \n\n이게 아니라면 다른 방법을 찾아야 한다."
+      },
+      "pl": {
+        "68ee528e14656881d50657bf name": "",
+        "68ee528e14656881d50657bf description": "",
+        "68ee528e14656881d50657bf failMessageText": "",
+        "68ee528e14656881d50657bf successMessageText": "",
+        "68ee528e14656881d50657bf whileAvailableMessageText": "Come by, I have news about the flash drive.",
+        "68eef70673663555840e0dc1": "Integrate the tech files from A.P.'s flash drive into a TerraGroup keycard",
+        "68eef70673663555840e0dc1_hint": "I can do this at my Intelligence Center in the Hideout",
+        "68ee528e14656881d50657bf acceptPlayerMessage": "",
+        "68ee528e14656881d50657bf declinePlayerMessage": "",
+        "68ee528e14656881d50657bf completePlayerMessage": "",
+        "6911df9235dd7177c70e3ce8 questNoteText": "I never got a response from Elektronik. But Mechanic examined the data himself and said the flash drive contained part of an access code. To assemble the key I need to try integrating the flash drive files into a TerraGroup keycard. No clue which card will work, so it’s going to be trial and error.",
+        "6911dfa2461b770ecd07160a questNoteText": "I managed to merge the files from A.P.’s flash drive with the data on the TerraGroup keycard. Now I need to figure out what it actually opens and make sure it works.\n\nIf this keycard doesn't do it, I'll have to try other options."
+      },
+      "po": {
+        "68ee528e14656881d50657bf name": "",
+        "68ee528e14656881d50657bf description": "",
+        "68ee528e14656881d50657bf failMessageText": "",
+        "68ee528e14656881d50657bf successMessageText": "",
+        "68ee528e14656881d50657bf whileAvailableMessageText": "Come by, I have news about the flash drive.",
+        "68eef70673663555840e0dc1": "Integre os arquivos de tecnologia do pen drive de A.P. em um cartão de acesso TerraGroup",
+        "68eef70673663555840e0dc1_hint": "Posso fazer isso no meu Centro de Inteligência no Esconderijo",
+        "68ee528e14656881d50657bf acceptPlayerMessage": "",
+        "68ee528e14656881d50657bf declinePlayerMessage": "",
+        "68ee528e14656881d50657bf completePlayerMessage": "",
+        "6911df9235dd7177c70e3ce8 questNoteText": "Nunca recebi resposta da Elektronik. Mas o Mechanic examinou os dados pessoalmente e disse que o pen drive continha parte de um código de acesso. Para montar a chave, preciso tentar integrar os arquivos do pen drive em um cartão-chave da TerraGroup. Não faço ideia de qual cartão funcionará, então será uma questão de tentativa e erro.",
+        "6911dfa2461b770ecd07160a questNoteText": "Consegui mesclar os arquivos do pen drive do A.P. com os dados do cartão-chave da TerraGroup. Agora preciso descobrir o que ele abre e garantir que funcione.\n\nSe este cartão-chave não funcionar, terei que tentar outras opções."
+      },
+      "sk": {
+        "68ee528e14656881d50657bf name": "",
+        "68ee528e14656881d50657bf description": "",
+        "68ee528e14656881d50657bf failMessageText": "",
+        "68ee528e14656881d50657bf successMessageText": "",
+        "68ee528e14656881d50657bf whileAvailableMessageText": "Come by, I have news about the flash drive.",
+        "68eef70673663555840e0dc1": "Integrate the tech files from A.P.'s flash drive into a TerraGroup keycard",
+        "68eef70673663555840e0dc1_hint": "I can do this at my Intelligence Center in the Hideout",
+        "68ee528e14656881d50657bf acceptPlayerMessage": "",
+        "68ee528e14656881d50657bf declinePlayerMessage": "",
+        "68ee528e14656881d50657bf completePlayerMessage": "",
+        "6911df9235dd7177c70e3ce8 questNoteText": "I never got a response from Elektronik. But Mechanic examined the data himself and said the flash drive contained part of an access code. To assemble the key I need to try integrating the flash drive files into a TerraGroup keycard. No clue which card will work, so it’s going to be trial and error.",
+        "6911dfa2461b770ecd07160a questNoteText": "I managed to merge the files from A.P.’s flash drive with the data on the TerraGroup keycard. Now I need to figure out what it actually opens and make sure it works.\n\nIf this keycard doesn't do it, I'll have to try other options."
+      },
+      "es": {
+        "68ee528e14656881d50657bf name": "",
+        "68ee528e14656881d50657bf description": "",
+        "68ee528e14656881d50657bf failMessageText": "",
+        "68ee528e14656881d50657bf successMessageText": "",
+        "68ee528e14656881d50657bf whileAvailableMessageText": "Come by, I have news about the flash drive.",
+        "68eef70673663555840e0dc1": "Integra los archivos técnicos de la memoria USB de A.P. en una tarjeta de acceso de TerraGroup",
+        "68eef70673663555840e0dc1_hint": "Puedo hacer esto en mi Centro de Inteligencia en el Refugio",
+        "68ee528e14656881d50657bf acceptPlayerMessage": "",
+        "68ee528e14656881d50657bf declinePlayerMessage": "",
+        "68ee528e14656881d50657bf completePlayerMessage": "",
+        "6911df9235dd7177c70e3ce8 questNoteText": "Nunca recibí respuesta de Elektronik. Pero Mechanic ha examinado los datos por su cuenta y ha dicho que la memoria USB contenía la parte de un código de acceso. Para crear la llave, tengo que intentar integrar los archivos de la memoria USB en una tarjeta de acceso de TerraGroup. No tengo ni idea de qué tarjeta funcionará, así que tendré que ir probando hasta dar con la correcta.",
+        "6911dfa2461b770ecd07160a questNoteText": "He conseguido fusionar los archivos de la memoria USB de A.P. con los datos de la tarjeta de acceso de TerraGroup. Ahora debo averiguar qué es exactamente lo que abre y asegurarme de que funciona.\n\nSi esta tarjeta de acceso no sirve, tendré que probar otras opciones."
+      },
+      "es-mx": {
+        "68ee528e14656881d50657bf name": "",
+        "68ee528e14656881d50657bf description": "",
+        "68ee528e14656881d50657bf failMessageText": "",
+        "68ee528e14656881d50657bf successMessageText": "",
+        "68ee528e14656881d50657bf whileAvailableMessageText": "Come by, I have news about the flash drive.",
+        "68eef70673663555840e0dc1": "Integra los archivos técnicos de la memoria USB de A.P. en una tarjeta de acceso de TerraGroup",
+        "68eef70673663555840e0dc1_hint": "Puedo hacer esto en mi Centro de Inteligencia en el Refugio",
+        "68ee528e14656881d50657bf acceptPlayerMessage": "",
+        "68ee528e14656881d50657bf declinePlayerMessage": "",
+        "68ee528e14656881d50657bf completePlayerMessage": "",
+        "6911df9235dd7177c70e3ce8 questNoteText": "Nunca recibí respuesta de Elektronik. Pero Mechanic examinó los datos por su cuenta y dijo que la memoria USB contenía parte de un código de acceso. Para crear la llave, tengo que intentar integrar los archivos de la memoria USB en una tarjeta de acceso de TerraGroup. No tengo ni idea de qué tarjeta funcionará, así que tendré que ir probando hasta dar con la correcta.",
+        "6911dfa2461b770ecd07160a questNoteText": "Logré fusionar los archivos de la memoria USB de A.P. con los datos de la tarjeta de acceso de TerraGroup. Ahora tengo que averiguar qué es lo que realmente abre y asegurarme de que funciona.\n\nSi esta tarjeta de acceso no sirve, tendré que probar otras opciones."
+      },
+      "tu": {
+        "68ee528e14656881d50657bf name": "",
+        "68ee528e14656881d50657bf description": "",
+        "68ee528e14656881d50657bf failMessageText": "",
+        "68ee528e14656881d50657bf successMessageText": "",
+        "68ee528e14656881d50657bf whileAvailableMessageText": "Come by, I have news about the flash drive.",
+        "68eef70673663555840e0dc1": "Integrate the tech files from A.P.'s flash drive into a TerraGroup keycard",
+        "68eef70673663555840e0dc1_hint": "I can do this at my Intelligence Center in the Hideout",
+        "68ee528e14656881d50657bf acceptPlayerMessage": "",
+        "68ee528e14656881d50657bf declinePlayerMessage": "",
+        "68ee528e14656881d50657bf completePlayerMessage": "",
+        "6911df9235dd7177c70e3ce8 questNoteText": "I never got a response from Elektronik. But Mechanic examined the data himself and said the flash drive contained part of an access code. To assemble the key I need to try integrating the flash drive files into a TerraGroup keycard. No clue which card will work, so it’s going to be trial and error.",
+        "6911dfa2461b770ecd07160a questNoteText": "I managed to merge the files from A.P.’s flash drive with the data on the TerraGroup keycard. Now I need to figure out what it actually opens and make sure it works.\n\nIf this keycard doesn't do it, I'll have to try other options."
+      },
+      "ru": {
+        "68ee528e14656881d50657bf name": "",
+        "68ee528e14656881d50657bf description": "",
+        "68ee528e14656881d50657bf failMessageText": "",
+        "68ee528e14656881d50657bf successMessageText": "",
+        "68ee528e14656881d50657bf whileAvailableMessageText": "Зайди, есть что обсудить по поводу твоей флешки.",
+        "68eef70673663555840e0dc1": "Интегрировать тех.файлы с флешки А.П. в ключ-карту TerraGroup",
+        "68eef70673663555840e0dc1_hint": "Я могу сделать это в моем разведцентре",
+        "68ee528e14656881d50657bf acceptPlayerMessage": "",
+        "68ee528e14656881d50657bf declinePlayerMessage": "",
+        "68ee528e14656881d50657bf completePlayerMessage": "",
+        "6911df9235dd7177c70e3ce8 questNoteText": "Ответа от Электроника я так и не дождался. Но Механик сам изучил данные и сказал, что на флешке была часть какого-то кода доступа. Чтобы собрать ключ, мне нужно попробовать интегрировать файлы с флешки в ключ-карту TerraGroup. \n\nНепонятно, какая именно нужна карта. Так что придётся экспериментировать.",
+        "6911dfa2461b770ecd07160a questNoteText": "Я смог объединить файлы с флешки А.П. с данными в ключ-карте TerraGroup. Осталось понять, что этот ключ открывает, и убедиться, что он сработает.\n\nА если не получится с этой картой, придётся пробовать остальные варианты."
+      },
+      "ro": {
+        "68ee528e14656881d50657bf name": "",
+        "68ee528e14656881d50657bf description": "",
+        "68ee528e14656881d50657bf failMessageText": "",
+        "68ee528e14656881d50657bf successMessageText": "",
+        "68ee528e14656881d50657bf whileAvailableMessageText": "Come by, I have news about the flash drive.",
+        "68eef70673663555840e0dc1": "Integrate the tech files from A.P.'s flash drive into a TerraGroup keycard",
+        "68eef70673663555840e0dc1_hint": "I can do this at my Intelligence Center in the Hideout",
+        "68ee528e14656881d50657bf acceptPlayerMessage": "",
+        "68ee528e14656881d50657bf declinePlayerMessage": "",
+        "68ee528e14656881d50657bf completePlayerMessage": "",
+        "6911df9235dd7177c70e3ce8 questNoteText": "I never got a response from Elektronik. But Mechanic examined the data himself and said the flash drive contained part of an access code. To assemble the key I need to try integrating the flash drive files into a TerraGroup keycard. No clue which card will work, so it’s going to be trial and error.",
+        "6911dfa2461b770ecd07160a questNoteText": "I managed to merge the files from A.P.’s flash drive with the data on the TerraGroup keycard. Now I need to figure out what it actually opens and make sure it works.\n\nIf this keycard doesn't do it, I'll have to try other options."
+      },
+      "vi": {
+        "68ee528e14656881d50657bf name": "",
+        "68ee528e14656881d50657bf description": "",
+        "68ee528e14656881d50657bf failMessageText": "",
+        "68ee528e14656881d50657bf successMessageText": "",
+        "68ee528e14656881d50657bf whileAvailableMessageText": "Come by, I have news about the flash drive.",
+        "68eef70673663555840e0dc1": "Integrate the tech files from A.P.'s flash drive into a TerraGroup keycard",
+        "68eef70673663555840e0dc1_hint": "I can do this at my Intelligence Center in the Hideout",
+        "68ee528e14656881d50657bf acceptPlayerMessage": "",
+        "68ee528e14656881d50657bf declinePlayerMessage": "",
+        "68ee528e14656881d50657bf completePlayerMessage": "",
+        "6911df9235dd7177c70e3ce8 questNoteText": "I never got a response from Elektronik. But Mechanic examined the data himself and said the flash drive contained part of an access code. To assemble the key I need to try integrating the flash drive files into a TerraGroup keycard. No clue which card will work, so it’s going to be trial and error.",
+        "6911dfa2461b770ecd07160a questNoteText": "I managed to merge the files from A.P.’s flash drive with the data on the TerraGroup keycard. Now I need to figure out what it actually opens and make sure it works.\n\nIf this keycard doesn't do it, I'll have to try other options."
+      },
+      "in": {
+        "68ee528e14656881d50657bf name": "",
+        "68ee528e14656881d50657bf description": "",
+        "68ee528e14656881d50657bf failMessageText": "",
+        "68ee528e14656881d50657bf successMessageText": "",
+        "68ee528e14656881d50657bf whileAvailableMessageText": "Come by, I have news about the flash drive.",
+        "68eef70673663555840e0dc1": "Integrate the tech files from A.P.'s flash drive into a TerraGroup keycard",
+        "68eef70673663555840e0dc1_hint": "I can do this at my Intelligence Center in the Hideout",
+        "68ee528e14656881d50657bf acceptPlayerMessage": "",
+        "68ee528e14656881d50657bf declinePlayerMessage": "",
+        "68ee528e14656881d50657bf completePlayerMessage": "",
+        "6911df9235dd7177c70e3ce8 questNoteText": "I never got a response from Elektronik. But Mechanic examined the data himself and said the flash drive contained part of an access code. To assemble the key I need to try integrating the flash drive files into a TerraGroup keycard. No clue which card will work, so it’s going to be trial and error.",
+        "6911dfa2461b770ecd07160a questNoteText": "I managed to merge the files from A.P.’s flash drive with the data on the TerraGroup keycard. Now I need to figure out what it actually opens and make sure it works.\n\nIf this keycard doesn't do it, I'll have to try other options."
+      },
+      "th": {
+        "68ee528e14656881d50657bf name": "",
+        "68ee528e14656881d50657bf description": "",
+        "68ee528e14656881d50657bf failMessageText": "",
+        "68ee528e14656881d50657bf successMessageText": "",
+        "68ee528e14656881d50657bf whileAvailableMessageText": "Come by, I have news about the flash drive.",
+        "68eef70673663555840e0dc1": "Integrate the tech files from A.P.'s flash drive into a TerraGroup keycard",
+        "68eef70673663555840e0dc1_hint": "I can do this at my Intelligence Center in the Hideout",
+        "68ee528e14656881d50657bf acceptPlayerMessage": "",
+        "68ee528e14656881d50657bf declinePlayerMessage": "",
+        "68ee528e14656881d50657bf completePlayerMessage": "",
+        "6911df9235dd7177c70e3ce8 questNoteText": "I never got a response from Elektronik. But Mechanic examined the data himself and said the flash drive contained part of an access code. To assemble the key I need to try integrating the flash drive files into a TerraGroup keycard. No clue which card will work, so it’s going to be trial and error.",
+        "6911dfa2461b770ecd07160a questNoteText": "I managed to merge the files from A.P.’s flash drive with the data on the TerraGroup keycard. Now I need to figure out what it actually opens and make sure it works.\n\nIf this keycard doesn't do it, I'll have to try other options."
+      }
+    },
+    "mailSettings": {
+      "isEnabled": true,
+      "fromTraderId": "5a7c2eca46aef81a7ca2145d",
+      "entryPoint": "InLobby",
+      "dialogueId": "68ef9ee8bebc3b43324929e0",
+      "dialogueTraderId": "5a7c2eca46aef81a7ca2145d",
+      "whileAvailableMessageText": "68ee528e14656881d50657bf whileAvailableMessageText"
+    },
+    "notDisplayedQuest": false,
+    "notes": {
+      "Started": "6911df9235dd7177c70e3ce8",
+      "Success": "6911dfa2461b770ecd07160a",
+      "Fail": null
+    },
+    "rewardsInfo": [],
+    "tierAccessory": 0
+  },
   "6895bfd30cb3a157480db00a": {
     "_id": "6895bfd30cb3a157480db00a",
     "canShowNotificationsInGame": true,

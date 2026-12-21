@@ -335,10 +335,11 @@ public class QuestChapterStartTests
     [TestCase("68cbd33676fe74b1e80bfd91", "6909e9db9ce51fc8cd014c6e", "68c6aa0e2f0a1d31380ad618")]
     [TestCase("68e3a35002661eb2d30ce387", "68e3a3d2ff05916c250a898b", "68ffdaf2853a782081039a16")]
     [TestCase("6900927ab7d28358f80b9421", "67ced01a39a6a1807f093ec5", "67ced01df816f16d9a00d586")]
+    [TestCase("6900927ab7d28358f80b9421", "68ee528e14656881d50657bf", "67ced01df816f16d9a00d586")]
     public void GetClientQuests_TaskWithSecondRoute_StartsWithoutTheTaskListedBeforeIt(string chapter, string prerequisite, string task)
     {
         // Falling Skies after the older plane quest, the Tour drainage task after the Labs keycard, Labyrinth's last task
-        // after #3 and The Unheard's hidden room after #13
+        // after #3 and The Unheard's hidden room after #13 or #14
         var sessionId = AddProfile(new MongoId(prerequisite));
         AddQuest(sessionId, new MongoId(chapter), QuestStatusEnum.Started);
 
@@ -1488,6 +1489,35 @@ public class QuestChapterStartTests
         var shown = _questHelper.GetClientQuests(sessionId);
 
         Assert.That(shown.Single(q => q.Id == techFiles).SptStatus, Is.EqualTo(QuestStatusEnum.AvailableForStart));
+    }
+
+    [TestCase(19700, QuestStatusEnum.Started, false)]
+    [TestCase(19900, QuestStatusEnum.Started, true)]
+    [TestCase(19900, QuestStatusEnum.Success, false)]
+    public void GetClientQuests_UnheardWaitForElektronik_OffersMechanicsTaskOnceTheWaitRunsOut(
+        int secondsWaited,
+        QuestStatusEnum waitStatus,
+        bool offered
+    )
+    {
+        // The wait succeeds when the player takes Elektronik's task, which rules Mechanic's out
+        var flashDriveTask = new MongoId("67ced018d1e611aa410235e5");
+        var sessionId = AddProfile(new MongoId("67ced017029b9dbe190f3c77"), flashDriveTask);
+        AddQuest(sessionId, new MongoId("6900927ab7d28358f80b9421"), QuestStatusEnum.Started);
+        AddQuest(sessionId, new MongoId("68ee523e54da3fa9aa01af75"), waitStatus);
+        var pmc = _saveServer.GetProfile(sessionId).CharacterData!.PmcData!;
+        pmc.TradersInfo![Traders.MECHANIC] = new TraderInfo
+        {
+            LoyaltyLevel = 1,
+            Standing = 0,
+            Unlocked = true,
+        };
+        pmc.Quests!.Single(q => q.QId == flashDriveTask).StatusTimers![QuestStatusEnum.Success] =
+            DateTimeOffset.UtcNow.ToUnixTimeSeconds() - secondsWaited;
+
+        var shown = _questHelper.GetClientQuests(sessionId).SingleOrDefault(q => q.Id == new MongoId("68ee528e14656881d50657bf"));
+
+        Assert.That(shown?.SptStatus, Is.EqualTo(offered ? QuestStatusEnum.AvailableForStart : (QuestStatusEnum?)null));
     }
 
     [TestCase("68e784b7fa3f1fa3770094ba", new[] { "67b892b338076c36e50abfb5", "67b892b4884d39aaea04ef26" }, null)]

@@ -302513,6 +302513,666 @@
       }
     },
     {
+      "Id": "68ef9ee8bebc3b43324929e0",
+      "IsStart": false,
+      "MainVariable": "68ef9ee8bebc3b43324929e0",
+      "Trader": "5a7c2eca46aef81a7ca2145d",
+      "SubTraders": [],
+      "Lines": [
+        {
+          "Id": "690aad2b0cd7dcc34b8657df",
+          "DialogSide": "Npc",
+          "IconType": "DialogBubble",
+          "ConfirmationKey": null,
+          "AnimationData": {
+            "animations": [
+              {
+                "animationId": "Glasses_2",
+                "start": 1.97,
+                "end": 7.27,
+                "speed": 1.0
+              }
+            ],
+            "secondaryAnimations": [
+              {
+                "animationId": "No_3",
+                "start": 0.0,
+                "end": 2.0588,
+                "speed": 1.02
+              },
+              {
+                "animationId": "Hand_6",
+                "start": 6.1188,
+                "end": 8.8188,
+                "speed": 1.0
+              }
+            ],
+            "lipSyncs": [
+              {
+                "lipSyncId": "kerman_time_pass_net_on_ne_vihodit",
+                "start": 0.0,
+                "end": 8.34,
+                "volume": 1.0
+              }
+            ],
+            "subtitles": [
+              {
+                "id": "690aad2b735fc8feb8d5fa53",
+                "start": 0.0,
+                "end": 8.34
+              }
+            ],
+            "media": {
+              "image": null,
+              "music": null,
+              "sound": null
+            }
+          },
+          "Actions": [
+            {
+              "variableId": "68ef9ee8bebc3b43324929e0",
+              "value": 2,
+              "saveScope": "Dialogue",
+              "type": "SetVariable",
+              "id": "3346f651524c659f52a74656"
+            }
+          ],
+          "Trigger": {
+            "type": "MainLogicalGroup",
+            "Conditions": [
+              {
+                "type": "LogicalSubGroup",
+                "Conditions": [
+                  {
+                    "variableId": "68ef9ee8bebc3b43324929e0",
+                    "value": 1,
+                    "operator": "==",
+                    "type": "VariableValue"
+                  },
+                  {
+                    "QuestId": "68ee528e14656881d50657bf",
+                    "Status": [
+                      "Started"
+                    ],
+                    "type": "QuestStatus"
+                  }
+                ]
+              }
+            ]
+          },
+          "TraderId": "5a7c2eca46aef81a7ca2145d"
+        },
+        {
+          "Id": "68efb14d47f315e0c3c3a60b",
+          "DialogSide": "Player",
+          "IconType": "DialogBubble",
+          "ConfirmationKey": null,
+          "AnimationData": {
+            "animations": [],
+            "secondaryAnimations": [],
+            "lipSyncs": [],
+            "subtitles": [
+              {
+                "id": "68efb152123f0d6ed42189ae",
+                "start": 0.0,
+                "end": 1.0
+              }
+            ],
+            "media": {
+              "image": null,
+              "music": null,
+              "sound": null
+            }
+          },
+          "Actions": [
+            {
+              "variableId": "68ef9ee8bebc3b43324929e0",
+              "value": 1,
+              "saveScope": "Dialogue",
+              "type": "SetVariable",
+              "id": "dc970f4cab0ad639e07641eb"
+            }
+          ],
+          "Trigger": {
+            "type": "MainLogicalGroup",
+            "Conditions": [
+              {
+                "type": "LogicalSubGroup",
+                "Conditions": [
+                  {
+                    "variableId": "68ef9ee8bebc3b43324929e0",
+                    "value": 0,
+                    "operator": "==",
+                    "type": "VariableValue"
+                  },
+                  {
+                    "QuestId": "68ee528e14656881d50657bf",
+                    "Status": [
+                      1
+                    ],
+                    "type": "QuestStatus"
+                  }
+                ]
+              },
+              {
+                "type": "LogicalSubGroup",
+                "Conditions": [
+                  {
+                    "variableId": "68ef9ee8bebc3b43324929e0",
+                    "value": 0,
+                    "operator": "==",
+                    "type": "VariableValue"
+                  },
+                  {
+                    "variableId": "690aab609674368bda51cd16",
+                    "value": 0,
+                    "operator": "==",
+                    "type": "VariableValue"
+                  },
+                  {
+                    "QuestId": "68ee528e14656881d50657bf",
+                    "Status": [
+                      "Started"
+                    ],
+                    "type": "QuestStatus"
+                  }
+                ]
+              }
+            ]
+          },
+          "TraderId": null
+        },
+        {
+          "Id": "68efb1538355182264aeb98f",
+          "DialogSide": "Npc",
+          "IconType": "DialogBubble",
+          "ConfirmationKey": null,
+          "AnimationData": {
+            "animations": [
+              {
+                "animationId": "No_3",
+                "start": 0.0,
+                "end": 2.0588,
+                "speed": 1.02
+              },
+              {
+                "animationId": "Hand_6",
+                "start": 6.12,
+                "end": 8.82,
+                "speed": 1.0
+              }
+            ],
+            "secondaryAnimations": [
+              {
+                "animationId": "Glasses_2",
+                "start": 1.97,
+                "end": 7.27,
+                "speed": 1.0
+              }
+            ],
+            "lipSyncs": [
+              {
+                "lipSyncId": "kerman_time_pass_net_on_ne_vihodit",
+                "start": 0.0,
+                "end": 8.34,
+                "volume": 1.0
+              }
+            ],
+            "subtitles": [
+              {
+                "id": "68efb15afadfddf7e77a7ef1",
+                "start": 0.0,
+                "end": 8.34
+              }
+            ],
+            "media": {
+              "image": null,
+              "music": null,
+              "sound": null
+            }
+          },
+          "Actions": [
+            {
+              "type": "AcceptQuest",
+              "questId": "68ee528e14656881d50657bf",
+              "needNotification": true,
+              "id": "690aad1a1789875341da4c58"
+            },
+            {
+              "variableId": "68ef9ee8bebc3b43324929e0",
+              "value": 2,
+              "saveScope": "Dialogue",
+              "type": "SetVariable",
+              "id": "be99df1fd4c7cca0f5f857e7"
+            }
+          ],
+          "Trigger": {
+            "type": "MainLogicalGroup",
+            "Conditions": [
+              {
+                "type": "LogicalSubGroup",
+                "Conditions": [
+                  {
+                    "variableId": "68ef9ee8bebc3b43324929e0",
+                    "value": 1,
+                    "operator": "==",
+                    "type": "VariableValue"
+                  },
+                  {
+                    "QuestId": "68ee528e14656881d50657bf",
+                    "Status": [
+                      1
+                    ],
+                    "type": "QuestStatus"
+                  }
+                ]
+              }
+            ]
+          },
+          "TraderId": "5a7c2eca46aef81a7ca2145d"
+        },
+        {
+          "Id": "68efb15ed6e67ebc31841b72",
+          "DialogSide": "Player",
+          "IconType": "DialogBubble",
+          "ConfirmationKey": null,
+          "AnimationData": {
+            "animations": [],
+            "secondaryAnimations": [],
+            "lipSyncs": [],
+            "subtitles": [
+              {
+                "id": "68efb1611585be4985685fb6",
+                "start": 0.0,
+                "end": 1.0
+              }
+            ],
+            "media": {
+              "image": null,
+              "music": null,
+              "sound": null
+            }
+          },
+          "Actions": [
+            {
+              "variableId": "68ef9ee8bebc3b43324929e0",
+              "value": 3,
+              "saveScope": "Dialogue",
+              "type": "SetVariable",
+              "id": "fc3de460869e48b8c85f7a3f"
+            }
+          ],
+          "Trigger": {
+            "type": "MainLogicalGroup",
+            "Conditions": [
+              {
+                "type": "LogicalSubGroup",
+                "Conditions": [
+                  {
+                    "variableId": "68ef9ee8bebc3b43324929e0",
+                    "value": 2,
+                    "operator": "==",
+                    "type": "VariableValue"
+                  }
+                ]
+              }
+            ]
+          },
+          "TraderId": null
+        },
+        {
+          "Id": "68efb1661309e5001a7fefb1",
+          "DialogSide": "Npc",
+          "IconType": "DialogBubble",
+          "ConfirmationKey": null,
+          "AnimationData": {
+            "animations": [
+              {
+                "animationId": "No_3",
+                "start": 0.0,
+                "end": 2.1,
+                "speed": 1.0
+              },
+              {
+                "animationId": "Look_Down_1",
+                "start": 7.43,
+                "end": 12.1919,
+                "speed": 0.84
+              },
+              {
+                "animationId": "Hand_1",
+                "start": 12.11,
+                "end": 15.01,
+                "speed": 1.0
+              }
+            ],
+            "secondaryAnimations": [
+              {
+                "animationId": "Hand_13",
+                "start": 14.81,
+                "end": 18.91,
+                "speed": 1.0
+              },
+              {
+                "animationId": "Hand_6",
+                "start": 1.57,
+                "end": 4.945,
+                "speed": 0.8
+              },
+              {
+                "animationId": "Hand_8",
+                "start": 4.155,
+                "end": 7.555,
+                "speed": 1.0
+              }
+            ],
+            "lipSyncs": [
+              {
+                "lipSyncId": "kerman_time_pass_ne_sovsem_no_ya_mogy_dat'",
+                "start": 0.0,
+                "end": 18.9098,
+                "volume": 1.0
+              }
+            ],
+            "subtitles": [
+              {
+                "id": "68efb169aea3bb71b324b52b",
+                "start": 0.0,
+                "end": 12.28
+              },
+              {
+                "id": "690aac9e7a5b231ab74d2da7",
+                "start": 12.289999,
+                "end": 18.9
+              }
+            ],
+            "media": {
+              "image": null,
+              "music": null,
+              "sound": null
+            }
+          },
+          "Actions": [
+            {
+              "variableId": "690aab609674368bda51cd16",
+              "value": 1,
+              "saveScope": "Profile",
+              "type": "SetVariable",
+              "id": "690aad46f93c84ae9b239477"
+            },
+            {
+              "variableId": "68ef9ee8bebc3b43324929e0",
+              "value": 4,
+              "saveScope": "Dialogue",
+              "type": "SetVariable",
+              "id": "1408b4310be7be9f2d184f00"
+            }
+          ],
+          "Trigger": {
+            "type": "MainLogicalGroup",
+            "Conditions": [
+              {
+                "type": "LogicalSubGroup",
+                "Conditions": [
+                  {
+                    "variableId": "68ef9ee8bebc3b43324929e0",
+                    "value": 3,
+                    "operator": "==",
+                    "type": "VariableValue"
+                  }
+                ]
+              }
+            ]
+          },
+          "TraderId": "5a7c2eca46aef81a7ca2145d"
+        },
+        {
+          "Id": "68efb176152ecd2088416707",
+          "DialogSide": "Player",
+          "IconType": "QuitIcon",
+          "ConfirmationKey": null,
+          "AnimationData": {
+            "animations": [],
+            "secondaryAnimations": [],
+            "lipSyncs": [],
+            "subtitles": [
+              {
+                "id": "68efb178527fff0f6a85fab8",
+                "start": 0.0,
+                "end": 1.0
+              }
+            ],
+            "media": {
+              "image": null,
+              "music": null,
+              "sound": null
+            }
+          },
+          "Actions": [
+            {
+              "type": "QuitAction",
+              "needNotification": false,
+              "id": "6917dc26c414d11df68ce1c1"
+            },
+            {
+              "variableId": "68ef9ee8bebc3b43324929e0",
+              "value": 5,
+              "saveScope": "Dialogue",
+              "type": "SetVariable",
+              "id": "6129f89240ef695de6c11177"
+            }
+          ],
+          "Trigger": {
+            "type": "MainLogicalGroup",
+            "Conditions": [
+              {
+                "type": "LogicalSubGroup",
+                "Conditions": [
+                  {
+                    "variableId": "68ef9ee8bebc3b43324929e0",
+                    "value": 4,
+                    "operator": "==",
+                    "type": "VariableValue"
+                  }
+                ]
+              }
+            ]
+          },
+          "TraderId": null
+        }
+      ],
+      "StartPoints": {
+        "68efb13b5e6f2a8d46b1e2ab": 0,
+        "68efb15370f95a821c598a20": 1,
+        "68efb15e426ba7c086b3ad7e": 2,
+        "68efb16601251643310617f8": 3,
+        "68efb16cf740ab57479729e2": 4,
+        "68efb178ec948ab3c5fa2003": 5
+      },
+      "localization": {
+        "ch": {
+          "68efb152123f0d6ed42189ae": "Elektronik 回复你了吗？",
+          "68efb15afadfddf7e77a7ef1": "没有。他不会回的。但我也没闲着，我把数据丢进了我的神经网络里处理。",
+          "68efb1611585be4985685fb6": "你找到什么了吗？",
+          "68efb169aea3bb71b324b52b": "不算找到。但我能给你一个线索。U 盘里的数据可能是某种钥匙或访问代码的一部分，但它绝对不是完整的。",
+          "68efb178527fff0f6a85fab8": "明白。谢谢你的提示。",
+          "690aac9e7a5b231ab74d2da7": "你肯定需要一个数据载体。试着把这些数据和不同的 TerraGroup 钥匙卡组合看看。",
+          "690aad2b735fc8feb8d5fa53": "没有。他不会回复的。但我没闲着，我在我的神经网络里跑了一遍这些数据。"
+        },
+        "cz": {
+          "68efb152123f0d6ed42189ae": "Odpověděl už Elektronik?",
+          "68efb15afadfddf7e77a7ef1": "Ne. Neodpoví. Ale neseděl jsem s rukama v klíně, prohnal jsem ty data svojí neuronovou sítí.",
+          "68efb1611585be4985685fb6": "Podařilo se ti něco najít?",
+          "68efb169aea3bb71b324b52b": "Ne tak docela. Ale můžu ti dát vodítko. Data na flash disku by mohla být součástí klíče nebo přístupového kódu. Ale je to určitě neúplné.",
+          "68efb178527fff0f6a85fab8": "Rozumím. Díky za to.",
+          "690aac9e7a5b231ab74d2da7": "Určitě potřebuješ nosič dat. Zkus zkombinovat tyhle data s různými kartami TerraGroup.",
+          "690aad2b735fc8feb8d5fa53": "Ne. Neodpoví. Ale neseděl jsem s rukama v klíně, prohnal jsem ty data svojí neuronovou sítí."
+        },
+        "en": {
+          "68efb152123f0d6ed42189ae": "Did Elektronik reply yet?",
+          "68efb15afadfddf7e77a7ef1": "No. He won’t answer. But I didn’t sit idle, I ran the data through my neural net.",
+          "68efb1611585be4985685fb6": "Were you able to find anything?",
+          "68efb169aea3bb71b324b52b": "Not exactly. But I can give you a lead. The data on the flash drive might be part of a key or an access code. But it’s definitely incomplete.",
+          "68efb178527fff0f6a85fab8": "Got you. Thanks for that.",
+          "690aac9e7a5b231ab74d2da7": "You definitely need a data carrier. Try combining this data with different TerraGroup keycards.",
+          "690aad2b735fc8feb8d5fa53": "No. He won’t answer. But I didn’t sit idle, I ran the data through my neural net."
+        },
+        "fr": {
+          "68efb152123f0d6ed42189ae": "Elektronik a répondu ?",
+          "68efb15afadfddf7e77a7ef1": "Non. Il ne répond pas. Mais je ne suis pas resté à rien faire, j’ai fait tourner les données dans mon réseau neuronal.",
+          "68efb1611585be4985685fb6": "Vous avez pu trouver quelque chose ?",
+          "68efb169aea3bb71b324b52b": "Pas vraiment. Mais je peux te donner une piste. Les données de la clé USB pourraient faire partie d’une clé ou d’un code d’accès. Mais c’est clairement incomplet.",
+          "68efb178527fff0f6a85fab8": "Compris. Merci.",
+          "690aac9e7a5b231ab74d2da7": "Il te faut absolument un support de données. Essaie de combiner ces données avec différentes cartes d’accès TerraGroup.",
+          "690aad2b735fc8feb8d5fa53": "Non. Il ne répond pas. Mais je ne suis pas resté à rien faire, j’ai fait tourner les données dans mon réseau neuronal."
+        },
+        "ge": {
+          "68efb152123f0d6ed42189ae": "Did Elektronik reply yet?",
+          "68efb15afadfddf7e77a7ef1": "No. He won’t answer. But I didn’t sit idle, I ran the data through my neural net.",
+          "68efb1611585be4985685fb6": "Were you able to find anything?",
+          "68efb169aea3bb71b324b52b": "Not exactly. But I can give you a lead. The data on the flash drive might be part of a key or an access code. But it’s definitely incomplete.",
+          "68efb178527fff0f6a85fab8": "Got you. Thanks for that.",
+          "690aac9e7a5b231ab74d2da7": "You definitely need a data carrier. Try combining this data with different TerraGroup keycards.",
+          "690aad2b735fc8feb8d5fa53": "No. He won’t answer. But I didn’t sit idle, I ran the data through my neural net."
+        },
+        "hu": {
+          "68efb152123f0d6ed42189ae": "Did Elektronik reply yet?",
+          "68efb15afadfddf7e77a7ef1": "No. He won’t answer. But I didn’t sit idle, I ran the data through my neural net.",
+          "68efb1611585be4985685fb6": "Were you able to find anything?",
+          "68efb169aea3bb71b324b52b": "Not exactly. But I can give you a lead. The data on the flash drive might be part of a key or an access code. But it’s definitely incomplete.",
+          "68efb178527fff0f6a85fab8": "Got you. Thanks for that.",
+          "690aac9e7a5b231ab74d2da7": "You definitely need a data carrier. Try combining this data with different TerraGroup keycards.",
+          "690aad2b735fc8feb8d5fa53": "No. He won’t answer. But I didn’t sit idle, I ran the data through my neural net."
+        },
+        "it": {
+          "68efb152123f0d6ed42189ae": "Elektronik ha già risposto?",
+          "68efb15afadfddf7e77a7ef1": "No. Non risponderà. Ma non sono rimasto con le mani in mano, ho elaborato i dati attraverso la mia rete neurale.",
+          "68efb1611585be4985685fb6": "Sei riuscito a trovare qualcosa?",
+          "68efb169aea3bb71b324b52b": "Non esattamente. Ma posso darti un indizio. I dati sulla chiavetta USB potrebbero essere parte di una chiave o di un codice di accesso. Ma sono sicuramente incompleti.",
+          "68efb178527fff0f6a85fab8": "Capito. Grazie mille.",
+          "690aac9e7a5b231ab74d2da7": "Hai sicuramente bisogno di un supporto dati. Prova a combinare questi dati con diverse chiavi magnetiche TerraGroup.",
+          "690aad2b735fc8feb8d5fa53": "No. Non risponderà. Ma non sono rimasto con le mani in mano, ho elaborato i dati attraverso la mia rete neurale."
+        },
+        "jp": {
+          "68efb152123f0d6ed42189ae": "Electronik から返信は来たか？",
+          "68efb15afadfddf7e77a7ef1": "いいや、彼からの返答はまだだ。だけど僕は時間をムダにはしない。僕のニューラルネットにデータを渡したよ。",
+          "68efb1611585be4985685fb6": "なにか見つけることは出来たか？",
+          "68efb169aea3bb71b324b52b": "正確にはまだ言えない。けれど手がかりは渡せる。フラッシュドライブのデータは鍵またはアクセスコードの一部の可能性はある。だけどそれは確実に足りていない。",
+          "68efb178527fff0f6a85fab8": "分かった、ありがとう。",
+          "690aac9e7a5b231ab74d2da7": "データキャリアは必須になる。異なる TerraGroup のキーカードとこのデータを組み合わせるんだ。",
+          "690aad2b735fc8feb8d5fa53": "いいや、彼からの返答はまだだ。だけど僕は時間をムダにはしない。僕のニューラルネットにデータを渡したよ。"
+        },
+        "kr": {
+          "68efb152123f0d6ed42189ae": "일렉트로닉한테 답장 온 게 있나?",
+          "68efb15afadfddf7e77a7ef1": "아니. 답장을 안 해주네. 근데 가만히 있진 않았어, 데이터를 신경망에 좀 돌려봤지.",
+          "68efb1611585be4985685fb6": "뭔가 알아낸 게 있나?",
+          "68efb169aea3bb71b324b52b": "딱히 알아낸 건 없어. 대신, 실마리는 줄 수 있지. USB의 데이터는 키나 접근 코드의 일부분일 가능성이 커. 하지만 완전하진 않은 물건이야.",
+          "68efb178527fff0f6a85fab8": "알겠다. 고마워.",
+          "690aac9e7a5b231ab74d2da7": "데이터를 옮길 매체가 필요할 거야. 이 데이터를 테라그룹의 다른 키카드들하고 조합해봐.",
+          "690aad2b735fc8feb8d5fa53": "아니. 답장을 안 해주네. 근데 가만히 있진 않았어, 데이터를 신경망에 좀 돌려봤지."
+        },
+        "pl": {
+          "68efb152123f0d6ed42189ae": "Did Elektronik reply yet?",
+          "68efb15afadfddf7e77a7ef1": "No. He won’t answer. But I didn’t sit idle, I ran the data through my neural net.",
+          "68efb1611585be4985685fb6": "Were you able to find anything?",
+          "68efb169aea3bb71b324b52b": "Not exactly. But I can give you a lead. The data on the flash drive might be part of a key or an access code. But it’s definitely incomplete.",
+          "68efb178527fff0f6a85fab8": "Got you. Thanks for that.",
+          "690aac9e7a5b231ab74d2da7": "You definitely need a data carrier. Try combining this data with different TerraGroup keycards.",
+          "690aad2b735fc8feb8d5fa53": "No. He won’t answer. But I didn’t sit idle, I ran the data through my neural net."
+        },
+        "po": {
+          "68efb152123f0d6ed42189ae": "Elektronik já respondeu?",
+          "68efb15afadfddf7e77a7ef1": "Não. Ele não vai responder. Mas não fiquei parado, processei os dados pela minha rede neural.",
+          "68efb1611585be4985685fb6": "Conseguiu encontrar alguma coisa?",
+          "68efb169aea3bb71b324b52b": "Não exatamente. Mas posso te dar uma pista. Os dados no pendrive podem ser parte de uma chave ou um código de acesso. Mas está definitivamente incompleto.",
+          "68efb178527fff0f6a85fab8": "Entendi. Obrigado por isso.",
+          "690aac9e7a5b231ab74d2da7": "Você definitivamente precisa de um portador de dados. Tente combinar esses dados com diferentes cartões de acesso da TerraGroup.",
+          "690aad2b735fc8feb8d5fa53": "Não. Ele não vai responder. Mas não fiquei parado, processei os dados pela minha rede neural."
+        },
+        "sk": {
+          "68efb152123f0d6ed42189ae": "Did Elektronik reply yet?",
+          "68efb15afadfddf7e77a7ef1": "No. He won’t answer. But I didn’t sit idle, I ran the data through my neural net.",
+          "68efb1611585be4985685fb6": "Were you able to find anything?",
+          "68efb169aea3bb71b324b52b": "Not exactly. But I can give you a lead. The data on the flash drive might be part of a key or an access code. But it’s definitely incomplete.",
+          "68efb178527fff0f6a85fab8": "Got you. Thanks for that.",
+          "690aac9e7a5b231ab74d2da7": "You definitely need a data carrier. Try combining this data with different TerraGroup keycards.",
+          "690aad2b735fc8feb8d5fa53": "No. He won’t answer. But I didn’t sit idle, I ran the data through my neural net."
+        },
+        "es": {
+          "68efb152123f0d6ed42189ae": "¿Ya ha respondido Elektronik?",
+          "68efb15afadfddf7e77a7ef1": "No. No va a responder. Pero no me quedé de brazos cruzados, procesé los datos a través de mi red neuronal.",
+          "68efb1611585be4985685fb6": "¿Has conseguido encontrar algo?",
+          "68efb169aea3bb71b324b52b": "No exactamente. Pero puedo darte una pista. Los datos de la memoria USB podrían ser parte de una llave o un código de acceso. Pero es evidente que están incompletos.",
+          "68efb178527fff0f6a85fab8": "Lo pillo. Gracias por la información.",
+          "690aac9e7a5b231ab74d2da7": "Definitivamente necesitas un portador de datos. Intenta combinar estos datos con diferentes tarjetas de acceso de TerraGroup.",
+          "690aad2b735fc8feb8d5fa53": "No. No va a responder. Pero no me quedé de brazos cruzados, procesé los datos a través de mi red neuronal."
+        },
+        "es-mx": {
+          "68efb152123f0d6ed42189ae": "¿Ya respondió Elektronik?",
+          "68efb15afadfddf7e77a7ef1": "No. Ya no respondió. Pero no me quedé de brazos cruzados, procesé los datos a través de mi red neuronal.",
+          "68efb1611585be4985685fb6": "¿Pudiste encontrar algo?",
+          "68efb169aea3bb71b324b52b": "No exactamente. Pero puedo darte una pista. Los datos de la memoria USB podrían ser parte de una llave o un código de acceso. Pero es evidente que están incompletos.",
+          "68efb178527fff0f6a85fab8": "Entendido. Gracias por la información.",
+          "690aac9e7a5b231ab74d2da7": "Definitivamente necesitas un portador de datos. Intenta combinar estos datos con diferentes tarjetas de acceso de TerraGroup.",
+          "690aad2b735fc8feb8d5fa53": "No. Ya no respondió. Pero no me quedé de brazos cruzados, procesé los datos a través de mi red neuronal."
+        },
+        "tu": {
+          "68efb152123f0d6ed42189ae": "Elektronik cevap verdi mi?",
+          "68efb15afadfddf7e77a7ef1": "Hayır. Cevap vermeyecek. Ama boş durmadım, verileri sinir ağımda çalıştırdım.",
+          "68efb1611585be4985685fb6": "Bir şey bulabildin mi?",
+          "68efb169aea3bb71b324b52b": "Tam olarak değil. Ama sana bir ipucu verebilirim. Flaş bellekteki veriler bir anahtarın ya da erişim kodunun parçası olabilir. Ama kesinlikle eksik.",
+          "68efb178527fff0f6a85fab8": "Anladım. Sağ ol bunun için.",
+          "690aac9e7a5b231ab74d2da7": "Kesinlikle bir veri taşıyıcıya ihtiyacın var. Bu veriyi farklı TerraGroup kartlarıyla birleştirmeyi dene.",
+          "690aad2b735fc8feb8d5fa53": "Hayır. Cevap vermeyecek. Ama boş durmadım, flaş bellekle ilgili verileri sinir ağımda çalıştırdım."
+        },
+        "ru": {
+          "68efb152123f0d6ed42189ae": "Электроник что-то ответил?",
+          "68efb15afadfddf7e77a7ef1": "Нет. Он не выходит на связь. Но я не сидел без дела, и прогнал эти данные через свою нейросеть.",
+          "68efb1611585be4985685fb6": "Ты смог что-то найти?",
+          "68efb169aea3bb71b324b52b": "Не совсем. Но я могу дать тебе зацепку. Данные на флешке могут быть частью какого-то ключа или кода доступа. Но это явно не всё.",
+          "68efb178527fff0f6a85fab8": "Понял тебя. Спасибо и на этом.",
+          "690aac9e7a5b231ab74d2da7": "Тебе точно нужен носитель. Попробуй объединить эти данные с разными ключ-картами TerraGroup.",
+          "690aad2b735fc8feb8d5fa53": "Нет. Он не выходит на связь. Но я не сидел без дела, и прогнал эти данные через свою нейросеть."
+        },
+        "ro": {
+          "68efb152123f0d6ed42189ae": "Did Elektronik reply yet?",
+          "68efb15afadfddf7e77a7ef1": "No. He won’t answer. But I didn’t sit idle, I ran the data through my neural net.",
+          "68efb1611585be4985685fb6": "Were you able to find anything?",
+          "68efb169aea3bb71b324b52b": "Not exactly. But I can give you a lead. The data on the flash drive might be part of a key or an access code. But it’s definitely incomplete.",
+          "68efb178527fff0f6a85fab8": "Got you. Thanks for that.",
+          "690aac9e7a5b231ab74d2da7": "You definitely need a data carrier. Try combining this data with different TerraGroup keycards.",
+          "690aad2b735fc8feb8d5fa53": "No. He won’t answer. But I didn’t sit idle, I ran the data through my neural net."
+        },
+        "vi": {
+          "68efb152123f0d6ed42189ae": "Did Elektronik reply yet?",
+          "68efb15afadfddf7e77a7ef1": "No. He won’t answer. But I didn’t sit idle, I ran the data through my neural net.",
+          "68efb1611585be4985685fb6": "Were you able to find anything?",
+          "68efb169aea3bb71b324b52b": "Not exactly. But I can give you a lead. The data on the flash drive might be part of a key or an access code. But it’s definitely incomplete.",
+          "68efb178527fff0f6a85fab8": "Got you. Thanks for that.",
+          "690aac9e7a5b231ab74d2da7": "You definitely need a data carrier. Try combining this data with different TerraGroup keycards.",
+          "690aad2b735fc8feb8d5fa53": "No. He won’t answer. But I didn’t sit idle, I ran the data through my neural net."
+        },
+        "in": {
+          "68efb152123f0d6ed42189ae": "Did Elektronik reply yet?",
+          "68efb15afadfddf7e77a7ef1": "No. He won’t answer. But I didn’t sit idle, I ran the data through my neural net.",
+          "68efb1611585be4985685fb6": "Were you able to find anything?",
+          "68efb169aea3bb71b324b52b": "Not exactly. But I can give you a lead. The data on the flash drive might be part of a key or an access code. But it’s definitely incomplete.",
+          "68efb178527fff0f6a85fab8": "Got you. Thanks for that.",
+          "690aac9e7a5b231ab74d2da7": "You definitely need a data carrier. Try combining this data with different TerraGroup keycards.",
+          "690aad2b735fc8feb8d5fa53": "No. He won’t answer. But I didn’t sit idle, I ran the data through my neural net."
+        },
+        "th": {
+          "68efb152123f0d6ed42189ae": "Did Elektronik reply yet?",
+          "68efb15afadfddf7e77a7ef1": "No. He won’t answer. But I didn’t sit idle, I ran the data through my neural net.",
+          "68efb1611585be4985685fb6": "Were you able to find anything?",
+          "68efb169aea3bb71b324b52b": "Not exactly. But I can give you a lead. The data on the flash drive might be part of a key or an access code. But it’s definitely incomplete.",
+          "68efb178527fff0f6a85fab8": "Got you. Thanks for that.",
+          "690aac9e7a5b231ab74d2da7": "You definitely need a data carrier. Try combining this data with different TerraGroup keycards.",
+          "690aad2b735fc8feb8d5fa53": "No. He won’t answer. But I didn’t sit idle, I ran the data through my neural net."
+        }
+      }
+    },
+    {
       "Id": "68ef9ef4618f63fa28c8f22c",
       "IsStart": false,
       "MainVariable": "68ef9ef4618f63fa28c8f22c",
