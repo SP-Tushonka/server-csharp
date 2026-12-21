@@ -1495,6 +1495,20 @@ public class QuestChapterStartTests
         Assert.That(shown?.SptStatus, Is.EqualTo(expected));
     }
 
+    [TestCase("5ae448a386f7744d3730fff0", false)]
+    [TestCase("596a204686f774576d4c95de", false)]
+    [TestCase("67a09761e720611a6a01f288", true)]
+    [TestCase("625d6ff5ddc94657c21a1625", true)]
+    public void GetClientQuests_WithheldQuestTheProfileHolds_ListsOnlyQuestsThatAreNotRetired(string questId, bool listed)
+    {
+        var sessionId = AddProfile();
+        AddQuest(sessionId, new MongoId(questId), QuestStatusEnum.Started);
+
+        var shown = _questHelper.GetClientQuests(sessionId).Any(q => q.Id == new MongoId(questId));
+
+        Assert.That(shown, Is.EqualTo(listed));
+    }
+
     [TestCase(19700, QuestStatusEnum.Started, false)]
     [TestCase(19900, QuestStatusEnum.Started, true)]
     [TestCase(19900, QuestStatusEnum.Success, false)]

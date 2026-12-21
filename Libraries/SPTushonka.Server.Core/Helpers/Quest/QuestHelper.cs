@@ -833,7 +833,11 @@ public class QuestHelper(
         var allQuests = GetQuestsFromDb();
         foreach (var quest in allQuests)
         {
-            if (questConfig.ProfileOnlyQuests.ContainsKey(quest.Id) || (storyLocked && quest.IsStoryQuest == true))
+            if (
+                questConfig.ProfileOnlyQuests.ContainsKey(quest.Id)
+                || questConfig.RetiredQuests.Contains(quest.Id)
+                || (storyLocked && quest.IsStoryQuest == true)
+            )
             {
                 continue;
             }

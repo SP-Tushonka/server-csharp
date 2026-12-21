@@ -49,6 +49,12 @@ public record QuestConfig : BaseConfig
     public required HashSet<MongoId> WithheldQuests { get; set; }
 
     /// <summary>
+    ///     Withheld quests that stay off the list even for players who accepted them before
+    /// </summary>
+    [JsonPropertyName("retiredQuests")]
+    public HashSet<MongoId> RetiredQuests { get; set; } = [];
+
+    /// <summary>
     ///     We have no idea when these unlock at the moment.. Keep them hidden
     /// </summary>
     [JsonPropertyName("hiddenVariableGates")]
