@@ -1,6 +1,7 @@
 using Microsoft.Extensions.Logging;
 using SPTarkov.Common.Models.Logging;
 using SPTarkov.DI.Annotations;
+using SPTarkov.Server.Core.Helpers;
 using SPTarkov.Server.Core.Helpers.Items;
 using SPTarkov.Server.Core.Helpers.Profile;
 using SPTarkov.Server.Core.Models.Common;
@@ -30,6 +31,7 @@ public class RepeatableQuestRewardGenerator(
     ServerLocalisationService localisationService,
     ItemFilterService itemFilterService,
     SeasonalEventService seasonalEventService,
+    WeightedRandomHelper weightedRandomHelper,
     ICloner cloner
 )
 {
@@ -71,8 +73,8 @@ public class RepeatableQuestRewardGenerator(
         // Get vars to configure rewards with
         var rewardParams = GetQuestRewardValues(repeatableConfig.RewardScaling, difficulty, pmcLevel);
 
-        // Get budget to spend on item rewards (copy of raw roubles given)
-        var itemRewardBudget = rewardParams.RewardRoubles;
+        // Get budget to spend on item rewards
+        var itemRewardBudget = rewardParams.RewardRoubles * repeatableConfig.RewardScaling.ItemBudgetMultiplier;
 
         // Possible improvement -> draw trader-specific items e.g. with _itemHelper.isOfBaseclass(val._id, ItemHelper.BASECLASS.FoodDrink)
         var rewards = new Dictionary<string, List<Reward>>
@@ -109,8 +111,11 @@ public class RepeatableQuestRewardGenerator(
         rewardIndex++;
 
         // Add GP coin reward
-        rewards["Success"].Add(GenerateItemReward(Money.GP, rewardParams.GpCoinRewardCount, rewardIndex));
-        rewardIndex++;
+        if (rewardParams.GpCoinRewardCount > 0)
+        {
+            rewards["Success"].Add(GenerateItemReward(Money.GP, rewardParams.GpCoinRewardCount, rewardIndex));
+            rewardIndex++;
+        }
 
         // Add preset weapon to reward if checks pass
         var traderWhitelistDetails = repeatableConfig.TraderWhitelist.FirstOrDefault(traderWhitelist =>
@@ -136,7 +141,7 @@ public class RepeatableQuestRewardGenerator(
             }
         }
 
-        var inBudgetRewardItemPool = ChooseRewardItemsWithinBudget(repeatableConfig, itemRewardBudget, traderId);
+        var inBudgetRewardItemPool = ChooseRewardItemsWithinBudget(repeatableConfig, itemRewardBudget, rewardParams.MinItemPrice, traderId);
         if (rewardTplBlacklist is not null)
         {
             // Filter reward pool of items from blacklist, only use if there's at least 1 item remaining
@@ -157,12 +162,19 @@ public class RepeatableQuestRewardGenerator(
 
         if (inBudgetRewardItemPool.Count > 0)
         {
-            var itemsToReward = GetRewardableItemsFromPoolWithinBudget(
-                inBudgetRewardItemPool,
-                rewardParams.RewardNumItems,
-                itemRewardBudget,
-                repeatableConfig
-            );
+            var itemsToReward = traderWhitelistDetails.RewardBaseWeights is null
+                ? GetRewardableItemsFromPoolWithinBudget(
+                    inBudgetRewardItemPool,
+                    rewardParams.RewardNumItems,
+                    itemRewardBudget,
+                    repeatableConfig
+                )
+                : GetWeightedRewardItemsWithinBudget(
+                    inBudgetRewardItemPool,
+                    rewardParams.RewardNumItems,
+                    itemRewardBudget,
+                    traderWhitelistDetails.RewardBaseWeights
+                );
 
             // Add item rewards
             foreach (var itemReward in itemsToReward)
@@ -211,11 +223,17 @@ public class RepeatableQuestRewardGenerator(
                 Index = rewardIndex,
             };
             rewards["Success"].Add(reward);
+            rewardIndex++;
 
             if (logger.IsLogEnabled(LogLevel.Debug))
             {
                 logger.Debug($"Adding {rewardParams.SkillPointReward} skill points to {targetSkill}");
             }
+        }
+
+        if (repeatableConfig.BonusRewardPool.Count > 0)
+        {
+            rewards["Success"].Add(GenerateItemReward(randomUtil.GetArrayValue(repeatableConfig.BonusRewardPool), 1, rewardIndex));
         }
 
         return rewards;
@@ -239,7 +257,10 @@ public class RepeatableQuestRewardGenerator(
             SkillPointReward = mathUtil.Interp1(pmcLevel, levelsConfig, skillPointRewardConfig),
             SkillRewardChance = mathUtil.Interp1(pmcLevel, levelsConfig, skillRewardChanceConfig),
             RewardReputation = GetRewardRep(effectiveDifficulty, pmcLevel, levelsConfig, reputationConfig, rewardSpreadConfig),
-            RewardNumItems = GetRewardNumItems(pmcLevel, levelsConfig, itemsConfig),
+            RewardNumItems = GetRewardNumItems(pmcLevel, levelsConfig, itemsConfig, rewardScaling.MinItems),
+            MinItemPrice = rewardScaling.MinItemPrice is null
+                ? 25000
+                : mathUtil.Interp1(pmcLevel, levelsConfig, rewardScaling.MinItemPrice),
             RewardRoubles = GetRewardRoubles(effectiveDifficulty, pmcLevel, levelsConfig, roublesConfig, rewardSpreadConfig),
             GpCoinRewardCount = GetGpCoinRewardCount(effectiveDifficulty, pmcLevel, levelsConfig, gpCoinConfig, rewardSpreadConfig),
             RewardXP = GetRewardXp(effectiveDifficulty, pmcLevel, levelsConfig, xpConfig, rewardSpreadConfig),
@@ -290,11 +311,11 @@ public class RepeatableQuestRewardGenerator(
         return Math.Round(multiplier) / 100;
     }
 
-    protected int GetRewardNumItems(int pmcLevel, List<double> levelsConfig, List<double> itemsConfig)
+    protected int GetRewardNumItems(int pmcLevel, List<double> levelsConfig, List<double> itemsConfig, int minItems)
     {
-        var interpolatedNumItems = mathUtil.Interp1(pmcLevel, levelsConfig, itemsConfig);
+        var maxItems = (int)Math.Round(mathUtil.Interp1(pmcLevel, levelsConfig, itemsConfig));
 
-        return randomUtil.RandInt(1, (int)Math.Round(interpolatedNumItems) + 1);
+        return randomUtil.RandInt(Math.Min(minItems, maxItems), maxItems + 1);
     }
 
     protected double GetRewardRoubles(
@@ -408,6 +429,72 @@ public class RepeatableQuestRewardGenerator(
     }
 
     /// <summary>
+    ///     Pick reward items by first drawing an item category and then an item of that category
+    /// </summary>
+    /// <param name="itemPool"> All possible items to choose rewards from </param>
+    /// <param name="itemCount"> Number of different items to reward </param>
+    /// <param name="itemRewardBudget"> Rouble budget all item rewards must fit in </param>
+    /// <param name="categoryWeights"> Item categories and how often each is drawn </param>
+    /// <param name="chanceToDoublePercent"> Percentage chance to reward the same item twice </param>
+    /// <returns> Dictionary of items to reward and their count </returns>
+    protected Dictionary<TemplateItem, int> GetWeightedRewardItemsWithinBudget(
+        List<TemplateItem> itemPool,
+        int itemCount,
+        double itemRewardBudget,
+        Dictionary<MongoId, double> categoryWeights,
+        int chanceToDoublePercent = 40
+    )
+    {
+        var itemsToReturn = new Dictionary<TemplateItem, int>();
+        for (var i = 0; i < itemCount; i++)
+        {
+            Dictionary<MongoId, List<TemplateItem>> itemsByCategory = [];
+            Dictionary<MongoId, double> availableCategories = [];
+            foreach (var item in itemPool)
+            {
+                if (itemsToReturn.ContainsKey(item) || presetHelper.GetDefaultPresetOrItemPrice(item.Id) > itemRewardBudget)
+                {
+                    continue;
+                }
+
+                foreach (var (category, weight) in categoryWeights)
+                {
+                    if (!itemHelper.IsOfBaseclass(item.Id, category))
+                    {
+                        continue;
+                    }
+
+                    if (availableCategories.TryAdd(category, weight))
+                    {
+                        itemsByCategory[category] = [];
+                    }
+
+                    itemsByCategory[category].Add(item);
+                    break;
+                }
+            }
+
+            if (availableCategories.Count == 0)
+            {
+                break;
+            }
+
+            var chosenItem = randomUtil.GetArrayValue(itemsByCategory[weightedRandomHelper.GetWeightedValue(availableCategories)]);
+            var itemPrice = presetHelper.GetDefaultPresetOrItemPrice(chosenItem.Id);
+            var count = 1;
+            if (itemPrice * 2 <= itemRewardBudget && CanIncreaseRewardItemStackSize(chosenItem, int.MaxValue, chanceToDoublePercent))
+            {
+                count = 2;
+            }
+
+            itemsToReturn.Add(chosenItem, count);
+            itemRewardBudget -= itemPrice * count;
+        }
+
+        return itemsToReturn;
+    }
+
+    /// <summary>
     ///     Get a count of cartridges that fits the rouble budget amount provided.<br />
     ///     e.g. how many M80s for 50,000 roubles.
     /// </summary>
@@ -502,17 +589,19 @@ public class RepeatableQuestRewardGenerator(
     /// </summary>
     /// <param name="repeatableConfig"> Config </param>
     /// <param name="roublesBudget"> Total value of items to return </param>
+    /// <param name="minItemPrice"> Lowest price of an item, never more than half of the budget </param>
     /// <param name="traderId"> ID of the trader who will give player reward </param>
     /// <returns> List of reward items that fit budget </returns>
     protected List<TemplateItem> ChooseRewardItemsWithinBudget(
         RepeatableQuestConfig repeatableConfig,
         double roublesBudget,
+        double minItemPrice,
         MongoId traderId
     )
     {
         // First filter for type and baseclass to avoid lookup in handbook for non-available items
         var rewardableItemPool = GetRewardableItems(repeatableConfig, traderId);
-        var minPrice = Math.Min(25000, 0.5 * roublesBudget);
+        var minPrice = Math.Min(minItemPrice, 0.5 * roublesBudget);
 
         var rewardableItemPoolWithinBudget = FilterRewardPoolWithinBudget(rewardableItemPool, roublesBudget, minPrice);
 

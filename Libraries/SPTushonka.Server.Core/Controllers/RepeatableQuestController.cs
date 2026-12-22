@@ -196,7 +196,7 @@ public class RepeatableQuestController(
         // Add replacement quests change requirement data to profile
         repeatablesOfTypeInProfile.ChangeRequirement[newRepeatableQuest.Id] = new ChangeRequirement
         {
-            ChangeCost = newRepeatableQuest.ChangeCost,
+            ChangeCost = GetChangeCost(newRepeatableQuest, repeatableConfig),
             ChangeStandingCost = repeatableConfig is null
                 ? newRepeatableQuest.ChangeStandingCost ?? 0
                 : randomUtil.GetArrayValue(repeatableConfig.StandingChangeCost),
@@ -234,6 +234,42 @@ public class RepeatableQuestController(
         output.ProfileChanges[sessionID].RepeatableQuests.Add(repeatableToChangeClone);
 
         return output;
+    }
+
+    /// <summary>
+    ///     Get the price for replacing a quest
+    /// </summary>
+    /// <param name="quest">Quest that can be replaced</param>
+    /// <param name="repeatableConfig">Repeatable quest config, null for fixed repeatables</param>
+    /// <returns>Share of the quests money reward, or the cost of its template when the config has no percentage</returns>
+    protected List<ChangeCost> GetChangeCost(RepeatableQuest quest, RepeatableQuestConfig? repeatableConfig)
+    {
+        if (repeatableConfig?.ChangeCostPercent is null || quest.Rewards is null)
+        {
+            return quest.ChangeCost;
+        }
+
+        foreach (var reward in quest.Rewards["Success"])
+        {
+            var rewardItem = reward.Items?.FirstOrDefault();
+            if (rewardItem is null || (rewardItem.Template != Money.ROUBLES && rewardItem.Template != Money.EUROS))
+            {
+                continue;
+            }
+
+            var moneyAmount = rewardItem.Upd?.StackObjectsCount ?? 0;
+
+            return
+            [
+                new ChangeCost
+                {
+                    TemplateId = rewardItem.Template,
+                    Count = (int)(moneyAmount * repeatableConfig.ChangeCostPercent.Value / 100),
+                },
+            ];
+        }
+
+        return quest.ChangeCost;
     }
 
     /// <summary>
@@ -637,7 +673,7 @@ public class RepeatableQuestController(
                     quest.Id,
                     new ChangeRequirement
                     {
-                        ChangeCost = quest.ChangeCost,
+                        ChangeCost = GetChangeCost(quest, repeatableConfig),
                         ChangeStandingCost = randomUtil.GetArrayValue(repeatableConfig.StandingChangeCost), // Randomise standing loss to replace
                     }
                 );

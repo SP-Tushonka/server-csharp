@@ -113,7 +113,6 @@ public class EliminationQuestGenerator(
         var maxTargetDifficulty = 1 / generationData.TargetsConfig.MinProbability();
         var maxBodyPartsDifficulty = generationData.EliminationConfig.MinKills / generationData.BodyPartsConfig.MinProbability();
 
-        var maxKillDifficulty = generationData.EliminationConfig.MaxKills;
         var targetPool = questTypePool.Pool.Elimination;
 
         // Get a random bot type to eliminate
@@ -197,9 +196,8 @@ public class EliminationQuestGenerator(
         }
 
         // Draw how many npm kills are required
-        var desiredKillCount = GetEliminationKillCount(botTypeToEliminate, targetsConfig, generationData.EliminationConfig);
-
-        var killDifficulty = desiredKillCount;
+        var killCountRange = GetKillCountRange(botTypeToEliminate, targetsConfig, generationData.EliminationConfig);
+        var desiredKillCount = randomUtil.RandInt(killCountRange.Min, killCountRange.Max + 1);
 
         // not perfectly happy here; we give difficulty = 1 to the quest reward generation when we have the most difficult mission
         // e.g. killing reshala 5 times from a distance of 200m with a headshot.
@@ -207,15 +205,13 @@ public class EliminationQuestGenerator(
         var curDifficulty = DifficultyWeighing(
             targetDifficulty.Value / maxTargetDifficulty,
             bodyPartDifficulty / maxBodyPartsDifficulty,
-            distanceDifficulty / MaxDistDifficulty,
-            killDifficulty / maxKillDifficulty,
+            (double)distanceDifficulty / MaxDistDifficulty,
+            (double)desiredKillCount / killCountRange.Max,
             allowedWeaponsCategory is not null || allowedWeapon is not null ? 1 : 0
         );
 
-        // Aforementioned issue makes it a bit crazy since now all easier quests give significantly lower rewards than Completion / Exploration
-        // I therefore moved the mapping a bit up (from 0.2...1 to 0.5...2) so that normal difficulty still gives good reward and having the
-        // crazy maximum difficulty will lead to a higher difficulty reward gain factor than 1
-        var difficulty = mathUtil.MapToRange(curDifficulty, minDifficulty, maxDifficulty, 0.5, 2);
+        var multiplier = generationData.EliminationConfig.RewardMultiplier;
+        var difficulty = mathUtil.MapToRange(curDifficulty, minDifficulty, maxDifficulty, multiplier.Min, multiplier.Max);
 
         var quest = repeatableQuestHelper.GenerateRepeatableTemplate(
             RepeatableQuestType.Elimination,
@@ -259,7 +255,7 @@ public class EliminationQuestGenerator(
 
         quest.Rewards = repeatableQuestRewardGenerator.GenerateReward(
             pmcLevel,
-            Math.Min(difficulty, 1),
+            difficulty,
             traderId,
             repeatableConfig,
             generationData.EliminationConfig
@@ -568,27 +564,38 @@ public class EliminationQuestGenerator(
     protected MongoId GenerateSpecificWeaponRequirement(EliminationQuestGenerationData generationData)
     {
         var weaponRequirement = generationData.WeaponRequirementConfig.DrawAndRemove();
-        var specificAllowedWeaponCategory = generationData.WeaponRequirementConfig.Data(weaponRequirement[0]);
+        var weaponsOrCategories = generationData.WeaponRequirementConfig.Data(weaponRequirement[0]);
 
-        if (specificAllowedWeaponCategory?[0] is null)
+        List<MongoId> allowedWeapons = [];
+        foreach (var weaponOrCategory in weaponsOrCategories ?? [])
+        {
+            if (itemHelper.GetItem(weaponOrCategory).Value?.Type == "Item")
+            {
+                allowedWeapons.Add(weaponOrCategory);
+            }
+            else
+            {
+                allowedWeapons.AddRange(itemHelper.GetItemTplsOfBaseType(weaponOrCategory));
+            }
+        }
+
+        if (allowedWeapons.Count == 0)
         {
             logger.Error(localisationService.GetText("repeatable-elimination-specific-weapon-null"));
             return MongoId.Empty();
         }
 
-        var allowedWeapons = itemHelper.GetItemTplsOfBaseType(specificAllowedWeaponCategory[0]);
-
         return randomUtil.GetArrayValue(allowedWeapons);
     }
 
     /// <summary>
-    ///     Get a number of kills needed to complete elimination quest
+    ///     Get the smallest and largest number of kills an elimination quest can ask for
     /// </summary>
     /// <param name="targetKey"> Target type desired e.g. anyPmc/bossBully/Savage </param>
     /// <param name="targetsConfig"> Config of the target </param>
     /// <param name="eliminationConfig"> Config of the elimination </param>
-    /// <returns> Number of AI to kill </returns>
-    protected int GetEliminationKillCount(
+    /// <returns> Smallest and largest number of AI to kill </returns>
+    protected MinMax<int> GetKillCountRange(
         string targetKey,
         ProbabilityObjectArray<string, BossInfo> targetsConfig,
         EliminationConfig eliminationConfig
@@ -596,18 +603,18 @@ public class EliminationQuestGenerator(
     {
         if (targetsConfig.Data(targetKey)?.IsBoss ?? false)
         {
-            return randomUtil.RandInt(eliminationConfig.MinBossKills, eliminationConfig.MaxBossKills + 1);
+            return new MinMax<int>(eliminationConfig.MinBossKills, eliminationConfig.MaxBossKills);
         }
 
         if (targetsConfig.Data(targetKey)?.IsPmc ?? false)
         {
-            return randomUtil.RandInt(eliminationConfig.MinPmcKills, eliminationConfig.MaxPmcKills + 1);
+            return new MinMax<int>(eliminationConfig.MinPmcKills, eliminationConfig.MaxPmcKills);
         }
 
-        return randomUtil.RandInt(eliminationConfig.MinKills, eliminationConfig.MaxKills + 1);
+        return new MinMax<int>(eliminationConfig.MinKills, eliminationConfig.MaxKills);
     }
 
-    protected double DifficultyWeighing(double target, double bodyPart, int dist, int kill, int weaponRequirement)
+    protected double DifficultyWeighing(double target, double bodyPart, double dist, double kill, int weaponRequirement)
     {
         return Math.Sqrt(Math.Sqrt(target) + bodyPart + dist + weaponRequirement) * kill;
     }

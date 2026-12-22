@@ -707,67 +707,78 @@
       "rewardScaling": {
         "levels": [
           5,
-          10,
+          13,
           20,
-          30,
-          40,
-          50,
+          21,
+          45,
+          46,
           60
         ],
         "experience": [
-          1000,
-          2000,
-          8000,
-          13000,
-          19000,
-          24000,
-          30000
+          1400,
+          2400,
+          2800,
+          7400,
+          11800,
+          37500,
+          37500
         ],
         "roubles": [
-          11000,
-          20000,
-          32000,
-          45000,
-          58000,
-          70000,
-          82000
+          9600,
+          15000,
+          24000,
+          46000,
+          47000,
+          73000,
+          73000
         ],
         "gpCoins": [
-          2,
-          3,
-          6,
-          6,
-          8,
-          8,
-          10
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
         ],
         "items": [
           2,
+          2,
+          2,
           3,
-          4,
-          5,
-          5,
-          5,
-          5
+          3,
+          3,
+          3
+        ],
+        "minItems": 2,
+        "itemBudgetMultiplier": 2,
+        "minItemPrice": [
+          1000,
+          1200,
+          1500,
+          2000,
+          2000,
+          9000,
+          9000
         ],
         "reputation": [
-          0.01,
-          0.02,
-          0.03,
-          0.03,
-          0.03,
-          0.03,
-          0.03
+          0,
+          0,
+          0,
+          0.015,
+          0.015,
+          0.018,
+          0.018
         ],
-        "rewardSpread": 0.25,
+        "rewardSpread": 0.3,
         "skillRewardChance": [
           0,
-          1,
-          5,
-          10,
-          10,
-          15,
-          15
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
         ],
         "skillPointReward": [
           10,
@@ -826,14 +837,32 @@
             "Elimination"
           ],
           "rewardBaseWhitelist": [
-            "543be6564bdc2df4348b4568",
-            "5485a8684bdc2da71d8b4567",
-            "590c745b86f7743cc433c5f2",
+            "543be5cb4bdc2deb348b4568",
             "57864c322459775490116fbf",
-            "57864a66245977548f04a81f"
+            "543be6564bdc2df4348b4568",
+            "57864a66245977548f04a81f",
+            "57864ada245977548638de91",
+            "57864a3d24597754843f8721",
+            "57864bb7245977548b3b66c2"
+          ],
+          "rewardBaseWeights": {
+            "543be5cb4bdc2deb348b4568": 9,
+            "57864c322459775490116fbf": 6,
+            "543be6564bdc2df4348b4568": 4,
+            "57864a66245977548f04a81f": 3,
+            "57864ada245977548638de91": 1,
+            "57864a3d24597754843f8721": 1,
+            "57864bb7245977548b3b66c2": 1
+          },
+          "requestedBaseWhitelist": [
+            "543be6564bdc2df4348b4568",
+            "5422acb9af1c889c16000029",
+            "5448e54d4bdc2dcc718b4568",
+            "5a341c4086f77401f2541505",
+            "57864e4c24597754843f8723"
           ],
           "rewardCanBeWeapon": true,
-          "weaponRewardChancePercent": 20
+          "weaponRewardChancePercent": 15
         },
         {
           "traderId": "54cb57776803fa99248b456e",
@@ -844,16 +873,38 @@
             "Elimination"
           ],
           "rewardBaseWhitelist": [
-            "57864a66245977548f04a81f",
-            "5448f39d4bdc2d0a728b4568",
-            "5448f3ac4bdc2dce718b4569",
-            "5448f3a64bdc2d60728b456a",
-            "57864c322459775490116fbf",
             "57864c8c245977548867e7f1",
-            "5448e8d04bdc2ddf718b4569",
+            "5448f3a64bdc2d60728b456a",
+            "5448f3ac4bdc2dce718b4569",
+            "5448f39d4bdc2d0a728b4568",
+            "57864a66245977548f04a81f",
+            "57864c322459775490116fbf",
+            "57864bb7245977548b3b66c2",
             "57864e4c24597754843f8723",
-            "57864ee62459775490116fc1",
-            "543be5664bdc2dd4348b4569"
+            "57864ada245977548638de91",
+            "5448e8d64bdc2dce718b4568",
+            "5448f3a14bdc2d27728b4569",
+            "57864ee62459775490116fc1"
+          ],
+          "rewardBaseWeights": {
+            "57864c8c245977548867e7f1": 16,
+            "5448f3a64bdc2d60728b456a": 14,
+            "5448f3ac4bdc2dce718b4569": 8,
+            "5448f39d4bdc2d0a728b4568": 8,
+            "57864a66245977548f04a81f": 7,
+            "57864c322459775490116fbf": 7,
+            "57864bb7245977548b3b66c2": 4,
+            "57864e4c24597754843f8723": 4,
+            "57864ada245977548638de91": 3,
+            "5448e8d64bdc2dce718b4568": 2,
+            "5448f3a14bdc2d27728b4569": 2,
+            "57864ee62459775490116fc1": 1
+          },
+          "requestedBaseWhitelist": [
+            "543be5664bdc2dd4348b4569",
+            "57864c8c245977548867e7f1",
+            "543be6674bdc2df1348b4569",
+            "57864c322459775490116fbf"
           ],
           "rewardCanBeWeapon": false,
           "weaponRewardChancePercent": 0
@@ -867,45 +918,88 @@
             "Elimination"
           ],
           "rewardBaseWhitelist": [
-            "5a341c4086f77401f2541505",
             "5448e8d64bdc2dce718b4568",
+            "57864c322459775490116fbf",
             "5448e8d04bdc2ddf718b4569",
-            "55818ad54bdc2ddc698b4569",
             "57864a3d24597754843f8721",
-            "5a341c4686f77469e155819e",
-            "55818b224bdc2dde698b456f",
-            "5c99f98d86f7745c314214b3",
-            "55818aeb4bdc2ddc698b456a",
-            "55818acf4bdc2dde698b456b",
+            "57864e4c24597754843f8723",
             "57864bb7245977548b3b66c2",
-            "590c745b86f7743cc433c5f2",
             "57864a66245977548f04a81f",
-            "5c164d2286f774194c5e69fa"
+            "57864ada245977548638de91",
+            "5448bc234bdc2d3c308b4569",
+            "555ef6e44bdc2de9068b457e"
+          ],
+          "rewardBaseWeights": {
+            "5448e8d64bdc2dce718b4568": 7,
+            "57864c322459775490116fbf": 6,
+            "5448e8d04bdc2ddf718b4569": 5,
+            "57864a3d24597754843f8721": 5,
+            "57864e4c24597754843f8723": 5,
+            "57864bb7245977548b3b66c2": 3,
+            "57864a66245977548f04a81f": 3,
+            "57864ada245977548638de91": 2,
+            "5448bc234bdc2d3c308b4569": 1,
+            "555ef6e44bdc2de9068b457e": 1
+          },
+          "requestedBaseWhitelist": [
+            "57864a3d24597754843f8721",
+            "57864a66245977548f04a81f",
+            "57864c322459775490116fbf"
           ],
           "rewardCanBeWeapon": true,
-          "weaponRewardChancePercent": 20
+          "weaponRewardChancePercent": 5
         },
         {
           "traderId": "5935c25fb3acc3127c3d8cd9",
           "name": "peacekeeper",
           "questTypes": [
             "Completion",
-            "Exploration",
             "Elimination"
           ],
           "rewardBaseWhitelist": [
-            "543be6564bdc2df4348b4568",
-            "5448e5284bdc2dcb718b4567",
-            "5485a8684bdc2da71d8b4567",
             "57864a3d24597754843f8721",
+            "543be6564bdc2df4348b4568",
+            "543be5cb4bdc2deb348b4568",
             "55818af64bdc2d5b648b4570",
-            "57864e4c24597754843f8723",
+            "550aa4cd4bdc2dd8348b456c",
+            "5448f3a64bdc2d60728b456a",
+            "5448ecbe4bdc2d60728b4568",
             "57864a66245977548f04a81f",
-            "57864ee62459775490116fc1",
-            "590c745b86f7743cc433c5f2"
+            "5448e5284bdc2dcb718b4567",
+            "5448e53e4bdc2d60728b4567",
+            "55818b224bdc2dde698b456f",
+            "55818a594bdc2db9688b456a",
+            "55818a684bdc2ddd698b456d",
+            "55818ae44bdc2dde698b456c",
+            "57864ada245977548638de91",
+            "57864c322459775490116fbf"
+          ],
+          "rewardBaseWeights": {
+            "57864a3d24597754843f8721": 6,
+            "543be6564bdc2df4348b4568": 3,
+            "543be5cb4bdc2deb348b4568": 3,
+            "55818af64bdc2d5b648b4570": 2,
+            "550aa4cd4bdc2dd8348b456c": 2,
+            "5448f3a64bdc2d60728b456a": 2,
+            "5448ecbe4bdc2d60728b4568": 2,
+            "57864a66245977548f04a81f": 2,
+            "5448e5284bdc2dcb718b4567": 1,
+            "5448e53e4bdc2d60728b4567": 1,
+            "55818b224bdc2dde698b456f": 1,
+            "55818a594bdc2db9688b456a": 1,
+            "55818a684bdc2ddd698b456d": 1,
+            "55818ae44bdc2dde698b456c": 1,
+            "57864ada245977548638de91": 1,
+            "57864c322459775490116fbf": 1
+          },
+          "requestedBaseWhitelist": [
+            "57864a66245977548f04a81f",
+            "5448ecbe4bdc2d60728b4568",
+            "57864a3d24597754843f8721",
+            "5422acb9af1c889c16000029"
           ],
           "rewardCanBeWeapon": true,
-          "weaponRewardChancePercent": 20
+          "weaponRewardChancePercent": 10
         },
         {
           "traderId": "5a7c2eca46aef81a7ca2145d",
@@ -915,38 +1009,92 @@
             "Exploration"
           ],
           "rewardBaseWhitelist": [
-            "55818af64bdc2d5b648b4570",
+            "543be5cb4bdc2deb348b4568",
             "5448bc234bdc2d3c308b4569",
-            "55818b164bdc2ddc698b456c",
-            "55818a684bdc2ddd698b456d",
-            "550aa4cd4bdc2dd8348b456c",
-            "5485a8684bdc2da71d8b4567",
             "55818b224bdc2dde698b456f",
-            "57864a66245977548f04a81f",
-            "550aa4dd4bdc2dc9348b4569",
+            "550aa4bf4bdc2dd6348b456b",
+            "55818ac54bdc2d5b648b456e",
+            "55818ae44bdc2dde698b456c",
             "55818a594bdc2db9688b456a",
-            "55818a104bdc2db9688b4569"
+            "55818a104bdc2db9688b4569",
+            "55818af64bdc2d5b648b4570",
+            "57864bb7245977548b3b66c2",
+            "55818ad54bdc2ddc698b4569",
+            "550aa4dd4bdc2dc9348b4569",
+            "555ef6e44bdc2de9068b457e",
+            "550aa4cd4bdc2dd8348b456c",
+            "55818aeb4bdc2ddc698b456a",
+            "55818add4bdc2d5b648b456f"
+          ],
+          "rewardBaseWeights": {
+            "543be5cb4bdc2deb348b4568": 9,
+            "5448bc234bdc2d3c308b4569": 8,
+            "55818b224bdc2dde698b456f": 6,
+            "550aa4bf4bdc2dd6348b456b": 5,
+            "55818ac54bdc2d5b648b456e": 3,
+            "55818ae44bdc2dde698b456c": 2,
+            "55818a594bdc2db9688b456a": 2,
+            "55818a104bdc2db9688b4569": 2,
+            "55818af64bdc2d5b648b4570": 2,
+            "57864bb7245977548b3b66c2": 1,
+            "55818ad54bdc2ddc698b4569": 1,
+            "550aa4dd4bdc2dc9348b4569": 1,
+            "555ef6e44bdc2de9068b457e": 1,
+            "550aa4cd4bdc2dd8348b456c": 1,
+            "55818aeb4bdc2ddc698b456a": 1,
+            "55818add4bdc2d5b648b456f": 1
+          },
+          "requestedBaseWhitelist": [
+            "57864bb7245977548b3b66c2",
+            "57864a66245977548f04a81f"
           ],
           "rewardCanBeWeapon": true,
-          "weaponRewardChancePercent": 20
+          "weaponRewardChancePercent": 15
         },
         {
           "traderId": "5ac3b934156ae10c4430e83c",
           "name": "ragman",
           "questTypes": [
             "Completion",
-            "Exploration",
-            "Elimination"
+            "Exploration"
           ],
           "rewardBaseWhitelist": [
             "5a341c4086f77401f2541505",
-            "5448e5724bdc2ddf718b4568",
-            "5448e54d4bdc2dcc718b4568",
-            "590c745b86f7743cc433c5f2",
-            "57bef4c42459772e8d35a53b",
             "5448e53e4bdc2d60728b4567",
+            "5645bcb74bdc2ded0b8b4578",
             "5448e5284bdc2dcb718b4567",
-            "57864a66245977548f04a81f"
+            "57864c322459775490116fbf",
+            "5448e54d4bdc2dcc718b4568",
+            "57864e4c24597754843f8723",
+            "57864a66245977548f04a81f",
+            "57864ada245977548638de91",
+            "57864ee62459775490116fc1",
+            "5448e5724bdc2ddf718b4568",
+            "5a341c4686f77469e155819e"
+          ],
+          "rewardBaseWeights": {
+            "5a341c4086f77401f2541505": 9,
+            "5448e53e4bdc2d60728b4567": 6,
+            "5645bcb74bdc2ded0b8b4578": 5,
+            "5448e5284bdc2dcb718b4567": 4,
+            "57864c322459775490116fbf": 4,
+            "5448e54d4bdc2dcc718b4568": 3,
+            "57864e4c24597754843f8723": 2,
+            "57864a66245977548f04a81f": 2,
+            "57864ada245977548638de91": 2,
+            "57864ee62459775490116fc1": 1,
+            "5448e5724bdc2ddf718b4568": 1,
+            "5a341c4686f77469e155819e": 1
+          },
+          "requestedBaseWhitelist": [
+            "5a341c4086f77401f2541505",
+            "5448e5724bdc2ddf718b4568",
+            "5a341c4686f77469e155819e",
+            "5448e54d4bdc2dcc718b4568",
+            "5448e5284bdc2dcb718b4567",
+            "5448e53e4bdc2d60728b4567",
+            "57864c322459775490116fbf",
+            "57864bb7245977548b3b66c2"
           ],
           "rewardCanBeWeapon": false,
           "weaponRewardChancePercent": 0
@@ -956,42 +1104,39 @@
           "name": "jaeger",
           "questTypes": [
             "Completion",
-            "Exploration",
             "Elimination"
           ],
           "rewardBaseWhitelist": [
             "5448f3ac4bdc2dce718b4569",
-            "5c99f98d86f7745c314214b3",
-            "590c745b86f7743cc433c5f2",
-            "57864bb7245977548b3b66c2",
             "57864a66245977548f04a81f",
-            "57864e4c24597754843f8723",
             "57864a3d24597754843f8721",
-            "5448f3a64bdc2d60728b456a",
-            "5795f317245977243854e041",
-            "5d650c3e815116009f6201d2",
-            "57864ada245977548638de91"
+            "57864ada245977548638de91",
+            "57864bb7245977548b3b66c2",
+            "57864c8c245977548867e7f1",
+            "5448e53e4bdc2d60728b4567",
+            "5448e8d04bdc2ddf718b4569",
+            "5448e5284bdc2dcb718b4567",
+            "57864c322459775490116fbf"
           ],
-          "rewardCanBeWeapon": false,
-          "weaponRewardChancePercent": 0
-        },
-        {
-          "traderId": "6617beeaa9cfa777ca915b7c",
-          "name": "ref",
-          "questTypes": [
-            "Completion",
-            "Exploration",
-            "Elimination"
-          ],
-          "rewardBaseWhitelist": [
-            "543be6564bdc2df4348b4568",
-            "5485a8684bdc2da71d8b4567",
-            "590c745b86f7743cc433c5f2",
-            "57864c322459775490116fbf",
-            "57864a66245977548f04a81f"
+          "rewardBaseWeights": {
+            "5448f3ac4bdc2dce718b4569": 5,
+            "57864a66245977548f04a81f": 5,
+            "57864a3d24597754843f8721": 5,
+            "57864ada245977548638de91": 3,
+            "57864bb7245977548b3b66c2": 3,
+            "57864c8c245977548867e7f1": 3,
+            "5448e53e4bdc2d60728b4567": 2,
+            "5448e8d04bdc2ddf718b4569": 2,
+            "5448e5284bdc2dcb718b4567": 1,
+            "57864c322459775490116fbf": 1
+          },
+          "requestedBaseWhitelist": [
+            "57864ada245977548638de91",
+            "57864bb7245977548b3b66c2",
+            "5d650c3e815116009f6201d2"
           ],
           "rewardCanBeWeapon": true,
-          "weaponRewardChancePercent": 20
+          "weaponRewardChancePercent": 10
         }
       ],
       "questConfig": {
@@ -999,7 +1144,33 @@
           {
             "levelRange": {
               "min": 1,
-              "max": 15
+              "max": 20
+            },
+            "minExtracts": 1,
+            "maxExtracts": 1,
+            "minExtractsWithSpecificExit": 1,
+            "maxExtractsWithSpecificExit": 1,
+            "possibleSkillRewards": [
+              "Endurance",
+              "Strength",
+              "Vitality"
+            ],
+            "specificExits": {
+              "chance": 0,
+              "passageRequirementWhitelist": [
+                "None",
+                "TransferItem",
+                "WorldEvent",
+                "Train",
+                "Reference",
+                "Empty"
+              ]
+            }
+          },
+          {
+            "levelRange": {
+              "min": 21,
+              "max": 45
             },
             "minExtracts": 1,
             "maxExtracts": 3,
@@ -1011,7 +1182,7 @@
               "Vitality"
             ],
             "specificExits": {
-              "chance": 10,
+              "chance": 45,
               "passageRequirementWhitelist": [
                 "None",
                 "TransferItem",
@@ -1024,12 +1195,12 @@
           },
           {
             "levelRange": {
-              "min": 16,
-              "max": 40
+              "min": 46,
+              "max": 100
             },
             "minExtracts": 2,
-            "maxExtracts": 7,
-            "minExtractsWithSpecificExit": 1,
+            "maxExtracts": 3,
+            "minExtractsWithSpecificExit": 2,
             "maxExtractsWithSpecificExit": 3,
             "possibleSkillRewards": [
               "Endurance",
@@ -1037,33 +1208,7 @@
               "Vitality"
             ],
             "specificExits": {
-              "chance": 15,
-              "passageRequirementWhitelist": [
-                "None",
-                "TransferItem",
-                "WorldEvent",
-                "Train",
-                "Reference",
-                "Empty"
-              ]
-            }
-          },
-          {
-            "levelRange": {
-              "min": 41,
-              "max": 100
-            },
-            "minExtracts": 3,
-            "maxExtracts": 15,
-            "minExtractsWithSpecificExit": 2,
-            "maxExtractsWithSpecificExit": 4,
-            "possibleSkillRewards": [
-              "Endurance",
-              "Strength",
-              "Vitality"
-            ],
-            "specificExits": {
-              "chance": 20,
+              "chance": 40,
               "passageRequirementWhitelist": [
                 "None",
                 "TransferItem",
@@ -1079,49 +1224,20 @@
           {
             "levelRange": {
               "min": 1,
-              "max": 15
+              "max": 20
             },
             "possibleSkillRewards": [
               "Endurance",
               "Strength",
               "Vitality"
             ],
-            "requestedItemCount": {
-              "min": 1,
-              "max": 4
-            },
-            "uniqueItemCount": {
+            "rewardMultiplier": {
               "min": 1,
               "max": 1
             },
-            "requestedBulletCount": {
-              "min": 15,
-              "max": 40
-            },
-            "useWhitelist": true,
-            "useBlacklist": false,
-            "requiredItemsAreFiR": true,
-            "requiredItemMinDurabilityMinMax": {
-              "min": 60,
-              "max": 80
-            },
-            "requiredItemTypeBlacklist": [
-              "5485a8684bdc2da71d8b4567"
-            ]
-          },
-          {
-            "levelRange": {
-              "min": 16,
-              "max": 40
-            },
-            "possibleSkillRewards": [
-              "Endurance",
-              "Strength",
-              "Vitality"
-            ],
             "requestedItemCount": {
-              "min": 2,
-              "max": 4
+              "min": 1,
+              "max": 3
             },
             "uniqueItemCount": {
               "min": 1,
@@ -1144,7 +1260,44 @@
           },
           {
             "levelRange": {
-              "min": 41,
+              "min": 21,
+              "max": 45
+            },
+            "possibleSkillRewards": [
+              "Endurance",
+              "Strength",
+              "Vitality"
+            ],
+            "rewardMultiplier": {
+              "min": 0.9,
+              "max": 0.9
+            },
+            "requestedItemCount": {
+              "min": 1,
+              "max": 3
+            },
+            "uniqueItemCount": {
+              "min": 1,
+              "max": 2
+            },
+            "requestedBulletCount": {
+              "min": 15,
+              "max": 40
+            },
+            "useWhitelist": true,
+            "useBlacklist": false,
+            "requiredItemsAreFiR": true,
+            "requiredItemMinDurabilityMinMax": {
+              "min": 60,
+              "max": 80
+            },
+            "requiredItemTypeBlacklist": [
+              "5485a8684bdc2da71d8b4567"
+            ]
+          },
+          {
+            "levelRange": {
+              "min": 46,
               "max": 100
             },
             "possibleSkillRewards": [
@@ -1152,13 +1305,17 @@
               "Strength",
               "Vitality"
             ],
+            "rewardMultiplier": {
+              "min": 0.8,
+              "max": 0.8
+            },
             "requestedItemCount": {
-              "min": 3,
-              "max": 6
+              "min": 1,
+              "max": 2
             },
             "uniqueItemCount": {
               "min": 1,
-              "max": 2
+              "max": 3
             },
             "requestedBulletCount": {
               "min": 15,
@@ -1180,483 +1337,21 @@
           {
             "levelRange": {
               "min": 1,
-              "max": 15
+              "max": 20
             },
             "possibleSkillRewards": [
               "Endurance",
               "Strength",
               "Vitality"
             ],
-            "targets": [
-              {
-                "key": "Savage",
-                "relativeProbability": 1,
-                "data": {
-                  "isBoss": false
-                }
-              }
-            ],
-            "bodyPartChance": 15,
-            "bodyParts": [
-              {
-                "key": "Head",
-                "relativeProbability": 1,
-                "data": [
-                  "Head"
-                ]
-              },
-              {
-                "key": "Chest",
-                "relativeProbability": 25,
-                "data": [
-                  "Chest",
-                  "Stomach"
-                ]
-              },
-              {
-                "key": "Arms",
-                "relativeProbability": 0.5,
-                "data": [
-                  "LeftArm",
-                  "RightArm"
-                ]
-              },
-              {
-                "key": "Legs",
-                "relativeProbability": 1,
-                "data": [
-                  "LeftLeg",
-                  "RightLeg"
-                ]
-              }
-            ],
-            "specificLocationChance": 0,
-            "distLocationBlacklist": [
-              "laboratory",
-              "factory4_day",
-              "factory4_night"
-            ],
-            "distProb": 0.15,
-            "maxDist": 75,
-            "minDist": 10,
-            "maxKills": 4,
-            "minKills": 2,
-            "maxBossKills": 1,
-            "minBossKills": 1,
-            "maxPmcKills": 2,
-            "minPmcKills": 1,
-            "weaponRequirementChance": 0,
-            "weaponCategoryRequirementChance": 15,
-            "weaponCategoryRequirements": [
-              {
-                "key": "Shotgun",
-                "relativeProbability": 10,
-                "data": [
-                  "5b5f794b86f77409407a7f92"
-                ]
-              },
-              {
-                "key": "Pistol",
-                "relativeProbability": 10,
-                "data": [
-                  "5b5f792486f77447ed5636b3"
-                ]
-              },
-              {
-                "key": "AssaultRifle",
-                "relativeProbability": 3,
-                "data": [
-                  "5b5f78fc86f77409407a7f90"
-                ]
-              },
-              {
-                "key": "AssaultCarbine",
-                "relativeProbability": 10,
-                "data": [
-                  "5b5f78e986f77447ed5636b1"
-                ]
-              },
-              {
-                "key": "SMG",
-                "relativeProbability": 3,
-                "data": [
-                  "5b5f796a86f774093f2ed3c0"
-                ]
-              },
-              {
-                "key": "Melee",
-                "relativeProbability": 0,
-                "data": [
-                  "5b5f7a0886f77409407a7f96"
-                ]
-              },
-              {
-                "key": "DMR",
-                "relativeProbability": 3,
-                "data": [
-                  "5b5f791486f774093f2ed3be"
-                ]
-              },
-              {
-                "key": "MarksmanRifle",
-                "relativeProbability": 1,
-                "data": [
-                  "5447b6194bdc2d67278b4567"
-                ]
-              },
-              {
-                "key": "BoltAction",
-                "relativeProbability": 10,
-                "data": [
-                  "5b5f798886f77447ed5636b5"
-                ]
-              },
-              {
-                "key": "MachineGun",
-                "relativeProbability": 0,
-                "data": [
-                  "5b5f79a486f77409407a7f94"
-                ]
-              }
-            ],
-            "weaponRequirements": [
-              {
-                "key": "Shotgun",
-                "relativeProbability": 10,
-                "data": [
-                  "5447b6094bdc2dc3278b4567"
-                ]
-              },
-              {
-                "key": "Pistol",
-                "relativeProbability": 10,
-                "data": [
-                  "5447b5cf4bdc2d65278b4567"
-                ]
-              },
-              {
-                "key": "AssaultRifle",
-                "relativeProbability": 3,
-                "data": [
-                  "5447b5f14bdc2d61278b4567"
-                ]
-              },
-              {
-                "key": "AssaultCarbine",
-                "relativeProbability": 10,
-                "data": [
-                  "5447b5fc4bdc2d87278b4567"
-                ]
-              },
-              {
-                "key": "MarksmanRifle",
-                "relativeProbability": 1,
-                "data": [
-                  "5447b6194bdc2d67278b4567"
-                ]
-              },
-              {
-                "key": "SniperRifle",
-                "relativeProbability": 1,
-                "data": [
-                  "5447b6254bdc2dc3278b4568"
-                ]
-              },
-              {
-                "key": "SMG",
-                "relativeProbability": 1,
-                "data": [
-                  "5447b5e04bdc2d62278b4567"
-                ]
-              }
-            ]
-          },
-          {
-            "levelRange": {
-              "min": 16,
-              "max": 40
+            "rewardMultiplier": {
+              "min": 0.9,
+              "max": 1.6
             },
-            "possibleSkillRewards": [
-              "Endurance",
-              "Strength",
-              "Vitality"
-            ],
             "targets": [
               {
                 "key": "Savage",
-                "relativeProbability": 15,
-                "data": {
-                  "isBoss": false
-                }
-              },
-              {
-                "key": "AnyPmc",
-                "relativeProbability": 4,
-                "data": {
-                  "isBoss": false,
-                  "isPmc": true
-                }
-              },
-              {
-                "key": "bossBully",
-                "relativeProbability": 0.4,
-                "data": {
-                  "isBoss": true
-                }
-              },
-              {
-                "key": "bossGluhar",
-                "relativeProbability": 0.4,
-                "data": {
-                  "isBoss": true
-                }
-              },
-              {
-                "key": "bossKilla",
-                "relativeProbability": 0.4,
-                "data": {
-                  "isBoss": true
-                }
-              },
-              {
-                "key": "bossSanitar",
-                "relativeProbability": 0.4,
-                "data": {
-                  "isBoss": true
-                }
-              },
-              {
-                "key": "bossTagilla",
-                "relativeProbability": 0.4,
-                "data": {
-                  "isBoss": true
-                }
-              },
-              {
-                "key": "bossKojaniy",
-                "relativeProbability": 0.4,
-                "data": {
-                  "isBoss": true
-                }
-              },
-              {
-                "key": "bossKnight",
-                "relativeProbability": 0,
-                "data": {
-                  "isBoss": true
-                }
-              },
-              {
-                "key": "bossKolontay",
-                "relativeProbability": 0.4,
-                "data": {
-                  "isBoss": true
-                }
-              },
-              {
-                "key": "bossZryachiy",
-                "relativeProbability": 0,
-                "data": {
-                  "isBoss": true
-                }
-              },
-              {
-                "key": "bossBoar",
-                "relativeProbability": 0,
-                "data": {
-                  "isBoss": true
-                }
-              },
-              {
-                "key": "bossBoarSniper",
-                "relativeProbability": 0,
-                "data": {
-                  "isBoss": true
-                }
-              }
-            ],
-            "bodyPartChance": 15,
-            "bodyParts": [
-              {
-                "key": "Head",
-                "relativeProbability": 1,
-                "data": [
-                  "Head"
-                ]
-              },
-              {
-                "key": "Chest",
                 "relativeProbability": 8,
-                "data": [
-                  "Chest",
-                  "Stomach"
-                ]
-              },
-              {
-                "key": "Arms",
-                "relativeProbability": 0.5,
-                "data": [
-                  "LeftArm",
-                  "RightArm"
-                ]
-              },
-              {
-                "key": "Legs",
-                "relativeProbability": 1,
-                "data": [
-                  "LeftLeg",
-                  "RightLeg"
-                ]
-              }
-            ],
-            "specificLocationChance": 15,
-            "distLocationBlacklist": [
-              "laboratory",
-              "factory4_day",
-              "factory4_night"
-            ],
-            "distProb": 0.25,
-            "maxDist": 100,
-            "minDist": 10,
-            "maxKills": 15,
-            "minKills": 5,
-            "maxBossKills": 2,
-            "minBossKills": 1,
-            "maxPmcKills": 5,
-            "minPmcKills": 2,
-            "weaponRequirementChance": 0,
-            "weaponCategoryRequirementChance": 15,
-            "weaponCategoryRequirements": [
-              {
-                "key": "Shotgun",
-                "relativeProbability": 8,
-                "data": [
-                  "5b5f794b86f77409407a7f92"
-                ]
-              },
-              {
-                "key": "Pistol",
-                "relativeProbability": 5,
-                "data": [
-                  "5b5f792486f77447ed5636b3"
-                ]
-              },
-              {
-                "key": "AssaultRifle",
-                "relativeProbability": 10,
-                "data": [
-                  "5b5f78fc86f77409407a7f90"
-                ]
-              },
-              {
-                "key": "AssaultCarbine",
-                "relativeProbability": 10,
-                "data": [
-                  "5b5f78e986f77447ed5636b1"
-                ]
-              },
-              {
-                "key": "SMG",
-                "relativeProbability": 10,
-                "data": [
-                  "5b5f796a86f774093f2ed3c0"
-                ]
-              },
-              {
-                "key": "Melee",
-                "relativeProbability": 0,
-                "data": [
-                  "5b5f7a0886f77409407a7f96"
-                ]
-              },
-              {
-                "key": "DMR",
-                "relativeProbability": 8,
-                "data": [
-                  "5b5f791486f774093f2ed3be"
-                ]
-              },
-              {
-                "key": "BoltAction",
-                "relativeProbability": 10,
-                "data": [
-                  "5b5f798886f77447ed5636b5"
-                ]
-              },
-              {
-                "key": "MachineGun",
-                "relativeProbability": 0,
-                "data": [
-                  "5b5f79a486f77409407a7f94"
-                ]
-              }
-            ],
-            "weaponRequirements": [
-              {
-                "key": "Shotgun",
-                "relativeProbability": 10,
-                "data": [
-                  "5447b6094bdc2dc3278b4567"
-                ]
-              },
-              {
-                "key": "Pistol",
-                "relativeProbability": 10,
-                "data": [
-                  "5447b5cf4bdc2d65278b4567"
-                ]
-              },
-              {
-                "key": "AssaultRifle",
-                "relativeProbability": 3,
-                "data": [
-                  "5447b5f14bdc2d61278b4567"
-                ]
-              },
-              {
-                "key": "AssaultCarbine",
-                "relativeProbability": 5,
-                "data": [
-                  "5447b5fc4bdc2d87278b4567"
-                ]
-              },
-              {
-                "key": "MarksmanRifle",
-                "relativeProbability": 1,
-                "data": [
-                  "5447b6194bdc2d67278b4567"
-                ]
-              },
-              {
-                "key": "SniperRifle",
-                "relativeProbability": 1,
-                "data": [
-                  "5447b6254bdc2dc3278b4568"
-                ]
-              },
-              {
-                "key": "SMG",
-                "relativeProbability": 1,
-                "data": [
-                  "5447b5e04bdc2d62278b4567"
-                ]
-              }
-            ]
-          },
-          {
-            "levelRange": {
-              "min": 41,
-              "max": 100
-            },
-            "possibleSkillRewards": [
-              "Endurance",
-              "Strength",
-              "Vitality"
-            ],
-            "targets": [
-              {
-                "key": "Savage",
-                "relativeProbability": 9,
                 "data": {
                   "isBoss": false
                 }
@@ -1668,90 +1363,13 @@
                   "isBoss": false,
                   "isPmc": true
                 }
-              },
-              {
-                "key": "bossBully",
-                "relativeProbability": 0.5,
-                "data": {
-                  "isBoss": true
-                }
-              },
-              {
-                "key": "bossGluhar",
-                "relativeProbability": 0.5,
-                "data": {
-                  "isBoss": true
-                }
-              },
-              {
-                "key": "bossKilla",
-                "relativeProbability": 0.5,
-                "data": {
-                  "isBoss": true
-                }
-              },
-              {
-                "key": "bossSanitar",
-                "relativeProbability": 0.5,
-                "data": {
-                  "isBoss": true
-                }
-              },
-              {
-                "key": "bossTagilla",
-                "relativeProbability": 0.5,
-                "data": {
-                  "isBoss": true
-                }
-              },
-              {
-                "key": "bossKojaniy",
-                "relativeProbability": 0.5,
-                "data": {
-                  "isBoss": true
-                }
-              },
-              {
-                "key": "bossKnight",
-                "relativeProbability": 0,
-                "data": {
-                  "isBoss": true
-                }
-              },
-              {
-                "key": "bossZryachiy",
-                "relativeProbability": 0,
-                "data": {
-                  "isBoss": true
-                }
-              },
-              {
-                "key": "bossKolontay",
-                "relativeProbability": 0.4,
-                "data": {
-                  "isBoss": true
-                }
-              },
-              {
-                "key": "bossBoar",
-                "relativeProbability": 0,
-                "data": {
-                  "isBoss": true
-                }
-              },
-              {
-                "key": "bossBoarSniper",
-                "relativeProbability": 0,
-                "data": {
-                  "isBoss": true
-                }
               }
             ],
-            "bodyPartChance": 15,
+            "bodyPartChance": 0,
             "bodyParts": [
               {
                 "key": "Head",
-                "relativeProbability": 1,
+                "relativeProbability": 4,
                 "data": [
                   "Head"
                 ]
@@ -1781,23 +1399,466 @@
                 ]
               }
             ],
-            "specificLocationChance": 15,
+            "specificLocationChance": 40,
             "distLocationBlacklist": [
               "laboratory",
               "factory4_day",
               "factory4_night"
             ],
-            "distProb": 0.25,
-            "maxDist": 100,
-            "minDist": 10,
-            "maxKills": 20,
-            "minKills": 5,
-            "maxBossKills": 4,
-            "minBossKills": 2,
-            "maxPmcKills": 6,
-            "minPmcKills": 3,
+            "distProb": 20,
+            "maxDist": 60,
+            "minDist": 20,
+            "maxKills": 6,
+            "minKills": 3,
+            "maxBossKills": 1,
+            "minBossKills": 1,
+            "maxPmcKills": 1,
+            "minPmcKills": 1,
             "weaponRequirementChance": 0,
-            "weaponCategoryRequirementChance": 15,
+            "weaponCategoryRequirementChance": 0,
+            "weaponCategoryRequirements": [
+              {
+                "key": "Shotgun",
+                "relativeProbability": 10,
+                "data": [
+                  "5b5f794b86f77409407a7f92"
+                ]
+              },
+              {
+                "key": "Pistol",
+                "relativeProbability": 10,
+                "data": [
+                  "5b5f792486f77447ed5636b3"
+                ]
+              },
+              {
+                "key": "AssaultRifle",
+                "relativeProbability": 3,
+                "data": [
+                  "5b5f78fc86f77409407a7f90"
+                ]
+              },
+              {
+                "key": "AssaultCarbine",
+                "relativeProbability": 10,
+                "data": [
+                  "5b5f78e986f77447ed5636b1"
+                ]
+              },
+              {
+                "key": "SMG",
+                "relativeProbability": 3,
+                "data": [
+                  "5b5f796a86f774093f2ed3c0"
+                ]
+              },
+              {
+                "key": "Melee",
+                "relativeProbability": 0,
+                "data": [
+                  "5b5f7a0886f77409407a7f96"
+                ]
+              },
+              {
+                "key": "DMR",
+                "relativeProbability": 3,
+                "data": [
+                  "5b5f791486f774093f2ed3be"
+                ]
+              },
+              {
+                "key": "MarksmanRifle",
+                "relativeProbability": 1,
+                "data": [
+                  "5447b6194bdc2d67278b4567"
+                ]
+              },
+              {
+                "key": "BoltAction",
+                "relativeProbability": 10,
+                "data": [
+                  "5b5f798886f77447ed5636b5"
+                ]
+              },
+              {
+                "key": "MachineGun",
+                "relativeProbability": 0,
+                "data": [
+                  "5b5f79a486f77409407a7f94"
+                ]
+              }
+            ],
+            "weaponRequirements": [
+              {
+                "key": "Grenade",
+                "relativeProbability": 3,
+                "data": [
+                  "5710c24ad2720bc3458b45a3",
+                  "58d3db5386f77426186285a0",
+                  "5448be9a4bdc2dfd2f8b456a",
+                  "5e32f56fcb6d5863cc5e5ee4",
+                  "5e340dcdcb6d5863cc5e5efb"
+                ]
+              },
+              {
+                "key": "MarksmanRifle",
+                "relativeProbability": 1,
+                "data": [
+                  "5c46fbd72e2216398b5a8c9c",
+                  "5aafa857e5b5b00018480968"
+                ]
+              }
+            ]
+          },
+          {
+            "levelRange": {
+              "min": 21,
+              "max": 45
+            },
+            "possibleSkillRewards": [
+              "Endurance",
+              "Strength",
+              "Vitality"
+            ],
+            "rewardMultiplier": {
+              "min": 0.9,
+              "max": 1.6
+            },
+            "targets": [
+              {
+                "key": "Savage",
+                "relativeProbability": 10,
+                "data": {
+                  "isBoss": false
+                }
+              },
+              {
+                "key": "AnyPmc",
+                "relativeProbability": 10,
+                "data": {
+                  "isBoss": false,
+                  "isPmc": true
+                }
+              },
+              {
+                "key": "bossBully",
+                "relativeProbability": 0.14,
+                "data": {
+                  "isBoss": true
+                }
+              },
+              {
+                "key": "bossGluhar",
+                "relativeProbability": 0.14,
+                "data": {
+                  "isBoss": true
+                }
+              },
+              {
+                "key": "bossKilla",
+                "relativeProbability": 0.14,
+                "data": {
+                  "isBoss": true
+                }
+              },
+              {
+                "key": "bossSanitar",
+                "relativeProbability": 0.14,
+                "data": {
+                  "isBoss": true
+                }
+              },
+              {
+                "key": "bossTagilla",
+                "relativeProbability": 0.14,
+                "data": {
+                  "isBoss": true
+                }
+              },
+              {
+                "key": "bossKojaniy",
+                "relativeProbability": 0.14,
+                "data": {
+                  "isBoss": true
+                }
+              },
+              {
+                "key": "bossKolontay",
+                "relativeProbability": 0.14,
+                "data": {
+                  "isBoss": true
+                }
+              }
+            ],
+            "bodyPartChance": 33,
+            "bodyParts": [
+              {
+                "key": "Head",
+                "relativeProbability": 4,
+                "data": [
+                  "Head"
+                ]
+              },
+              {
+                "key": "Chest",
+                "relativeProbability": 7,
+                "data": [
+                  "Chest",
+                  "Stomach"
+                ]
+              },
+              {
+                "key": "Arms",
+                "relativeProbability": 0.5,
+                "data": [
+                  "LeftArm",
+                  "RightArm"
+                ]
+              },
+              {
+                "key": "Legs",
+                "relativeProbability": 1,
+                "data": [
+                  "LeftLeg",
+                  "RightLeg"
+                ]
+              }
+            ],
+            "specificLocationChance": 33,
+            "distLocationBlacklist": [
+              "laboratory",
+              "factory4_day",
+              "factory4_night"
+            ],
+            "distProb": 20,
+            "maxDist": 60,
+            "minDist": 20,
+            "maxKills": 10,
+            "minKills": 4,
+            "maxBossKills": 1,
+            "minBossKills": 1,
+            "maxPmcKills": 3,
+            "minPmcKills": 2,
+            "weaponRequirementChance": 15,
+            "weaponCategoryRequirementChance": 0,
+            "weaponCategoryRequirements": [
+              {
+                "key": "Shotgun",
+                "relativeProbability": 8,
+                "data": [
+                  "5b5f794b86f77409407a7f92"
+                ]
+              },
+              {
+                "key": "Pistol",
+                "relativeProbability": 5,
+                "data": [
+                  "5b5f792486f77447ed5636b3"
+                ]
+              },
+              {
+                "key": "AssaultRifle",
+                "relativeProbability": 10,
+                "data": [
+                  "5b5f78fc86f77409407a7f90"
+                ]
+              },
+              {
+                "key": "AssaultCarbine",
+                "relativeProbability": 10,
+                "data": [
+                  "5b5f78e986f77447ed5636b1"
+                ]
+              },
+              {
+                "key": "SMG",
+                "relativeProbability": 10,
+                "data": [
+                  "5b5f796a86f774093f2ed3c0"
+                ]
+              },
+              {
+                "key": "Melee",
+                "relativeProbability": 0,
+                "data": [
+                  "5b5f7a0886f77409407a7f96"
+                ]
+              },
+              {
+                "key": "DMR",
+                "relativeProbability": 8,
+                "data": [
+                  "5b5f791486f774093f2ed3be"
+                ]
+              },
+              {
+                "key": "BoltAction",
+                "relativeProbability": 10,
+                "data": [
+                  "5b5f798886f77447ed5636b5"
+                ]
+              },
+              {
+                "key": "MachineGun",
+                "relativeProbability": 0,
+                "data": [
+                  "5b5f79a486f77409407a7f94"
+                ]
+              }
+            ],
+            "weaponRequirements": [
+              {
+                "key": "Grenade",
+                "relativeProbability": 3,
+                "data": [
+                  "5710c24ad2720bc3458b45a3",
+                  "58d3db5386f77426186285a0",
+                  "5448be9a4bdc2dfd2f8b456a",
+                  "5e32f56fcb6d5863cc5e5ee4",
+                  "5e340dcdcb6d5863cc5e5efb"
+                ]
+              },
+              {
+                "key": "MarksmanRifle",
+                "relativeProbability": 1,
+                "data": [
+                  "5c46fbd72e2216398b5a8c9c",
+                  "5aafa857e5b5b00018480968"
+                ]
+              }
+            ]
+          },
+          {
+            "levelRange": {
+              "min": 46,
+              "max": 100
+            },
+            "possibleSkillRewards": [
+              "Endurance",
+              "Strength",
+              "Vitality"
+            ],
+            "rewardMultiplier": {
+              "min": 0.9,
+              "max": 1.6
+            },
+            "targets": [
+              {
+                "key": "Savage",
+                "relativeProbability": 8,
+                "data": {
+                  "isBoss": false
+                }
+              },
+              {
+                "key": "AnyPmc",
+                "relativeProbability": 8,
+                "data": {
+                  "isBoss": false,
+                  "isPmc": true
+                }
+              },
+              {
+                "key": "bossBully",
+                "relativeProbability": 0.29,
+                "data": {
+                  "isBoss": true
+                }
+              },
+              {
+                "key": "bossGluhar",
+                "relativeProbability": 0.29,
+                "data": {
+                  "isBoss": true
+                }
+              },
+              {
+                "key": "bossKilla",
+                "relativeProbability": 0.29,
+                "data": {
+                  "isBoss": true
+                }
+              },
+              {
+                "key": "bossSanitar",
+                "relativeProbability": 0.29,
+                "data": {
+                  "isBoss": true
+                }
+              },
+              {
+                "key": "bossTagilla",
+                "relativeProbability": 0.29,
+                "data": {
+                  "isBoss": true
+                }
+              },
+              {
+                "key": "bossKojaniy",
+                "relativeProbability": 0.29,
+                "data": {
+                  "isBoss": true
+                }
+              },
+              {
+                "key": "bossKolontay",
+                "relativeProbability": 0.29,
+                "data": {
+                  "isBoss": true
+                }
+              }
+            ],
+            "bodyPartChance": 33,
+            "bodyParts": [
+              {
+                "key": "Head",
+                "relativeProbability": 4,
+                "data": [
+                  "Head"
+                ]
+              },
+              {
+                "key": "Chest",
+                "relativeProbability": 7,
+                "data": [
+                  "Chest",
+                  "Stomach"
+                ]
+              },
+              {
+                "key": "Arms",
+                "relativeProbability": 0.5,
+                "data": [
+                  "LeftArm",
+                  "RightArm"
+                ]
+              },
+              {
+                "key": "Legs",
+                "relativeProbability": 1,
+                "data": [
+                  "LeftLeg",
+                  "RightLeg"
+                ]
+              }
+            ],
+            "specificLocationChance": 40,
+            "distLocationBlacklist": [
+              "laboratory",
+              "factory4_day",
+              "factory4_night"
+            ],
+            "distProb": 25,
+            "maxDist": 60,
+            "minDist": 20,
+            "maxKills": 12,
+            "minKills": 8,
+            "maxBossKills": 1,
+            "minBossKills": 1,
+            "maxPmcKills": 5,
+            "minPmcKills": 2,
+            "weaponRequirementChance": 6,
+            "weaponCategoryRequirementChance": 0,
             "weaponCategoryRequirements": [
               {
                 "key": "Shotgun",
@@ -1865,52 +1926,22 @@
             ],
             "weaponRequirements": [
               {
-                "key": "Shotgun",
-                "relativeProbability": 10,
+                "key": "Grenade",
+                "relativeProbability": 3,
                 "data": [
-                  "5447b6094bdc2dc3278b4567"
-                ]
-              },
-              {
-                "key": "Pistol",
-                "relativeProbability": 10,
-                "data": [
-                  "5447b5cf4bdc2d65278b4567"
-                ]
-              },
-              {
-                "key": "AssaultRifle",
-                "relativeProbability": 10,
-                "data": [
-                  "5447b5f14bdc2d61278b4567"
-                ]
-              },
-              {
-                "key": "AssaultCarbine",
-                "relativeProbability": 10,
-                "data": [
-                  "5447b5fc4bdc2d87278b4567"
+                  "5710c24ad2720bc3458b45a3",
+                  "58d3db5386f77426186285a0",
+                  "5448be9a4bdc2dfd2f8b456a",
+                  "5e32f56fcb6d5863cc5e5ee4",
+                  "5e340dcdcb6d5863cc5e5efb"
                 ]
               },
               {
                 "key": "MarksmanRifle",
-                "relativeProbability": 10,
+                "relativeProbability": 1,
                 "data": [
-                  "5447b6194bdc2d67278b4567"
-                ]
-              },
-              {
-                "key": "SniperRifle",
-                "relativeProbability": 10,
-                "data": [
-                  "5447b6254bdc2dc3278b4568"
-                ]
-              },
-              {
-                "key": "SMG",
-                "relativeProbability": 10,
-                "data": [
-                  "5447b5e04bdc2d62278b4567"
+                  "5c46fbd72e2216398b5a8c9c",
+                  "5aafa857e5b5b00018480968"
                 ]
               }
             ]
@@ -1932,8 +1963,18 @@
       "freeChanges": 2,
       "keepDailyQuestTypeOnReplacement": false,
       "standingChangeCost": [
-        0,
-        0.01
+        0
+      ],
+      "changeCostPercent": 50,
+      "bonusRewardPool": [
+        "6a31807f17005505b70d5827",
+        "6a3181f178450ec91c0ea1aa",
+        "6a31828557705071410ca00e",
+        "6a31830dde69ceafd805afa0",
+        "6a3182b72fd891345e047eef",
+        "6a3182dc6cd8de21cf0a3a7d",
+        "6a317b9692cfdcddcb02a58e",
+        "6a31824878450ec91c0ea1ae"
       ]
     },
     {
@@ -2237,6 +2278,10 @@
               "Strength",
               "Vitality"
             ],
+            "rewardMultiplier": {
+              "min": 0.2,
+              "max": 1
+            },
             "specificExits": {
               "chance": 10,
               "passageRequirementWhitelist": [
@@ -2263,6 +2308,10 @@
               "Strength",
               "Vitality"
             ],
+            "rewardMultiplier": {
+              "min": 0.2,
+              "max": 1
+            },
             "specificExits": {
               "chance": 15,
               "passageRequirementWhitelist": [
@@ -2289,6 +2338,10 @@
               "Strength",
               "Vitality"
             ],
+            "rewardMultiplier": {
+              "min": 0.2,
+              "max": 1
+            },
             "specificExits": {
               "chance": 20,
               "passageRequirementWhitelist": [
@@ -2414,6 +2467,10 @@
               "Strength",
               "Vitality"
             ],
+            "rewardMultiplier": {
+              "min": 0.5,
+              "max": 1
+            },
             "targets": [
               {
                 "key": "Savage",
@@ -2679,6 +2736,10 @@
               "Strength",
               "Vitality"
             ],
+            "rewardMultiplier": {
+              "min": 0.5,
+              "max": 1
+            },
             "targets": [
               {
                 "key": "Savage",
@@ -2951,6 +3012,10 @@
               "Strength",
               "Vitality"
             ],
+            "rewardMultiplier": {
+              "min": 0.5,
+              "max": 1
+            },
             "targets": [
               {
                 "key": "Savage",
@@ -3393,6 +3458,10 @@
               "Strength",
               "Vitality"
             ],
+            "rewardMultiplier": {
+              "min": 0.2,
+              "max": 1
+            },
             "specificExits": {
               "chance": 10,
               "passageRequirementWhitelist": [
@@ -3419,6 +3488,10 @@
               "Strength",
               "Vitality"
             ],
+            "rewardMultiplier": {
+              "min": 0.2,
+              "max": 1
+            },
             "specificExits": {
               "chance": 15,
               "passageRequirementWhitelist": [
@@ -3445,6 +3518,10 @@
               "Strength",
               "Vitality"
             ],
+            "rewardMultiplier": {
+              "min": 0.2,
+              "max": 1
+            },
             "specificExits": {
               "chance": 20,
               "passageRequirementWhitelist": [
@@ -3635,6 +3712,10 @@
               "Strength",
               "Vitality"
             ],
+            "rewardMultiplier": {
+              "min": 0.5,
+              "max": 1
+            },
             "targets": [
               {
                 "key": "AnyPmc",
@@ -3821,6 +3902,10 @@
               "Strength",
               "Vitality"
             ],
+            "rewardMultiplier": {
+              "min": 0.5,
+              "max": 1
+            },
             "targets": [
               {
                 "key": "AnyPmc",

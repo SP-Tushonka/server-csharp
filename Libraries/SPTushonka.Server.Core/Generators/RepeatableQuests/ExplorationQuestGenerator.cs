@@ -105,8 +105,17 @@ public class ExplorationQuestGenerator(
         }
 
         // Difficulty for exploration goes from 1 extract to maxExtracts
-        // Difficulty for reward goes from 0.2...1 -> map
-        var difficulty = mathUtil.MapToRange(locationInfo.NumOfExtractsRequired, 1, explorationConfig.MaximumExtracts, 0.2, 1);
+        var multiplier = explorationConfig.RewardMultiplier;
+        var difficulty =
+            explorationConfig.MaximumExtracts > 1
+                ? mathUtil.MapToRange(
+                    locationInfo.NumOfExtractsRequired,
+                    1,
+                    explorationConfig.MaximumExtracts,
+                    multiplier.Min,
+                    multiplier.Max
+                )
+                : multiplier.Max;
         quest.Rewards = repeatableQuestRewardGenerator.GenerateReward(pmcLevel, difficulty, traderId, repeatableConfig, explorationConfig);
 
         return quest;
@@ -213,7 +222,7 @@ public class ExplorationQuestGenerator(
         {
             Id = new MongoId(),
             DynamicLocale = true,
-            Status = ["Survived"],
+            Status = ["Survived", "Transit"],
             ConditionType = "ExitStatus",
         };
 

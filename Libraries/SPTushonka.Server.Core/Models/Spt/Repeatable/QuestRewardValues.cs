@@ -16,6 +16,9 @@ public record QuestRewardValues
     [JsonPropertyName("rewardNumItems")]
     public required int RewardNumItems { get; set; }
 
+    [JsonPropertyName("minItemPrice")]
+    public required double MinItemPrice { get; set; }
+
     [JsonPropertyName("rewardRoubles")]
     public required double RewardRoubles { get; set; }
 

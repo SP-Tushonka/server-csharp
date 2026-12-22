@@ -94,6 +94,8 @@ public class CompletionQuestGenerator(
             itemsToRetrievePool = GetBlacklistedItemSelection(itemsToRetrievePool, pmcLevel);
         }
 
+        itemsToRetrievePool = GetTraderItemSelection(itemsToRetrievePool, traderId, repeatableConfig);
+
         // Filtering too harsh
         if (itemsToRetrievePool.Count == 0)
         {
@@ -106,7 +108,7 @@ public class CompletionQuestGenerator(
 
         quest.Rewards = repeatableQuestRewardGenerator.GenerateReward(
             pmcLevel,
-            1,
+            completionConfig.RewardMultiplier.Max,
             traderId,
             repeatableConfig,
             completionConfig,
@@ -243,6 +245,39 @@ public class CompletionQuestGenerator(
             .ToHashSet();
 
         return filteredSelection;
+    }
+
+    /// <summary>
+    ///     Filter item selection to the categories the trader asks for
+    /// </summary>
+    /// <param name="itemSelection">Item selection to filter</param>
+    /// <param name="traderId">Trader giving the quest</param>
+    /// <param name="repeatableConfig">Repeatable quest config</param>
+    /// <returns>Filtered selection, or original if the trader has no categories or nothing matches them</returns>
+    protected HashSet<MongoId> GetTraderItemSelection(
+        HashSet<MongoId> itemSelection,
+        MongoId traderId,
+        RepeatableQuestConfig repeatableConfig
+    )
+    {
+        var requestedCategories = repeatableConfig
+            .TraderWhitelist.FirstOrDefault(trader => trader.TraderId == traderId)
+            ?.RequestedBaseWhitelist;
+        if (requestedCategories is null)
+        {
+            return itemSelection;
+        }
+
+        HashSet<MongoId> filteredSelection = [];
+        foreach (var itemTpl in itemSelection)
+        {
+            if (itemHelper.IsOfBaseclasses(itemTpl, requestedCategories))
+            {
+                filteredSelection.Add(itemTpl);
+            }
+        }
+
+        return filteredSelection.Count > 0 ? filteredSelection : itemSelection;
     }
 
     /// <summary>

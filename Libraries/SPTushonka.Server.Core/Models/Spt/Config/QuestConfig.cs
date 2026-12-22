@@ -321,6 +321,18 @@ public record RepeatableQuestConfig
     /// </summary>
     [JsonPropertyName("standingChangeCost")]
     public required IList<double> StandingChangeCost { get; set; }
+
+    /// <summary>
+    ///     Percentage of the money reward charged for replacing a repeatable. The cost of the quest template is used when not set
+    /// </summary>
+    [JsonPropertyName("changeCostPercent")]
+    public double? ChangeCostPercent { get; set; }
+
+    /// <summary>
+    ///     Items of which one is added to the rewards of every task
+    /// </summary>
+    [JsonPropertyName("bonusRewardPool")]
+    public List<MongoId> BonusRewardPool { get; set; } = [];
 }
 
 public record RewardScaling
@@ -354,6 +366,24 @@ public record RewardScaling
     /// </summary>
     [JsonPropertyName("items")]
     public required List<double> Items { get; set; }
+
+    /// <summary>
+    ///     Smallest amount of item rewards
+    /// </summary>
+    [JsonPropertyName("minItems")]
+    public int MinItems { get; set; } = 1;
+
+    /// <summary>
+    ///     Budget for item rewards compared to the rouble reward
+    /// </summary>
+    [JsonPropertyName("itemBudgetMultiplier")]
+    public double ItemBudgetMultiplier { get; set; } = 1;
+
+    /// <summary>
+    ///     Tiers for the lowest price of a reward item in roubles. 25000 is used when not set
+    /// </summary>
+    [JsonPropertyName("minItemPrice")]
+    public List<double>? MinItemPrice { get; set; }
 
     /// <summary>
     ///     reputation amount reward tiers
@@ -405,6 +435,18 @@ public record TraderWhitelist
     /// </summary>
     [JsonPropertyName("rewardBaseWhitelist")]
     public required IEnumerable<MongoId> RewardBaseWhitelist { get; set; }
+
+    /// <summary>
+    ///     How often each item category is picked as a reward. Every item has the same chance when not set
+    /// </summary>
+    [JsonPropertyName("rewardBaseWeights")]
+    public Dictionary<MongoId, double>? RewardBaseWeights { get; set; }
+
+    /// <summary>
+    ///     Item categories the trader asks for in Completion tasks. The trader can ask for any category when not set
+    /// </summary>
+    [JsonPropertyName("requestedBaseWhitelist")]
+    public HashSet<MongoId>? RequestedBaseWhitelist { get; set; }
 
     /// <summary>
     ///     Can this reward be a weapon?
@@ -704,6 +746,12 @@ public record BaseQuestConfig
     /// </summary>
     [JsonPropertyName("possibleSkillRewards")]
     public List<string> PossibleSkillRewards { get; set; }
+
+    /// <summary>
+    ///     Multiplier for the experience, money and reputation rewards. Harder tasks get a value closer to the maximum
+    /// </summary>
+    [JsonPropertyName("rewardMultiplier")]
+    public MinMax<double> RewardMultiplier { get; set; } = new(1, 1);
 }
 
 public record BossInfo
