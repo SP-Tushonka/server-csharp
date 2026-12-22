@@ -103,15 +103,8 @@ public abstract class AbstractLocalisationService<T>(ISptLogger<T> logger, Local
     {
         EnsureLocalesLoaded();
 
-        // get loaded locales for set key
-        if (!LoadedLocales.TryGetValue(ServerLocale, out var locales))
-        {
-            // if we are unable to get the "loadedLocales" for the set locale, return the key
-            return key;
-        }
-
         // searching through loaded locales for given key
-        if (!locales.Value.TryGetValue(key, out var value))
+        if (!LoadedLocales.TryGetValue(ServerLocale, out var locales) || !locales.Value.TryGetValue(key, out var value))
         {
             // if the key is not found in loaded locales
             // check if the key is found in the default locale
