@@ -85,6 +85,10 @@ public class ItemHelper(
 
     protected static readonly FrozenSet<MongoId> _armorSlotsThatCanHoldMods = [BaseClasses.HEADWEAR, BaseClasses.VEST, BaseClasses.ARMOR];
 
+    private static readonly FrozenSet<MongoId> _repairableWeaponBaseClasses = [BaseClasses.WEAPON, BaseClasses.KNIFE];
+
+    private static readonly FrozenSet<MongoId> _repairableArmorBaseClasses = [BaseClasses.ARMORED_EQUIPMENT, BaseClasses.VEST];
+
     /// <summary>
     /// Does the provided pool of items contain the desired item
     /// </summary>
@@ -155,6 +159,29 @@ public class ItemHelper(
     }
 
     /// <summary>
+    /// Does the client create a Repairable component for this item itself
+    /// </summary>
+    /// <param name="itemTemplate">Item template to check</param>
+    /// <returns>True if the item itself supports Repairable, independently of its children</returns>
+    public bool HasRepairableComponent(TemplateItem? itemTemplate)
+    {
+        if (itemTemplate?.Properties is not { } properties)
+        {
+            return false;
+        }
+
+        if (IsOfBaseclasses(itemTemplate.Id, _repairableWeaponBaseClasses))
+        {
+            return true;
+        }
+
+        // Armour holders can be repaired through their children without owning this component.
+        return properties.MaxDurability is > 0
+            && properties.ArmorClass is > 0
+            && IsOfBaseclasses(itemTemplate.Id, _repairableArmorBaseClasses);
+    }
+
+    /// <summary>
     /// Helper method to generate an Upd based on a template
     /// </summary>
     /// <param name="itemTemplate">The item template to generate an Upd for</param>
@@ -163,8 +190,8 @@ public class ItemHelper(
     {
         Upd itemProperties = new();
 
-        // Armors, etc
-        if (itemTemplate.Properties?.MaxDurability is not null)
+        // Only add durability when the client item has a Repairable component.
+        if (itemTemplate.Properties?.MaxDurability is not null && HasRepairableComponent(itemTemplate))
         {
             itemProperties.Repairable = new UpdRepairable
             {

@@ -1415,7 +1415,7 @@ public class FenceService(
         // Randomise armor durability
         if (
             itemHelper.IsOfBaseclass(itemDetails.Id, BaseClasses.ARMORED_EQUIPMENT)
-            && itemDetails.Properties.MaxDurability.GetValueOrDefault(0) > 0
+            && itemHelper.HasRepairableComponent(itemDetails)
         )
         {
             var values = GetRandomisedArmorDurabilityValues(itemDetails, traderConfig.Fence.ArmorMaxDurabilityPercentMinMax);

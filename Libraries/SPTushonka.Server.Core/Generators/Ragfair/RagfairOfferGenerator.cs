@@ -866,8 +866,9 @@ public class RagfairOfferGenerator(
     /// <param name="item"> Item to add conditions to </param>
     protected void AddMissingConditions(Item item)
     {
-        var props = itemHelper.GetItem(item.Template).Value.Properties;
-        var isRepairable = props.Durability != null;
+        var itemTemplate = itemHelper.GetItem(item.Template).Value;
+        var props = itemTemplate.Properties;
+        var isRepairable = itemHelper.HasRepairableComponent(itemTemplate);
         var isMedkit = props.MaxHpResource != null;
         var isKey = props.MaximumNumberOfUsage != null;
         var isConsumable = props.MaxResource > 1 && props.FoodUseTime != null;
