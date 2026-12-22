@@ -9,7 +9,7 @@
     <section class="thanks-panel">
         <header>
             <h1 class="thanks-heading">@L("thank-you-heading")</h1>
-            <p class="thanks-subheading">@L("thank-you-version-4-contributors")</p>
+            <p class="thanks-subheading">@L("thank-you-version-5-contributors")</p>
         </header>
         <div class="thanks-intro">
             <p>@L("thank-you-intro-1")</p>
@@ -18,25 +18,23 @@
         <ul class="thanks-names" aria-label="@L("thank-you-contributors")">
             @foreach (var contributor in _shuffledContributors)
             {
-                <li class="thanks-name">@contributor</li>
-            }
-        </ul>
-        <p class="thanks-closing">@L("thank-you-closing")</p>
-    </section>
-
-    <section class="thanks-panel thanks-patreon" aria-labelledby="patreon-heading">
-        <h2 id="patreon-heading" class="thanks-divider">@L("thank-you-patreon-supporters")</h2>
-        <p class="thanks-patreon-text">@L("thank-you-patreon-intro")</p>
-        <ul class="thanks-names thanks-supporters">
-            @foreach (var supporter in _shuffledPatreonSupporters)
-            {
-                <li class="thanks-name thanks-supporter">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="#facc15" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"></path></svg>
-                    @supporter
+                var cssClass = contributor.IsMvp ? "thanks-name thanks-mvp" : "thanks-name";
+                <li>
+                    @if (contributor.GitHub == null)
+                    {
+                        <span class="@cssClass">@contributor.Name</span>
+                    }
+                    else
+                    {
+                        <a class="@cssClass" href="https://github.com/@contributor.GitHub" target="_blank" rel="noopener">
+                            <MudIcon Icon="@Icons.Custom.Brands.GitHub" Size="Size.Small" />
+                            <span>@contributor.Name</span>
+                        </a>
+                    }
                 </li>
             }
         </ul>
-        <p class="thanks-patreon-disclaimer">@L("thank-you-patreon-disclaimer")</p>
+        <p class="thanks-closing">@L("thank-you-closing")</p>
     </section>
 
     <p class="thanks-signature">@L("thank-you-signature-line-1")<br />@L("thank-you-signature-line-2")</p>
@@ -44,43 +42,50 @@
 </div>
 
 @code {
-    private readonly List<string> _contributors =
+    private readonly Contributor[] _namedContributors =
     [
-        "5o2", "AdmiralAwsum", "Angel-git", "ArchangelWTF", "BrotherVeren",
-        "CameronW1", "CJ", "Clodan", "CP89", "CWX", "DanW", "devmaximum",
-        "Doup22", "DrakiaXYZ", "fearthedje", "GentlemenSausage", "Guidot42",
-        "HB53", "Hulkhan22", "January", "Kaeno", "Lacyway", "Muramas",
-        "nailz420", "Parataku", "ParanoiaBruce", "PhantomInTime", "qe201020335",
-        "R3ality", "Razzmatazz", "Redbeard", "Refringe", "ShadowXtrex",
-        "Shibdib", "Stealthsuit", "studentchy", "Tetris", "Th3NightHawk",
-        "TheHeadPhonesGuy", "ThyMuffinMan", "ultragastro", "Valens",
-        "XeonDead", "yurikus", "Chilly", "tyfon7", "rootdarkarchon",
-        "acidphantasm", "HiddenCirno", "sheepiest", "yuyuimoe", "bubz-dev",
-        "ozen-m", "qingchunnh", "Greelan", "PMouse23", "andrei-zgirvaci", "cp89gamedev"
+        new("AcidPhantasm", "acidphantasm", true),
+        new("Aetherall", "Aetherall", true),
+        new("Beboid", "JurajSV", true),
+        new("Chomp", "chompDev", true),
+        new("DirtbikerCJ", "CJ-SPT", true),
+        new("DrakiaXYZ", "DrakiaXYZ", true),
+        new("Lacyway", "Lacyway", true),
+        new("RuKira", "RuKira", true),
+        new("Sinistar", "GooseWithAKnife", true),
+        new("keeper317", null, false)
     ];
 
-    private readonly List<string> _patreonSupporters =
+    private readonly string[] _contributors =
     [
-        "Refringe",
-        "DrakiaXYZ",
-        "Tron",
-        "Bepis",
-        "John Thicc",
-        "Cardsmen",
-        "Nexstat",
-        "NumberedJester",
-        "Irabeth Tyrabade",
-        "DanW",
-        "Grampa Teems"
+        "7Bpencil", "941kjw", "allastornin25", "andystaples", "anqvanzhuren",
+        "belowsub5091", "BigPinkCookie", "BlueXTX", "BurNIngPan", "bushtail",
+        "cfarrell987", "cheems28429-pixel", "cheffinrn", "ChugHugger", "diemitze",
+        "dragonix55", "dragonx86dev", "dthcle", "Eyeffect", "Friskky1",
+        "GamenatorGR", "gardinerblue-eng", "gonzaeminkirisame-cell", "hagen121", "harmonyzt",
+        "haydessamantha", "Hazefall09", "HiddenCirno", "iHellio", "jViolz",
+        "kazum1kun", "kuro-linlin", "kybeq", "lfreeman3132", "liquidwarp",
+        "lovelymono", "MadByteDE", "minetter", "MonstraG", "Morji789",
+        "MrFums", "mxmills452-png", "MyNameIsntPaulB", "NanakusaKurumi", "ozen-m",
+        "PhantomInTime", "PillowQueso", "pwnzorder", "Redmistyyy", "ReplayDEVYT",
+        "rustedloot", "SageSPT", "samarychevmaxim-cmyk", "Samuel-Windersvista", "sheepiest",
+        "SkippTekk", "Snowy597", "SomeTransGirl", "sptkitchen", "SVAR316",
+        "Thousand00", "throwaway11114", "TominoCZ", "Torm033", "Trinagan",
+        "tyfon7", "uajoke", "und3d", "Vultify", "youke-haoa"
     ];
 
-    private List<string> _shuffledContributors = [];
-    private List<string> _shuffledPatreonSupporters = [];
+    private Contributor[] _shuffledContributors = [];
 
     protected override void OnInitialized()
     {
-        _shuffledContributors = ShuffleList(_contributors);
-        _shuffledPatreonSupporters = ShuffleList(_patreonSupporters);
+        List<Contributor> contributors = [.. _namedContributors];
+        foreach (var name in _contributors)
+        {
+            contributors.Add(new Contributor(name, name, false));
+        }
+
+        _shuffledContributors = [.. contributors];
+        Random.Shared.Shuffle(_shuffledContributors);
     }
 
     private string L(string key)
@@ -88,15 +93,5 @@
         return WebLocalizationService.GetText(key);
     }
 
-    private static List<string> ShuffleList(List<string> list)
-    {
-        var shuffled = new List<string>(list);
-        for (var i = shuffled.Count - 1; i > 0; i--)
-        {
-            var j = Random.Shared.Next(i + 1);
-            (shuffled[i], shuffled[j]) = (shuffled[j], shuffled[i]);
-        }
-
-        return shuffled;
-    }
+    private sealed record Contributor(string Name, string? GitHub, bool IsMvp);
 }

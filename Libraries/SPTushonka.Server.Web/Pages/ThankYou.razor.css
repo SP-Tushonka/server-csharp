@@ -55,7 +55,7 @@
 }
 
 .thanks-names {
-    --thanks-columns: 5;
+    --thanks-columns: 4;
     --thanks-gap: 10px;
     width: 100%;
     margin: 0;
@@ -67,8 +67,14 @@
     list-style: none;
 }
 
-.thanks-name {
+.thanks-names li {
     flex: 0 0 calc((100% - (var(--thanks-columns) - 1) * var(--thanks-gap)) / var(--thanks-columns));
+    min-width: 0;
+    display: flex;
+}
+
+.thanks-name {
+    flex: 1 1 auto;
     min-width: 0;
     min-height: 44px;
     box-sizing: border-box;
@@ -83,6 +89,8 @@
     color: #fff;
     font-size: 14px;
     overflow-wrap: anywhere;
+    text-align: left;
+    text-decoration: none;
     transition:
         transform 200ms ease,
         box-shadow 200ms ease;
@@ -93,6 +101,23 @@
     box-shadow: 0 4px 14px rgba(250, 204, 21, 0.22);
 }
 
+.thanks-name:focus-visible {
+    outline: 2px solid #facc15;
+    outline-offset: 2px;
+}
+
+.thanks-mvp {
+    border-color: rgba(250, 204, 21, 0.6);
+    background: linear-gradient(135deg, rgba(250, 204, 21, 0.2), rgba(255, 255, 255, 0.05));
+    box-shadow: 0 0 14px rgba(250, 204, 21, 0.35);
+    color: #fde047;
+    font-weight: 500;
+}
+
+.thanks-mvp:hover {
+    box-shadow: 0 0 22px rgba(250, 204, 21, 0.55);
+}
+
 .thanks-closing {
     max-width: 760px;
     color: #fff;
@@ -100,74 +125,6 @@
     font-style: italic;
     font-weight: 300;
     line-height: 1.5;
-}
-
-.thanks-patreon {
-    padding: 40px 64px;
-    gap: 24px;
-    border-color: rgba(250, 204, 21, 0.4);
-    background: repeating-linear-gradient(-45deg, #14120a 0, #14120a 10px, #18150c 10px, #18150c 20px);
-}
-
-.thanks-divider {
-    width: 100%;
-    margin: 0;
-    display: flex;
-    align-items: center;
-    gap: 24px;
-    color: #facc15;
-    font-size: 28px;
-    font-weight: 300;
-    letter-spacing: 0.04em;
-    line-height: 1.3;
-    text-transform: uppercase;
-}
-
-.thanks-divider::before,
-.thanks-divider::after {
-    content: "";
-    flex: 1 1 0;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(250, 204, 21, 0.5));
-}
-
-.thanks-divider::after {
-    background: linear-gradient(270deg, transparent, rgba(250, 204, 21, 0.5));
-}
-
-.thanks-patreon-text,
-.thanks-patreon-disclaimer {
-    max-width: 760px;
-    font-weight: 300;
-    line-height: 1.65;
-}
-
-.thanks-patreon-text {
-    color: #e7dfc0;
-    font-size: 16px;
-}
-
-.thanks-patreon-disclaimer {
-    color: #b5ab86;
-    font-size: 13px;
-    font-style: italic;
-}
-
-.thanks-supporters {
-    --thanks-columns: 4;
-    --thanks-gap: 12px;
-}
-
-.thanks-supporter {
-    min-height: 52px;
-    border-color: rgba(250, 204, 21, 0.38);
-    background: linear-gradient(135deg, rgba(250, 204, 21, 0.16), rgba(255, 255, 255, 0.05));
-    color: #fde047;
-    font-weight: 500;
-}
-
-.thanks-supporter svg {
-    flex: 0 0 auto;
 }
 
 .thanks-page .thanks-signature {
@@ -205,11 +162,6 @@
 
     .thanks-heading {
         font-size: 48px;
-    }
-
-    .thanks-divider {
-        gap: 12px;
-        font-size: 20px;
     }
 
     .thanks-names {
