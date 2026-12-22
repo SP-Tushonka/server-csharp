@@ -68,7 +68,13 @@ public class WeatherGenerator(
             presetWeights.Clear();
         }
 
-        return GenerateWeatherByPreset(previousPreset.Value, timestamp);
+        var result = GenerateWeatherByPreset(previousPreset.Value, timestamp);
+        if (previousWeather is not null)
+        {
+            MoveClouds(result, previousWeather);
+        }
+
+        return result;
     }
 
     /// <summary>
@@ -107,8 +113,9 @@ public class WeatherGenerator(
 
         result.Temperature = GetRaidTemperature(result.Timestamp!.Value);
 
-        // Needed by RaidWeatherService
+        // Needed to generate the weather that follows
         result.SptChosenPreset = chosenPreset;
+        result.SptTargetCloud = result.Cloud;
 
         return result;
     }
@@ -125,8 +132,21 @@ public class WeatherGenerator(
         SetCurrentDateTime(result, timestamp);
 
         result.Temperature += GetAverageTemperature(result.Timestamp!.Value) - GetAverageTemperature(previousWeather.Timestamp!.Value);
+        MoveClouds(result, previousWeather);
 
         return result;
+    }
+
+    /// <summary>
+    ///     Move the clouds part of the way from the previous weather to the target of the new one
+    /// </summary>
+    /// <param name="weather">Weather to update</param>
+    /// <param name="previousWeather">Weather of the period before</param>
+    protected void MoveClouds(Models.Eft.Weather.Weather weather, Models.Eft.Weather.Weather previousWeather)
+    {
+        var cloud = double.Lerp(previousWeather.Cloud!.Value, weather.SptTargetCloud!.Value, weatherConfig.Weather.CloudChangeRate);
+
+        weather.Cloud = Math.Round(cloud, 3);
     }
 
     /// <summary>

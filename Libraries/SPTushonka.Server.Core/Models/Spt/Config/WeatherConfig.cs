@@ -71,6 +71,12 @@ public record WeatherValues
     [JsonPropertyName("keepWeatherChance")]
     public double KeepWeatherChance { get; set; }
 
+    /// <summary>
+    ///     How far the clouds move towards their new value each weather period, 1 is all the way
+    /// </summary>
+    [JsonPropertyName("cloudChangeRate")]
+    public double CloudChangeRate { get; set; }
+
     [JsonPropertyName("temperature")]
     public required TemperatureSettings Temperature { get; set; }
 

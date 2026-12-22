@@ -69,6 +69,12 @@ public record Weather
     [JsonPropertyName("sptInRaidTimestamp")]
     public long? SptInRaidTimestamp { get; set; }
 
+    /// <summary>
+    ///     Value the clouds are moving towards
+    /// </summary>
+    [JsonPropertyName("sptTargetCloud")]
+    public double? SptTargetCloud { get; set; }
+
     [JsonPropertyName("sptChosenPreset")]
     public WeatherPreset? SptChosenPreset { get; set; }
 }
