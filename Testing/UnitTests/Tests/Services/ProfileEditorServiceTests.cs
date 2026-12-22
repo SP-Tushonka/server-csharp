@@ -120,6 +120,17 @@ public class ProfileEditorServiceTests
     }
 
     [Test]
+    public void EditModel_ProfileWithQuestRecordedTwice_ShowsTheFirstRecord()
+    {
+        Pmc.Quests!.Single().Status = QuestStatusEnum.Success;
+        Pmc.Quests!.Add(CreateQuest(_questId, QuestStatusEnum.Started));
+
+        var quest = _service.BuildEditModel(_profileId).Quests.Single(quest => quest.Id == _questId.ToString());
+
+        Assert.That((quest.InProfile, quest.Status), Is.EqualTo((true, QuestStatusEnum.Success)));
+    }
+
+    [Test]
     public async Task UndoingQuest_ClearsTheFlagItSet()
     {
         MongoId pathfinder = new("5ae449c386f7744bde357697");

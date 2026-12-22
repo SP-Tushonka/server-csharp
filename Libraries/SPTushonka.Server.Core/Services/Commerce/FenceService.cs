@@ -1413,10 +1413,7 @@ public class FenceService(
         }
 
         // Randomise armor durability
-        if (
-            itemHelper.IsOfBaseclass(itemDetails.Id, BaseClasses.ARMORED_EQUIPMENT)
-            && itemDetails.Properties.MaxDurability.GetValueOrDefault(0) > 0
-        )
+        if (itemHelper.IsOfBaseclass(itemDetails.Id, BaseClasses.ARMORED_EQUIPMENT) && itemHelper.HasRepairableComponent(itemDetails))
         {
             var values = GetRandomisedArmorDurabilityValues(itemDetails, traderConfig.Fence.ArmorMaxDurabilityPercentMinMax);
             itemToAdjust.Upd.Repairable = new UpdRepairable { Durability = values.Durability, MaxDurability = values.MaxDurability };

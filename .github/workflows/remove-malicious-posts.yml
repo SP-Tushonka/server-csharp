@@ -1,0 +1,129 @@
+name: Remove malicious "run this command" posts
+
+on:
+  issue_comment:
+    types: [created, edited]
+  issues:
+    types: [opened, edited]
+  workflow_dispatch:
+    inputs:
+      posts:
+        description: Links of the posts to remove, leave empty to only list the matches
+        type: string
+        required: false
+
+permissions:
+  issues: write
+  pull-requests: write
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v8
+        env:
+          BLOCK_TOKEN: ${{ secrets.SPAM_BLOCK_TOKEN }}
+          POST_NOTICE: "true"
+        with:
+          script: |
+            const trusted = ['OWNER', 'MEMBER', 'COLLABORATOR'];
+
+            const rules = [
+              [/\b(iex|invoke-expression)\b/,                        'Invoke-Expression (iex)'],
+              [/\b(irm|iwr|invoke-restmethod|invoke-webrequest)\b[^\n]*\|\s*(iex|invoke-expression)\b/, 'download piped into iex'],
+              [/\s-e(nc|ncodedcommand)?\s+[a-z0-9+\/=]{20,}/,         'encoded PowerShell command'],
+              [/\bmshta(\.exe)?\b/,                                   'mshta'],
+              [/powershell[^\n]*\s-w(indowstyle)?\s+h(idden)?\b/,     'hidden PowerShell window'],
+              [/\b(curl|wget)\b[^\n|]*\|\s*(sudo\s+)?(ba|z)?sh\b/,    'curl/wget piped into a shell'],
+            ];
+
+            const findRule = (post) => {
+              if (trusted.includes(post.author_association)) return null;
+
+              const raw = `${post.title || ''}\n${post.body || ''}`;
+              const text = raw.replace(/[`^\u200b-\u200d\u2060\ufeff]/g, '').toLowerCase();
+              const hit = rules.find(([re]) => re.test(text));
+              return hit ? hit[1] : null;
+            };
+
+            const removePost = async (post, isComment) => {
+              if (isComment) {
+                await github.rest.issues.deleteComment({ ...context.repo, comment_id: post.id });
+                return;
+              }
+
+              await github.rest.issues.update({
+                ...context.repo,
+                issue_number: post.number,
+                title: '[removed]',
+                body: 'Removed automatically: this issue asked readers to run a command that downloads and executes code.',
+                state: 'closed',
+                state_reason: 'not_planned',
+              });
+              await github.rest.issues.lock({ ...context.repo, issue_number: post.number, lock_reason: 'spam' });
+            };
+
+            if (context.eventName === 'workflow_dispatch') {
+              const linksToRemove = (context.payload.inputs?.posts || '').split(/[\s,]+/).filter(Boolean);
+              const issues = await github.paginate(github.rest.issues.listForRepo, { ...context.repo, state: 'all', per_page: 100 });
+              const comments = await github.paginate(github.rest.issues.listCommentsForRepo, { ...context.repo, per_page: 100 });
+              const posts = [
+                ...issues.filter((issue) => !issue.pull_request).map((post) => ({ post, isComment: false })),
+                ...comments.map((post) => ({ post, isComment: true })),
+              ];
+
+              const lines = [];
+              for (const { post, isComment } of posts) {
+                const rule = findRule(post);
+                if (!rule) continue;
+
+                const remove = linksToRemove.includes(post.html_url);
+                if (remove) await removePost(post, isComment);
+                lines.push(`- ${remove ? 'Removed' : 'Found'} ${post.html_url} by ${post.user?.login ?? 'ghost'}, matched "${rule}"`);
+              }
+
+              await core.summary
+                .addRaw(`Checked ${posts.length} posts, ${lines.length} matched\n\n${lines.join('\n')}\n`)
+                .write();
+              return;
+            }
+
+            const isComment = !!context.payload.comment;
+            const item = isComment ? context.payload.comment : context.payload.issue;
+            const rule = findRule(item);
+            if (!rule) return;
+
+            const user = item.user.login;
+            const kind = isComment ? 'comment' : 'issue';
+            core.warning(`Removing ${kind} by @${user}: matched "${rule}"`);
+            await removePost(item, isComment);
+
+            if (isComment && process.env.POST_NOTICE === 'true') {
+              await github.rest.issues.createComment({
+                ...context.repo,
+                issue_number: context.payload.issue.number,
+                body: [
+                  '> [!WARNING]',
+                  '> A comment in this thread was removed automatically because it told readers to paste a command that downloads and runs code from the internet.',
+                  '> **Do not run it.** If you already did, disconnect the PC, change your passwords from another device, and run a full malware scan.',
+                ].join('\n'),
+              });
+            }
+
+            const token = process.env.BLOCK_TOKEN;
+            if (!token) return;
+            const owner = context.repo.owner;
+            const isOrg = context.payload.repository.owner.type === 'Organization';
+            const url = isOrg
+              ? `https://api.github.com/orgs/${owner}/blocks/${user}`
+              : `https://api.github.com/user/blocks/${user}`;
+            const res = await fetch(url, {
+              method: 'PUT',
+              headers: {
+                Authorization: `Bearer ${token}`,
+                Accept: 'application/vnd.github+json',
+                'X-GitHub-Api-Version': '2022-11-28',
+              },
+            });
+            if (res.ok) core.notice(`Blocked @${user}`);
+            else core.warning(`Could not block @${user}: ${res.status} ${await res.text()}`);
