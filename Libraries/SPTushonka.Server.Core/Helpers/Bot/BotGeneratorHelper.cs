@@ -66,7 +66,7 @@ public class BotGeneratorHelper(
         Upd itemUpd = new();
         var hasProperties = false;
 
-        if (itemTemplate?.Properties?.MaxDurability is not null && itemTemplate.Properties.MaxDurability > 0)
+        if (itemTemplate?.Properties?.MaxDurability is > 0 && itemHelper.HasRepairableComponent(itemTemplate))
         {
             if (itemTemplate.Properties.WeapClass is not null)
             {

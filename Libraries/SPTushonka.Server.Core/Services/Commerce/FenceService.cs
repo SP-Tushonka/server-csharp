@@ -1389,8 +1389,7 @@ public class FenceService(
                 itemDetails.Parent == BaseClasses.ARMORED_EQUIPMENT
                 || itemDetails.Parent == BaseClasses.FACE_COVER
                 || itemDetails.Parent == BaseClasses.ARMOR_PLATE
-            )
-            && itemDetails.Properties.MaxDurability.GetValueOrDefault(0) > 0
+            ) && itemHelper.HasRepairableComponent(itemDetails)
         )
         {
             var values = GetRandomisedArmorDurabilityValues(itemDetails, traderConfig.Fence.ArmorMaxDurabilityPercentMinMax);
