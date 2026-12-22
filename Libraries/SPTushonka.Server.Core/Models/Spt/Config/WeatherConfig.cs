@@ -65,8 +65,32 @@ public record WeatherValues
     [JsonPropertyName("timePeriod")]
     public WeatherSettings<int>? TimePeriod { get; set; }
 
+    /// <summary>
+    ///     Chance in percent that a weather period keeps the weather of the period before it
+    /// </summary>
+    [JsonPropertyName("keepWeatherChance")]
+    public double KeepWeatherChance { get; set; }
+
+    [JsonPropertyName("temperature")]
+    public required TemperatureSettings Temperature { get; set; }
+
     [JsonPropertyName("weatherPresetWeight")]
     public Dictionary<string, Dictionary<WeatherPreset, double>> WeatherPresetWeight { get; set; }
+}
+
+public record TemperatureSettings
+{
+    /// <summary>
+    ///     Average temperature in degrees Celsius for each hour of the in-raid day, starting at midnight
+    /// </summary>
+    [JsonPropertyName("byInRaidHour")]
+    public required List<int> ByInRaidHour { get; set; }
+
+    /// <summary>
+    ///     How many degrees the temperature can be above or below the average
+    /// </summary>
+    [JsonPropertyName("variation")]
+    public int Variation { get; set; }
 }
 
 public enum WeatherPreset
@@ -98,9 +122,6 @@ public record PresetWeights
 
     [JsonPropertyName("fog")]
     public Dictionary<string, double>? Fog { get; set; }
-
-    [JsonPropertyName("temp")]
-    public Dictionary<string, double>? Temp { get; set; }
 
     [JsonPropertyName("pressure")]
     public MinMax<double>? Pressure { get; set; }

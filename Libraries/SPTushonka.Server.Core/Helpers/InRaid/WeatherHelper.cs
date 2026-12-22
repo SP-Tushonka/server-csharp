@@ -6,11 +6,11 @@ using SPTarkov.Server.Core.Utils;
 namespace SPTarkov.Server.Core.Helpers.InRaid;
 
 [Injectable]
-public class WeatherHelper(TimeUtil timeUtil, WeatherConfig weatherConfig)
+public class WeatherHelper(TimeUtil timeUtil, WeatherConfig weatherConfig, CoreConfig coreConfig)
 {
     /// <summary>
     ///     Assumes current time
-    ///     Get the current in-raid time - does not include an accurate date, only time
+    ///     Get the current in-raid time
     /// </summary>
     /// <returns>Date object of current in-raid time</returns>
     public DateTime GetInRaidTime()
@@ -19,22 +19,17 @@ public class WeatherHelper(TimeUtil timeUtil, WeatherConfig weatherConfig)
     }
 
     /// <summary>
-    ///     Get the current in-raid time - does not include an accurate date, only time
+    ///     Get the in-raid time, its date starts at the day the server started and advances with the in-raid clock
     /// </summary>
     /// <param name="timestamp">Fixed timestamp</param>
     /// <returns>Date object of current in-raid time</returns>
     public DateTime GetInRaidTime(long timestamp)
     {
-        // tarkov time = (real time * 7 % 24 hr) + 3 hour
-        var russiaOffsetSeconds = timeUtil.GetHoursAsSeconds(3);
-        var twentyFourHoursSeconds = timeUtil.GetHoursAsSeconds(24);
-        var currentTimestampSeconds = timestamp;
+        // tarkov time = real time since the start date * 7 + 3 hours
+        var startDate = timeUtil.GetUtcDateTimeFromTimeStamp(coreConfig.ServerStartTime ?? timestamp).Date;
+        var elapsedTime = timeUtil.GetUtcDateTimeFromTimeStamp(timestamp) - startDate;
 
-        var tarkovTime = timeUtil.GetUtcDateTimeFromTimeStamp(
-            (long)(russiaOffsetSeconds + currentTimestampSeconds * weatherConfig.Acceleration)! % twentyFourHoursSeconds
-        );
-
-        return tarkovTime;
+        return startDate.AddHours(3) + elapsedTime * weatherConfig.Acceleration!.Value;
     }
 
     /// <summary>

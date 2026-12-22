@@ -23,32 +23,30 @@ public class RaidWeatherService(
     protected readonly List<Weather> WeatherForecast = [];
 
     /// <summary>
-    ///     Generate 24 hours of weather data starting from midnight today
+    ///     Extend the weather data until it reaches the configured amount of hours into the future
     /// </summary>
     public void GenerateFutureWeatherAndCache(Season currentSeason)
     {
-        // When to start generating weather from in milliseconds
-        var startingTimestamp = timeUtil.GetTodayMidnightTimeStamp();
-
         // How far into future do we generate weather
-        var futureTimestampToReach = startingTimestamp + timeUtil.GetHoursAsSeconds(weatherConfig.Weather.GenerateWeatherAmountHours ?? 1);
-
-        // Keep adding new weather until we have reached desired future date
-        var nextTimestamp = startingTimestamp;
+        var currentTimestamp = timeUtil.GetTimeStamp();
+        var futureTimestampToReach = currentTimestamp + timeUtil.GetHoursAsSeconds(weatherConfig.Weather.GenerateWeatherAmountHours ?? 1);
 
         // Store this so it can be passed into GenerateWeather()
-        WeatherPreset? previousPreset = null;
+        var previousWeather = WeatherForecast.LastOrDefault();
+
+        // Keep adding new weather until we have reached desired future date
+        var nextTimestamp = previousWeather is null ? currentTimestamp : previousWeather.Timestamp!.Value + GetWeightedWeatherTimePeriod();
         var presetWeights = cloner.Clone(weatherGenerator.GetWeatherPresetWeightsBySeason(currentSeason));
         while (nextTimestamp <= futureTimestampToReach)
         {
             // Pass by ref as method will alter weight values
-            var newWeatherToAddToCache = weatherGenerator.GenerateWeather(currentSeason, ref presetWeights, nextTimestamp, previousPreset);
+            var newWeatherToAddToCache = weatherGenerator.GenerateWeather(currentSeason, ref presetWeights, nextTimestamp, previousWeather);
 
             // Add generated weather for time period to cache
             WeatherForecast.Add(newWeatherToAddToCache);
 
             // Store for use in next loop
-            previousPreset = newWeatherToAddToCache.SptChosenPreset;
+            previousWeather = newWeatherToAddToCache;
 
             // Increment timestamp so next loop can begin at correct time
             nextTimestamp += GetWeightedWeatherTimePeriod();
@@ -69,25 +67,25 @@ public class RaidWeatherService(
     }
 
     /// <summary>
-    ///     Find the first matching weather object that applies to the current time
+    ///     Get the weather object that applies to the current time
     /// </summary>
     public Weather GetCurrentWeather()
     {
         var currentSeason = seasonalEventService.GetActiveWeatherSeason();
         ValidateWeatherDataExists(currentSeason);
 
-        return WeatherForecast.Find(weather => weather.Timestamp >= timeUtil.GetTimeStamp());
+        return WeatherForecast[0];
     }
 
     /// <summary>
-    ///     Find all matching weather objects that applies to the current time + future
+    ///     Get all weather objects that apply to the current time + future
     /// </summary>
     public IEnumerable<Weather> GetUpcomingWeather()
     {
         var currentSeason = seasonalEventService.GetActiveWeatherSeason();
         ValidateWeatherDataExists(currentSeason);
 
-        return WeatherForecast.Where(weather => weather.Timestamp >= timeUtil.GetTimeStamp());
+        return WeatherForecast;
     }
 
     /// <summary>
@@ -95,14 +93,10 @@ public class RaidWeatherService(
     /// </summary>
     protected void ValidateWeatherDataExists(Season currentSeason)
     {
-        // Clear expired weather data
-        WeatherForecast.RemoveAll(weather => weather.Timestamp < timeUtil.GetTimeStamp());
+        GenerateFutureWeatherAndCache(currentSeason);
 
-        // Check data exists for current time
-        var result = WeatherForecast.Where(weather => weather.Timestamp >= timeUtil.GetTimeStamp());
-        if (!result.Any())
-        {
-            GenerateFutureWeatherAndCache(currentSeason);
-        }
+        // Clear expired weather data, the last one that has started is the current weather
+        var currentWeather = WeatherForecast.FindLast(weather => weather.Timestamp <= timeUtil.GetTimeStamp());
+        WeatherForecast.RemoveAll(weather => weather.Timestamp < currentWeather?.Timestamp);
     }
 }

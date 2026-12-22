@@ -1,4 +1,3 @@
-using System.Globalization;
 using SPTarkov.Common.Models.Logging;
 using SPTarkov.DI.Annotations;
 using SPTarkov.Server.Core.Extensions;
@@ -18,6 +17,7 @@ public class WeatherGenerator(
     WeatherHelper weatherHelper,
     WeatherConfig weatherConfig,
     WeightedRandomHelper weightedRandomHelper,
+    RandomUtil randomUtil,
     IEnumerable<IWeatherPreset> weatherGenerators,
     ICloner cloner
 )
@@ -28,15 +28,21 @@ public class WeatherGenerator(
     /// <param name="currentSeason">What season is weather being generated for</param>
     /// <param name="presetWeights">Weather preset weights to pick from (values will be altered when generating more than 1)</param>
     /// <param name="timestamp">Optional - Current time in millisecond ticks</param>
-    /// <param name="previousPreset">Optional -What weather preset was last generated</param>
+    /// <param name="previousWeather">Optional - Weather of the period before, which can carry on into this one</param>
     /// <returns>A generated <see cref="Weather"/> object</returns>
     public Models.Eft.Weather.Weather GenerateWeather(
         Season currentSeason,
         ref Dictionary<WeatherPreset, double> presetWeights,
         long? timestamp = null,
-        WeatherPreset? previousPreset = null
+        Models.Eft.Weather.Weather? previousWeather = null
     )
     {
+        if (previousWeather is not null && randomUtil.GetChance100(weatherConfig.Weather.KeepWeatherChance))
+        {
+            return ContinueWeather(previousWeather, timestamp);
+        }
+
+        var previousPreset = previousWeather?.SptChosenPreset;
         if (presetWeights.Count == 0)
         {
             // No presets, get fresh cloned weights from config
@@ -99,10 +105,26 @@ public class WeatherGenerator(
         // Set time values in result using now or passed in timestamp
         SetCurrentDateTime(result, timestamp);
 
-        result.Temperature = GetRaidTemperature(presetWeights);
+        result.Temperature = GetRaidTemperature(result.Timestamp!.Value);
 
         // Needed by RaidWeatherService
         result.SptChosenPreset = chosenPreset;
+
+        return result;
+    }
+
+    /// <summary>
+    ///     Copy a weather object to a later time, the temperature keeps its distance from the average of the hour
+    /// </summary>
+    /// <param name="previousWeather">Weather to carry on</param>
+    /// <param name="timestamp">OPTIONAL - time of the copy, now when not given</param>
+    /// <returns>A <see cref="Weather"/> object for the later time</returns>
+    protected Models.Eft.Weather.Weather ContinueWeather(Models.Eft.Weather.Weather previousWeather, long? timestamp)
+    {
+        var result = previousWeather with { };
+        SetCurrentDateTime(result, timestamp);
+
+        result.Temperature += GetAverageTemperature(result.Timestamp!.Value) - GetAverageTemperature(previousWeather.Timestamp!.Value);
 
         return result;
     }
@@ -120,14 +142,25 @@ public class WeatherGenerator(
     }
 
     /// <summary>
-    ///     Choose a temperature for the raid from the preset's weights
+    ///     Choose a temperature close to the average of the in-raid hour
     /// </summary>
-    /// <param name="weather">Weights of the chosen preset</param>
+    /// <param name="timestamp">Time to choose a temperature for</param>
     /// <returns>Temperature in degrees Celsius</returns>
-    protected double GetRaidTemperature(PresetWeights weather)
+    protected double GetRaidTemperature(long timestamp)
     {
-        // Temperature follows the weather preset, not the hour. A clear morning can be 41 degrees
-        return double.Parse(weightedRandomHelper.GetWeightedValue(weather.Temp), CultureInfo.InvariantCulture);
+        var variation = weatherConfig.Weather.Temperature.Variation;
+
+        return GetAverageTemperature(timestamp) + randomUtil.GetInt(-variation, variation);
+    }
+
+    /// <summary>
+    ///     Get the average temperature of the in-raid hour
+    /// </summary>
+    /// <param name="timestamp">Time to get the average for</param>
+    /// <returns>Temperature in degrees Celsius</returns>
+    protected double GetAverageTemperature(long timestamp)
+    {
+        return weatherConfig.Weather.Temperature.ByInRaidHour[weatherHelper.GetInRaidTime(timestamp).Hour];
     }
 
     /// <summary>
@@ -138,13 +171,14 @@ public class WeatherGenerator(
     protected void SetCurrentDateTime(Models.Eft.Weather.Weather weather, long? timestamp = null)
     {
         var inRaidTime = timestamp is null ? weatherHelper.GetInRaidTime() : weatherHelper.GetInRaidTime(timestamp.Value);
-        var normalTime = inRaidTime.GetBsgFormattedWeatherTime();
         var formattedDate = (timestamp.HasValue ? timeUtil.GetDateTimeFromTimeStamp(timestamp.Value) : DateTime.UtcNow).FormatToBsgDate();
-        var datetimeBsgFormat = $"{formattedDate} {normalTime}";
+
+        // The client compares this with its in-raid clock, so the date has to be the in-raid one as well
+        var datetimeBsgFormat = $"{inRaidTime.FormatToBsgDate()} {inRaidTime.GetBsgFormattedWeatherTime()}";
 
         weather.Timestamp = timestamp ?? timeUtil.GetTimeStamp(); // matches weather.date
         weather.Date = formattedDate; // matches weather.timestamp
-        weather.Time = datetimeBsgFormat; // matches weather.timestamp
+        weather.Time = datetimeBsgFormat;
         weather.SptInRaidTimestamp = weather.Timestamp;
     }
 }

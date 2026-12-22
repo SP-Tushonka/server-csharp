@@ -1,6 +1,5 @@
 using SPTarkov.DI.Annotations;
 using SPTarkov.Server.Core.Extensions;
-using SPTarkov.Server.Core.Generators.Weather;
 using SPTarkov.Server.Core.Helpers;
 using SPTarkov.Server.Core.Helpers.InRaid;
 using SPTarkov.Server.Core.Models.Common;
@@ -14,20 +13,15 @@ using SPTarkov.Server.Core.Services;
 using SPTarkov.Server.Core.Services.InRaid;
 using SPTarkov.Server.Core.Services.Profile;
 using SPTarkov.Server.Core.Services.Server;
-using SPTarkov.Server.Core.Utils;
-using SPTarkov.Server.Core.Utils.Cloners;
 
 namespace SPTarkov.Server.Core.Controllers;
 
 [Injectable]
 public class WeatherController(
-    TimeUtil timeUtil,
-    WeatherGenerator weatherGenerator,
     SeasonalEventService seasonalEventService,
     RaidWeatherService raidWeatherService,
     WeatherHelper weatherHelper,
     WeatherConfig weatherConfig,
-    ICloner cloner,
     ProfileActivityService profileActivityService,
     LocationTable locationTable
 )
@@ -50,15 +44,13 @@ public class WeatherController(
             Season = currentSeason,
         };
 
-        // Assign now in a bsg-style formatted string to result object property
-        result.Date = timeUtil.GetDateTimeNow().FormatToBsgDate();
-
-        // Get server uptime seconds multiplied by a multiplier and add to current time as seconds
-        result.Time = weatherHelper.GetInRaidTime().GetBsgFormattedWeatherTime();
+        // The client starts its in-raid clock from this date and time
+        var inRaidTime = weatherHelper.GetInRaidTime();
+        result.Date = inRaidTime.FormatToBsgDate();
+        result.Time = inRaidTime.GetBsgFormattedWeatherTime();
         result.Acceleration = weatherConfig.Acceleration;
 
-        var presetWeights = cloner.Clone(weatherGenerator.GetWeatherPresetWeightsBySeason(currentSeason));
-        result.Weather = weatherGenerator.GenerateWeather(result.Season.Value, ref presetWeights);
+        result.Weather = raidWeatherService.GetCurrentWeather();
 
         return result;
     }
