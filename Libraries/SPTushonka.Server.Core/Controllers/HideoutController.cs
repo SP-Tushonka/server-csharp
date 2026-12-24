@@ -166,12 +166,6 @@ public class HideoutController(
             return;
         }
 
-        // The client also reports the first wall stage, which the server has already finished by then
-        if (hideoutHelper.IsAutoUpgradeRunning(profileHideoutArea))
-        {
-            return;
-        }
-
         var nextLevel = profileHideoutArea.Level + 1;
 
         var hideoutData = hideoutTable.Areas.FirstOrDefault(area => area.Type == profileHideoutArea.Type);
@@ -188,6 +182,16 @@ public class HideoutController(
         {
             logger.Error($"Stage level: {nextLevel} not found for area: {request.AreaType}");
 
+            return;
+        }
+
+        // The client also reports the first wall stage, which the server has already finished by then.
+        // A report near the end of a stage still counts, because the clock of the client can run ahead
+        if (
+            hideoutHelper.IsAutoUpgradeRunning(profileHideoutArea)
+            && profileHideoutArea.CompleteTime - timeUtil.GetTimeStamp() > hideoutStage.ConstructionTime / 2
+        )
+        {
             return;
         }
 
