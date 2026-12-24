@@ -52,14 +52,10 @@ public partial class ProfileFixerService(
                 continue;
             }
 
-            foreach (
-                var condition in (quest.Conditions?.AvailableForFinish ?? []).Where(condition =>
-                    condition.ConditionType == "CompletableItem" && condition.Target?.Item is not null
-                )
-            )
+            foreach (var item in quest.GetRequiredCompletableItems())
             {
                 pmcData.CompletableItems ??= [];
-                pmcData.CompletableItems.TryAdd(condition.Target!.Item!, true);
+                pmcData.CompletableItems.TryAdd(item, true);
             }
         }
     }

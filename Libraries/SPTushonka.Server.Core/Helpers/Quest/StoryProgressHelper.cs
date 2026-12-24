@@ -58,7 +58,8 @@ public class StoryProgressHelper(
     }
 
     /// <summary>
-    ///     Mark the notes, tapes and patches among a finished quest's objectives as read
+    ///     Mark the notes, tapes and patches among a finished quest's objectives as read. Those of optional objectives
+    ///     stay as they are, since the player may never have found them
     /// </summary>
     /// <param name="profile">Player profile</param>
     /// <param name="questId">Quest that finished</param>
@@ -69,14 +70,10 @@ public class StoryProgressHelper(
             return;
         }
 
-        foreach (
-            var condition in (quest.Conditions?.AvailableForFinish ?? []).Where(condition =>
-                condition.ConditionType == "CompletableItem" && condition.Target?.Item is not null
-            )
-        )
+        foreach (var item in quest.GetRequiredCompletableItems())
         {
             profile.CompletableItems ??= [];
-            profile.CompletableItems[condition.Target!.Item!] = true;
+            profile.CompletableItems[item] = true;
         }
     }
 

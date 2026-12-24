@@ -67,6 +67,17 @@ public static class QuestConditionExtensions
         return condition.ConditionType == "Quest" && condition.Target?.Item is not null && new MongoId(condition.Target.Item) == questId;
     }
 
+    /// <summary>
+    ///     Check whether a quest can finish without an objective. That goes for objectives listed under another one,
+    ///     unless they are marked as necessary
+    /// </summary>
+    /// <param name="condition">Objective to check</param>
+    /// <returns>True when the objective is optional</returns>
+    public static bool IsOptional(this QuestCondition condition)
+    {
+        return !string.IsNullOrEmpty(condition.ParentId) && condition.IsNecessary != true;
+    }
+
     private static List<QuestCondition> FilterConditions(
         IEnumerable<QuestCondition> questConditions,
         string questType,

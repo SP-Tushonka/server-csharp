@@ -1,3 +1,4 @@
+using SPTarkov.Server.Core.Models.Common;
 using SPTarkov.Server.Core.Models.Eft.Common;
 using SPTarkov.Server.Core.Models.Eft.Common.Tables;
 
@@ -39,6 +40,25 @@ public static class QuestExtensions
         }
 
         return false;
+    }
+
+    /// <summary>
+    ///     Get the notes, tapes and patches the player has to read to finish a quest
+    /// </summary>
+    /// <param name="quest">Quest to read the objectives of</param>
+    /// <returns>Item templates, without those of optional objectives</returns>
+    public static List<MongoId> GetRequiredCompletableItems(this Quest quest)
+    {
+        List<MongoId> required = [];
+        foreach (var condition in quest.Conditions?.AvailableForFinish ?? [])
+        {
+            if (condition.ConditionType == "CompletableItem" && condition.Target?.Item is not null && !condition.IsOptional())
+            {
+                required.Add(condition.Target.Item);
+            }
+        }
+
+        return required;
     }
 
     /// <summary>
