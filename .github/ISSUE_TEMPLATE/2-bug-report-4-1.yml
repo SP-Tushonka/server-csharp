@@ -1,6 +1,6 @@
-name: "Bug Report - Stable 4.1"
-description: "Report a bug in the current stable (4.1) release of the SPT project."
-labels: ["triage"]
+name: "Bug Report - SPT 4.1"
+description: "Report a bug in SPT 4.1 (EFT 0.16.9)."
+labels: ["SPT-4.1"]
 body:
   - type: markdown
     attributes:
@@ -13,13 +13,12 @@ body:
         - If you are using a profile from an older version, please make a fresh profile and replicate the issue before submitting.
         - You must upload all the required log files, even if you think they are useless.
         - Failure to comply with any of the above requirements will result in your issue being closed without notice.
-  - type: dropdown
+  - type: input
     id: version
     attributes:
       label: SPT Version
-      description: What version of SPT are you using?
-      options:
-        - "4.1"
+      description: "The exact version you're running, shown in the box at the top of the server window."
+      placeholder: "e.g. 4.1.7"
     validations:
       required: true
   - type: dropdown
@@ -66,8 +65,8 @@ body:
   - type: textarea
     id: log_bepinex
     attributes:
-      label: "BepinEx Log"
-      description: "Upload a copy of your *entire* BepinEx log: `/BepinEx/LogOutput.log`."
+      label: "BepInEx Log"
+      description: "Upload a copy of your *entire* BepInEx log: `/BepInEx/LogOutput.log`."
       placeholder: "Attach the log file. Do not paste the contents."
     validations:
       required: true
