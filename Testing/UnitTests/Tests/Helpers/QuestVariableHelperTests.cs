@@ -143,14 +143,18 @@ public class QuestVariableHelperTests
     [TestCase("6916913beb80878779ec9b2b")]
     [TestCase("69168e94736c369c5f8e723d")]
     [TestCase("69169b434ad46aceaff758b6")]
-    public void SyncAll_SideQuestsDone_LeavesTheStoryGroupEmpty(string groupId)
+    public void SyncAll_QuestsWithoutAStoryFlagDone_LeavesTheStoryGroupEmpty(string groupId)
     {
+        var unheardStep = new MongoId("69009349b7d28358f80b942c");
+        var hiddenUnheardStep = new MongoId("69095e244b1c72e4860a37ac");
         var members = _templates.VariableGroups.First(entry => entry.Id == groupId).Variables;
         var pmc = ProfileWithCompleted(
             QuestTpl.TEXTILE_PART_2_BEAR,
             QuestTpl.DRIP_OUT_PART_1_BEAR,
             QuestTpl.DRIP_OUT_PART_2_BEAR,
-            QuestTpl.MAKE_AMENDS
+            QuestTpl.MAKE_AMENDS,
+            unheardStep,
+            hiddenUnheardStep
         );
 
         _helper.SyncAll(pmc);
