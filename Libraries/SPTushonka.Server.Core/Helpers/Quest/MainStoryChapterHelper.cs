@@ -244,6 +244,20 @@ public class MainStoryChapterHelper(TemplateTable templateTable, TimeUtil timeUt
     }
 
     /// <summary>
+    ///     Check whether a task only shows the player a message while it is on offer. It has no objectives and no
+    ///     dialogue accepts it, so it could never finish once started
+    /// </summary>
+    /// <param name="taskId">Task to check</param>
+    /// <returns>True when the task has to stay on offer</returns>
+    public bool OnlyShowsMessage(MongoId taskId)
+    {
+        return templateTable.Quests.TryGetValue(taskId, out var task)
+            && task.MailSettings?.IsEnabled == true
+            && (task.Conditions?.AvailableForFinish ?? []).Count == 0
+            && !AcceptedInDialogue(taskId);
+    }
+
+    /// <summary>
     ///     Check whether a running quest finishes once this task starts, The Unheard's wait for Elektronik ends when
     ///     the tech files task is accepted
     /// </summary>

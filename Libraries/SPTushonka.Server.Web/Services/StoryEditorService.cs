@@ -88,7 +88,11 @@ public class StoryEditorService(
             List<StoryTaskInfo> tasks = [];
             foreach (var taskId in mainStoryChapterHelper.ChapterTasks(chapterId))
             {
-                if (mainStoryChapterHelper.IsAvailableTask(taskId) && !questAvailabilityHelper.QuestIsForOtherSide(pmc.Info?.Side, taskId))
+                if (
+                    mainStoryChapterHelper.IsAvailableTask(taskId)
+                    && !mainStoryChapterHelper.OnlyShowsMessage(taskId)
+                    && !questAvailabilityHelper.QuestIsForOtherSide(pmc.Info?.Side, taskId)
+                )
                 {
                     var task = templateTable.Quests[taskId];
                     var state = GetTaskState(pmc, chapterId, task);

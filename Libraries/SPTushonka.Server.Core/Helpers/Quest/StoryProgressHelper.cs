@@ -353,7 +353,7 @@ public class StoryProgressHelper(
         }
 
         // A task the player accepts in a trader dialogue waits there, and so does its chapter
-        if (mainStoryChapterHelper.AcceptedInDialogue(quest.Id))
+        if (mainStoryChapterHelper.AcceptedInDialogue(quest.Id) || mainStoryChapterHelper.OnlyShowsMessage(quest.Id))
         {
             return QuestStatusEnum.AvailableForStart;
         }
