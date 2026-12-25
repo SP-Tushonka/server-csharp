@@ -31,13 +31,13 @@ public class SharedAssortUnlockHelperTests
     [Test]
     public void GetSharingQuests_QuestRewardingSameOffer_IsFound()
     {
-        Assert.That(_sharedAssortUnlockHelper.GetSharingQuests(SignalPart3), Does.Contain(IllWisher));
+        Assert.That(_sharedAssortUnlockHelper.GetSharingQuests(IllWisher), Does.Contain(SignalPart3));
     }
 
     [Test]
     public void GetAssort_SharingQuestStarted_ShowsOfferLinkedToOtherQuest()
     {
-        var sessionId = AddProfile(IllWisher, QuestStatusEnum.Started);
+        var sessionId = AddProfile(SignalPart3, QuestStatusEnum.Started);
 
         var assort = _traderAssortHelper.GetAssort(sessionId, Traders.MECHANIC);
 
