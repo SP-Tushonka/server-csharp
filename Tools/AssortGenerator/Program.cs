@@ -3,6 +3,7 @@ using SPTarkov.Server.Core.Models.Common;
 using SPTarkov.Server.Core.Models.Eft.BattlePass;
 using SPTarkov.Server.Core.Models.Eft.Common.Tables;
 using SPTarkov.Server.Core.Models.Enums;
+using SPTarkov.Server.Core.Models.Spt.Tables;
 using SPTarkov.Server.Core.Utils;
 using SPTarkov.Server.Core.Utils.Json;
 using Path = System.IO.Path;
@@ -27,6 +28,7 @@ public static class Program
     };
 
     private static Dictionary<MongoId, double> _handbookPrices;
+    private static Dictionary<MongoId, List<Item>> _presets;
 
     public static void Main()
     {
@@ -40,6 +42,10 @@ public static class Program
         var pass = Json.DeserializeFromFile<BattlePassActiveResponse>(Path.Combine(database, "season", "battlePass.json"));
         var handbook = Json.DeserializeFromFile<HandbookBase>(Path.Combine(database, "templates", "handbook.json"));
         _handbookPrices = handbook.Items.ToDictionary(item => item.Id, item => item.Price ?? 0);
+        var globals = Json.DeserializeFromFile<GlobalTable>(Path.Combine(database, "globals.json"));
+        _presets = globals
+            .ItemPresets.Values.GroupBy(preset => preset.Items[0].Template)
+            .ToDictionary(group => group.Key, group => group.First().Items);
 
         var dumpsByTrader = Directory
             .GetFiles(input, "*.json")
@@ -68,14 +74,14 @@ public static class Program
             var currency = CurrencyTpl[trader?.Currency ?? CurrencyType.RUB];
 
             var ordered = group.OrderBy(entry => long.Parse(entry.Match.Groups[2].Value)).Select(entry => entry.Path).ToList();
-            var firstSeen = new Dictionary<string, long>();
-            var assort = Merge(ordered, firstSeen);
+            var history = new OfferHistory();
+            var assort = Merge(ordered, history);
             Console.WriteLine(
                 $"{trader?.Nickname ?? traderId}: {ordered.Count} dumps, {assort.Items.Count(item => item.ParentId == "hideout")} offers"
             );
 
             StripSeasonPassOffers(assort, traderId, passRewards, passOffers);
-            var questAssort = BuildQuestAssort(assort, traderId, quests, achievements, currency, firstSeen);
+            var questAssort = BuildQuestAssort(assort, traderId, quests, achievements, currency, history);
 
             var traderOutput = Path.Combine(output, "traders", traderId);
             Directory.CreateDirectory(traderOutput);
@@ -89,10 +95,11 @@ public static class Program
         Console.WriteLine($"season pass offers with real prices: {passOffers.Count} of {passRewards.Count}");
     }
 
-    // The newest dump wins for every id, older dumps only add offers the newer profile did not see.
-    // firstSeen gets the capture time of the oldest dump holding each offer key.
-    private static TraderAssort Merge(List<string> paths, Dictionary<string, long> firstSeen)
+    // The newest dump wins for every id, older dumps only add offers the newer profile did not see
+    private static TraderAssort Merge(List<string> paths, OfferHistory history)
     {
+        var soldKeys = new Dictionary<MongoId, string>();
+        var lockedIds = new HashSet<MongoId>();
         var items = new Dictionary<MongoId, Item>();
         var barter = new Dictionary<MongoId, List<List<BarterScheme>>>();
         var loyalty = new Dictionary<MongoId, int>();
@@ -103,8 +110,12 @@ public static class Program
             var dumpItems = dump.Items.ToDictionary(item => item.Id);
             foreach (var root in dump.Items.Where(item => item.ParentId == "hideout"))
             {
-                firstSeen.TryAdd(SoldKey(dumpItems, dump.LoyalLevelItems, dump.BarterScheme, root), captured);
+                var key = SoldKey(dumpItems, dump.LoyalLevelItems, dump.BarterScheme, root);
+                soldKeys[root.Id] = key;
+                history.FirstSeen.TryAdd(key, captured);
             }
+
+            lockedIds.UnionWith(LockedOffers(dump));
 
             DropRekeyedOffers(items, barter, loyalty, dump);
             foreach (var item in dump.Items)
@@ -122,6 +133,9 @@ public static class Program
                 loyalty[id] = level;
             }
         }
+
+        // Only a profile that unlocked the offer shows what a locked id sells
+        history.Locked.UnionWith(lockedIds.Where(soldKeys.ContainsKey).Select(id => soldKeys[id]));
 
         var roots = items.Values.Where(item => item.ParentId == "hideout").ToList();
         var kept = new List<Item>();
@@ -149,6 +163,16 @@ public static class Program
             BarterScheme = barter.Where(entry => keptRoots.Contains(entry.Key)).ToDictionary(entry => entry.Key, entry => entry.Value),
             LoyalLevelItems = loyalty.Where(entry => keptRoots.Contains(entry.Key)).ToDictionary(entry => entry.Key, entry => entry.Value),
         };
+    }
+
+    // A dump lists the level of an offer the profile has not unlocked but not its items. Offers above the
+    // profile's loyalty level look the same, so only levels the dump sells something at count.
+    private static IEnumerable<MongoId> LockedOffers(TraderAssort dump)
+    {
+        var sold = dump.Items.Where(item => item.ParentId == "hideout").Select(item => item.Id).ToHashSet();
+        var levels = dump.LoyalLevelItems.Where(entry => sold.Contains(entry.Key)).Select(entry => entry.Value).ToHashSet();
+
+        return dump.LoyalLevelItems.Where(entry => !sold.Contains(entry.Key) && levels.Contains(entry.Value)).Select(entry => entry.Key);
     }
 
     // A client update re-keys every offer (1.2 did), so an older offer the newer dump carries under a new id is dropped
@@ -185,10 +209,14 @@ public static class Program
     // Price and buy limit are left out because an update can change both or turn a barter into a cash offer
     private static string OfferKey(Dictionary<MongoId, Item> items, Dictionary<MongoId, int> loyalty, Item root)
     {
-        var parts = string.Join(",", Children(items, root.Id).Select(child => $"{child.SlotId}:{child.Template}").Order());
         var level = loyalty.TryGetValue(root.Id, out var value) ? value : 0;
 
-        return $"{root.Template}/{level}/{parts}";
+        return $"{root.Template}/{level}/{PartsKey(items, root.Id)}";
+    }
+
+    private static string PartsKey(Dictionary<MongoId, Item> items, MongoId rootId)
+    {
+        return string.Join(",", Children(items, rootId).Select(child => $"{child.SlotId}:{child.Template}").Order());
     }
 
     // A trader can sell one item at one level for cash and as a barter, so the payment items tell those offers apart
@@ -253,7 +281,7 @@ public static class Program
         Dictionary<MongoId, Quest> quests,
         List<Achievement> achievements,
         MongoId currency,
-        Dictionary<string, long> firstSeen
+        OfferHistory history
     )
     {
         var questAssort = new Dictionary<string, Dictionary<MongoId, MongoId>>
@@ -280,16 +308,20 @@ public static class Program
                     )
                 )
                 {
-                    // Nobody can finish a withheld quest. An offer only it rewards would never be sold, and live sells those to new accounts
-                    if (withheld.Contains(questId) && !RewardedByAnotherQuest(quests, withheld, questId, reward))
+                    // Nobody can finish a withheld quest, so an offer locked behind it would never be sold
+                    if (withheld.Contains(questId))
                     {
-                        Console.WriteLine(
-                            $"  offer {reward.Items?.FirstOrDefault()?.Template} is only rewarded by withheld quest {questId}, left ungated"
-                        );
+                        if (!RewardedByAnotherQuest(quests, withheld, questId, reward))
+                        {
+                            Console.WriteLine(
+                                $"  offer {reward.Items?.FirstOrDefault()?.Template} is only rewarded by withheld quest {questId}, left ungated"
+                            );
+                        }
+
                         continue;
                     }
 
-                    Assign(assort, questAssort, bucket, reward, questId, currency, firstSeen);
+                    Assign(assort, questAssort, bucket, reward, questId, currency, history);
                 }
             }
         }
@@ -302,7 +334,7 @@ public static class Program
                 )
             )
             {
-                Assign(assort, questAssort, questAssort["achievement"], reward, achievement.Id, currency, firstSeen);
+                Assign(assort, questAssort, questAssort["achievement"], reward, achievement.Id, currency, history);
             }
         }
 
@@ -344,12 +376,13 @@ public static class Program
         Reward reward,
         MongoId unlockId,
         MongoId currency,
-        Dictionary<string, long> firstSeen
+        OfferHistory history
     )
     {
         var taken = questAssort.Values.SelectMany(entry => entry.Keys).ToHashSet();
         var match =
-            FindOffer(assort, reward, taken, OffersSoldBefore(assort, firstSeen, unlockId)) ?? Inject(assort, reward, currency, unlockId);
+            FindOffer(assort, reward, taken, OffersSoldBefore(assort, history, unlockId), history)
+            ?? Inject(assort, reward, currency, unlockId);
         if (match is null)
         {
             return;
@@ -366,10 +399,15 @@ public static class Program
         bucket[match.Id] = unlockId;
     }
 
-    // Reward item ids are regenerated per dump, so offers are matched by template and tier.
-    // A trader can sell one template at several tiers with a quest per tier, so an offer
-    // another unlock already owns is only a last resort.
-    private static Item FindOffer(TraderAssort assort, Reward reward, HashSet<MongoId> taken = null, HashSet<MongoId> excluded = null)
+    // Reward item ids are regenerated per dump, so offers are matched by template, tier and parts.
+    // Two unlocks can share one offer, so the better match wins even when another unlock owns it.
+    private static Item FindOffer(
+        TraderAssort assort,
+        Reward reward,
+        HashSet<MongoId> taken = null,
+        HashSet<MongoId> excluded = null,
+        OfferHistory history = null
+    )
     {
         var root = reward.Items?.FirstOrDefault(item => item.Id == reward.Target);
         if (root is null)
@@ -377,34 +415,39 @@ public static class Program
             return null;
         }
 
-        taken ??= [];
-        excluded ??= [];
-        var candidates = assort
-            .Items.Where(item => item.ParentId == "hideout" && item.Template == root.Template && !excluded.Contains(item.Id))
-            .ToList();
-        var free = candidates.Where(item => !taken.Contains(item.Id)).ToList();
-        // A taken offer at the reward's loyalty level is the same offer another unlock shares, so it beats a free one at the wrong level
-        return free.FirstOrDefault(item => assort.LoyalLevelItems.GetValueOrDefault(item.Id) == reward.LoyaltyLevel)
-            ?? candidates.FirstOrDefault(item => assort.LoyalLevelItems.GetValueOrDefault(item.Id) == reward.LoyaltyLevel)
-            ?? free.FirstOrDefault()
-            ?? candidates.FirstOrDefault();
+        var items = ById(assort.Items);
+        var parts = PartsKey(ById(reward.Items), root.Id);
+        return assort
+            .Items.Where(item => item.ParentId == "hideout" && item.Template == root.Template && excluded?.Contains(item.Id) != true)
+            .OrderByDescending(item => assort.LoyalLevelItems.GetValueOrDefault(item.Id) == reward.LoyaltyLevel)
+            .ThenByDescending(item => PartsKey(items, item.Id) == parts)
+            .ThenByDescending(item => history?.Locked.Contains(SoldKey(items, assort.LoyalLevelItems, assort.BarterScheme, item)) == true)
+            .ThenByDescending(item => taken?.Contains(item.Id) != true)
+            .FirstOrDefault();
     }
 
-    // An offer captured before the unlock existed is sold to everyone, so it cannot be what the unlock adds.
-    // Mongo ids start with their creation time, which dates the quest or achievement.
-    private static HashSet<MongoId> OffersSoldBefore(TraderAssort assort, Dictionary<string, long> firstSeen, MongoId unlockId)
+    private static Dictionary<MongoId, Item> ById(IEnumerable<Item> source)
     {
-        var created = Convert.ToInt64(unlockId.ToString()[..8], 16);
         var items = new Dictionary<MongoId, Item>();
-        foreach (var item in assort.Items)
+        foreach (var item in source)
         {
             items[item.Id] = item;
         }
 
+        return items;
+    }
+
+    // An offer captured before the unlock existed is sold to everyone, so it cannot be what the unlock adds.
+    // Mongo ids start with their creation time, which dates the quest or achievement.
+    private static HashSet<MongoId> OffersSoldBefore(TraderAssort assort, OfferHistory history, MongoId unlockId)
+    {
+        var created = Convert.ToInt64(unlockId.ToString()[..8], 16);
+        var items = ById(assort.Items);
+
         return assort
             .Items.Where(item => item.ParentId == "hideout")
             .Where(root =>
-                firstSeen.TryGetValue(SoldKey(items, assort.LoyalLevelItems, assort.BarterScheme, root), out var captured)
+                history.FirstSeen.TryGetValue(SoldKey(items, assort.LoyalLevelItems, assort.BarterScheme, root), out var captured)
                 && captured < created
             )
             .Select(root => root.Id)
@@ -420,27 +463,57 @@ public static class Program
             return null;
         }
 
+        var parts = reward.Items.Where(item => item.Id != root.Id).ToList();
+        // Rewards list armor without its inserts and plates
+        if (parts.Count == 0 && _presets.TryGetValue(root.Template, out var preset))
+        {
+            parts = preset.Skip(1).Select(item => item.ParentId == preset[0].Id ? item with { ParentId = root.Id } : item).ToList();
+        }
+
+        var rate = currency == Money.ROUBLES ? 1 : Math.Max(1, _handbookPrices.GetValueOrDefault(currency));
+        var price = HandbookValue(root, parts) * Markup(assort, currency, rate) / rate;
+
         root.ParentId = "hideout";
         root.SlotId = "hideout";
         root.Upd ??= new Upd();
         root.Upd.UnlimitedCount = true;
         root.Upd.StackObjectsCount = 999999;
-        assort.Items.AddRange(reward.Items);
+        assort.Items.Add(root);
+        assort.Items.AddRange(parts);
         assort.LoyalLevelItems[root.Id] = reward.LoyaltyLevel ?? 1;
         assort.BarterScheme[root.Id] =
         [
-            [new BarterScheme { Template = currency, Count = DerivedPrice(reward.Items, currency) }],
+            [new BarterScheme { Template = currency, Count = currency == Money.ROUBLES ? Math.Ceiling(price) : Math.Round(price, 2) }],
         ];
         Console.WriteLine($"  offer {root.Template} for {unlockId} not in any dump, added with a handbook price");
 
         return root;
     }
 
-    private static double DerivedPrice(IEnumerable<Item> items, MongoId currency)
+    // Traders sell for the handbook price times a fixed markup. A few offers differ, so the median gives the markup.
+    private static double Markup(TraderAssort assort, MongoId currency, double rate)
     {
-        var roubles = items.Sum(item => _handbookPrices.GetValueOrDefault(item.Template) * (item.Upd?.StackObjectsCount ?? 1));
-        var rate = currency == Money.ROUBLES ? 1 : Math.Max(1, _handbookPrices.GetValueOrDefault(currency));
-        return Math.Round(roubles / rate, 2);
+        var items = ById(assort.Items);
+        var markups = new List<double>();
+        foreach (var root in assort.Items.Where(item => item.ParentId == "hideout"))
+        {
+            var payments = assort.BarterScheme[root.Id].SelectMany(scheme => scheme).ToList();
+            var value = HandbookValue(root, Children(items, root.Id));
+            if (payments.Count == 1 && payments[0].Template == currency && value > 0)
+            {
+                markups.Add((payments[0].Count ?? 0) * rate / value);
+            }
+        }
+
+        markups.Sort();
+        return markups.Count == 0 ? 1 : markups[markups.Count / 2];
+    }
+
+    // The stack count of the root is the trader's stock
+    private static double HandbookValue(Item root, IEnumerable<Item> parts)
+    {
+        return _handbookPrices.GetValueOrDefault(root.Template)
+            + parts.Sum(item => _handbookPrices.GetValueOrDefault(item.Template) * (item.Upd?.StackObjectsCount ?? 1));
     }
 
     private static void Remove(TraderAssort assort, MongoId rootId)
@@ -477,5 +550,14 @@ public static class Program
         }
 
         throw new Exception($"Could not find the server database above {AppContext.BaseDirectory}");
+    }
+
+    private sealed class OfferHistory
+    {
+        // Capture time of the oldest dump holding each offer key
+        public Dictionary<string, long> FirstSeen { get; } = [];
+
+        // Offer keys that live kept back from a profile that had the loyalty level
+        public HashSet<string> Locked { get; } = [];
     }
 }
