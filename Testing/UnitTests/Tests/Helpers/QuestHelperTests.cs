@@ -28,6 +28,10 @@ public class QuestHelperTests
     private static readonly MongoId SupplyPlansCase = new("5938878586f7741b797c562f");
     private static readonly MongoId FogOfWar = new("6a7637fed31fb1191903fc07");
     private static readonly MongoId BlueFireKeep = new("67b892ba0e9aad30720bfc56");
+    private static readonly MongoId EvidenceHandOver = new("67bdeeee884b40ea9d08b5c4");
+    private static readonly MongoId EvidenceContainer = new("67c033719dacd7c19f0f9f46");
+    private static readonly MongoId EvidenceContainerTask = new("692d64d15848ea322008ffd1");
+    private static readonly MongoId EvidenceContainerRequested = new("692d6e97fd26fb2545858071");
 
     private QuestHelper _questHelper = default!;
     private SaveServer _saveServer = default!;
@@ -199,6 +203,31 @@ public class QuestHelperTests
         );
 
         Assert.That(pmc.Inventory!.Items!.Any(item => item.Template == SupplyPlansCase), Is.True);
+    }
+
+    [Test]
+    public void FailQuest_EvidenceContainerAskedForAgain_MailsOneAndRestartsTheTask()
+    {
+        var pmc = AddProfileWithQuestItem(EvidenceContainer, EvidenceContainerTask, EvidenceHandOver);
+        var sessionId = pmc.SessionId!.Value;
+        pmc.Quests!.Single(quest => quest.QId == EvidenceHandOver).Status = QuestStatusEnum.Success;
+        pmc.Variables = new Dictionary<MongoId, int> { { EvidenceContainerRequested, 1 } };
+
+        _questHelper.FailQuest(
+            pmc,
+            new FailQuestRequestData { QuestId = EvidenceContainerTask },
+            sessionId,
+            DI.GetInstance().GetService<EventOutputHolder>().GetOutput(sessionId)
+        );
+        _questHelper.GetClientQuests(sessionId);
+
+        var mailed = _saveServer
+            .GetProfile(sessionId)
+            .DialogueRecords!.Values.SelectMany(dialogue => dialogue.Messages!)
+            .SelectMany(message => message.Items?.Data ?? []);
+        Assert.That(mailed.Count(item => item.Template == EvidenceContainer), Is.EqualTo(1), "mailed");
+        Assert.That(pmc.Inventory!.Items!.Any(item => item.Template == EvidenceContainer), Is.False, "old one");
+        Assert.That(pmc.Quests!.Single(quest => quest.QId == EvidenceContainerTask).Status, Is.EqualTo(QuestStatusEnum.Started));
     }
 
     [TestCase(QuestStatusEnum.Started, QuestStatusEnum.Fail)]

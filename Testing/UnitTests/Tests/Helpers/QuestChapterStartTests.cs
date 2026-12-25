@@ -34,7 +34,7 @@ public class QuestChapterStartTests
     private static readonly MongoId Doxed = new("6ac4c726a3ea5ab42a074d3a");
     private static readonly MongoId UnheardDocumentsTask = new("67ced01df816f16d9a00d586");
     private static readonly MongoId UnheardDocumentsGate = new("694a6c7b2ff4f21af6040103");
-    private static readonly MongoId SaviorLastMission = new("67bdf8c066ca1d79a202463a");
+    private static readonly MongoId EvidenceHandOver = new("67bdeeee884b40ea9d08b5c4");
     private static readonly MongoId EvidenceContainerTask = new("692d64d15848ea322008ffd1");
     private static readonly MongoId EvidenceContainerRequested = new("692d6e97fd26fb2545858071");
 
@@ -536,18 +536,18 @@ public class QuestChapterStartTests
         Assert.That(_saveServer.GetProfile(sessionId).CharacterData!.PmcData!.Quests!.Any(q => q.QId == dialogueTask), Is.False);
     }
 
-    [TestCase(QuestStatusEnum.Started, 0, QuestStatusEnum.Started)]
-    [TestCase(QuestStatusEnum.Started, 1, QuestStatusEnum.Fail)]
-    [TestCase(QuestStatusEnum.FailRestartable, 0, QuestStatusEnum.Fail)]
-    [TestCase(QuestStatusEnum.Success, 0, QuestStatusEnum.Fail)]
-    public void GetClientQuests_EvidenceContainerTaskFailed_RestartsWhileTheLastMissionRuns(
-        QuestStatusEnum lastMission,
+    [TestCase(QuestStatusEnum.Success, 0, QuestStatusEnum.Started)]
+    [TestCase(QuestStatusEnum.Success, 1, QuestStatusEnum.Fail)]
+    [TestCase(QuestStatusEnum.Started, 0, QuestStatusEnum.Fail)]
+    [TestCase(QuestStatusEnum.Fail, 0, QuestStatusEnum.Fail)]
+    public void GetClientQuests_EvidenceContainerTaskFailed_RestartsOnceTheEvidenceIsHandedOver(
+        QuestStatusEnum handOver,
         int containerRequested,
         QuestStatusEnum expected
     )
     {
         var sessionId = AddProfile();
-        AddQuest(sessionId, SaviorLastMission, lastMission);
+        AddQuest(sessionId, EvidenceHandOver, handOver);
         AddQuest(sessionId, EvidenceContainerTask, QuestStatusEnum.Fail);
         var pmc = _saveServer.GetProfile(sessionId).CharacterData!.PmcData!;
         pmc.Variables![EvidenceContainerRequested] = containerRequested;
@@ -1070,9 +1070,10 @@ public class QuestChapterStartTests
         Assert.That(_questHelper.GetClientQuests(sessionId).Single(q => q.Id == new MongoId(quest)).SptStatus, Is.EqualTo(expected));
     }
 
-    // Breathing Room and Security ship without start conditions, live still asks for these quests
+    // Breathing Room, Security and the evidence container task ship without start conditions, live still asks for these quests
     [TestCase("6864fcef9809a149400dd2ee", "686404d348e7bb4146002cac")]
     [TestCase("626148334149f1149b5b12ca", "68f4d992fa1bcd70ee0f4ecb")]
+    [TestCase("692d64d15848ea322008ffd1", "67bdeeee884b40ea9d08b5c4")]
     public void GetClientQuests_HiddenGate_OpensAfterThePrerequisiteQuest(string questId, string prerequisiteId)
     {
         var quest = new MongoId(questId);

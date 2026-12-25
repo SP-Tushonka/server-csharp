@@ -335,7 +335,7 @@ public class MainStoryChapterHelper(TemplateTable templateTable, TimeUtil timeUt
 
     /// <summary>
     ///     Check whether a hidden task that can start again has to be running, such as the one that replaces a lost
-    ///     evidence container during the last mission
+    ///     evidence container
     /// </summary>
     /// <param name="profile">Player profile</param>
     /// <param name="taskId">Task to check</param>

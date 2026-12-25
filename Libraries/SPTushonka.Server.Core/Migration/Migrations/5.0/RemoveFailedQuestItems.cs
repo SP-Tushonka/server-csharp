@@ -15,7 +15,11 @@ namespace SPTarkov.Server.Core.Migration.Migrations._5._0;
 ///     Failing a quest on earlier 5.0 builds left the quest items only it asked for in the quest stash. Remove them.
 /// </summary>
 [Injectable]
-public sealed class RemoveFailedQuestItems(IServiceProvider serviceProvider, JsonUtil jsonUtil) : AbstractProfileMigration
+public sealed class RemoveFailedQuestItems(
+    IServiceProvider serviceProvider,
+    MainStoryChapterHelper mainStoryChapterHelper,
+    JsonUtil jsonUtil
+) : AbstractProfileMigration
 {
     public override string MigrationName
     {
@@ -82,8 +86,10 @@ public sealed class RemoveFailedQuestItems(IServiceProvider serviceProvider, Jso
 
         // QuestHelper is resolved here because profile loading sits below it
         var questHelper = (serviceProvider.GetService(typeof(QuestHelper)) as QuestHelper)!;
+
+        // Mr. Kerman's evidence container task hands the container out by failing and then starts again
         var failedQuests = profile
-            .Quests.Where(quest => quest.Status == QuestStatusEnum.Fail)
+            .Quests.Where(quest => quest.Status == QuestStatusEnum.Fail && !mainStoryChapterHelper.HiddenTaskShouldRun(profile, quest.QId))
             .Select(quest => questHelper.GetQuestFromDb(quest.QId, profile))
             .OfType<Quest>()
             .ToList();

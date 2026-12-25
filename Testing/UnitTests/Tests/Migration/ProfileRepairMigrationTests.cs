@@ -30,6 +30,7 @@ public class ProfileRepairMigrationTests
     private const string EvidenceContainer = "67c033719dacd7c19f0f9f46";
     private const string EvidenceContainerTask = "692d64d15848ea322008ffd1";
     private const string SaviorLastMission = "67bdf8c066ca1d79a202463a";
+    private const string EvidenceHandOver = "67bdeeee884b40ea9d08b5c4";
     private const string LastMissionFinishedStep = "692d6e251f203308915f0d97";
     private const string QuestStash = "5fe4977574f15b4ad31b66b8";
     private const string AShooterBornInHeaven = "5c0bde0986f77479cf22c2f8";
@@ -129,7 +130,7 @@ public class ProfileRepairMigrationTests
         var migration = DI.GetInstance().GetService<RepairStoryChapters>();
         var containerTask = Quest(EvidenceContainerTask, 4);
         containerTask["completedConditions"] = lastMissionCounted ? new JsonArray(LastMissionFinishedStep) : [];
-        var profile = Profile(containerTask, Quest(SaviorLastMission, lastMissionStatus));
+        var profile = Profile(Quest(EvidenceHandOver, 4), containerTask, Quest(SaviorLastMission, lastMissionStatus));
 
         Assert.That(CanMigrate(migration, profile), Is.EqualTo(expectedStatus == 2));
 
@@ -252,11 +253,13 @@ public class ProfileRepairMigrationTests
         Assert.That(pmc.Inventory!.Items, Is.Empty);
     }
 
-    [Test]
-    public void RemoveFailedQuestItems_EvidenceContainerDuringTheLastMission_IsKept()
+    [TestCase(EvidenceHandOver, 4, false)]
+    [TestCase(EvidenceHandOver, 5, true)]
+    [TestCase(SaviorLastMission, 2, false)]
+    public void RemoveFailedQuestItems_EvidenceContainer_IsKeptWhileThePlayerNeedsIt(string questId, int status, bool removed)
     {
         var migration = DI.GetInstance().GetService<RemoveFailedQuestItems>();
-        var profile = Profile(Quest(EvidenceContainerTask, 5), Quest(SaviorLastMission, 2));
+        var profile = Profile(Quest(EvidenceContainerTask, 5), Quest(questId, status));
         profile["characters"]!["pmc"]!["Inventory"] = new JsonObject
         {
             ["questStashItems"] = QuestStash,
@@ -271,7 +274,7 @@ public class ProfileRepairMigrationTests
             ),
         };
 
-        Assert.That(CanMigrate(migration, profile), Is.False);
+        Assert.That(CanMigrate(migration, profile), Is.EqualTo(removed));
     }
 
     [TestCase(true, null, true)]
