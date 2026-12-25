@@ -1495,6 +1495,31 @@ public class QuestChapterStartTests
         Assert.That(shown?.SptStatus, Is.EqualTo(expected));
     }
 
+    [TestCase(QuestStatusEnum.Locked, false)]
+    [TestCase(QuestStatusEnum.Started, true)]
+    [TestCase(QuestStatusEnum.Success, false)]
+    public void GetClientQuests_LightkeepersDocument_OffersMechanicsMessageWhileThePlayerLooksForIt(QuestStatusEnum search, bool offered)
+    {
+        var batya = new MongoId("68da36cf7cff54fc6109874a");
+        var message = new MongoId("69125a515cc634a9240dbf98");
+        var sessionId = AddProfile();
+        AddQuest(sessionId, batya, QuestStatusEnum.Started);
+        AddQuest(sessionId, new MongoId("68caba4119f13a8d1b0ad3ac"), search);
+        var pmc = _saveServer.GetProfile(sessionId).CharacterData!.PmcData!;
+        pmc.TradersInfo![Traders.MECHANIC] = new TraderInfo
+        {
+            LoyaltyLevel = 1,
+            Standing = 0,
+            Unlocked = true,
+        };
+
+        var shown = _questHelper.GetClientQuests(sessionId).SingleOrDefault(q => q.Id == message);
+
+        Assert.That(shown?.SptStatus, Is.EqualTo(offered ? QuestStatusEnum.AvailableForStart : (QuestStatusEnum?)null));
+        Assert.That(pmc.Quests!.Any(quest => quest.QId == message), Is.False);
+        Assert.That(pmc.GetQuestStatus(batya) == QuestStatusEnum.Success, Is.EqualTo(search == QuestStatusEnum.Success));
+    }
+
     [TestCase("5ae448a386f7744d3730fff0", false)]
     [TestCase("596a204686f774576d4c95de", false)]
     [TestCase("67a09761e720611a6a01f288", true)]

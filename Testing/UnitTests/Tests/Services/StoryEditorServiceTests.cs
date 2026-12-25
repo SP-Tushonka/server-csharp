@@ -39,6 +39,7 @@ public class StoryEditorServiceTests
     private static readonly MongoId _caseKept = new("68d82af444abe9f4e6f8fbaf");
     private static readonly MongoId _batya = new("68da36cf7cff54fc6109874a");
     private static readonly MongoId _killWithoutDying = new("68d9b97c42007d9a0a0f901c");
+    private static readonly MongoId _lightkeepersDocument = new("68caba4119f13a8d1b0ad3ac");
     private static readonly MongoId _boreas = new("69d38381cea4b428690ea1d9");
     private static readonly MongoId _smugglerCamps = new("69b2c6beb8ae58006c084f73");
 
@@ -289,6 +290,19 @@ public class StoryEditorServiceTests
         Assert.That(chapters, Has.Count.EqualTo(10));
         Assert.That(chapters.Select(chapter => chapter.Name), Has.None.Empty);
         Assert.That(Story(), Is.EqualTo(before));
+    }
+
+    [Test]
+    public void GetChapters_TaskThatOnlyShowsAMessage_IsLeftOut()
+    {
+        AddQuest(_batya, QuestStatusEnum.Started);
+        AddQuest(_lightkeepersDocument, QuestStatusEnum.Started);
+
+        var tasks = Chapter(_batya).Tasks.Select(task => task.Id).ToList();
+
+        Assert.That(tasks, Does.Contain(_lightkeepersDocument.ToString()));
+        Assert.That(tasks, Does.Not.Contain("69125a515cc634a9240dbf98"));
+        Assert.That(NextTask(_batya)!.Id, Is.EqualTo(_lightkeepersDocument.ToString()));
     }
 
     private StoryChapterInfo Chapter(MongoId chapterId)
