@@ -1,6 +1,7 @@
 {
   "assort-missing_loyalty_level_object": "stripQuestAssort(): Assort for Trader {{traderId}} doesn't contain loyal_level_items data, skipping removal of quest assorts",
   "assort-missing_quest_assort_unlock": "Unable to find corresponding {{traderName}} quest assort unlock for quest: {{questName}}. Completing this quest will not reward a trader item for purchase",
+  "assort-oversized_barter_count": "Trader {{traderName}} ({{traderId}}) has an oversized barter count for assort {{assortKey}}. Reducing the count from {{originalCount}} to {{maxClientCount}}.",
   "assort-missing_questassort": "stripQuestAssort(): Assort for Trader: %s doesn't contain a questassort json, skipping removal of quest assorts",
   "baseclass-item_not_found": "Item %s not found in item base cache, regenerating cache",
   "baseclass-item_not_found_failed": "Item %s still not found in base cache after regeneration",

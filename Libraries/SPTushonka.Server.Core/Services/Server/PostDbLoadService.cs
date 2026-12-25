@@ -114,6 +114,7 @@ public class PostDbLoadService(
 
         KeepGarbageCollectorOnInRaid();
 
+        ValidateTraderBarterCounts();
         ValidateQuestAssortUnlocksExist();
 
         if (seasonalEventService.IsAutomaticEventDetectionEnabled())
@@ -762,6 +763,47 @@ public class PostDbLoadService(
         foreach (var craftId in craftIdsToUnlock)
         {
             hideoutTable.Production.Recipes.FirstOrDefault(craft => craft.Id == craftId)?.Locked = false;
+        }
+    }
+
+    /// <summary>
+    ///     Prevent oversized barter counts from overflowing the client's signed integer fields.
+    /// </summary>
+    protected void ValidateTraderBarterCounts()
+    {
+        // int.MaxValue can't be used because it rounds as a float over max int
+        const int maxClientCount = 2147483520;
+
+        foreach (var (traderId, traderData) in traderTable)
+        {
+            var traderAssorts = traderData?.Assort;
+            if (traderAssorts?.BarterScheme is null)
+            {
+                continue;
+            }
+
+            foreach (var (assortKey, barterSchemes) in traderAssorts.BarterScheme)
+            {
+                foreach (var requirement in barterSchemes.SelectMany(scheme => scheme))
+                {
+                    if (requirement.Count is null || requirement.Count <= int.MaxValue)
+                    {
+                        continue;
+                    }
+
+                    var messageValues = new
+                    {
+                        traderName = traderData?.Base?.Nickname,
+                        traderId,
+                        assortKey,
+                        originalCount = requirement.Count,
+                        maxClientCount,
+                    };
+
+                    logger.Warning(serverLocalisationService.GetText("assort-oversized_barter_count", messageValues));
+                    requirement.Count = maxClientCount;
+                }
+            }
         }
     }
 
