@@ -44,7 +44,8 @@ public class BattlePassDocumentLimitService(SaveServer saveServer, SeasonTable s
         foreach (var (battlePassId, limit) in pmcData.BattlePassDocumentLimitData)
         {
             var totalLimit = GetTotalLimit(battlePassId) ?? limit.TotalLimit;
-            if (limit.NextResetTime is null || limit.NextResetTime <= now)
+            // The client spawns no documents at all when more are left than the total allows
+            if (limit.NextResetTime is null || limit.NextResetTime <= now || limit.RemainingLimit > totalLimit)
             {
                 limit.RemainingLimit = totalLimit;
             }
