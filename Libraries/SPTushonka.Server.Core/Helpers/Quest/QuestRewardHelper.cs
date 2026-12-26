@@ -218,8 +218,7 @@ public class QuestRewardHelper(
 
         foreach (var moneyReward in moneyRewards)
         {
-            // Add % bonus to existing StackObjectsCount
-            var rewardItem = moneyReward.Items?.FirstOrDefault();
+            var rewardItem = moneyReward.Items?.FirstOrDefault(item => item.Id == moneyReward.Target!);
             if (rewardItem is null)
             {
                 logger.Error($"Unable to apply money reward bonus to quest: {quest.Name} as no money item found");
@@ -227,8 +226,14 @@ public class QuestRewardHelper(
                 continue;
             }
 
-            var newCurrencyAmount = Math.Floor((rewardItem.Upd.StackObjectsCount ?? 0) * (1 + (bonusPercent / 100)));
-            rewardItem.Upd.StackObjectsCount = newCurrencyAmount;
+            var total = moneyReward
+                .Items!.Where(item => item.Template == rewardItem.Template)
+                .Sum(item => item.Upd?.StackObjectsCount ?? 0);
+            var newCurrencyAmount = Math.Floor(total * (1 + (bonusPercent / 100)));
+
+            // Only the target item gets split into full stacks, so it has to hold the whole amount
+            moneyReward.Items!.RemoveAll(item => item.Template == rewardItem.Template && item.Id != rewardItem.Id);
+            rewardItem.Upd!.StackObjectsCount = newCurrencyAmount;
             moneyReward.Value = newCurrencyAmount;
         }
 
