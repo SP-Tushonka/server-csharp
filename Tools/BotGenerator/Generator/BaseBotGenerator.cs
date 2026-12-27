@@ -149,7 +149,7 @@ namespace Generator
 
         private static void AddName(GeneratedBot botToUpdate, Datum rawBot)
         {
-            var name = rawBot.Info.Nickname.Split();
+            var name = rawBot.Info.Nickname.Split(' ', 2);
             botToUpdate.Data.FirstNames.AddUnique(name[0]);
             if (name.Length > 1)
             {
