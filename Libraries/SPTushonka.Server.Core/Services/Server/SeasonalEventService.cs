@@ -48,6 +48,7 @@ public class SeasonalEventService(
         ItemTpl.BARTER_CHRISTMAS_TREE_ORNAMENT_SILVER,
         ItemTpl.BARTER_CHRISTMAS_TREE_ORNAMENT_VIOLET,
         ItemTpl.BARTER_JAR_OF_PICKLES,
+        ItemTpl.BARTER_TANGERINE,
         ItemTpl.FOOD_OLIVIER_SALAD_BOX,
         ItemTpl.BARTER_SPECIAL_40DEGREE_FUEL,
         ItemTpl.HAT_DED_MOROZ,
