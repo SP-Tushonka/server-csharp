@@ -37,6 +37,13 @@ public class QuestChapterStartTests
     private static readonly MongoId EvidenceHandOver = new("67bdeeee884b40ea9d08b5c4");
     private static readonly MongoId EvidenceContainerTask = new("692d64d15848ea322008ffd1");
     private static readonly MongoId EvidenceContainerRequested = new("692d6e97fd26fb2545858071");
+    private static readonly MongoId CultistChapter = new("6903d779fdfc4078740a4bd0");
+    private static readonly MongoId CultistSymbolsTask = new("68e79a92aded99fd1a06023c");
+    private static readonly MongoId CultistKillTask = new("68e79a966656898e78015019");
+    private static readonly MongoId CultistLead = new("69152d020a086d181f00a0e9");
+    private static readonly MongoId CultistLeadTask = new("69152d0baf875c1a1b0840bf");
+    private static readonly MongoId CultistNextTask = new("68588ec88b0cb7b6f80f9339");
+    private static readonly MongoId CultistNote = new("689b52ff147eeab4410ecd16");
 
     private QuestHelper _questHelper = default!;
     private RepairStoryChapters _repairStoryChapters = default!;
@@ -126,6 +133,39 @@ public class QuestChapterStartTests
 
         shown = _questHelper.GetClientQuests(AddProfile(fallingSkiesStarter, firstTask));
         Assert.That(shown.Single(q => q.Id == praporTask).SptStatus, Is.EqualTo(QuestStatusEnum.Started), "first task done");
+    }
+
+    [Test]
+    public void GetClientQuests_KermanGaveTheCultistLead_StartsTheChapterWithTheTaskOfTheLead()
+    {
+        var sessionId = AddProfile(TourQuest, CultistLead);
+
+        _questHelper.GetClientQuests(sessionId);
+
+        var pmc = _saveServer.GetProfile(sessionId).CharacterData!.PmcData!;
+        Assert.That(pmc.GetQuestStatus(CultistChapter), Is.EqualTo(QuestStatusEnum.Started), "chapter");
+        Assert.That(pmc.GetQuestStatus(CultistLeadTask), Is.EqualTo(QuestStatusEnum.Started), "task of the lead");
+        Assert.That(pmc.Quests!.Any(q => q.QId == CultistSymbolsTask || q.QId == CultistKillTask), Is.False, "other starts");
+        Assert.That(pmc.Quests!.Any(q => q.QId == CultistNextTask), Is.False, "next task");
+    }
+
+    [TestCase("68e79a92aded99fd1a06023c")]
+    [TestCase("68e79a966656898e78015019")]
+    [TestCase("69152d0baf875c1a1b0840bf")]
+    public void GetClientQuests_OneOfTheCultistStartsDone_StartsTheNextTaskOnly(string start)
+    {
+        var sessionId = AddProfile(TourQuest, new MongoId(start));
+        AddQuest(sessionId, CultistChapter, QuestStatusEnum.Started);
+        var pmc = _saveServer.GetProfile(sessionId).CharacterData!.PmcData!;
+        pmc.CompletableItems = new Dictionary<MongoId, bool> { { CultistNote, true } };
+
+        _questHelper.GetClientQuests(sessionId);
+
+        Assert.That(pmc.GetQuestStatus(CultistNextTask), Is.EqualTo(QuestStatusEnum.Started), "next task");
+        foreach (var other in new[] { CultistSymbolsTask, CultistKillTask, CultistLeadTask })
+        {
+            Assert.That(pmc.Quests!.Any(q => q.QId == other), Is.EqualTo(other == new MongoId(start)), other.ToString());
+        }
     }
 
     [TestCase(2, "67b892b6b4c09aae5309c275", "6a04fa8fdbe08101c1015160")]
