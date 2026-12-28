@@ -186,7 +186,7 @@ public class LootGenerator(
     }
 
     /// <summary>
-    ///     Create one crate item. Weapons come as their default preset, ammo boxes full
+    ///     Create one crate item. Weapons and armor come as their default preset, ammo boxes full
     /// </summary>
     /// <param name="tpl">Template of the item</param>
     /// <returns>Item with its children, null when a weapon has no default preset</returns>
@@ -194,17 +194,16 @@ public class LootGenerator(
     {
         var template = templateTable.Items[tpl];
         List<Item> item;
-        if (itemHelper.IsOfBaseclass(tpl, BaseClasses.WEAPON))
+        var preset = presetHelper.GetDefaultPreset(tpl);
+        if (preset is not null)
         {
-            var preset = presetHelper.GetDefaultPreset(tpl);
-            if (preset is null)
-            {
-                return null;
-            }
-
             item = cloner.Clone(preset.Items)!.ReplaceIDs().ToList();
             item.RemapRootItemId();
             LoadWeaponMagazine(item, template);
+        }
+        else if (itemHelper.IsOfBaseclass(tpl, BaseClasses.WEAPON))
+        {
+            return null;
         }
         else
         {
