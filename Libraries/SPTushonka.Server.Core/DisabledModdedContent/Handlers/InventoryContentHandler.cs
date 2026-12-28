@@ -115,9 +115,9 @@ public sealed class InventoryContentHandler(
             });
         } while (placedCount > 0);
 
-        // Held items only go back into their own cells, or into free stash space once purged
-        var held = pending.Where(assembly => assembly.WaitsForStash).ToList();
-        pending.RemoveAll(assembly => assembly.WaitsForStash);
+        // Items outside the stash only go back into their own cells, or into free stash space once purged
+        var held = pending.Where(assembly => assembly.WaitsForStash && !FitsStash(pmcData, assembly)).ToList();
+        pending.RemoveAll(held.Contains);
 
         var stashId = pmcData.Inventory!.Stash!.Value;
         foreach (var assembly in held.Where(assembly => context.Purged && TryMoveTo(pmcData, assembly, stashId, inventoryHelper.GetStashSlotMap(pmcData))))
@@ -459,6 +459,13 @@ public sealed class InventoryContentHandler(
         var footprintHeight = location.IsVertical() ? itemSize.Width : itemSize.Height;
 
         return gridMap.CanItemBePlacedInContainerAtPosition(location.Y.Value, location.X.Value, footprintWidth, footprintHeight);
+    }
+
+    private bool FitsStash(PmcData pmcData, DisabledItemAssembly assembly)
+    {
+        var stash = pmcData.Inventory!.Items!.First(item => item.Id == pmcData.Inventory.Stash);
+
+        return FitsParent(assembly.Items[0], stash, assembly.Items.GetInventoryItemHash(), pmcData);
     }
 
     private int[,]? GetGridMap(PmcData pmcData, Item parent, string? gridName)
