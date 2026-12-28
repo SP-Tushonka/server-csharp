@@ -738,15 +738,15 @@ public class InventoryHelper(
                         var childCanBeFolded = template.Properties.Foldable.GetValueOrDefault(false);
                         var childIsFolded = childItem.Upd?.Foldable?.Folded.GetValueOrDefault(false) ?? false;
 
-                        if (rootCanBeFolded && foldedSlot == childItem.SlotId && (rootIsFolded || childIsFolded))
+                        if (rootCanBeFolded && foldedSlot == childItem.SlotId && (rootIsFolded || (childIsFolded && !childCanBeFolded)))
                         {
                             continue;
                         }
 
-                        // Child mod can and is folded, don't include it in size calc
-                        if (childCanBeFolded && rootIsFolded && childIsFolded)
+                        var childSizeRight = template.Properties.ExtraSizeRight.GetValueOrDefault(0);
+                        if (childCanBeFolded && childIsFolded)
                         {
-                            continue;
+                            childSizeRight -= template.Properties.SizeReduceRight.GetValueOrDefault(0);
                         }
 
                         // Calculating child ExtraSize
@@ -762,8 +762,7 @@ public class InventoryHelper(
                             sizeUp = sizeUp < template.Properties.ExtraSizeUp ? template.Properties.ExtraSizeUp.Value : sizeUp;
                             sizeDown = sizeDown < template.Properties.ExtraSizeDown ? template.Properties.ExtraSizeDown.Value : sizeDown;
                             sizeLeft = sizeLeft < template.Properties.ExtraSizeLeft ? template.Properties.ExtraSizeLeft.Value : sizeLeft;
-                            sizeRight =
-                                sizeRight < template.Properties.ExtraSizeRight ? template.Properties.ExtraSizeRight.Value : sizeRight;
+                            sizeRight = sizeRight < childSizeRight ? childSizeRight : sizeRight;
                         }
                     }
                 }
