@@ -176,14 +176,49 @@
     "639136d68ba6894d155e77cf": { "trader": "54cb50c76803fa8b248b4571", "loyalty": 2, "anyOf": [{ "target": "6a2688488bba18e0b0187a04", "value": 1 }, { "trader": "54cb50c76803fa8b248b4571", "standing": 1.05 }] },
     "68dbf539675bd8efd403ec10": { "started": ["67bc86024e7dbc3aa202431b"] },
     "69b052349776545e5a02076a": { "target": "69b297fd9fd8730942edc1f7", "value": 1, "exact": true },
-    "69b1ba3074141c146c03f9af": { "target": "69b297fd9fd8730942edc1f7", "value": 2, "exact": true },
-    "69b2b0cc0a7db6b331031267": { "target": "69b297fd9fd8730942edc1f7", "value": 3, "exact": true },
-    "69b41843dc22acbf90051e3f": { "quests": ["69b04c7ff4183ed66406e50c"], "failed": ["69fb04933bca906c71052ddc"] },
-    "69b2c6beb8ae58006c084f73": {
-      "quests": ["69b04c7ff4183ed66406e50c"],
-      "notFailed": ["69fb04933bca906c71052ddc", "69eb680847f27502e600de57"]
+    "69b1ba3074141c146c03f9af": {
+      "anyOf": [
+        { "target": "69b297fd9fd8730942edc1f7", "value": 2, "exact": true },
+        {
+          "quests": ["69ba7a57df4943bf320ec69d", "68cd7d6d9510d63fdb05a76a"],
+          "target": "69b297fd9fd8730942edc1f7",
+          "value": 0,
+          "exact": true
+        }
+      ]
     },
-    "69b3e0d4eeea23ab5601d62d": { "quests": ["69b04c7ff4183ed66406e50c"], "failed": ["69eb680847f27502e600de57"] },
+    "69b2b0cc0a7db6b331031267": {
+      "anyOf": [
+        { "target": "69b297fd9fd8730942edc1f7", "value": 3, "exact": true },
+        {
+          "quests": ["69ba7a57df4943bf320ec69d", "679cdee4ce3a208fee0ad657"],
+          "target": "69b297fd9fd8730942edc1f7",
+          "value": 0,
+          "exact": true
+        }
+      ]
+    },
+    "69b41843dc22acbf90051e3f": {
+      "failed": ["69fb04933bca906c71052ddc"],
+      "anyOf": [
+        { "quests": ["69b04c7ff4183ed66406e50c"] },
+        { "quests": ["69aafbfa47e01d12cc087d0f"], "target": "69ba66693bc50a7ca0fb1809", "value": 2, "exact": true }
+      ]
+    },
+    "69b2c6beb8ae58006c084f73": {
+      "notFailed": ["69fb04933bca906c71052ddc", "69eb680847f27502e600de57"],
+      "anyOf": [
+        { "quests": ["69b04c7ff4183ed66406e50c"] },
+        { "quests": ["69aafbfa47e01d12cc087d0f"], "target": "69ba66693bc50a7ca0fb1809", "value": 2, "exact": true }
+      ]
+    },
+    "69b3e0d4eeea23ab5601d62d": {
+      "failed": ["69eb680847f27502e600de57"],
+      "anyOf": [
+        { "quests": ["69b04c7ff4183ed66406e50c"] },
+        { "quests": ["69aafbfa47e01d12cc087d0f"], "target": "69ba66693bc50a7ca0fb1809", "value": 2, "exact": true }
+      ]
+    },
     "673f629c5b555b53460cf827": {
       "anyOf": [
         { "quests": ["6745fcded0fbbc74ca0f721d"], "delay": 15 },

@@ -324,6 +324,56 @@ public class QuestChapterStartTests
         Assert.That(pmc.Quests!.Single(q => q.QId == reserveTask).Status, Is.EqualTo(QuestStatusEnum.Started), "after the dialogue");
     }
 
+    [TestCase(1, QuestStatusEnum.Success, "69b04c7ff4183ed66406e50c", "69ba7a57df4943bf320ec69d", false)]
+    [TestCase(2, QuestStatusEnum.Fail, "69ba7a57df4943bf320ec69d", "69b04c7ff4183ed66406e50c", true)]
+    public void GetClientQuests_BoreasTransportAskedFor_SendsThePlayerToTheOtherTrader(
+        int firstAsked,
+        QuestStatusEnum praporAskedFirst,
+        string expected,
+        string other,
+        bool btrTaskStarted
+    )
+    {
+        var sessionId = AddProfile(new MongoId("69aafbfa47e01d12cc087d0f"));
+        AddQuest(sessionId, BoreasChapter, QuestStatusEnum.Started);
+        AddQuest(sessionId, new MongoId("69ba68f4a50582c0b80e7659"), praporAskedFirst);
+        var pmc = _saveServer.GetProfile(sessionId).CharacterData!.PmcData!;
+        pmc.TradersInfo![Traders.BTR] = new TraderInfo { LoyaltyLevel = 1, Unlocked = true };
+        pmc.Variables![new MongoId("69ba66693bc50a7ca0fb1809")] = firstAsked;
+
+        _questHelper.GetClientQuests(sessionId);
+
+        Assert.That(pmc.GetQuestStatus(new MongoId(expected)), Is.EqualTo(QuestStatusEnum.Started), "expected");
+        Assert.That(pmc.Quests!.Any(q => q.QId == new MongoId(other)), Is.False, "other");
+        Assert.That(pmc.Quests!.Any(q => q.QId == new MongoId("69b2c6beb8ae58006c084f73")), Is.EqualTo(btrTaskStarted), "BTR task");
+    }
+
+    [TestCase("68cd7d6d9510d63fdb05a76a", 0, "69b1ba3074141c146c03f9af")]
+    [TestCase("679cdee4ce3a208fee0ad657", 0, "69b2b0cc0a7db6b331031267")]
+    [TestCase("68cd7d6d9510d63fdb05a76a", 1, "69b052349776545e5a02076a")]
+    [TestCase("679cdee4ce3a208fee0ad657", 1, "69b052349776545e5a02076a")]
+    public void GetClientQuests_BoreasPraporAskedSecond_StartsOneTask(string caseQuest, int praporChoice, string expected)
+    {
+        // Prapor's second conversation only stores a choice while the armored case is undecided
+        string[] branches = ["69b052349776545e5a02076a", "69b1ba3074141c146c03f9af", "69b2b0cc0a7db6b331031267"];
+        var sessionId = AddProfile(
+            new MongoId("69aafbfa47e01d12cc087d0f"),
+            new MongoId("69ba7a57df4943bf320ec69d"),
+            new MongoId(caseQuest)
+        );
+        AddQuest(sessionId, BoreasChapter, QuestStatusEnum.Started);
+        var pmc = _saveServer.GetProfile(sessionId).CharacterData!.PmcData!;
+        pmc.Variables![new MongoId("69ba66693bc50a7ca0fb1809")] = 2;
+        pmc.Variables[new MongoId("69b297fd9fd8730942edc1f7")] = praporChoice;
+
+        _questHelper.GetClientQuests(sessionId);
+
+        foreach (var task in branches)
+        {
+            Assert.That(pmc.Quests!.Any(q => q.QId == new MongoId(task)), Is.EqualTo(task == expected), task);
+        }
+    }
+
     [TestCase(1, "69b052349776545e5a02076a")]
     [TestCase(2, "69b1ba3074141c146c03f9af")]
     [TestCase(3, "69b2b0cc0a7db6b331031267")]
@@ -389,13 +439,10 @@ public class QuestChapterStartTests
         Assert.That(pmc.Quests!.Single(q => q.QId == new MongoId(task)).Status, Is.EqualTo(QuestStatusEnum.Started));
     }
 
-    [TestCase(QuestStatusEnum.Started, QuestStatusEnum.Started, "69b2c6beb8ae58006c084f73")]
-    [TestCase(QuestStatusEnum.Fail, QuestStatusEnum.Started, "69b41843dc22acbf90051e3f")]
-    [TestCase(QuestStatusEnum.Started, QuestStatusEnum.Fail, "69b3e0d4eeea23ab5601d62d")]
-    public void GetClientQuests_BoreasAlternativeTransportDone_StartsTheBranchOfTheSideTaken(
-        QuestStatusEnum btrHelper,
-        QuestStatusEnum skierHelper,
-        string started
+    [Test]
+    public void GetClientQuests_BoreasBtrDriverHelps_StartsTheBranchOfTheSideTaken(
+        [Values] bool btrDriverAskedFirst,
+        [Values("69b2c6beb8ae58006c084f73", "69b41843dc22acbf90051e3f", "69b3e0d4eeea23ab5601d62d")] string started
     )
     {
         // Each hidden helper fails once its side's quest is done, The Price of Independence or Choose Your Friends Wisely
@@ -521,11 +568,25 @@ public class QuestChapterStartTests
         Assert.That(coming, Is.EqualTo(expected));
     }
 
+    [Test]
+    public void GetClientQuests_KermanAskedAboutContractors_StartsBoreasWithTheMechanicTask()
+    {
+        var sessionId = AddProfile(TourQuest, new MongoId("69fbd2a6abee5a6fcb03fac2"));
+
+        _questHelper.GetClientQuests(sessionId);
+
+        var pmc = _saveServer.GetProfile(sessionId).CharacterData!.PmcData!;
+        Assert.That(pmc.GetQuestStatus(new MongoId("69fbd3a50c305ca9a20553a6")), Is.EqualTo(QuestStatusEnum.Started), "task");
+        Assert.That(pmc.GetQuestStatus(BoreasChapter), Is.EqualTo(QuestStatusEnum.Started), "chapter");
+        Assert.That(pmc.Quests!.Any(q => q.QId == new MongoId("69a9bc08babf5c053607fef7")), Is.False, "cell tower");
+    }
+
     [TestCase("69a05d3ae6778aebac085ca5")]
     [TestCase("69aae3aa97c076d9b503bceb")]
-    public void GetClientQuests_EitherBoreasEntryDone_StartsTheCellTowerTask(string entryTask)
+    [TestCase("69fbd3a50c305ca9a20553a6")]
+    public void GetClientQuests_AnyBoreasEntryDone_StartsTheCellTowerTask(string entryTask)
     {
-        // Boreas opens through one of two tasks other quests start, then the cell tower once the missing task between is skipped
+        // Boreas opens through one of three tasks that other quests start
         var boreasChapter = new MongoId("69d38381cea4b428690ea1d9");
         var cellTower = new MongoId("69a9bc08babf5c053607fef7");
         var sessionId = AddProfile(new MongoId(entryTask));
