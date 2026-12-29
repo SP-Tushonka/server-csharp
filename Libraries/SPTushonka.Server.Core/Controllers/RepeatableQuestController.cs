@@ -587,6 +587,7 @@ public class RepeatableQuestController(
             // after a raid (the client seems to keep quests internally and we want to get rid of old repeatable quests)
             // and remove them from the PMC's Quests and RepeatableQuests[i].activeQuests
             ProcessExpiredQuests(generatedRepeatables, pmcData);
+            RemoveOldQuestsFromScav(fullProfile);
 
             // Create dynamic quest pool to avoid generating duplicates
             var questTypePool = GenerateQuestPool(repeatableConfig, pmcData.Info.Level.GetValueOrDefault(1));
@@ -934,6 +935,16 @@ public class RepeatableQuestController(
         }
 
         generatedRepeatables.ActiveQuests = questsToKeep;
+    }
+
+    /// <summary>
+    ///     Remove quests from the scav that the PMC no longer has
+    /// </summary>
+    /// <param name="fullProfile">Profile to clean up</param>
+    protected static void RemoveOldQuestsFromScav(SptProfile fullProfile)
+    {
+        var pmcQuests = fullProfile.CharacterData.PmcData.Quests;
+        fullProfile.CharacterData.ScavData?.Quests?.RemoveAll(scavQuest => !pmcQuests.Exists(quest => quest.QId == scavQuest.QId));
     }
 
     /// <summary>
