@@ -239,7 +239,15 @@ public class BotLootCacheService(
             if (itemPool.Count > 0 && !containerType.Equals("securedcontainer", StringComparison.OrdinalIgnoreCase))
             {
                 // fill up 'combined' pool of all loot
-                AddItemsToPool(combinedLootPool, itemPool);
+                if (isPmc)
+                {
+                    // Every PMC pool is weighted by price on its own scale, so their weights can't be added up
+                    AddItemsToPool(combinedLootPool, itemPool);
+                }
+                else
+                {
+                    AddWeightsToPool(combinedLootPool, itemPool);
+                }
             }
         }
 
@@ -491,6 +499,19 @@ public class BotLootCacheService(
         {
             // Skip adding items that already exist
             poolToAddTo.TryAdd(tpl, weight);
+        }
+    }
+
+    /// <summary>
+    ///     Merge items into a pool, adding up the weights of items that are in both
+    /// </summary>
+    /// <param name="poolToAddTo">Pool to add the items to</param>
+    /// <param name="poolOfItemsToAdd">Items to add with their weights</param>
+    protected void AddWeightsToPool(Dictionary<MongoId, double> poolToAddTo, Dictionary<MongoId, double> poolOfItemsToAdd)
+    {
+        foreach (var (tpl, weight) in poolOfItemsToAdd)
+        {
+            poolToAddTo[tpl] = poolToAddTo.GetValueOrDefault(tpl) + weight;
         }
     }
 
