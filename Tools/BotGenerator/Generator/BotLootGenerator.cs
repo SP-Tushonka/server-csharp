@@ -64,12 +64,6 @@ namespace Generator
             }
 
             AddSpecialLoot(botToUpdate);
-
-            // Cleanup of weights
-            GearHelpers.ReduceWeightValues(botToUpdate.Data.BotInventory.Items.Backpack);
-            GearHelpers.ReduceWeightValues(botToUpdate.Data.BotInventory.Items.Pockets);
-            GearHelpers.ReduceWeightValues(botToUpdate.Data.BotInventory.Items.TacticalVest);
-            GearHelpers.ReduceWeightValues(botToUpdate.Data.BotInventory.Items.SecuredContainer);
         }
 
         /// <summary>
