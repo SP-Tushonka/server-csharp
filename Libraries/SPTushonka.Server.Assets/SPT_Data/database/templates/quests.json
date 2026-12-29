@@ -420665,6 +420665,389 @@
     "rewardsInfo": [],
     "tierAccessory": 0
   },
+  "6909376bc319f8808c038095": {
+    "_id": "6909376bc319f8808c038095",
+    "canShowNotificationsInGame": false,
+    "conditions": {
+      "AvailableForFinish": [
+        {
+          "id": "690943f04410ae627a5082a6",
+          "index": 0,
+          "compareMethod": ">=",
+          "dynamicLocale": false,
+          "globalQuestCounterId": "",
+          "visibilityConditions": [],
+          "parentId": "",
+          "target": "69092a11a40583571809b59c",
+          "value": 2,
+          "conditionType": "GlobalVariableValue",
+          "props": {
+            "index": 0,
+            "dynamicLocale": false,
+            "visibilityConditions": [],
+            "globalQuestCounterId": "",
+            "parentId": ""
+          },
+          "showCounter": false
+        }
+      ],
+      "AvailableForStart": [
+        {
+          "id": "67bc79b7227c2a9f5cdfcf32",
+          "index": 0,
+          "dynamicLocale": false,
+          "globalQuestCounterId": "",
+          "visibilityConditions": [],
+          "parentId": "",
+          "target": "690936935d66e27c220e8feb",
+          "status": [
+            4
+          ],
+          "availableAfter": 172800,
+          "dispersion": 21600,
+          "conditionType": "Quest",
+          "props": {
+            "index": 0,
+            "dynamicLocale": false,
+            "visibilityConditions": [],
+            "globalQuestCounterId": "",
+            "parentId": ""
+          },
+          "isFinisher": false
+        }
+      ],
+      "Fail": [
+        {
+          "id": "6909376bc319f8808c038098",
+          "index": 0,
+          "dynamicLocale": false,
+          "globalQuestCounterId": "",
+          "visibilityConditions": [],
+          "parentId": "",
+          "target": "67bdeeee884b40ea9d08b5c4",
+          "status": [
+            4
+          ],
+          "availableAfter": 0,
+          "dispersion": 0,
+          "conditionType": "Quest",
+          "props": {
+            "index": 0,
+            "dynamicLocale": false,
+            "visibilityConditions": [],
+            "globalQuestCounterId": "",
+            "parentId": ""
+          },
+          "isFinisher": false
+        },
+        {
+          "id": "692874a27d65ba0902c4ee4c",
+          "index": 3,
+          "compareMethod": ">=",
+          "dynamicLocale": false,
+          "globalQuestCounterId": "",
+          "visibilityConditions": [],
+          "parentId": "",
+          "target": "68e7e8eb34adb6ab4b111312",
+          "value": 3,
+          "conditionType": "GlobalVariableValue",
+          "props": {
+            "index": 3,
+            "dynamicLocale": false,
+            "visibilityConditions": [],
+            "globalQuestCounterId": "",
+            "parentId": ""
+          },
+          "showCounter": false
+        },
+        {
+          "id": "69fdc6a27abada05f6c6f6e6",
+          "index": 4,
+          "compareMethod": ">=",
+          "dynamicLocale": false,
+          "globalQuestCounterId": "",
+          "visibilityConditions": [],
+          "parentId": "",
+          "target": "69fbfeef839997964f47fde8",
+          "value": 2,
+          "conditionType": "GlobalVariableValue",
+          "props": {
+            "index": 4,
+            "dynamicLocale": false,
+            "visibilityConditions": [],
+            "globalQuestCounterId": "",
+            "parentId": ""
+          },
+          "showCounter": false
+        }
+      ],
+      "AutoStart": []
+    },
+    "description": "6909376bc319f8808c038095 description",
+    "failMessageText": "6909376bc319f8808c038095 failMessageText",
+    "name": "6909376bc319f8808c038095 name",
+    "note": "6909376bc319f8808c038095 note",
+    "traderId": "67f7af56c117b6140af2a607",
+    "location": "any",
+    "image": "/files/quest/icon/5788d151d53a280a8e8798cc.jpg",
+    "type": "Completion",
+    "isStoryQuest": false,
+    "isKey": false,
+    "restartable": false,
+    "instantComplete": true,
+    "secretQuest": false,
+    "startedMessageText": "6909376bc319f8808c038095 startedMessageText",
+    "successMessageText": "6909376bc319f8808c038095 successMessageText",
+    "acceptPlayerMessage": "6909376bc319f8808c038095 acceptPlayerMessage",
+    "acceptanceAndFinishingSource": "eft",
+    "declinePlayerMessage": "6909376bc319f8808c038095 declinePlayerMessage",
+    "completePlayerMessage": "6909376bc319f8808c038095 completePlayerMessage",
+    "rewards": {
+      "Started": [
+        {
+          "value": 1,
+          "id": "690a2f7719ffaf9022449c19",
+          "type": "GlobalVariable",
+          "target": "69092917c52a4be8f5de24a8",
+          "unknown": false,
+          "gameMode": [
+            "regular",
+            "pve",
+            "pvp-season"
+          ],
+          "availableInGameEditions": [],
+          "illustrationConfig": {
+            "image": "",
+            "bigImage": "",
+            "isBigImage": false
+          },
+          "isHidden": false,
+          "isImportant": false
+        }
+      ],
+      "Success": [],
+      "Fail": []
+    },
+    "status": 0,
+    "changeQuestMessageText": "6909376bc319f8808c038095 changeQuestMessageText",
+    "side": "Pmc",
+    "progressSource": "eft",
+    "rankingModes": [],
+    "gameModes": [],
+    "arenaLocations": [],
+    "icon": "",
+    "inBufferZoneOnly": false,
+    "localization": {
+      "ch": {
+        "6909376bc319f8808c038095 name": "",
+        "6909376bc319f8808c038095 description": "",
+        "6909376bc319f8808c038095 failMessageText": "",
+        "6909376bc319f8808c038095 successMessageText": "",
+        "6909376bc319f8808c038095 whileAvailableMessageText": "",
+        "6909376bc319f8808c038095 acceptPlayerMessage": "",
+        "6909376bc319f8808c038095 declinePlayerMessage": "",
+        "6909376bc319f8808c038095 completePlayerMessage": ""
+      },
+      "cz": {
+        "6909376bc319f8808c038095 name": "",
+        "6909376bc319f8808c038095 description": "",
+        "6909376bc319f8808c038095 failMessageText": "",
+        "6909376bc319f8808c038095 successMessageText": "",
+        "6909376bc319f8808c038095 whileAvailableMessageText": "",
+        "6909376bc319f8808c038095 acceptPlayerMessage": "",
+        "6909376bc319f8808c038095 declinePlayerMessage": "",
+        "6909376bc319f8808c038095 completePlayerMessage": ""
+      },
+      "en": {
+        "6909376bc319f8808c038095 name": "",
+        "6909376bc319f8808c038095 description": "",
+        "6909376bc319f8808c038095 failMessageText": "",
+        "6909376bc319f8808c038095 successMessageText": "",
+        "6909376bc319f8808c038095 whileAvailableMessageText": "",
+        "6909376bc319f8808c038095 acceptPlayerMessage": "",
+        "6909376bc319f8808c038095 declinePlayerMessage": "",
+        "6909376bc319f8808c038095 completePlayerMessage": ""
+      },
+      "fr": {
+        "6909376bc319f8808c038095 name": "",
+        "6909376bc319f8808c038095 description": "",
+        "6909376bc319f8808c038095 failMessageText": "",
+        "6909376bc319f8808c038095 successMessageText": "",
+        "6909376bc319f8808c038095 whileAvailableMessageText": "",
+        "6909376bc319f8808c038095 acceptPlayerMessage": "",
+        "6909376bc319f8808c038095 declinePlayerMessage": "",
+        "6909376bc319f8808c038095 completePlayerMessage": ""
+      },
+      "ge": {
+        "6909376bc319f8808c038095 name": "",
+        "6909376bc319f8808c038095 description": "",
+        "6909376bc319f8808c038095 failMessageText": "",
+        "6909376bc319f8808c038095 successMessageText": "",
+        "6909376bc319f8808c038095 whileAvailableMessageText": "",
+        "6909376bc319f8808c038095 acceptPlayerMessage": "",
+        "6909376bc319f8808c038095 declinePlayerMessage": "",
+        "6909376bc319f8808c038095 completePlayerMessage": ""
+      },
+      "hu": {
+        "6909376bc319f8808c038095 name": "",
+        "6909376bc319f8808c038095 description": "",
+        "6909376bc319f8808c038095 failMessageText": "",
+        "6909376bc319f8808c038095 successMessageText": "",
+        "6909376bc319f8808c038095 whileAvailableMessageText": "",
+        "6909376bc319f8808c038095 acceptPlayerMessage": "",
+        "6909376bc319f8808c038095 declinePlayerMessage": "",
+        "6909376bc319f8808c038095 completePlayerMessage": ""
+      },
+      "it": {
+        "6909376bc319f8808c038095 name": "",
+        "6909376bc319f8808c038095 description": "",
+        "6909376bc319f8808c038095 failMessageText": "",
+        "6909376bc319f8808c038095 successMessageText": "",
+        "6909376bc319f8808c038095 whileAvailableMessageText": "",
+        "6909376bc319f8808c038095 acceptPlayerMessage": "",
+        "6909376bc319f8808c038095 declinePlayerMessage": "",
+        "6909376bc319f8808c038095 completePlayerMessage": ""
+      },
+      "jp": {
+        "6909376bc319f8808c038095 name": "",
+        "6909376bc319f8808c038095 description": "",
+        "6909376bc319f8808c038095 failMessageText": "",
+        "6909376bc319f8808c038095 successMessageText": "",
+        "6909376bc319f8808c038095 whileAvailableMessageText": "",
+        "6909376bc319f8808c038095 acceptPlayerMessage": "",
+        "6909376bc319f8808c038095 declinePlayerMessage": "",
+        "6909376bc319f8808c038095 completePlayerMessage": ""
+      },
+      "kr": {
+        "6909376bc319f8808c038095 name": "",
+        "6909376bc319f8808c038095 description": "",
+        "6909376bc319f8808c038095 failMessageText": "",
+        "6909376bc319f8808c038095 successMessageText": "",
+        "6909376bc319f8808c038095 whileAvailableMessageText": "",
+        "6909376bc319f8808c038095 acceptPlayerMessage": "",
+        "6909376bc319f8808c038095 declinePlayerMessage": "",
+        "6909376bc319f8808c038095 completePlayerMessage": ""
+      },
+      "pl": {
+        "6909376bc319f8808c038095 name": "",
+        "6909376bc319f8808c038095 description": "",
+        "6909376bc319f8808c038095 failMessageText": "",
+        "6909376bc319f8808c038095 successMessageText": "",
+        "6909376bc319f8808c038095 whileAvailableMessageText": "",
+        "6909376bc319f8808c038095 acceptPlayerMessage": "",
+        "6909376bc319f8808c038095 declinePlayerMessage": "",
+        "6909376bc319f8808c038095 completePlayerMessage": ""
+      },
+      "po": {
+        "6909376bc319f8808c038095 name": "",
+        "6909376bc319f8808c038095 description": "",
+        "6909376bc319f8808c038095 failMessageText": "",
+        "6909376bc319f8808c038095 successMessageText": "",
+        "6909376bc319f8808c038095 whileAvailableMessageText": "",
+        "6909376bc319f8808c038095 acceptPlayerMessage": "",
+        "6909376bc319f8808c038095 declinePlayerMessage": "",
+        "6909376bc319f8808c038095 completePlayerMessage": ""
+      },
+      "sk": {
+        "6909376bc319f8808c038095 name": "",
+        "6909376bc319f8808c038095 description": "",
+        "6909376bc319f8808c038095 failMessageText": "",
+        "6909376bc319f8808c038095 successMessageText": "",
+        "6909376bc319f8808c038095 whileAvailableMessageText": "",
+        "6909376bc319f8808c038095 acceptPlayerMessage": "",
+        "6909376bc319f8808c038095 declinePlayerMessage": "",
+        "6909376bc319f8808c038095 completePlayerMessage": ""
+      },
+      "es": {
+        "6909376bc319f8808c038095 name": "",
+        "6909376bc319f8808c038095 description": "",
+        "6909376bc319f8808c038095 failMessageText": "",
+        "6909376bc319f8808c038095 successMessageText": "",
+        "6909376bc319f8808c038095 whileAvailableMessageText": "",
+        "6909376bc319f8808c038095 acceptPlayerMessage": "",
+        "6909376bc319f8808c038095 declinePlayerMessage": "",
+        "6909376bc319f8808c038095 completePlayerMessage": ""
+      },
+      "es-mx": {
+        "6909376bc319f8808c038095 name": "",
+        "6909376bc319f8808c038095 description": "",
+        "6909376bc319f8808c038095 failMessageText": "",
+        "6909376bc319f8808c038095 successMessageText": "",
+        "6909376bc319f8808c038095 whileAvailableMessageText": "",
+        "6909376bc319f8808c038095 acceptPlayerMessage": "",
+        "6909376bc319f8808c038095 declinePlayerMessage": "",
+        "6909376bc319f8808c038095 completePlayerMessage": ""
+      },
+      "tu": {
+        "6909376bc319f8808c038095 name": "",
+        "6909376bc319f8808c038095 description": "",
+        "6909376bc319f8808c038095 failMessageText": "",
+        "6909376bc319f8808c038095 successMessageText": "",
+        "6909376bc319f8808c038095 whileAvailableMessageText": "",
+        "6909376bc319f8808c038095 acceptPlayerMessage": "",
+        "6909376bc319f8808c038095 declinePlayerMessage": "",
+        "6909376bc319f8808c038095 completePlayerMessage": ""
+      },
+      "ru": {
+        "6909376bc319f8808c038095 name": "",
+        "6909376bc319f8808c038095 description": "",
+        "6909376bc319f8808c038095 failMessageText": "",
+        "6909376bc319f8808c038095 successMessageText": "",
+        "6909376bc319f8808c038095 whileAvailableMessageText": "",
+        "6909376bc319f8808c038095 acceptPlayerMessage": "",
+        "6909376bc319f8808c038095 declinePlayerMessage": "",
+        "6909376bc319f8808c038095 completePlayerMessage": ""
+      },
+      "ro": {
+        "6909376bc319f8808c038095 name": "",
+        "6909376bc319f8808c038095 description": "",
+        "6909376bc319f8808c038095 failMessageText": "",
+        "6909376bc319f8808c038095 successMessageText": "",
+        "6909376bc319f8808c038095 whileAvailableMessageText": "",
+        "6909376bc319f8808c038095 acceptPlayerMessage": "",
+        "6909376bc319f8808c038095 declinePlayerMessage": "",
+        "6909376bc319f8808c038095 completePlayerMessage": ""
+      },
+      "vi": {
+        "6909376bc319f8808c038095 name": "",
+        "6909376bc319f8808c038095 description": "",
+        "6909376bc319f8808c038095 failMessageText": "",
+        "6909376bc319f8808c038095 successMessageText": "",
+        "6909376bc319f8808c038095 whileAvailableMessageText": "",
+        "6909376bc319f8808c038095 acceptPlayerMessage": "",
+        "6909376bc319f8808c038095 declinePlayerMessage": "",
+        "6909376bc319f8808c038095 completePlayerMessage": ""
+      },
+      "in": {
+        "6909376bc319f8808c038095 name": "",
+        "6909376bc319f8808c038095 description": "",
+        "6909376bc319f8808c038095 failMessageText": "",
+        "6909376bc319f8808c038095 successMessageText": "",
+        "6909376bc319f8808c038095 whileAvailableMessageText": "",
+        "6909376bc319f8808c038095 acceptPlayerMessage": "",
+        "6909376bc319f8808c038095 declinePlayerMessage": "",
+        "6909376bc319f8808c038095 completePlayerMessage": ""
+      },
+      "th": {
+        "6909376bc319f8808c038095 name": "",
+        "6909376bc319f8808c038095 description": "",
+        "6909376bc319f8808c038095 failMessageText": "",
+        "6909376bc319f8808c038095 successMessageText": "",
+        "6909376bc319f8808c038095 whileAvailableMessageText": "",
+        "6909376bc319f8808c038095 acceptPlayerMessage": "",
+        "6909376bc319f8808c038095 declinePlayerMessage": "",
+        "6909376bc319f8808c038095 completePlayerMessage": ""
+      }
+    },
+    "notDisplayedQuest": true,
+    "notes": {
+      "Started": null,
+      "Success": null,
+      "Fail": null
+    },
+    "rewardsInfo": [],
+    "tierAccessory": 0
+  },
   "68e79a966656898e78015019": {
     "_id": "68e79a966656898e78015019",
     "canShowNotificationsInGame": true,

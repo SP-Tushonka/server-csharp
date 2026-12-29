@@ -1186,7 +1186,8 @@ public class QuestChapterStartTests
     [TestCase("678f6bd1e8d46e40ff021605", "678f9df57252f8f0ae02f2d6", 1500)]
     [TestCase("678fa2fe2e048957490ce617", "679cdd71af268e67ff086be8", 8100)]
     [TestCase("679cdd71af268e67ff086be8", "679cdee4ce3a208fee0ad657", 1500)]
-    public void CompleteQuest_FallingSkiesTask_StartsTheWaitOfTheNextOne(string taskId, string nextTaskId, int wait)
+    [TestCase("690936935d66e27c220e8feb", "6909376bc319f8808c038095", 172800)]
+    public void CompleteQuest_NextTaskHasATimer_StartsItsWait(string taskId, string nextTaskId, int wait)
     {
         var sessionId = AddProfile();
         AddQuest(sessionId, new MongoId(taskId), QuestStatusEnum.AvailableForFinish);
