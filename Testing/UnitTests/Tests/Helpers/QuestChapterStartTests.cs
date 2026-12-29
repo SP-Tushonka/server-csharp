@@ -1,4 +1,5 @@
 using NUnit.Framework;
+using SPTarkov.Server.Core.Controllers;
 using SPTarkov.Server.Core.Extensions;
 using SPTarkov.Server.Core.Helpers.Quest;
 using SPTarkov.Server.Core.Migration.Migrations._5._0;
@@ -451,13 +452,23 @@ public class QuestChapterStartTests
             new MongoId("69a05d3ae6778aebac085ca5"),
             new MongoId("69a9bc08babf5c053607fef7"),
             new MongoId("69aaecdf174ff467ef0acc38"),
-            new MongoId("69aafbfa47e01d12cc087d0f"),
-            new MongoId("69b04c7ff4183ed66406e50c")
+            new MongoId("69aafbfa47e01d12cc087d0f")
         );
         AddQuest(sessionId, new MongoId("69d38381cea4b428690ea1d9"), QuestStatusEnum.Started);
+        var btrHelper = started == "69b41843dc22acbf90051e3f" ? QuestStatusEnum.Fail : QuestStatusEnum.Started;
         AddQuest(sessionId, new MongoId("69fb04933bca906c71052ddc"), btrHelper);
+        var skierHelper = started == "69b3e0d4eeea23ab5601d62d" ? QuestStatusEnum.Fail : QuestStatusEnum.Started;
         AddQuest(sessionId, new MongoId("69eb680847f27502e600de57"), skierHelper);
         var pmc = _saveServer.GetProfile(sessionId).CharacterData!.PmcData!;
+        if (btrDriverAskedFirst)
+        {
+            pmc.Variables![new MongoId("69ba66693bc50a7ca0fb1809")] = 2;
+        }
+        else
+        {
+            AddQuest(sessionId, new MongoId("69b04c7ff4183ed66406e50c"), QuestStatusEnum.Success);
+        }
+
         pmc.TradersInfo![new MongoId("656f0f98d80a697f855d34b1")] = new TraderInfo
         {
             LoyaltyLevel = 1,
@@ -493,6 +504,74 @@ public class QuestChapterStartTests
         );
 
         Assert.That(_questHelper.GetClientQuests(sessionId).Any(q => q.Id == bitcoinsTask), Is.EqualTo(listed));
+    }
+
+    [TestCase("690936935d66e27c220e8feb", -60, QuestStatusEnum.Started)]
+    [TestCase("6909376bc319f8808c038095", -60, QuestStatusEnum.Started)]
+    [TestCase("6909376bc319f8808c038095", 60, QuestStatusEnum.AvailableAfter)]
+    [TestCase("68caba4119f13a8d1b0ad3ac", -60, QuestStatusEnum.Started)]
+    [TestCase("679cdd71af268e67ff086be8", -60, QuestStatusEnum.AvailableAfter)]
+    public void StartFinishedWaits_TimerRanOut_StartsOnlyWhatNoDialogueHandsOut(string questId, int secondsLeft, QuestStatusEnum expected)
+    {
+        var sessionId = AddProfile();
+        AddWait(sessionId, new MongoId(questId), secondsLeft);
+
+        _questHelper.StartFinishedWaits(sessionId);
+
+        var pmc = _saveServer.GetProfile(sessionId).CharacterData!.PmcData!;
+        Assert.That(pmc.GetQuestStatus(new MongoId(questId)), Is.EqualTo(expected));
+    }
+
+    [Test]
+    public void GetCompleteProfile_SecondLeadWaitIsOver_LetsThePlayerAskKermanAgain()
+    {
+        var leadOpen = new MongoId("69092917c52a4be8f5de24a8");
+        var sessionId = AddProfile(new MongoId("690936935d66e27c220e8feb"));
+        AddWait(sessionId, new MongoId("6909376bc319f8808c038095"), -60);
+        var pmc = _saveServer.GetProfile(sessionId).CharacterData!.PmcData!;
+        pmc.SessionId = sessionId;
+        pmc.Bonuses = [];
+        pmc.Variables![leadOpen] = 0;
+
+        DI.GetInstance().GetService<ProfileController>().GetCompleteProfile(sessionId);
+
+        Assert.That(pmc.Variables[leadOpen], Is.EqualTo(1));
+    }
+
+    [Test]
+    public void CompleteQuest_FirstLeadWait_KeepsTheSecondLeadClosedForItsWait()
+    {
+        var firstWait = new MongoId("690936935d66e27c220e8feb");
+        var leadOpen = new MongoId("69092917c52a4be8f5de24a8");
+        var sessionId = AddProfile();
+        AddQuest(sessionId, firstWait, QuestStatusEnum.AvailableForFinish);
+        var pmc = _saveServer.GetProfile(sessionId).CharacterData!.PmcData!;
+        pmc.SessionId = sessionId;
+        pmc.Bonuses = [];
+        pmc.RepeatableQuests = [];
+        pmc.Achievements = [];
+        pmc.Variables![leadOpen] = 0;
+
+        _questHelper.CompleteQuest(pmc, new CompleteQuestRequestData { QuestId = firstWait }, sessionId);
+
+        Assert.That(pmc.GetQuestStatus(new MongoId("6909376bc319f8808c038095")), Is.EqualTo(QuestStatusEnum.AvailableAfter));
+        Assert.That(pmc.Variables[leadOpen], Is.EqualTo(0));
+    }
+
+    [Test]
+    public void GetClientQuests_EvidenceHandOverStarts_KeepsTheFirstLeadClosedForItsWait()
+    {
+        var sessionId = AddProfile();
+        AddQuest(sessionId, EvidenceHandOver, QuestStatusEnum.Started);
+        var now = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+        var pmc = _saveServer.GetProfile(sessionId).CharacterData!.PmcData!;
+        pmc.Quests!.Single(quest => quest.QId == EvidenceHandOver).StatusTimers![QuestStatusEnum.Started] = now - 3600;
+
+        _questHelper.GetClientQuests(sessionId);
+
+        var wait = pmc.Quests!.Single(quest => quest.QId == new MongoId("690936935d66e27c220e8feb"));
+        Assert.That(wait.Status, Is.EqualTo(QuestStatusEnum.AvailableAfter));
+        Assert.That(wait.AvailableAfter, Is.EqualTo(now - 3600 + 172800));
     }
 
     [Test]
@@ -1981,6 +2060,13 @@ public class QuestChapterStartTests
         );
 
         return sessionId;
+    }
+
+    private void AddWait(MongoId sessionId, MongoId questId, int secondsLeft)
+    {
+        AddQuest(sessionId, questId, QuestStatusEnum.AvailableAfter);
+        var quests = _saveServer.GetProfile(sessionId).CharacterData!.PmcData!.Quests!;
+        quests.Single(quest => quest.QId == questId).AvailableAfter = DateTimeOffset.UtcNow.ToUnixTimeSeconds() + secondsLeft;
     }
 
     private void AddQuest(MongoId sessionId, MongoId questId, QuestStatusEnum status)

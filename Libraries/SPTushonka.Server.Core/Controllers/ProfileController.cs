@@ -126,6 +126,8 @@ public class ProfileController(
     /// <returns>Return a full profile, scav and pmc profiles + meta data</returns>
     public List<PmcData> GetCompleteProfile(MongoId sessionId)
     {
+        // A wait started after the client has its profile would lose the variables it sets at the next raid end
+        questHelper.StartFinishedWaits(sessionId);
         questHelper.GetClientQuests(sessionId);
 
         return profileHelper.GetCompleteProfile(sessionId);

@@ -806,6 +806,37 @@ public class QuestHelper(
     }
 
     /// <summary>
+    ///     Start the hidden quests and chapter tasks whose unlock timer ran out, unless the player accepts them in a dialogue
+    /// </summary>
+    /// <param name="sessionId">Session/Player id</param>
+    public void StartFinishedWaits(MongoId sessionId)
+    {
+        var profile = profileHelper.GetPmcProfile(sessionId);
+        if (profile?.Quests is null)
+        {
+            return;
+        }
+
+        var now = timeUtil.GetTimeStamp();
+        List<QuestStatus> waiting = [];
+        foreach (var quest in profile.Quests)
+        {
+            if (quest.Status == QuestStatusEnum.AvailableAfter && (quest.AvailableAfter ?? 0) <= now)
+            {
+                waiting.Add(quest);
+            }
+        }
+
+        foreach (var quest in waiting)
+        {
+            if (templateTable.Quests.TryGetValue(quest.QId, out var template))
+            {
+                storyProgressHelper.ResolveStorylineStatus(profile, template, true);
+            }
+        }
+    }
+
+    /// <summary>
     /// Handle client/quest/list
     /// Get all quests visible to player
     /// Exclude quests with incomplete preconditions (level/loyalty)

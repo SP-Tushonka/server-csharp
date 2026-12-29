@@ -119,7 +119,7 @@ public class StoryProgressHelper(
     }
 
     /// <summary>
-    ///     Start a quest the story starts by itself and give its Started rewards
+    ///     Start a quest the story starts by itself and give its Started rewards. A quest with a wait is stored as waiting first
     /// </summary>
     /// <param name="profile">Player profile</param>
     /// <param name="questId">Quest to start</param>
@@ -132,7 +132,8 @@ public class StoryProgressHelper(
         var existing = profile.Quests.FirstOrDefault(profileQuest => profileQuest.QId == questId);
         if (existing is not null)
         {
-            if (existing.Status != QuestStatusEnum.AvailableForStart)
+            var waitOver = existing.Status == QuestStatusEnum.AvailableAfter && (existing.AvailableAfter ?? 0) <= startedAt;
+            if (existing.Status != QuestStatusEnum.AvailableForStart && !waitOver)
             {
                 return existing.Status;
             }
@@ -144,6 +145,23 @@ public class StoryProgressHelper(
             ApplyAutoStartRewards(profile, questId);
 
             return QuestStatusEnum.Started;
+        }
+
+        var opensAt = GetUnlockTime(profile, questId);
+        if (opensAt > startedAt)
+        {
+            profile.Quests.Add(
+                new QuestStatus
+                {
+                    QId = questId,
+                    StartTime = 0,
+                    Status = QuestStatusEnum.AvailableAfter,
+                    StatusTimers = [],
+                    AvailableAfter = opensAt,
+                }
+            );
+
+            return QuestStatusEnum.AvailableAfter;
         }
 
         profile.Quests.Add(
@@ -158,6 +176,46 @@ public class StoryProgressHelper(
         ApplyAutoStartRewards(profile, questId);
 
         return QuestStatusEnum.Started;
+    }
+
+    /// <summary>
+    ///     Get the time a quest opens, from the wait its start conditions put on the quests before it
+    /// </summary>
+    /// <param name="profile">Player profile</param>
+    /// <param name="questId">Quest to check</param>
+    /// <returns>Unix time in seconds, or 0 when the quest has no wait</returns>
+    protected long GetUnlockTime(PmcData profile, MongoId questId)
+    {
+        var unlockTime = 0L;
+        if (!templateTable.Quests.TryGetValue(questId, out var quest))
+        {
+            return unlockTime;
+        }
+
+        foreach (var condition in quest.Conditions.AvailableForStart?.GetQuestConditions() ?? [])
+        {
+            if (condition.AvailableAfter is not > 0)
+            {
+                continue;
+            }
+
+            foreach (var previous in profile.Quests!)
+            {
+                var isPrerequisite =
+                    condition.Target?.Item == previous.QId.ToString()
+                    || (condition.Target?.List?.Contains(previous.QId.ToString()) ?? false);
+                if (
+                    isPrerequisite
+                    && condition.Status!.Contains(previous.Status)
+                    && (previous.StatusTimers?.TryGetValue(previous.Status, out var reachedAt) ?? false)
+                )
+                {
+                    unlockTime = Math.Max(unlockTime, (long)reachedAt + condition.AvailableAfter.Value);
+                }
+            }
+        }
+
+        return unlockTime;
     }
 
     /// <summary>
