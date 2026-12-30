@@ -356,7 +356,7 @@ public class BotController(
             PlayerName = pmcProfile?.Info?.Nickname,
             BotRelativeLevelDeltaMax = pmcConfig.BotRelativeLevelDelta.Max,
             BotRelativeLevelDeltaMin = pmcConfig.BotRelativeLevelDelta.Min,
-            BotCountToGenerate = Math.Max(GetBotPresetGenerationLimit(condition.Role!), condition.Limit), // Choose largest between value passed in from request vs what's in bot.config
+            BotCountToGenerate = condition.Limit,
             BotDifficulty = condition.Difficulty,
             LocationSpecificPmcLevelOverride = GetPmcLevelRangeForMap(raidSettings?.Location), // Min/max levels for PMCs to generate within
             IsPlayerScav = false,
