@@ -191,7 +191,7 @@ public class LocaleService(ISptLogger<LocaleService> logger, LocaleTable localeT
         if (baseNameCode == "zh")
         // Handle edge case of zh
         {
-            return "cn";
+            return "ch";
         }
 
         logger.Debug(
