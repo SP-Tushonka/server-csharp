@@ -108,7 +108,11 @@ public static class SPTWeb
             mvcBuilder.AddApplicationPart(assembly);
         }
 
-        builder.Services.AddRazorComponents().AddInteractiveServerComponents();
+        builder
+            .Services.AddRazorComponents()
+            .AddInteractiveServerComponents()
+            // The default of 32 KB drops the connection when a larger config is edited as raw JSON
+            .AddHubOptions(options => options.MaximumReceiveMessageSize = 4 * 1024 * 1024);
         builder.Services.AddScoped<AuthenticationStateProvider, SicAuthenticationStateProvider>();
     }
 
