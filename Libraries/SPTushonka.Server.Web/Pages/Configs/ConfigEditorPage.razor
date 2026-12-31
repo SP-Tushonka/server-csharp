@@ -278,7 +278,7 @@
                         <button type="button" class="sic-btn sic-btn-small" disabled="@_isWorking" @onclick="ValidateEditor">@L("configs-validate-json")</button>
                     </div>
                     <label class="sic-visually-hidden" for="config-json">@L("configs-raw-json")</label>
-                    <textarea id="config-json" class="config-json sic-mono" spellcheck="false" value="@_editorJson" @oninput="args => OnEditorJsonChanged(args.Value as string ?? string.Empty)"></textarea>
+                    <textarea id="config-json" class="config-json sic-mono" spellcheck="false" @bind:get="_editorJson" @bind:set="OnEditorJsonChanged" @bind:event="oninput"></textarea>
                 }
                 else if (!string.IsNullOrWhiteSpace(_editorParseError))
                 {
